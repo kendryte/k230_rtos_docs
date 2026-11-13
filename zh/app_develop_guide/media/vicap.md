@@ -158,4 +158,5 @@ vicap_dev0_chn0_1920x1080_0000.raw10
 - [图像传感器支持列表](../../hardware_compatibility/sensor_list.md)
 - [Sensor API](../../api_reference/mpp/sensor.md)
 - [VICAP API](../../api_reference/mpp/vicap.md)
+- [IR-Cut](./ircut.md)
 - [VO 显示](./display.md)

@@ -158,4 +158,5 @@ The program unpacks according to stride before writing the file, preventing imag
 - [Image Sensor Support List](../../hardware_compatibility/sensor_list.md)
 - [Sensor API](../../api_reference/mpp/sensor.md)
 - [VICAP API](../../api_reference/mpp/vicap.md)
+- [IR-Cut](./ircut.md)
 - [VO Display](./display.md)

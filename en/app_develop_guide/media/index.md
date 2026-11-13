@@ -22,6 +22,7 @@ rtsp.md
 webrtc.md
 sensor.md
 vicap.md
+ircut.md
 uvc.md
 uvc_dev_picture.md
 vb.md
