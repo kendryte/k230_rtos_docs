@@ -1,4 +1,4 @@
-# MPP Log Demo
+# Multimedia Log Example
 
 ## Introduction
 

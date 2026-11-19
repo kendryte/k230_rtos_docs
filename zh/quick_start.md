@@ -27,7 +27,7 @@
 
 ## 15 分钟上手路径
 
-### 1. 下载源码
+### 下载源码
 
 ```bash
 mkdir -p ~/rtos_k230 && cd ~/rtos_k230
@@ -35,13 +35,13 @@ repo init -u git@gitee.com:canmv-k230/manifest.git --repo-url=git@gitee.com:canm
 repo sync -j $(nproc)
 ```
 
-### 2. 下载工具链（首次一次）
+### 下载工具链（首次一次）
 
 ```bash
 make dl_toolchain
 ```
 
-### 3. 选择板级配置
+### 选择板级配置
 
 ```bash
 # 查看可用配置
@@ -53,7 +53,7 @@ make k230_rtos_01studio_defconfig
 
 如果你的板卡只有 `k230_canmv_*_defconfig`，也可以先选它，再用 `menuconfig` 关闭 CanMV 并开启 RTOS 侧能力（见 [如何编译固件](./userguide/how_to_build.md) 中“仅有 CanMV defconfig 时，如何构建 RTOS 镜像”一节）。
 
-### 4. 编译镜像
+### 编译镜像
 
 ```bash
 time make log
@@ -70,13 +70,13 @@ output/<defconfig>/images/
 - `*.kdimg`：推荐用于 K230BurningTool（USB）
 - `*.img`：常用于 SD 卡写盘或命令行烧录
 
-### 5. 烧录并启动
+### 烧录并启动
 
 推荐先用 K230BurningTool 烧录 `*.kdimg`，步骤见 [如何烧录固件](./userguide/how_to_flash.md)。
 
 启动后用串口工具连接开发板（常见 115200 波特率），进入 RT-Smart shell。
 
-### 6. 运行第一个示例
+### 运行第一个示例
 
 ```bash
 cd /sdcard/app/examples

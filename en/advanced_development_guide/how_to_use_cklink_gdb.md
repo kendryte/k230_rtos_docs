@@ -1,6 +1,6 @@
-# Debugging RT-Smart Using CKLINK and GDB
+# CKLINK and GDB Debugging Guide
 
-This article describes how to use CKLINK, XuanTie DebugServer, and GDB to debug K230 RT-Smart, including kernel debugging and user-space ELF program debugging.
+This article describes how to use CKLINK, XuanTie DebugServer, and GDB to debug K230 RT-Smart, including kernel debugging and user-space ELF debugging.
 
 This article assumes:
 
@@ -91,8 +91,8 @@ The figure below shows the state after DebugServer starts. When subsequently con
 In the subsequent commands:
 
 ```text
-<DEBUGSERVER_IP> represents the IP address of the PC running DebugServer, for example: 172.23.176.1
-<GDB_PORT>       represents the GDB port displayed by DebugServer, for example: 1030, subject to the actual display
+<DEBUGSERVER_IP> 表示运行 DebugServer 的 PC 的 IP 地址，例如：172.23.176.1
+<GDB_PORT>       表示 DebugServer 显示的 GDB 端口，例如：1030，以实际显示为准
 ```
 
 ## Preparing Symbol Files
@@ -113,7 +113,7 @@ User-space programs must be compiled separately into ELF files that contain debu
 
 We recommend using the following debug compilation options for user-space programs:
 
-```make
+```text
 -Og -g3 -gdwarf-4 -fno-omit-frame-pointer
 ```
 
@@ -122,8 +122,8 @@ Do not run `strip` after linking is completed.
 Taking the timer example as an example:
 
 ```text
-PC 端符号文件：src/rtsmart/examples/elf/peripheral/timer.elf
-板端运行文件：/sdcard/app/examples/peripheral/timer.elf
+PC-side symbol file: src/rtsmart/examples/elf/peripheral/timer.elf
+Board-side executable file: /sdcard/app/examples/peripheral/timer.elf
 ```
 
 You can use the following command to check whether the ELF file contains debugging information:
@@ -151,13 +151,13 @@ If the toolchain installation path differs, replace the GDB path in the command 
 
 After GDB starts, connect to DebugServer:
 
-```gdb
+```text
 target remote <DEBUGSERVER_IP>:<GDB_PORT>
 ```
 
 Example:
 
-```gdb
+```text
 target remote 172.23.176.1:1030
 ```
 
@@ -169,14 +169,14 @@ The kernel symbols have already been loaded along with `rtthread.elf`, so you ca
 
 For example:
 
-```gdb
+```text
 b rt_thread_startup
 c
 ```
 
 Common commands:
 
-```gdb
+```text
 bt
 info registers
 n
@@ -194,7 +194,7 @@ Descriptions:
 
 You can usually use `break` directly in kernel code. If software breakpoints fail at certain locations, you can use a hardware breakpoint instead:
 
-```gdb
+```text
 hbreak function_name
 ```
 
@@ -204,7 +204,7 @@ Symbols for user-space programs are not automatically loaded with the kernel ELF
 
 Using the timer example, load the user-space ELF symbols:
 
-```gdb
+```text
 add-symbol-file src/rtsmart/examples/elf/peripheral/timer.elf 0x200000000
 ```
 
@@ -212,7 +212,7 @@ add-symbol-file src/rtsmart/examples/elf/peripheral/timer.elf 0x200000000
 
 Then set a hardware breakpoint on a user-space function:
 
-```gdb
+```text
 hbreak test_hard_timer
 c
 ```
@@ -225,7 +225,7 @@ Run the user-space program in the serial terminal:
 
 After the program reaches the breakpoint, GDB will stop. You can then inspect the call stack, variables, and source location:
 
-```gdb
+```text
 bt
 n
 p ret
@@ -234,7 +234,7 @@ p/x ret
 
 If you want the program to stop as soon as it enters user-space ELF code, you can set a one-time hardware breakpoint at the entry address:
 
-```gdb
+```text
 thbreak *0x200000000
 c
 ```
@@ -243,33 +243,33 @@ c
 
 Connect to DebugServer:
 
-```gdb
+```text
 target remote <DEBUGSERVER_IP>:<GDB_PORT>
 ```
 
 Kernel breakpoints:
 
-```gdb
+```text
 b rt_thread_startup
 hbreak function_name
 ```
 
 Load user-space ELF symbols:
 
-```gdb
+```text
 add-symbol-file src/rtsmart/examples/elf/peripheral/timer.elf 0x200000000
 ```
 
 User-space breakpoints:
 
-```gdb
+```text
 hbreak test_hard_timer
 thbreak *0x200000000
 ```
 
 Execution and stepping:
 
-```gdb
+```text
 c
 n
 s
@@ -277,7 +277,7 @@ s
 
 View information:
 
-```gdb
+```text
 bt
 info registers
 p variable_name

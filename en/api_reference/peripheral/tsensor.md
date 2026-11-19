@@ -1,102 +1,156 @@
-# Temperature Sensor HAL Interface Documentation
+# Temperature Sensor (TSensor) API Reference
 
-## Hardware Introduction
+## Overview
 
-The K230 integrates an internal Temperature Sensor for monitoring chip internal temperature. It supports both single sampling and continuous sampling modes, and temperature calibration adjustment can be performed via the trim value.
+The K230 integrates a temperature sensor (Temperature Sensor) for monitoring the internal chip temperature. It supports both single-shot sampling and continuous sampling modes, and allows temperature calibration adjustments through trim values.
 
----
+## API Reference
 
-## Macro Definitions
+### drv_tsensor_read_temperature
+
+**Description**
+
+Reads the current temperature value.
+
+**Syntax**
+
+```c
+int drv_tsensor_read_temperature(double *temp);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `temp` | Pointer used to store the temperature value (unit: degrees Celsius) | Output |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+### drv_tsensor_set_mode
+
+**Description**
+
+Sets the temperature sensor operating mode.
+
+**Syntax**
+
+```c
+int drv_tsensor_set_mode(uint8_t mode);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `mode` | Operating mode - `RT_DEVICE_TS_CTRL_MODE_SINGLE`: single-shot sampling mode - `RT_DEVICE_TS_CTRL_MODE_CONTINUUOS`: continuous sampling mode | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure (invalid mode) |
+
+### drv_tsensor_get_mode
+
+**Description**
+
+Gets the current operating mode.
+
+**Syntax**
+
+```c
+int drv_tsensor_get_mode(uint8_t *mode);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `mode` | Pointer used to store the operating mode | Output |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+### drv_tsensor_set_trim
+
+**Description**
+
+Sets the temperature sensor trim value for temperature calibration.
+
+**Syntax**
+
+```c
+int drv_tsensor_set_trim(uint8_t trim);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `trim` | Trim value, range: `[0, 15]` | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+### drv_tsensor_get_trim
+
+**Description**
+
+Gets the current trim value.
+
+**Syntax**
+
+```c
+int drv_tsensor_get_trim(uint8_t *trim);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `trim` | Pointer used to store the trim value | Output |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+## Data Types
+
+### Macro Definition Description
 
 ### Operating Modes
 
-- `RT_DEVICE_TS_CTRL_MODE_SINGLE`: Single sampling mode
-- `RT_DEVICE_TS_CTRL_MODE_CONTINUUOS`: Continuous sampling mode
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `RT_DEVICE_TS_CTRL_MODE_SINGLE` | Single sampling mode |
+| `RT_DEVICE_TS_CTRL_MODE_CONTINUUOS` | Continuous sampling mode |
 
 ### Trim Value Range
 
-- `RT_DEVICE_TS_CTRL_MAX_TRIM`: Maximum trim value (15)
+**Members**
 
----
-
-## Function Interface Description
-
-### `int drv_tsensor_read_temperature(double *temp);`
-
-**Function**: Read the current temperature value.
-
-**Parameters**:
-
-- `temp`: Pointer used to store the temperature value (unit: degrees Celsius)
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_tsensor_set_mode(uint8_t mode);`
-
-**Function**: Set the temperature sensor working mode.
-
-**Parameters**:
-
-- `mode`: Working mode
-  - `RT_DEVICE_TS_CTRL_MODE_SINGLE`: Single sampling mode
-  - `RT_DEVICE_TS_CTRL_MODE_CONTINUUOS`: Continuous sampling mode
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure (invalid mode)
-
----
-
-### `int drv_tsensor_get_mode(uint8_t *mode);`
-
-**Function**: Get the current working mode.
-
-**Parameters**:
-
-- `mode`: Pointer used to store the working mode
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_tsensor_set_trim(uint8_t trim);`
-
-**Function**: Set the temperature sensor trim value, used for temperature calibration.
-
-**Parameters**:
-
-- `trim`: Trim value, range `[0, 15]`
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_tsensor_get_trim(uint8_t *trim);`
-
-**Function**: Get the current trim value.
-
-**Parameters**:
-
-- `trim`: Pointer used to store the trim value
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
+| Member Name | Description |
+| --- | --- |
+| `RT_DEVICE_TS_CTRL_MAX_TRIM` | Maximum trim value (15) |
 
 ## Usage Example
 

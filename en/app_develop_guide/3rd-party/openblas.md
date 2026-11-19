@@ -1,4 +1,4 @@
-# OpenBLAS Example
+# OpenBLAS Usage Example
 
 ## Introduction to OpenBLAS
 

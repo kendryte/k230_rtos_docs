@@ -1,4 +1,4 @@
-# Audio Demo
+# Audio Capture and Playback Examples
 
 ## Introduction
 
@@ -49,16 +49,16 @@ Assume you have already correctly compiled the demo. After starting the developm
 
 After starting the development board, enter the `/sdcard/app/examples/mpp` directory, and input `./sample_audio.elf -help` to view the demo usage.
 
-| Parameter    | Description                                                                                                          | Default |
-|--------------|----------------------------------------------------------------------------------------------------------------------|---------|
-| type         | Test different module functions [0,12]                                                                               | -       |
-| samplerate   | Configure the sampling rate of audio input and output (8k-192k)                                                      | 44100   |
-| enablecodec  | Whether to enable the built-in codec [0,1]. 1: Use the built-in codec                                                | 0       |
-| bitwidth     | Set the audio sampling precision [16,24,32].                                                                         | 16      |
-| filename     | The name of the WAV/G711 file to load or save.                                                                       | -       |
-| channels     | Set the number of audio channels, mono or stereo [1,2].                                                              | 2       |
-| monochannel  | When set to mono, select the mono type [0,1]. 0: on-board mic, 1: headphone input                                    | 0       |
-| audio3a      | Whether to enable Audio 3A: enable_ans: 0x01, enable_agc: 0x02, enable_aec: 0x04, multiple enable items can be stacked | 0       |
+| Parameter | Description | Default |
+| --- | --- | --- |
+| type | Test different module functions [0,12] | - |
+| samplerate | Configure the sampling rate of audio input and output (8k-192k) | 44100 |
+| enablecodec | Whether to enable the built-in codec [0,1]. 1: Use the built-in codec | 0 |
+| bitwidth | Set the audio sampling precision [16,24,32]. | 16 |
+| filename | The name of the WAV/G711 file to load or save. | - |
+| channels | Set the number of audio channels, mono or stereo [1,2]. | 2 |
+| monochannel | When set to mono, select the mono type [0,1]. 0: on-board mic, 1: headphone input | 0 |
+| audio3a | Whether to enable Audio 3A: enable_ans: 0x01, enable_agc: 0x02, enable_aec: 0x04, multiple enable items can be stacked | 0 |
 
 ```shell
 msh /sharefs/app>./sample_audio.elf
@@ -430,6 +430,6 @@ Enter `cat /proc/umap/sysbind` to view the system bindings between modules:
     adec       0       0      ao       0       0    null       0       0        310          0
 ```
 
-```{admonition} Tip
+```{admonition} Message
 For the specific interfaces of the audio module, please refer to the [API Documentation](../../api_reference/mpp/audio.md)
 ```

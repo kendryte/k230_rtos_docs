@@ -1,4 +1,4 @@
-# LVGL 示例与 VG-Lite 加速
+# LVGL 与 VG-Lite 加速示例
 
 ## 概述
 

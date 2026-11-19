@@ -1,4 +1,4 @@
-# 如何配置 Sensor 驱动
+# 图像传感器驱动配置指南
 
 ## 概述
 
@@ -14,7 +14,7 @@ make menuconfig
 相关代码与配置位置：
 
 | 内容 | 路径 |
-| :--- | :--- |
+| :-- | :-- |
 | Sensor / CSI / ISP 安装开关 | `src/rtsmart/mpp/Kconfig` → `MPP Configuration` → `Sensor Configuration` |
 | Sensor 驱动与模式表 | `src/rtsmart/mpp/kernel/sensor/` |
 | 板端 `list_sensor` 命令 | `src/rtsmart/mpp/kernel/sensor/src/sensor_dev.c` |
@@ -116,7 +116,7 @@ All Configured Sensor Types:
 用法说明：
 
 | 现象 | 含义 |
-| :--- | :--- |
+| :-- | :-- |
 | `CSI<n>: <driver> (...)` | 该 CSI 检测到驱动，括号内为驱动模式数量 |
 | `CSI<n>: no sensor driver detected` | 该 CSI 没有检测到已加载的 Sensor 驱动 |
 | `[SUPPORTED]` | 配置的 type 出现在检测到的驱动模式表中 |
@@ -144,7 +144,7 @@ MPP Configuration
 ```
 
 | `CSI0 LANE NUM` | 宏 | 效果 |
-| :--- | :--- | :--- |
+| :-- | :-- | :-- |
 | 2LANE（默认） | `CONFIG_MPP_CSI0_LINK_MODE_2LANE=y` | 各 `*_ENABLE_4LANE_CONFIGURE` / IMX415 不可见、不编译 |
 | 4LANE | `CONFIG_MPP_CSI0_LINK_MODE_4LANE=y` | CSI0 可同时保留 2-lane 与 4-lane 模式；`Enable CSI1` 仍可选 |
 
@@ -173,7 +173,7 @@ OV13850 / IMX415 同理。
 对应 Kconfig 宏：
 
 | 选项 | 宏 |
-| :--- | :--- |
+| :-- | :-- |
 | CSI0 2LANE | `CONFIG_MPP_CSI0_LINK_MODE_2LANE` |
 | CSI0 4LANE | `CONFIG_MPP_CSI0_LINK_MODE_4LANE` |
 | IMX335 4-lane 模式 | `CONFIG_MPP_SENSOR_IMX335_ENABLE_4LANE_CONFIGURE` |
@@ -203,7 +203,7 @@ IMX335 子菜单示意：
 完整参数表与示例见 [VICAP Sensor Demo](../app_develop_guide/media/vicap.md)。与探测相关的常用项：
 
 | 参数 | 含义 | 默认 |
-| :--- | :--- | :--- |
+| :-- | :-- | :-- |
 | `-s <0\|1\|2>` | CSI 口 | 2 |
 | `-width` / `-height` / `-fps` | 期望分辨率与帧率 | 1920 / 1080 / 30 |
 | `-lane <2\|4>` | 同分辨率时 lane 偏好（`lane_pref`） | **ANY**（不限制；同分排序偏向 2LANE） |
@@ -256,7 +256,7 @@ IMX335 子菜单示意：
 ### Sensor Hardware Configuration
 
 | 选项 | 含义 |
-| :--- | :--- |
+| :-- | :-- |
 | **CSI0 LANE NUM** | `2LANE`（默认）/ `4LANE`；见上一节 |
 | Enable CSI0 | 打开后配置 PowerDown / Reset / I2C / MCLK |
 | Enable CSI1 | 可与 4LANE 一起编译；运行时 CSI0 4LANE 与 CSI1 不能同时初始化 |
@@ -265,7 +265,7 @@ IMX335 子菜单示意：
 每路 CSI（启用后）公共项：
 
 | 选项 | 含义 |
-| :--- | :--- |
+| :-- | :-- |
 | PowerDown GPIO | 电源脚；无则设 `-1` |
 | Reset GPIO | 复位脚；无则设 `-1` |
 | I2c Bus | 如 `i2c0` |
@@ -274,7 +274,7 @@ IMX335 子菜单示意：
 ### Sensor 子选项
 
 | 选项 | 含义 |
-| :--- | :--- |
+| :-- | :-- |
 | `On CSI0/1/2 Use CHIP MCLK` | 该 Sensor 在对应 CSI 上是否用片内 MCLK |
 | `Enable 4LANE Configure` | 额外编译 CSI0 4-lane 模式；**仅在 `CSI0 LANE NUM=4LANE` 时出现** |
 
@@ -295,7 +295,7 @@ src/rtsmart/mpp/userapps/src/sensor/config/
 命名约定（以 IMX335 2592×1944 为例）：
 
 | 文件 | 用途 |
-| :--- | :--- |
+| :-- | :-- |
 | `imx335-2592x1944_auto.json` | 自动档；生成 `.bin` 的输入之一 |
 | `imx335-2592x1944_manual.json` | 手动档 |
 | `imx335-2592x1944.xml` | XML 标定 / 调优参数 |
@@ -303,7 +303,7 @@ src/rtsmart/mpp/userapps/src/sensor/config/
 `Sensor Configuration` 顶部两个安装开关：
 
 | 选项 | 宏 | 作用 |
-| :--- | :--- | :--- |
+| :-- | :-- | :-- |
 | Install binary ISP configurations | `CONFIG_MPP_ISP_CONFIG_INSTALL_BIN` | 生成并安装 `*.bin` 到镜像 `bin/` |
 | Install JSON and XML ISP configurations | `CONFIG_MPP_ISP_CONFIG_INSTALL_JSON_XML` | 拷贝匹配的 `.json` / `.xml` 到镜像 `bin/` |
 
@@ -351,7 +351,7 @@ ret = kd_mpi_vicap_init(vicap_dev);
 枚举含义（`k_vicap_comm.h`）：
 
 | 枚举 | 值 | 实际行为 |
-| :--- | :--- | :--- |
+| :-- | :-- | :-- |
 | `VICAP_DATABASE_PARSE_XML_JSON` | 0 | 使用 XML + JSON，**不优先加载 bin** |
 | `VICAP_DATABASE_PARSE_HEADER` | 1 | 强制 bin；bin 不存在则初始化失败 |
 
@@ -392,7 +392,7 @@ ret = kd_mpi_vicap_init(vicap_dev);
 ### 模式选择建议
 
 | 场景 | 建议 |
-| :--- | :--- |
+| :-- | :-- |
 | 量产 / 快速启动 | bin（默认探测即可），参数固化 |
 | ISP 标定 / 调优 / 频繁改参 | 代码设为 `VICAP_DATABASE_PARSE_XML_JSON`，改 xml/json 后重启应用 |
 | 显式要求必须用 bin | `kd_mpi_vicap_set_database_parse_mode(..., VICAP_DATABASE_PARSE_HEADER)` |

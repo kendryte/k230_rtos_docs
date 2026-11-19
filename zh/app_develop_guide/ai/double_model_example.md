@@ -1,4 +1,3 @@
-
 # 双模型应用开发指南
 
 ## 概述
@@ -95,23 +94,23 @@ face_recognition
 
 以人脸检测单模型推理为例，下面介绍已有的代码中不同文件的作用：
 
-| 文件名称                    |         作用     |
-|--------------------------- | -----------------|
-|ai_base.h|提供模型推理过程中使用的接口|
-|ai_bash.cc|提供ai_bash.h中定义的模型推理方法的接口实现|
-|ai_utils.h|提供共用的工具函数接口|
-|ai_utils.cc|提供ai_utils.h中定义的工具函数实现|
-|scoped_timing.h|提供计时工具，帮助开发调试|
-|setting.h|提供配置参数的接口，实现显示设备参数配置和AI推理图像分辨率的配置|
-|video_pipeline.h|提供单摄双通道开发流程的接口，包括摄像头、显示设备、OSD层叠加的初始化和dump一帧AI推理图像等|
-|video_pipeline.cc|提供video_pipeline.h中定义的视频处理接口实现|
-|face_detection.h|提供具体任务场景（这里是人脸检测）的预处理、推理、后处理、结果绘制等接口|
-|face_detection.cc|提供了face_detection.h定义的任务场景接口实现|
-|face_recognition.h|提供具体任务场景（这里是人脸识别）的预处理、推理、后处理、结果绘制等接口，还包括人脸数据库初始化，新增人脸，人脸计数，人脸匹配等接口|
-|face_recognition.cc|提供了face_recognition.h定义的任务场景接口实现|
-|anchors_320.cc|人脸检测任务使用到的anchors数据|
-|anchors_640.cc|人脸检测任务使用到的anchors数据|
-|main.cc|主函数实现，基于face_detection.h提供的接口实现具体的AI应用场景|
+| 文件名称 | 作用 |
+| --- | --- |
+| ai_base.h | 提供模型推理过程中使用的接口 |
+| ai_bash.cc | 提供ai_bash.h中定义的模型推理方法的接口实现 |
+| ai_utils.h | 提供共用的工具函数接口 |
+| ai_utils.cc | 提供ai_utils.h中定义的工具函数实现 |
+| scoped_timing.h | 提供计时工具，帮助开发调试 |
+| setting.h | 提供配置参数的接口，实现显示设备参数配置和AI推理图像分辨率的配置 |
+| video_pipeline.h | 提供单摄双通道开发流程的接口，包括摄像头、显示设备、OSD层叠加的初始化和dump一帧AI推理图像等 |
+| video_pipeline.cc | 提供video_pipeline.h中定义的视频处理接口实现 |
+| face_detection.h | 提供具体任务场景（这里是人脸检测）的预处理、推理、后处理、结果绘制等接口 |
+| face_detection.cc | 提供了face_detection.h定义的任务场景接口实现 |
+| face_recognition.h | 提供具体任务场景（这里是人脸识别）的预处理、推理、后处理、结果绘制等接口，还包括人脸数据库初始化，新增人脸，人脸计数，人脸匹配等接口 |
+| face_recognition.cc | 提供了face_recognition.h定义的任务场景接口实现 |
+| anchors_320.cc | 人脸检测任务使用到的anchors数据 |
+| anchors_640.cc | 人脸检测任务使用到的anchors数据 |
+| main.cc | 主函数实现，基于face_detection.h提供的接口实现具体的AI应用场景 |
 
 在开发一个AI应用时，上述文件的应该如何使用和编写呢？
 
@@ -129,20 +128,20 @@ face_recognition
 
 `setting.h`中配置的宏定义参数主要用于设置摄像头出图、屏幕显示、OSD层、获取AI推理图像的分辨率等。
 
-|宏定义参数|说明|
-|:-:|:-:|
-|`ISP_WIDTH`|ISP输出宽度|
-|`ISP_HEIGHT`|ISP输出高度|
-|`DISPLAY_MODE`|显示模式，0为1920×1080 LT9611，1为800×480 ST7701|
-|`DISPLAY_WIDTH`|显示屏幕宽度|
-|`DISPLAY_HEIGHT`|显示屏幕高度|
-|`AI_FRAME_WIDTH`|AI推理帧宽度|
-|`AI_FRAME_HEIGHT`|AI推理帧高度|
-|`AI_FRAME_CHANNEL`|AI推理帧通道数|
-|`USE_OSD`|是否使用OSD，0为不使用，1为使用|
-|`OSD_WIDTH`|OSD图层宽度,用于显示AI推理结果|
-|`OSD_HEIGHT`|OSD图层高度,用于显示AI推理结果|
-|`OSD_CHANNEL`|OSD图层通道数|
+| 宏定义参数 | 说明 |
+| :-: | :-: |
+| `ISP_WIDTH` | ISP输出宽度 |
+| `ISP_HEIGHT` | ISP输出高度 |
+| `DISPLAY_MODE` | 显示模式，0为1920×1080 LT9611，1为800×480 ST7701 |
+| `DISPLAY_WIDTH` | 显示屏幕宽度 |
+| `DISPLAY_HEIGHT` | 显示屏幕高度 |
+| `AI_FRAME_WIDTH` | AI推理帧宽度 |
+| `AI_FRAME_HEIGHT` | AI推理帧高度 |
+| `AI_FRAME_CHANNEL` | AI推理帧通道数 |
+| `USE_OSD` | 是否使用OSD，0为不使用，1为使用 |
+| `OSD_WIDTH` | OSD图层宽度,用于显示AI推理结果 |
+| `OSD_HEIGHT` | OSD图层高度,用于显示AI推理结果 |
+| `OSD_CHANNEL` | OSD图层通道数 |
 
 下面进行详细介绍：
 
@@ -289,12 +288,12 @@ class YourTask : public AIBase
 
 这个类主要负责 4 件事：
 
-| 模块                    | 是否必须自己写 | 作用              |
-| --------------------- | ------- | --------------- |
-| **前处理 (Preprocess)**  | ✅必须实现   | 把输入图像转换为模型需要的格式 |
-| **模型推理 (Inference)**  |  ✅直接调用AIBase中的接口   | 已由 AIBase 封装    |
-| **后处理 (Postprocess)** | ✅ 必须实现  | 把模型输出转成可理解的结果   |
-| **结果绘制 (Draw)**       | ✅ 必须实现  | 把结果画到图像上        |
+| 模块 | 是否必须自己写 | 作用 |
+| --- | --- | --- |
+| **前处理 (Preprocess)** | ✅必须实现 | 把输入图像转换为模型需要的格式 |
+| **模型推理 (Inference)** | ✅直接调用AIBase中的接口 | 已由 AIBase 封装 |
+| **后处理 (Postprocess)** | ✅ 必须实现 | 把模型输出转成可理解的结果 |
+| **结果绘制 (Draw)** | ✅ 必须实现 | 把结果画到图像上 |
 
 这里假设应用场景类的头文件和实现为`myapp.h`和`myapp.cc`，其中`myapp.h`的结构可以仿照`face_detection.h`和`face_recognition.h`编写，这里以串行推理为例给出伪代码：
 
@@ -538,7 +537,7 @@ if (argc != 8)
 比如对于人脸识别任务源码目录中的`src/CMakeLists.txt`，需要修改添加需要编译的子目录，这里将源码拆分成了两个CMakeLists.txt，也可以合成一个，对这部分不熟悉的用户可以忽略：
 
 ```cmake
-add_subdirectory(src) 
+add_subdirectory(src)
 ```
 
 对于人脸检测任务子目录内的 `face_recognition/src/CMakeLists.txt`，需要修改待编译的文件和生成的可执行文件elf名称：
@@ -629,26 +628,26 @@ make -j
 Usage: face_recognition.elf <kmodel_det> <det_thres> <nms_thres> <kmodel_recg> <recg_thres> <db_dir> <debug_mode>
 ```
 
-| 参数        | 说明                             | 取值范围     |
-| ----------- | -------------------------------- | ------------ |
-| kmodel_det  | 人脸检测kmodel路径               | kmodel 路径         |
-| det_thres   | 人脸检测阈值                     | 0.0~1.0      |
-| nms_thres   | 人脸检测nms阈值                  | 0.0~1.0      |
-| kmodel_recg | 人脸识别kmodel路径               | kmodel 路径         |
-| recg_thres  | 人脸识别阈值                     | 0~100    |
-| db_dir      | 数据库目录                       | 数据库目录路径         |
-| debug_mode  | 是否需要调试，0、1、2分别表示不调试、简单调试、详细调试 | 0、1、2 |
+| 参数 | 说明 | 取值范围 |
+| --- | --- | --- |
+| kmodel_det | 人脸检测kmodel路径 | kmodel 路径 |
+| det_thres | 人脸检测阈值 | 0.0~1.0 |
+| nms_thres | 人脸检测nms阈值 | 0.0~1.0 |
+| kmodel_recg | 人脸识别kmodel路径 | kmodel 路径 |
+| recg_thres | 人脸识别阈值 | 0~100 |
+| db_dir | 数据库目录 | 数据库目录路径 |
+| debug_mode | 是否需要调试，0、1、2分别表示不调试、简单调试、详细调试 | 0、1、2 |
 
 ## 功能支持
 
-| 功能           | 支持情况 |命令|
-| -------------- | -------- |---|
-| 打印帮助说明       | ✔        |h/help|
-| dump注册帧       | ✔        |i|
-| 清空人脸数据库   | ✔        |d|
-| 人脸注册         | ✔        |输入人脸名称|
-| 注册人数查询     | ✔        |n|
-| 退出程序         | ✔        |q|
+| 功能 | 支持情况 | 命令 |
+| --- | --- | --- |
+| 打印帮助说明 | ✔ | h/help |
+| dump注册帧 | ✔ | i |
+| 清空人脸数据库 | ✔ | d |
+| 人脸注册 | ✔ | 输入人脸名称 |
+| 注册人数查询 | ✔ | n |
+| 退出程序 | ✔ | q |
 
 > 注：
 > 注册截图时请确保画面中仅有一张清晰可见的人脸。

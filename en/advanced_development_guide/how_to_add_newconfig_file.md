@@ -1,4 +1,4 @@
-# How to Add a New Development Board
+# Board Porting Guide
 
 This article uses K230 CanMV 01Studio as an example to explain how to add a development board that supports U-Boot, RT-Smart, and CanMV simultaneously to the K230 RTOS SDK. The example consistently uses the following naming:
 

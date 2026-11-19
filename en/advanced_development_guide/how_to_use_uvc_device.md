@@ -1,4 +1,4 @@
-# K230 UVC Device Usage Guide
+# UVC Device User Guide
 
 ## UVC Device Function Description
 

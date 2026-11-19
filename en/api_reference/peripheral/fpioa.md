@@ -1,259 +1,530 @@
-# FPIOA HAL Interface Document
+# Pin Multiplexing (FPIOA) API Reference
 
-## Hardware Introduction
+## Overview
 
-The K230 integrates an internal FPIOA (Field Programmable IO Array) controller, used to manage the function multiplexing of chip pins. This controller supports up to 64 pins, and each pin can be configured with multiple different functions, including but not limited to peripheral functions such as GPIO, UART, SPI, I2C, PWM, etc.
+K230 integrates an FPIOA (Field Programmable IO Array) controller for managing the function multiplexing of chip pins. The controller supports up to 64 pins, and each pin can be configured with various functions, including but not limited to GPIO, UART, SPI, I2C, PWM, and other peripheral functions.
 
----
+## API Reference
 
-## Data Structure Description
+### drv_fpioa_get_pin_cfg
 
-### `fpioa_func_t`
+**Description**
 
-**Description**: Defines all available pin functions, including GPIO0~GPIO63 and various peripheral functions (UART, SPI, I2C, PWM, etc.).
+Gets the configuration register value of the specified pin.
 
-### `fpioa_iomux_cfg_t`
+**Syntax**
 
-**Description**: Pin configuration structure, containing the following configuration bits:
+```c
+int drv_fpioa_get_pin_cfg(int pin, uint32_t* value);
+```
 
-- `st`: Input Schmitt trigger control enable
-- `ds`: Drive current control (4 bits)
-- `pd`: Pull-down enable
-- `pu`: Pull-up enable
-- `oe`: Output enable
-- `ie`: Input enable
-- `msc`: Voltage selection
-- `io_sel`: Multiplexing function selection (3 bits)
-- `di`: Current PAD input data
+**Parameters**
 
----
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number, in the range `[0, 63]` | Input |
+| `value` | Pointer used to store the configuration value | Output |
 
-## Function Interface Description
+**Return Value**
 
-### `int drv_fpioa_get_pin_cfg(int pin, uint32_t* value);`
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-**Function**: Get the configuration register value of the specified pin.
+### drv_fpioa_set_pin_cfg
 
-**Parameters**:
+**Description**
 
-- `pin`: Pin number, range `[0, 63]`
-- `value`: Pointer used to store the configuration value
+Sets the configuration register value of the specified pin.
 
-**Return Value**:
+**Syntax**
 
-- `0`: Success
-- `-1`: Failure
+```c
+int drv_fpioa_set_pin_cfg(int pin, uint32_t value);
+```
 
----
+**Parameters**
 
-### `int drv_fpioa_set_pin_cfg(int pin, uint32_t value);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number, in the range `[0, 63]` | Input |
+| `value` | Configuration value to set | Input |
 
-**Function**: Set the configuration register value of the specified pin.
+**Return Value**
 
-**Parameters**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `pin`: Pin number, range `[0, 63]`
-- `value`: The configuration value to be set
+### drv_fpioa_get_pin_func
 
-**Return Value**:
+**Description**
 
-- `0`: Success
-- `-1`: Failure
+Gets the function currently configured for the specified pin.
 
----
+**Syntax**
 
-### `int drv_fpioa_get_pin_func(int pin, fpioa_func_t* func);`
+```c
+int drv_fpioa_get_pin_func(int pin, fpioa_func_t* func);
+```
 
-**Function**: Get the function currently configured for the specified pin.
+**Parameters**
 
-**Parameters**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number, in the range `[0, 63]` | Input |
+| `func` | Pointer used to store the function type | Output |
 
-- `pin`: Pin number, range `[0, 63]`
-- `func`: Pointer used to store the function type
+**Return Value**
 
-**Return Value**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `0`: Success
-- `-1`: Failure
+### drv_fpioa_set_pin_func
 
----
+**Description**
 
-### `int drv_fpioa_set_pin_func(int pin, fpioa_func_t func);`
+Sets the function of the specified pin. If the function has already been assigned to another pin, the configuration of the other pin is cleared first.
 
-**Function**: Set the function of the specified pin. If the function is already assigned to another pin, the configuration of that other pin will be cleared first.
+**Syntax**
 
-**Parameters**:
+```c
+int drv_fpioa_set_pin_func(int pin, fpioa_func_t func);
+```
 
-- `pin`: Pin number, range `[0, 63]`
-- `func`: The function type to be set
+**Parameters**
 
-**Return Value**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number, in the range `[0, 63]` | Input |
+| `func` | Function type to set | Input |
 
-- `0`: Success
-- `-1`: Failure (the pin does not support this function)
+**Return Value**
 
----
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure (the pin does not support the function) |
 
-### `int drv_fpioa_func_available_pins(fpioa_func_t func, int pins[FPIOA_PIN_FUNC_ALT_NUM]);`
+### drv_fpioa_func_available_pins
 
-**Function**: Get all pins to which the specified function can be assigned.
+**Description**
 
-**Parameters**:
+Gets all pins to which the specified function can be assigned.
 
-- `func`: Function type
-- `pins`: Array used to store pin numbers, up to 4
+**Syntax**
 
-**Return Value**:
+```c
+int drv_fpioa_func_available_pins(fpioa_func_t func, int pins[FPIOA_PIN_FUNC_ALT_NUM]);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `func` | Function type | Input |
+| `pins` | Array used to store pin numbers, up to 4 | Output |
+
+**Return Value**
 
 - Number of available pins
 
----
+### drv_fpioa_pin_supported_funcs
 
-### `int drv_fpioa_pin_supported_funcs(int pin, fpioa_func_t funcs[FPIOA_PIN_MAX_FUNCS]);`
+**Description**
 
-**Function**: Get all functions supported by the specified pin.
+Gets all functions supported by the specified pin.
 
-**Parameters**:
+**Syntax**
 
-- `pin`: Pin number, range `[0, 63]`
-- `funcs`: Array used to store function types, up to 5
+```c
+int drv_fpioa_pin_supported_funcs(int pin, fpioa_func_t funcs[FPIOA_PIN_MAX_FUNCS]);
+```
 
-**Return Value**:
+**Parameters**
 
-- `0`: Success
-- `-1`: Failure
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number, in the range `[0, 63]` | Input |
+| `funcs` | Array used to store function types, up to 5 | Output |
 
----
+**Return Value**
 
-### `int drv_fpioa_get_func_name(fpioa_func_t func, char* buf, size_t buf_size);`
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-**Function**: Get the name string of the specified function.
+### drv_fpioa_get_func_name
 
-**Parameters**:
+**Description**
 
-- `func`: Function type
-- `buf`: Buffer used to store the name
-- `buf_size`: Buffer size
+Gets the name string of the specified function.
 
-**Return Value**:
+**Syntax**
 
-- `0`: Success
-- `-1`: Failure
+```c
+int drv_fpioa_get_func_name(fpioa_func_t func, char* buf, size_t buf_size);
+```
 
----
+**Parameters**
 
-### `int drv_fpioa_get_pin_func_name(int pin, char* buf, size_t buf_size);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `func` | Function type | Input |
+| `buf` | Buffer used to store the name | Output |
+| `buf_size` | Buffer size | Input |
 
-**Function**: Get the name of the current function of the specified pin.
+**Return Value**
 
-**Parameters**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `pin`: Pin number
-- `buf`: Buffer used to store the name
-- `buf_size`: Buffer size
+### drv_fpioa_get_pin_func_name
 
-**Return Value**:
+**Description**
 
-- `0`: Success
-- `-1`: Failure
+Gets the name of the current function of the specified pin.
 
----
+**Syntax**
 
-### `int drv_fpioa_get_pin_alt_func_names(int pin, char* buf, size_t buf_size);`
+```c
+int drv_fpioa_get_pin_func_name(int pin, char* buf, size_t buf_size);
+```
 
-**Function**: Get the names of all optional functions of the specified pin, separated by "/".
+**Parameters**
 
-**Parameters**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number | Input |
+| `buf` | Buffer used to store the name | Output |
+| `buf_size` | Buffer size | Input |
 
-- `pin`: Pin number
-- `buf`: Buffer used to store the names
-- `buf_size`: Buffer size
+**Return Value**
 
-**Return Value**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `0`: Success
-- `-1`: Failure
+### drv_fpioa_get_pin_alt_func_names
 
----
+**Description**
 
-### `int drv_fpioa_get_func_assigned_pin(fpioa_func_t func);`
+Gets the names of all optional functions for the specified pin, separated by "/".
 
-**Function**: Get the pin number currently assigned to the specified function.
+**Syntax**
 
-**Parameters**:
+```c
+int drv_fpioa_get_pin_alt_func_names(int pin, char* buf, size_t buf_size);
+```
 
-- `func`: Function type
+**Parameters**
 
-**Return Value**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number | Input |
+| `buf` | Buffer used to store the names | Output |
+| `buf_size` | Buffer size | Input |
 
-- `>=0`: The pin number assigned to this function
-- `-1`: The function is not assigned or is invalid
+**Return Value**
 
----
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+### drv_fpioa_get_func_assigned_pin
+
+**Description**
+
+Gets the pin number currently assigned to the specified function.
+
+**Syntax**
+
+```c
+int drv_fpioa_get_func_assigned_pin(fpioa_func_t func);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `func` | Function type | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `>=0` | Pin number assigned to the function |
+| `-1` | The function is unassigned or invalid |
 
 ### Pin Parameter Configuration Functions
 
-The following functions are used to configure the electrical characteristic parameters of pins:
+The following functions are used to configure the electrical characteristics of pins. The `value` passed to the setter functions is usually `0` or `1`, and the drive strength parameter `ds` ranges from `0` to `15`.
 
-#### `int drv_fpioa_set_pin_st(int pin, int value);`
+#### drv_fpioa_set_pin_st
 
-**Function**: Set the Schmitt trigger enable of the pin.
+**Description**
 
-#### `int drv_fpioa_get_pin_st(int pin);`
+Sets the Schmitt trigger enable of the pin.
 
-**Function**: Get the Schmitt trigger enable status of the pin.
+**Syntax**
 
-#### `int drv_fpioa_set_pin_ds(int pin, int value);`
+```c
+int drv_fpioa_set_pin_st(int pin, int value);
+```
 
-**Function**: Set the drive current strength of the pin (0-15).
+**Parameters**
 
-#### `int drv_fpioa_get_pin_ds(int pin);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
+| `value` | Value to set. | Input |
 
-**Function**: Get the drive current strength of the pin.
+#### drv_fpioa_get_pin_st
 
-#### `int drv_fpioa_set_pin_pd(int pin, int value);`
+**Description**
 
-**Function**: Set the pull-down resistor enable of the pin.
+Gets the Schmitt trigger enable state of the pin.
 
-#### `int drv_fpioa_get_pin_pd(int pin);`
+**Syntax**
 
-**Function**: Get the pull-down resistor enable status of the pin.
+```c
+int drv_fpioa_get_pin_st(int pin);
+```
 
-#### `int drv_fpioa_set_pin_pu(int pin, int value);`
+**Parameters**
 
-**Function**: Set the pull-up resistor enable of the pin.
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
 
-#### `int drv_fpioa_get_pin_pu(int pin);`
+#### drv_fpioa_set_pin_ds
 
-**Function**: Get the pull-up resistor enable status of the pin.
+**Description**
 
-#### `int drv_fpioa_set_pin_oe(int pin, int value);`
+Sets the drive strength of the pin (0-15).
 
-**Function**: Set the output enable of the pin.
+**Syntax**
 
-#### `int drv_fpioa_get_pin_oe(int pin);`
+```c
+int drv_fpioa_set_pin_ds(int pin, int value);
+```
 
-**Function**: Get the output enable status of the pin.
+**Parameters**
 
-#### `int drv_fpioa_set_pin_ie(int pin, int value);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
+| `value` | Value to set. | Input |
 
-**Function**: Set the input enable of the pin.
+#### drv_fpioa_get_pin_ds
 
-#### `int drv_fpioa_get_pin_ie(int pin);`
+**Description**
 
-**Function**: Get the input enable status of the pin.
+Gets the drive strength of the pin.
 
-**Parameters**:
+**Syntax**
 
-- `pin`: Pin number, range `[0, 63]`
-- `value`: The value to be set (0 or 1, ds is 0-15)
+```c
+int drv_fpioa_get_pin_ds(int pin);
+```
 
-**Return Value**:
+**Parameters**
 
-- `>=0`: Success (the get function returns the current value)
-- `-1`: Failure
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
 
----
+#### drv_fpioa_set_pin_pd
+
+**Description**
+
+Sets the pull-down resistor enable of the pin.
+
+**Syntax**
+
+```c
+int drv_fpioa_set_pin_pd(int pin, int value);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
+| `value` | Value to set. | Input |
+
+#### drv_fpioa_get_pin_pd
+
+**Description**
+
+Gets the pull-down resistor enable state of the pin.
+
+**Syntax**
+
+```c
+int drv_fpioa_get_pin_pd(int pin);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
+
+#### drv_fpioa_set_pin_pu
+
+**Description**
+
+Sets the pull-up resistor enable of the pin.
+
+**Syntax**
+
+```c
+int drv_fpioa_set_pin_pu(int pin, int value);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
+| `value` | Value to set. | Input |
+
+#### drv_fpioa_get_pin_pu
+
+**Description**
+
+Gets the pull-up resistor enable state of the pin.
+
+**Syntax**
+
+```c
+int drv_fpioa_get_pin_pu(int pin);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
+
+#### drv_fpioa_set_pin_oe
+
+**Description**
+
+Sets the output enable of the pin.
+
+**Syntax**
+
+```c
+int drv_fpioa_set_pin_oe(int pin, int value);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
+| `value` | Value to set. | Input |
+
+#### drv_fpioa_get_pin_oe
+
+**Description**
+
+Gets the output enable state of the pin.
+
+**Syntax**
+
+```c
+int drv_fpioa_get_pin_oe(int pin);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
+
+#### drv_fpioa_set_pin_ie
+
+**Description**
+
+Sets the input enable of the pin.
+
+**Syntax**
+
+```c
+int drv_fpioa_set_pin_ie(int pin, int value);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number. | Input |
+| `value` | Value to set. | Input |
+
+#### drv_fpioa_get_pin_ie
+
+**Description**
+
+Gets the input enable state of the pin.
+
+**Syntax**
+
+```c
+int drv_fpioa_get_pin_ie(int pin);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | Pin number, in the range `[0, 63]` | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `>=0` | Success (the get function returns the current value) |
+| `-1` | Failure |
+
+## Data Types
+
+### fpioa_func_t
+
+**Description**
+
+Defines all available pin functions, including GPIO0~GPIO63 and various peripheral functions (UART, SPI, I2C, PWM, etc.).
+
+### fpioa_iomux_cfg_t
+
+**Description**
+
+Pin configuration structure containing the following configuration bits:
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `st` | Input Schmitt trigger control enable |
+| `ds` | Drive current control (4 bits) |
+| `pd` | Pull-down enable |
+| `pu` | Pull-up enable |
+| `oe` | Output enable |
+| `ie` | Input enable |
+| `msc` | Voltage selection |
+| `io_sel` | Multiplexed function selection (3 bits) |
+| `di` | Current PAD input data |
 
 ## Usage Example
 

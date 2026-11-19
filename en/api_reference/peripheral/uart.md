@@ -1,244 +1,370 @@
-# UART Hal Interface Documentation
+# Serial Communication (UART) API Reference
 
-## Hardware Introduction
+## Overview
 
-The K230 integrates five UART (Universal Asynchronous Receiver-Transmitter) hardware modules internally, among which the rtsmart system occupies one serial port (occupying serial port 0 by default), and other serial ports are available for users.
+The K230 integrates five UART (Universal Asynchronous Receiver/Transmitter) hardware modules. The rtsmart system occupies one serial port (serial port 0 by default), while the other serial ports are available for users.
 
 ```{warning}
-Before physically connecting UART pins, you must confirm whether the development board's corresponding I/O domain uses **1.8 V** or **3.3 V**, ensure that the external device voltage levels match, and prohibit connecting 5 V UART signals. Do not use the low-quality CH340G module shown in the documentation. For wiring requirements, disabled module images, and voltage inspection methods, see [Serial Port Levels and Adapter Module Safety](../../app_develop_guide/peripheral/uart.md).
+Before physically connecting UART pins, you must confirm whether the development board's corresponding I/O domain uses **1.8 V** or **3.3 V**, ensure that the external device voltage levels match, and prohibit connecting 5 V UART signals. Do not use the low-quality CH340G modules shown in the documentation. For wiring requirements, images of modules to avoid, and voltage inspection methods, see [Serial Port Levels and Adapter Module Safety](../../app_develop_guide/peripheral/uart.md).
 ```
 
----
+## API Reference
 
-## Data Structure Description
+### drv_uart_inst_create
 
-### `struct uart_configure`
+**Description**
 
-UART configuration structure, containing the following members:
+Creates a UART driver instance.
 
-* `baud_rate`: baud rate
-* `data_bits`: number of data bits (5-9)
-* `stop_bits`: number of stop bits (0-3 corresponding to 1-4 stop bits)
-* `parity`: parity bit (0: no parity, 1: odd parity, 2: even parity)
-* `bit_order`: bit order (0: LSB first, 1: MSB first)
-* `invert`: signal inversion (0: normal mode, 1: inverted mode)
-* `bufsz`: buffer size
-* `reserved`: reserved field
+**Syntax**
 
----
+```c
+int drv_uart_inst_create(int id, drv_uart_inst_t** inst);
+```
 
-## Function Interface Description
+**Parameters**
 
-### `int drv_uart_inst_create(int id, drv_uart_inst_t** inst);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `id` | UART interface ID, in the range `[0, KD_HARD_UART_MAX_NUM-1]` | Input |
+| `inst` | Double pointer used to store the created instance | Output |
 
-**Function**: Creates a UART driver instance.
+**Return Value**
 
-**Parameters**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Created successfully |
+| `-1` | Invalid parameter |
+| `-2` | Invalid UART ID |
+| `-3` | Memory allocation failed |
 
-* `id`: UART interface ID, range `[0, KD_HARD_UART_MAX_NUM-1]`
-* `inst`: Double pointer, used to store the created instance
+### drv_uart_inst_destroy
 
-**Return Value**:
+**Description**
 
-* `0`: Created successfully
-* `-1`: Invalid parameter
-* `-2`: Invalid UART ID
-* `-3`: Memory allocation failed
+Destroys a UART driver instance.
 
----
+**Syntax**
 
-### `void drv_uart_inst_destroy(drv_uart_inst_t** inst);`
+```c
+void drv_uart_inst_destroy(drv_uart_inst_t** inst);
+```
 
-**Function**: Destroys a UART driver instance.
+**Parameters**
 
-**Parameters**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Double pointer pointing to the instance to destroy | Input/Output |
 
-* `inst`: Double pointer, pointing to the instance to be destroyed
+**Return Value**
 
----
+None.
 
-### `size_t drv_uart_read(drv_uart_inst_t* inst, const uint8_t* buffer, size_t size);`
+### drv_uart_read
 
-**Function**: Reads data from UART.
+**Description**
 
-**Parameters**:
+Reads data from the UART.
 
-* `inst`: UART instance
-* `buffer`: Buffer to store the read data
-* `size`: Number of bytes to read
+**Syntax**
 
-**Return Value**:
+```c
+size_t drv_uart_read(drv_uart_inst_t* inst, const uint8_t* buffer, size_t size);
+```
 
-* On success: Number of bytes actually read
-* `-1`: Invalid parameter
-* `-2`: Read error
+**Parameters**
 
----
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | UART instance | Input |
+| `buffer` | Buffer used to store the data read | Output |
+| `size` | Number of bytes to read | Input |
 
-### `size_t drv_uart_write(drv_uart_inst_t* inst, uint8_t* buffer, size_t size);`
+**Return Value**
 
-**Function**: Writes data to UART.
+| Return Value | Description |
+| --- | --- |
+| On success | Number of bytes actually read |
+| `-1` | Invalid parameter |
+| `-2` | Read error |
 
-**Parameters**:
+### drv_uart_write
 
-* `inst`: UART instance
-* `buffer`: Data to be written
-* `size`: Number of bytes to write
+**Description**
 
-**Return Value**:
+Writes data to the UART.
 
-* On success: Number of bytes actually written
-* `-1`: Invalid parameter
-* `-2`: Write error
+**Syntax**
 
----
+```c
+size_t drv_uart_write(drv_uart_inst_t* inst, uint8_t* buffer, size_t size);
+```
 
-### `int drv_uart_poll(drv_uart_inst_t* inst, int timeout_ms);`
+**Parameters**
 
-**Function**: Polls UART for read availability.
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | UART instance | Input |
+| `buffer` | Data to write | Input |
+| `size` | Number of bytes to write | Input |
 
-**Parameters**:
+**Return Value**
 
-* `inst`: UART instance
-* `timeout_ms`: Timeout in milliseconds, `-1` means infinite wait, `0` means non-blocking
+| Return Value | Description |
+| --- | --- |
+| On success | Number of bytes actually written |
+| `-1` | Invalid parameter |
+| `-2` | Write error |
 
-**Return Value**:
+### drv_uart_poll
 
-* `>0`: Data is available to read
-* `0`: Timeout
-* `-1`: Invalid parameter
-* `-errno`: Polling error (negative errno value)
-* `-EIO`: Device error
+**Description**
 
----
+Polls the UART for read availability.
 
-### `size_t drv_uart_recv_available(drv_uart_inst_t* inst);`
+**Syntax**
 
-**Function**: Checks the number of bytes available to read.
+```c
+int drv_uart_poll(drv_uart_inst_t* inst, int timeout_ms);
+```
 
-**Parameters**:
+**Parameters**
 
-* `inst`: UART instance
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | UART instance | Input |
+| `timeout_ms` | Timeout (milliseconds), where `-1` means wait indefinitely and `0` means non-blocking | Input |
 
-**Return Value**:
+**Return Value**
 
-* On success: Number of bytes available to read
-* `-1`: Invalid parameter
-* `-2`: IOCTL error
+| Return Value | Description |
+| --- | --- |
+| `>0` | Data is available to read |
+| `0` | Timed out |
+| `-1` | Invalid parameter |
+| `-errno` | Polling error (negative errno value) |
+| `-EIO` | Device error |
 
----
+### drv_uart_recv_available
 
-### `int drv_uart_send_break(drv_uart_inst_t* inst);`
+**Description**
 
-**Function**: Sends a break signal on the UART TX line. Forces the TX line low for a period of time, used for special event signals (such as LIN sync, attention request, soft reset, etc.).
+Checks the number of bytes available to read.
 
-**Parameters**:
+**Syntax**
 
-* `inst`: UART instance
+```c
+size_t drv_uart_recv_available(drv_uart_inst_t* inst);
+```
 
-**Return Value**:
+**Parameters**
 
-* `0`: Success
-* `-1`: Invalid instance or not opened
-* `-2`: IOCTL call failed
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | UART instance | Input |
 
----
+**Return Value**
 
-### `int drv_uart_set_config(drv_uart_inst_t* inst, struct uart_configure* cfg);`
+| Return Value | Description |
+| --- | --- |
+| On success | Number of bytes available to read |
+| `-1` | Invalid parameter |
+| `-2` | IOCTL error |
 
-**Function**: Sets UART configuration.
+### drv_uart_send_break
 
-**Parameters**:
+**Description**
 
-* `inst`: UART instance
-* `cfg`: Configuration structure
+Sends a break signal on the UART TX line. The TX line is forced low for a period of time to signal special events, such as LIN synchronization, attention requests, and soft resets.
 
-**Return Value**:
+**Syntax**
 
-* `0`: Success
-* `-1`: Invalid parameter
-* `-2`: IOCTL error
+```c
+int drv_uart_send_break(drv_uart_inst_t* inst);
+```
 
-**Note**: This function cannot modify `bufsz`, please use `drv_uart_configure_buffer_size` to modify the buffer size.
+**Parameters**
 
----
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | UART instance | Input |
 
-### `int drv_uart_get_config(drv_uart_inst_t* inst, struct uart_configure* cfg);`
+**Return Value**
 
-**Function**: Gets the current UART configuration.
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Invalid or unopened instance |
+| `-2` | IOCTL call failed |
 
-**Parameters**:
+### drv_uart_set_config
 
-* `inst`: UART instance
-* `cfg`: Structure used to store the configuration
+**Description**
 
-**Return Value**:
+Sets the UART configuration.
 
-* `0`: Success
-* `-1`: Invalid parameter
-* `-2`: IOCTL error
+**Syntax**
 
----
+```c
+int drv_uart_set_config(drv_uart_inst_t* inst, struct uart_configure* cfg);
+```
 
-### `int drv_uart_configure_buffer_size(int id, uint16_t size);`
+**Parameters**
 
-**Function**: Configures the buffer size for the specified UART device.
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | UART instance | Input |
+| `cfg` | Configuration structure | Input |
 
-**Parameters**:
+**Return Value**
 
-* `id`: UART device ID (e.g., 0 means UART0, 1 means UART1, etc.)
-* `size`: Buffer size to be set
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Invalid parameter |
+| `-2` | IOCTL error |
 
-**Return Value**:
+**Notes**
 
-* `0`: Success
-* `-1`: Invalid UART ID or state error
-* `-2`: Device not found or configuration failed
+This function cannot modify `bufsz`. Use `drv_uart_configure_buffer_size` to modify the buffer size.
 
-**Note**: This function should be called before creating an instance.
+### drv_uart_get_config
 
----
+**Description**
 
-### `int drv_uart_get_id(drv_uart_inst_t *inst);`
+Gets the current UART configuration.
 
-**Function**: Gets the ID of the UART instance.
+**Syntax**
 
-**Parameters**:
+```c
+int drv_uart_get_config(drv_uart_inst_t* inst, struct uart_configure* cfg);
+```
 
-* `inst`: UART instance
+**Parameters**
 
-**Return Value**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | UART instance | Input |
+| `cfg` | Structure used to store the configuration | Output |
 
-* On valid: UART ID
-* On invalid: `-1`
+**Return Value**
 
----
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Invalid parameter |
+| `-2` | IOCTL error |
 
-### `int drv_uart_get_fd(drv_uart_inst_t *inst);`
+### drv_uart_configure_buffer_size
 
-**Function**: Gets the file descriptor of the UART instance.
+**Description**
 
-**Parameters**:
+Configures the buffer size of the specified UART device.
 
-* `inst`: UART instance
+**Syntax**
 
-**Return Value**:
+```c
+int drv_uart_configure_buffer_size(int id, uint16_t size);
+```
 
-* On valid: File descriptor
-* On invalid: `-1`
+**Parameters**
 
----
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `id` | UART device ID (e.g., 0 indicates UART0, 1 indicates UART1, etc.) | Input |
+| `size` | Buffer size to set | Input |
 
-## Example
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Invalid UART ID or incorrect state |
+| `-2` | Device not found or configuration failed |
+
+**Notes**
+
+This function should be called before creating an instance.
+
+### drv_uart_get_id
+
+**Description**
+
+Gets the ID of a UART instance.
+
+**Syntax**
+
+```c
+int drv_uart_get_id(drv_uart_inst_t *inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | UART instance | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| When valid | UART ID |
+| When invalid | `-1` |
+
+### drv_uart_get_fd
+
+**Description**
+
+Gets the file descriptor of a UART instance.
+
+**Syntax**
+
+```c
+int drv_uart_get_fd(drv_uart_inst_t *inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | UART instance | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| When valid | File descriptor |
+| When invalid | `-1` |
+
+## Data Types
+
+### struct uart_configure
+
+**Description**
+
+UART configuration structure containing the following members:
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `baud_rate` | Baud rate |
+| `data_bits` | Number of data bits (5–9) |
+| `stop_bits` | Stop bits (0–3 corresponding to 1–4 stop bits) |
+| `parity` | Parity (0: no parity, 1: odd parity, 2: even parity) |
+| `bit_order` | Bit order (0: LSB first, 1: MSB first) |
+| `invert` | Signal inversion (0: normal mode, 1: inverted mode) |
+| `bufsz` | Buffer size |
+| `reserved` | Reserved field |
+
+## Usage Example
 
 Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_uart.c`
 
----
-
 ## Notes
 
-1. The `bufsz` field of `struct uart_configure` can only be modified through the `drv_uart_configure_buffer_size` interface; using `drv_uart_set_config` cannot modify `bufsz`. The general approach is to first call `drv_uart_get_config` to obtain the current configuration, modify parameters other than `bufsz`, and then call `drv_uart_set_config`.
+1. The `bufsz` field of `struct uart_configure` can only be modified through the `drv_uart_configure_buffer_size` interface; using `drv_uart_set_config` cannot modify `bufsz`. The usual approach is to first call `drv_uart_get_config` to obtain the current configuration, modify the other parameters except `bufsz`, and then call `drv_uart_set_config`.
 
 1. `drv_uart_configure_buffer_size` must be called before creating the instance.
 
-1. The invert field is not supported on the K230.
+1. The invert field is not supported on K230.

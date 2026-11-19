@@ -1,4 +1,4 @@
-# GPIO Example
+# GPIO Usage Example
 
 ## Introduction
 

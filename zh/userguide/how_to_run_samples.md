@@ -1,4 +1,4 @@
-# 如何运行示例程序
+# 示例运行指南
 
 本文详细说明如何在 K230 RTOS SDK 中启用、编译、运行示例程序，并配置开机自启动。
 
@@ -68,7 +68,7 @@ make clean && make                      # 清理并重新编译
 
 ![make smart_ipc](https://www.kendryte.com/api/post/attachment?id=533)
 
-**注意事项**：  
+**注意事项**：
 
 - 单独编译生成的 ELF 文件需手动拷贝到开发板（见步骤 3.2）。
 - 确保编译前已在 `RT-Smart UserSpace Examples Configuration` 中启用对应类别和具体 sample。
@@ -124,12 +124,12 @@ cd /sdcard/app/examples
 
 ## 常见问题
 
-1. **示例未出现在 `/sdcard/app/examples` 目录**  
+1. **示例未出现在 `/sdcard/app/examples` 目录**
    - 检查 `RT-Smart UserSpace Examples Configuration` 是否已开启总开关。
    - 检查对应类别（如 MPP/AI/Integrated）和具体 sample 是否已勾选。
    - 重新执行 `make` 并确保编译无报错。
 
-1. **串口无输出**  
+1. **串口无输出**
    - 确认串口线连接正常；使用外置 USB 转串口模块时，先核对 [串口电平与转接模块安全](../app_develop_guide/peripheral/uart.md)。
    - 检查波特率与终端配置是否匹配。
 

@@ -1,4 +1,4 @@
-# K230 ISP图像调优指南
+# ISP 图像调优指南
 
 > 说明：本文侧重 ISP 全量调优方法与模块参数说明。
 > 若你当前只做 BLC/LSC/CC 标定实操，请结合阅读：[`how_to_calibrate_isp.md`](./how_to_calibrate_isp.md)。
@@ -146,11 +146,11 @@ CCM 标定的原理是用sensor采集的24 色卡色块的实际颜色信息与�
    <br/>导入参考色板，除了通过“Load sRGB References”导入CC_Standard.cxf之外，还可以通过“Load”菜单下的“Load Lab-Customer References”来获取客户自定义的参考色板Lab值；或是通过“Load”菜单下的“Load References Image”,调入参考色板图像，然后在“Function”菜单下选择“Select Reference Color Check”，通过移动鼠标控制十字线，让其分别依次位于给出色板的上下左右四角四个色块的中心位置，依次点击鼠标后即可完成参考色板区域的指定。
 1. 点击“LSC”按钮，导入标定好的LSC参数文件；
 1. 配置标定参数；
-    - 设置gamma
-    - 勾选CIELAB参考
-    - 配置24色块权重
-    - 设置偏好光源
-    - 设置输出饱和度，默认为1
+   - 设置gamma
+   - 勾选CIELAB参考
+   - 配置24色块权重
+   - 设置偏好光源
+   - 设置输出饱和度，默认为1
 1. 在区域3的下拉键选择选取24色块的方式（有自动、半自动、手动三种模式）；
    <br/>在半自动模式下，可通过移动鼠标控制十字线，让其分别依次位于色板图的上下左右四角四个色块的中心位置，依次点击鼠标后即可完成参考色板区域的指定。
 1. 点击“Caibrate”开始标定。
@@ -217,8 +217,8 @@ Noise Profile 标定涉及到对sensor在不同条件下产生的噪声特性进
 
 1. 将黑白渐变测试卡放置标准灯箱内壁，打开灯箱选择D50色温光源；
 1. 关闭AE，改为手动曝光模式，采集两组RAW图，每组30张；
-    - 亮组：调节灯箱亮度，保持曝光时间，保持gain 1x不变，让渐变卡黑区域处于中间灰度值；
-    - 暗组：调节灯箱亮度，保持曝光时间，保持gain 1x不变，让渐变卡白区域处于中间灰度值。
+   - 亮组：调节灯箱亮度，保持曝光时间，保持gain 1x不变，让渐变卡黑区域处于中间灰度值；
+   - 暗组：调节灯箱亮度，保持曝光时间，保持gain 1x不变，让渐变卡白区域处于中间灰度值。
 
 #### 使用标定工具开始标定
 
@@ -266,19 +266,19 @@ Noise Profile 标定涉及到对sensor在不同条件下产生的噪声特性进
 
    因为CAC模块在demosaic之后，所以工具先在这里实现了一个简单的demosaic功能。
 
-    - ISP_demosaic_threshold：阈值的默认值设为4。设置值越高，边缘检测算法检测到的边缘越少，较低的值会导致检测到更多的边缘，值255表示边缘检测被完全禁用。
-    - Simulate 2 additional Line Buffers：允许用户扩展垂直偏移。这允许将垂直矢量剪裁设置为+-3。在这种情况下，不执行降低色度的滤波，默认不勾选。
-    - Filter stage1 select：
-    - Sharpen Level：
-    - Denoise Level：
-    - Lum_weight Off：允许停用过滤器算法的一个特殊功能。该特征有助于抑制暗区域中比亮区域中更强的噪声。由于非线性伽马校正，在处理链中，对比度和噪声在暗区域被强调，而在亮区域被衰减。为了补偿这一点，在将纹理参数与阈值进行比较之前，使用从5x5内核的平均亮度导出的函数对纹理参数进行加权。默认不勾选，图像预览效果噪声小。
+   - ISP_demosaic_threshold：阈值的默认值设为4。设置值越高，边缘检测算法检测到的边缘越少，较低的值会导致检测到更多的边缘，值255表示边缘检测被完全禁用。
+   - Simulate 2 additional Line Buffers：允许用户扩展垂直偏移。这允许将垂直矢量剪裁设置为+-3。在这种情况下，不执行降低色度的滤波，默认不勾选。
+   - Filter stage1 select：
+   - Sharpen Level：
+   - Denoise Level：
+   - Lum_weight Off：允许停用过滤器算法的一个特殊功能。该特征有助于抑制暗区域中比亮区域中更强的噪声。由于非线性伽马校正，在处理链中，对比度和噪声在暗区域被强调，而在亮区域被衰减。为了补偿这一点，在将纹理参数与阈值进行比较之前，使用从5x5内核的平均亮度导出的函数对纹理参数进行加权。默认不勾选，图像预览效果噪声小。
 
 1. 点击”Color Correction“按钮，设置该界面下的参数；
 
-    - 勾选”ISP_bls_enable”，设置正确的BLC；
-    - 勾选”Auto White-Balance”；
-    - 设置CCM；
-    - global gain默认设置为1.0。
+   - 勾选”ISP_bls_enable”，设置正确的BLC；
+   - 勾选”Auto White-Balance”；
+   - 设置CCM；
+   - global gain默认设置为1.0。
 
 1. 点击”Gamma“按钮，设置gamma曲线，默认设置为gamma 2.2；
 
@@ -298,10 +298,10 @@ Noise Profile 标定涉及到对sensor在不同条件下产生的噪声特性进
 
 #### 主要参数
 
-| 参数        | 类型及取值范围 | 描述        |
-| -------------- | ----------------------- | ------------------------------------------- |
-| bls_enable | bool              | BLS使能开关                                 |
-| bls        | int bls[4] 0~4095 | 四通道的黑电平补偿值，设置数值基于ISP 12bits |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| bls_enable | bool | BLS使能开关 |
+| bls | int bls[4] 0~4095 | 四通道的黑电平补偿值，设置数值基于ISP 12bits |
 
 #### 调试策略
 
@@ -315,12 +315,12 @@ Noise Profile 标定涉及到对sensor在不同条件下产生的噪声特性进
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| ------ | ---------------- | -------------------------------------------------------- |
-| enable | bool             | LSC使能开关                                              |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | LSC使能开关 |
 | matrix | matrix\[4][1089] | R、Gr、Gb、B四通道的Lens shading校准参数，从标定文件获得 |
-| x_size | xSize[32]        | x轴每两个网格结点的距离，从标定文件获得                  |
-| y_size | ySize[16]        | y轴每两个网格结点的距离，从标定文件获得                  |
+| x_size | xSize[32] | x轴每两个网格结点的距离，从标定文件获得 |
+| y_size | ySize[16] | y轴每两个网格结点的距离，从标定文件获得 |
 
 ### Dgain
 
@@ -330,13 +330,13 @@ ISP的数字增益主要用于提升图像的亮度。
 
 #### 主要参数
 
-| 参数            | 类型及取值范围   | 描述                  |
-| --------------- | ---------------- | --------------------- |
-| enable     | bool             | ISP数字增益的使能开关 |
-| digital_gain_r  | float 1.0~255.99 | R通道的数字增益       |
-| digital_gain_gr | float 1.0~255.99 | Gr通道的数字增益      |
-| digital_gain_gb | float 1.0~255.99 | Gb通道的数字增益      |
-| digital_gain_b  | float 1.0~255.99 | B通道的数字增益       |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | ISP数字增益的使能开关 |
+| digital_gain_r | float 1.0~255.99 | R通道的数字增益 |
+| digital_gain_gr | float 1.0~255.99 | Gr通道的数字增益 |
+| digital_gain_gb | float 1.0~255.99 | Gb通道的数字增益 |
+| digital_gain_b | float 1.0~255.99 | B通道的数字增益 |
 
 ### AE
 
@@ -346,36 +346,36 @@ AE自动曝光控制图像的亮度。AE模块主要的调试有对AE目标值�
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| --------------- | -------------- | ------------------------------------------------------ |
-| enable          | bool           | 自动曝光使能开关。<br/>false: 关闭自动曝光 <br/>true : 使能自动曝光    |
-| antiFlickerMode | Int 0~3        | 抗工频干扰工作模式 <br/>0: Off<br/>1: 50Hz<br/>2: 60Hz<br/>3: User defined |
-| autoHdrEnable | bool        | true: HDR mode下，自动计算当前帧HDR ratio<br/>false: HDR mode下，使用固定的HDR ratio |
-| dampOver        | float 0~1.0    | 阻尼因子，用于平滑过曝时的AE收敛 |
-| dampOverGain    | float 0~128.0  | AE过曝时clip范围外的收敛加速增益因子，值越大，收敛越快 |
-| dampOverRatio   | float 1.0~4.0  | AE过曝时clip范围外比例因子，值越小，收敛越快 |
-| dampUnder       | float 0~1.0    | 阻尼因子，用于平滑欠曝时的AE收敛 |
-| dampUnderGain   | float 0~16.0   | AE欠曝时clip范围外的收敛加速增益因子，值越大，收敛越快 |
-| dampUnderRatio  | float 0~1.0    | AE欠曝时clip范围比例因子，值越大，收敛越快 |
-| expV2WindowWeight | float[32x32] 0~255  | 各子块曝光权重 |
-| frameCalEnable          | bool           | 曝光设置帧间隔使能开关。<br/>true : 使能曝光设置帧间隔功能 <br/>false: 关闭曝光设置帧间隔功能   |
-| lowLightHdrGain  | float[20] 0~255.0   | 宽动态模式下，当前增益阶数对应的增益值 |
-| lowLightHdrLevel  | int 0~16  | 宽动态模式下总的增益阶数 |
-| lowLightHdrRepress  | float[20] 0~1.0   | 宽动态模式下，当前增益阶数对应的目标亮度压制比例    |
-| lowLightLinearGain  | float[20] 0~255.0   | 线性模式下，当前增益阶数对应的增益值 |
-| lowLightLinearLevel  | int 0~19   | 线性模式下总的增益阶数 |
-| lowLightLinearRepress  | float[20] 0~1.0   | 线性模式下，当前增益阶数对应的目标亮度压制比例  |
-| motionFilter  | float 0~1.0  | 运动变化平滑参数，用于计算AE场景评估自适应模式下的运动因子 |
-| motionThreshold  | float 0~1.0 | 运动判别阈值     |
-| roiNumber  | int   |  当前ROI窗口序号   |
-| roiWeight  | float   |  当前ROI窗口的亮度计算权重 |
-| roiWindow  | float (fx,fy,fw, fh) | 当前ROI窗口的起始点坐标(x,y)和宽高 |
-| semMode  | int 0~2  | 场景模式 <br/>0: 场景评估关闭模式 <br/>1: 场景评估固定模式 <br/>2: 场景评估动态模式    |
-| setPoint  | float 0~255.0  | 设置AE的亮度目标值 |
-| targetFilter  | float 0~1.0 | AE的亮度目标值变化平滑系数，值越大变化越快 |
-| tolerance  | float 0~100.0  | 设置AE的亮度目标值百分比锁定范围  |
-| wdrContrast.max  | float 0~255.0   | AE场景评估自适应模式下计算AE setpoint的最大对比度值  |
-| wdrContrast.min  | float 0~255.0   | AE场景评估自适应模式下计算AE setpoint的最小对比度值    |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | 自动曝光使能开关。<br/>false: 关闭自动曝光 <br/>true : 使能自动曝光 |
+| antiFlickerMode | Int 0~3 | 抗工频干扰工作模式 <br/>0: Off<br/>1: 50Hz<br/>2: 60Hz<br/>3: User defined |
+| autoHdrEnable | bool | true: HDR mode下，自动计算当前帧HDR ratio<br/>false: HDR mode下，使用固定的HDR ratio |
+| dampOver | float 0~1.0 | 阻尼因子，用于平滑过曝时的AE收敛 |
+| dampOverGain | float 0~128.0 | AE过曝时clip范围外的收敛加速增益因子，值越大，收敛越快 |
+| dampOverRatio | float 1.0~4.0 | AE过曝时clip范围外比例因子，值越小，收敛越快 |
+| dampUnder | float 0~1.0 | 阻尼因子，用于平滑欠曝时的AE收敛 |
+| dampUnderGain | float 0~16.0 | AE欠曝时clip范围外的收敛加速增益因子，值越大，收敛越快 |
+| dampUnderRatio | float 0~1.0 | AE欠曝时clip范围比例因子，值越大，收敛越快 |
+| expV2WindowWeight | float[32x32] 0~255 | 各子块曝光权重 |
+| frameCalEnable | bool | 曝光设置帧间隔使能开关。<br/>true : 使能曝光设置帧间隔功能 <br/>false: 关闭曝光设置帧间隔功能 |
+| lowLightHdrGain | float[20] 0~255.0 | 宽动态模式下，当前增益阶数对应的增益值 |
+| lowLightHdrLevel | int 0~16 | 宽动态模式下总的增益阶数 |
+| lowLightHdrRepress | float[20] 0~1.0 | 宽动态模式下，当前增益阶数对应的目标亮度压制比例 |
+| lowLightLinearGain | float[20] 0~255.0 | 线性模式下，当前增益阶数对应的增益值 |
+| lowLightLinearLevel | int 0~19 | 线性模式下总的增益阶数 |
+| lowLightLinearRepress | float[20] 0~1.0 | 线性模式下，当前增益阶数对应的目标亮度压制比例 |
+| motionFilter | float 0~1.0 | 运动变化平滑参数，用于计算AE场景评估自适应模式下的运动因子 |
+| motionThreshold | float 0~1.0 | 运动判别阈值 |
+| roiNumber | int | 当前ROI窗口序号 |
+| roiWeight | float | 当前ROI窗口的亮度计算权重 |
+| roiWindow | float (fx,fy,fw, fh) | 当前ROI窗口的起始点坐标(x,y)和宽高 |
+| semMode | int 0~2 | 场景模式 <br/>0: 场景评估关闭模式 <br/>1: 场景评估固定模式 <br/>2: 场景评估动态模式 |
+| setPoint | float 0~255.0 | 设置AE的亮度目标值 |
+| targetFilter | float 0~1.0 | AE的亮度目标值变化平滑系数，值越大变化越快 |
+| tolerance | float 0~100.0 | 设置AE的亮度目标值百分比锁定范围 |
+| wdrContrast.max | float 0~255.0 | AE场景评估自适应模式下计算AE setpoint的最大对比度值 |
+| wdrContrast.min | float 0~255.0 | AE场景评估自适应模式下计算AE setpoint的最小对比度值 |
 
 ### AWB
 
@@ -385,18 +385,18 @@ AE自动曝光控制图像的亮度。AE模块主要的调试有对AE目标值�
 
 #### 主要参数
 
-| 参数    | 类型及取值范围 | 描述                       |
-| ------- | -------------- | ------------------------------------ |
-| enable      | bool  | true : 使能AWB <br/> false: 关闭AWB |
-| awbTempWeight   | float 0.0~1.0  | AWB色温光源权重  |
-| mode   | int 0,1  |  0: AWB <br/> 1: AWB METEDATA |
-| roiNumber   | int   |  当前ROI窗口序号   |
-| roiWeight  | float   |  当前ROI窗口的AWB计算权重 |
-| roiWindow   | float (fx,fy,fw,fh) | 当前ROI窗口的起始点坐标(x,y)和宽高 |
-| useCcMatrix | bool  | true : 使能CCM 自适应 <br/>false: 关闭CCM自适应 |
-| useCcOffset | bool  | true : 使能CCM offset自适应 <br/> false: 关闭CCM offset自适应  |
-| useDamping  | bool  | true : 使能AWB阻尼变化 <br/> false: 关闭AWB阻尼变化 |
-| kFactor     | float | 用于识别室外(outdoor)和过渡区间(transition)的光敏系数 |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | true : 使能AWB <br/> false: 关闭AWB |
+| awbTempWeight | float 0.0~1.0 | AWB色温光源权重 |
+| mode | int 0,1 | 0: AWB <br/> 1: AWB METEDATA |
+| roiNumber | int | 当前ROI窗口序号 |
+| roiWeight | float | 当前ROI窗口的AWB计算权重 |
+| roiWindow | float (fx,fy,fw,fh) | 当前ROI窗口的起始点坐标(x,y)和宽高 |
+| useCcMatrix | bool | true : 使能CCM 自适应 <br/>false: 关闭CCM自适应 |
+| useCcOffset | bool | true : 使能CCM offset自适应 <br/> false: 关闭CCM offset自适应 |
+| useDamping | bool | true : 使能AWB阻尼变化 <br/> false: 关闭AWB阻尼变化 |
+| kFactor | float | 用于识别室外(outdoor)和过渡区间(transition)的光敏系数 |
 
 #### 参数kFactor标定说明
 
@@ -416,22 +416,22 @@ kFactor这个参数位于xml文件的AWB参数中，需要用以上方法计算�
 
 #### 主要参数
 
-| 参数            | 类型及取值范围    | 描述   |
-| --------------- | --------------- | ------------------------------------------------------------ |
-| enable          | bool           | WDR的使能开关                                                |
-| contrast        | int -1023~1023 | 值越大，局部对比度越强   |
-| entropy         | int[20]        | local weight  |
-| entropy_base    | int            | 亮度因子参数。base越大，slope越小，局部对比度越强            |
-| entropy_slope   | int            | 亮度因子参数。base越大，slope越小，局部对比度越强            |
-| flat_strength   | int 0~19       | 平坦区域拉伸强度       |
-| flat_thr        | int 0~20       | 平坦区域阈值。值越大，判别图像越平坦，小于阈值判别为平坦区，大于阈值判别为纹理区 |
-| gamma_down      | int[20]        | local weight    |
-| gamma_pre      | int[20]        | local weight     |
-| gamma_up        | int[20]        | global curve     |
-| global_strength | int 0~128      | 全局对比度强度           |
-| high_strength   | int 0~128      | 对图像亮区信息的保护强度。值越大，对图像中亮区信息保护越强   |
-| low_strength    | int 0~255      | 对图像暗区信息的保护强度。值越大，对图像中暗区信息保护越强   |
-| strength        | int 0~128      | 总强度   |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | WDR的使能开关 |
+| contrast | int -1023~1023 | 值越大，局部对比度越强 |
+| entropy | int[20] | local weight |
+| entropy_base | int | 亮度因子参数。base越大，slope越小，局部对比度越强 |
+| entropy_slope | int | 亮度因子参数。base越大，slope越小，局部对比度越强 |
+| flat_strength | int 0~19 | 平坦区域拉伸强度 |
+| flat_thr | int 0~20 | 平坦区域阈值。值越大，判别图像越平坦，小于阈值判别为平坦区，大于阈值判别为纹理区 |
+| gamma_down | int[20] | local weight |
+| gamma_pre | int[20] | local weight |
+| gamma_up | int[20] | global curve |
+| global_strength | int 0~128 | 全局对比度强度 |
+| high_strength | int 0~128 | 对图像亮区信息的保护强度。值越大，对图像中亮区信息保护越强 |
+| low_strength | int 0~255 | 对图像暗区信息的保护强度。值越大，对图像中暗区信息保护越强 |
+| strength | int 0~128 | 总强度 |
 
 #### 调试策略
 
@@ -445,10 +445,10 @@ kFactor这个参数位于xml文件的AWB参数中，需要用以上方法计算�
 
 #### 主要参数
 
-| 参数        | 类型及取值范围 | 描述             |
-| ----------- | -------------- | ---------------- |
-| enable | bool           | 绿平衡的使能开关 |
-| threshold   | float 0~511.0  | 绿平衡强度阈值。 |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | 绿平衡的使能开关 |
+| threshold | float 0~511.0 | 绿平衡强度阈值。 |
 
 ### DPCC
 
@@ -458,25 +458,25 @@ kFactor这个参数位于xml文件的AWB参数中，需要用以上方法计算�
 
 #### 主要参数
 
-| 参数         | 类型及取值范围              | 描述               |
-| ------------ | --------------------------- | ------------------ |
-| enable      | bool                        | DPCC使能开关。<br/> false: 关闭DPCC (Default); <br/> true: 使能DPCC       |
-| bpt_Enable  | bool      | 坏点表使能开关 |
-| bpt_Num | int 0~1024    | 坏点表中当前坏点的序号 |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | DPCC使能开关。<br/> false: 关闭DPCC (Default); <br/> true: 使能DPCC |
+| bpt_Enable | bool | 坏点表使能开关 |
+| bpt_Num | int 0~1024 | 坏点表中当前坏点的序号 |
 | bpt_out_mode | int 0~14 | 坏点表中坏点的校正输出中值模式选择 |
-| bpt_pos_X   | int       | 坏点的水平地址 |
-| bpt_pos_Y   | int       | 坏点的垂直地址 |
-| bypass      | bool      | DPCC bypass使能开关。<br/>false: 经过DPCC <br/>true : 绕过DPCC |
+| bpt_pos_X | int | 坏点的水平地址 |
+| bpt_pos_Y | int | 坏点的垂直地址 |
+| bypass | bool | DPCC bypass使能开关。<br/>false: 经过DPCC <br/>true : 绕过DPCC |
 | line_mad_fac | int lineMadFac\[2][3] 0~63 | 平均绝对差系数 |
 | line_thresh | int lineThresh\[2][3] 0~255 | 设置R&B&G的行阈值 |
 | methods_set | int methodsSet[3] 0~8191 | 每个通道启用的坏点校正方法选择。坏点校正有两种方法，根据设置可分为包括中心点的中值滤波和无中心点的中位数滤波。 |
-| out_mode    | int 0~15  | 校准单元的插值模式 |
-| pg_fac      | int pgFac\[2][3] 0~63     | 峰值梯度因子  |
-| rg_fac      | int rgFac\[2][3] 0~63     | 等级梯度因子  |
-| rnd_offs    | int rndOffs\[2][3] 0~3    | 秩邻差差分秩偏移 |
-| rnd_thresh  | int rndThresh\[2][3] 0~63 | 秩邻差阈值 |
-| ro_limits   | int roLimits\[2][3] 0~3   | 秩偏移限制 |
-| set_use     | int 1~7                  | 选择哪组校准设置值 |
+| out_mode | int 0~15 | 校准单元的插值模式 |
+| pg_fac | int pgFac\[2][3] 0~63 | 峰值梯度因子 |
+| rg_fac | int rgFac\[2][3] 0~63 | 等级梯度因子 |
+| rnd_offs | int rndOffs\[2][3] 0~3 | 秩邻差差分秩偏移 |
+| rnd_thresh | int rndThresh\[2][3] 0~63 | 秩邻差阈值 |
+| ro_limits | int roLimits\[2][3] 0~3 | 秩偏移限制 |
+| set_use | int 1~7 | 选择哪组校准设置值 |
 
 ### DPF
 
@@ -486,17 +486,17 @@ kFactor这个参数位于xml文件的AWB参数中，需要用以上方法计算�
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| ----------- | ---------------- | ----------------------------------- |
-| enable      | bool             | 使能开关。                          |
-| gain        | float 1.0~1000.0 | sensor gain                       |
-| gradient    | float 0.1~128    | 梯度                               |
-| min         | float 1.0~128.0  | strength clip                     |
-| offset      | float 0~128.0    | 值越大，降噪强度越大                |
-| div         | float 0~64.0     | 值越大，降噪强度越小                |
-| sigma_g     | float 1.0~128.0  | G通道的空域滤波，值越大，权重越大   |
-| sigma_rb    | float 1.0~128.0  | R&B通道的空域滤波，值越大，权重越大 |
-| noise_curve | float 0~4095.0   | 17个点的曲线，从标定文件中得到      |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | 使能开关。 |
+| gain | float 1.0~1000.0 | sensor gain |
+| gradient | float 0.1~128 | 梯度 |
+| min | float 1.0~128.0 | strength clip |
+| offset | float 0~128.0 | 值越大，降噪强度越大 |
+| div | float 0~64.0 | 值越大，降噪强度越小 |
+| sigma_g | float 1.0~128.0 | G通道的空域滤波，值越大，权重越大 |
+| sigma_rb | float 1.0~128.0 | R&B通道的空域滤波，值越大，权重越大 |
+| noise_curve | float 0~4095.0 | 17个点的曲线，从标定文件中得到 |
 
 ### DNR
 
@@ -506,30 +506,30 @@ kFactor这个参数位于xml文件的AWB参数中，需要用以上方法计算�
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| ---------------- | --------------- | ------------------------------------------------------------ |
-| enable           | bool            | 2DNR和3DNR总使能开关           |
-| tnr_en           | bool            | 3DNR使能开关                   |
-| nlm_en           | bool            | 2DNR使能开关                   |
-| sigma            | float [0.1~16.0] | 2DNR强度，值越大，降噪强度越大                      |
-| strength         | float 0~128.0   | 2DNR强度，值越大，降噪强度越大                               |
-| blend_motion     | float 0~100.0   | 代表 2DNR处理过的帧与tnr输出帧的权重。改变它会影响去噪强度，但运动估计是不变的 |
-| blend_slope      | float 0.1~32.0  | 合并坡度；该值越大，NLM图像的权重就越大。2DNR混合的权重斜率。值越小，静态混合权重高；值越大，运动混合权重高。 |
-| blend_static     | float 0~100.0   | 代表的是静止区域2DNR处理过的帧与tnr输出帧的权重              |
-| dialte_h         | float           | 3DNR motion dilation的窗口宽度                               |
-| filter_len       | float 0~1024    | 时域滤波窗口长度，表示参考了多少帧的信息                     |
-| filter_len2      | float 0~100     | 运动历史帧的长度                                             |
-| motion_dilate_en | bool            | motion_dilate使能开关                                        |
-| motion_erode_en  | bool            | motion_erode使能开关                                         |
-| noise_level      | float 0~1024    | 运动检测阈值，大于这个值的判断为运动区                       |
-| noisemodel_a     | float           | 自定义pregamma曲线的斜率                                     |
-| noisemodel_b     | float           | 自定义pregamma曲线的offset值                                 |
-| pregamma_en      | bool            | pregamma transform的使能开关                                 |
-| preweight        | float           | 前一帧运动信息的权重                                         |
-| range_h          | float           | 水平方向上运动检测窗口的半径，7代表采用15x15的               |
-| range_v          | float           | 垂直方向上运动检测窗口的半径，7代表采用15x15的               |
-| sadweight        | float           | 设置运动差类型a的权重，最终运动检测是两种类型的运动差的加权和，计算block diff的参数 |
-| thr_motion_slope | float           | 过渡段，过了slope就是百分百的运动区域                        |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | 2DNR和3DNR总使能开关 |
+| tnr_en | bool | 3DNR使能开关 |
+| nlm_en | bool | 2DNR使能开关 |
+| sigma | float [0.1~16.0] | 2DNR强度，值越大，降噪强度越大 |
+| strength | float 0~128.0 | 2DNR强度，值越大，降噪强度越大 |
+| blend_motion | float 0~100.0 | 代表 2DNR处理过的帧与tnr输出帧的权重。改变它会影响去噪强度，但运动估计是不变的 |
+| blend_slope | float 0.1~32.0 | 合并坡度；该值越大，NLM图像的权重就越大。2DNR混合的权重斜率。值越小，静态混合权重高；值越大，运动混合权重高。 |
+| blend_static | float 0~100.0 | 代表的是静止区域2DNR处理过的帧与tnr输出帧的权重 |
+| dialte_h | float | 3DNR motion dilation的窗口宽度 |
+| filter_len | float 0~1024 | 时域滤波窗口长度，表示参考了多少帧的信息 |
+| filter_len2 | float 0~100 | 运动历史帧的长度 |
+| motion_dilate_en | bool | motion_dilate使能开关 |
+| motion_erode_en | bool | motion_erode使能开关 |
+| noise_level | float 0~1024 | 运动检测阈值，大于这个值的判断为运动区 |
+| noisemodel_a | float | 自定义pregamma曲线的斜率 |
+| noisemodel_b | float | 自定义pregamma曲线的offset值 |
+| pregamma_en | bool | pregamma transform的使能开关 |
+| preweight | float | 前一帧运动信息的权重 |
+| range_h | float | 水平方向上运动检测窗口的半径，7代表采用15x15的 |
+| range_v | float | 垂直方向上运动检测窗口的半径，7代表采用15x15的 |
+| sadweight | float | 设置运动差类型a的权重，最终运动检测是两种类型的运动差的加权和，计算block diff的参数 |
+| thr_motion_slope | float | 过渡段，过了slope就是百分百的运动区域 |
 
 #### 调试策略
 
@@ -549,47 +549,47 @@ Demosaic模块实现的功能主要是通过插值算法将输入的bayer格式�
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| ---------------------------- | -------------- | :----------------------------------------------------------- |
-| demosaic_enable              | bool           | demosaic使能开关                                             |
-| demosaic_thr                 | int 0~255      | r和b通道的插值阈值，小于这个值做无方向的插值                 |
-| dmsc_dir_thr_min             | int 0~4095     | 暗区G通道插值                                                |
-| dmsc_dir_thr_max             | int 0~4095     | 亮区G通道插值                                                |
-| dmsc_denoise_strength        | int 0~31       | 低频滤波降噪强度                                             |
-| dmsc_sharpen_enable          | bool           | sharpen的使能开关                                            |
-| dmsc_sharpen_clip_black      | int 0~2047     | 黑边锐化限制参数                                             |
-| dmsc_sharpen_clip_white      | int 0~2047     | 白边锐化限制参数                                             |
-| dmsc_sharpen_factor_black    | int 0~511      | 针对黑边的锐化增强，值越大，锐化增强效果越明显               |
-| dmsc_sharpen_factor_white    | int 0~511      | 针对边边的锐化增强，值越大，锐化增强效果越明显               |
-| dmsc_sharpen_line_enable     | bool           | 连续线锐化增强使能开关                                       |
-| dmsc_sharpen_line_r1         | int 0~255      | r1是小于thr的值点对应的锐化强度                                             |
-| dmsc_sharpen_line_r2         | int 0~255      | r2是大于(thr + (1<<thr_shift1))的值点对应的锐化强度              |
-| dmsc_sharpen_line_strength   | int 0~4095     | 值越大，线条锐化强度越大                                     |
-| dmsc_sharpen_line_thr        | int            | 线条锐化阈值                                                 |
-| dmsc_sharpen_line_thr_shift1 | int 0~10       | /                                                            |
-| dmsc_sharpen_r1              | int 0~256      | 锐化曲线参数                                                 |
-| dmsc_sharpen_r2              | int 0~256      | 锐化曲线参数                                                 |
-| dmsc_sharpen_r3              | int 0~256      | 锐化曲线参数                                                 |
-| dmsc_sharpen_size            | int 0~16       | 表示高频信号的呈现情况。值越小，表示锐化区域中的细节越多，更多的小细节会被锐化 |
-| dmsc_sharpen_t1              | int 0~2047     | 锐化曲线参数, 值点t1                                                 |
-| dmsc_sharpen_t2_shift        | int 0~11       | 锐化曲线参数, 值点(t1+(1<<t2_shift))                                                 |
-| dmsc_sharpen_t3              | int 0~2047     | 锐化曲线参数, 值点t3                                              |
-| dmsc_sharpen_t4_shift        | int 0~11       | 锐化曲线参数, 值点(t3+(1<<t4_shift))                                            |
-| dmsc_demoire_area_thr        | int 0~32       | 去摩尔纹面积阈值，大于阈值的才进行去摩尔纹处理               |
-| dmsc_demoire_enable          | bool           | 去摩尔纹使能开关       |
-| dmsc_demoire_r1              | int 0~255      | 摩尔纹消除强度曲线参数, r1是小于t1的值点对应的矫正强度       |
-| dmsc_demoire_r2              | int 0~255      | 摩尔纹消除强度曲线参数, r2是大于(t1 + (1<<t2_shift))的值点对应的矫正强度     |
-| dmsc_demoire_t1              | int 0~255      | 摩尔纹消除强度曲线参数, 值点t1                                       |
-| dmsc_demoire_t2_shift        | int 0~8        | 摩尔纹消除强度曲线参数, 值点(t1 + (1<<t2_shift))                                       |
-| demoire_edge_r1              | int 0~255      | 摩尔纹转换曲线参数, r1是小于t1的值点对应的摩尔率                                           |
-| demoire_edge_r2              | int 0~255      | 摩尔纹转换曲线参数，r2是大于(t1 + (1<<t2_shift))的值点对应的摩尔率                          |
-| demoire_edge_t1              | int 0~511      | 摩尔纹转换曲线参数，值点t1                                           |
-| demoire_edge_t2_shift        | int 0~9        | 摩尔纹转换曲线参数, 值点(t1 + (1<<t2_shift))                                      |
-| dmsc_demoire_sat_shrink      | int 0~32       | 值越大，摩尔纹区域饱和度消减越强                             |
-| dmsc_depurple_cbcr_mode      | int [0,1,2,3]  | depurple通道模式。0：关闭depurple，1：R通道depurple，2：B通道depurple，3：R&B通道depurple |
-| dmsc_depurple_enable         | bool           | depurple使能开关                                             |
-| dmsc_depurple_sat_shrink     | int 0~8        | 紫边区域饱和度缩减值。值越大，饱和度缩减越强                 |
-| dmsc_depurple_thr            | int 8~255      | 检测紫边的强度阈值。值越小，被视为紫色条纹的像素就越多       |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | :-- |
+| demosaic_enable | bool | demosaic使能开关 |
+| demosaic_thr | int 0~255 | r和b通道的插值阈值，小于这个值做无方向的插值 |
+| dmsc_dir_thr_min | int 0~4095 | 暗区G通道插值 |
+| dmsc_dir_thr_max | int 0~4095 | 亮区G通道插值 |
+| dmsc_denoise_strength | int 0~31 | 低频滤波降噪强度 |
+| dmsc_sharpen_enable | bool | sharpen的使能开关 |
+| dmsc_sharpen_clip_black | int 0~2047 | 黑边锐化限制参数 |
+| dmsc_sharpen_clip_white | int 0~2047 | 白边锐化限制参数 |
+| dmsc_sharpen_factor_black | int 0~511 | 针对黑边的锐化增强，值越大，锐化增强效果越明显 |
+| dmsc_sharpen_factor_white | int 0~511 | 针对边边的锐化增强，值越大，锐化增强效果越明显 |
+| dmsc_sharpen_line_enable | bool | 连续线锐化增强使能开关 |
+| dmsc_sharpen_line_r1 | int 0~255 | r1是小于thr的值点对应的锐化强度 |
+| dmsc_sharpen_line_r2 | int 0~255 | r2是大于(thr + (1<<thr_shift1))的值点对应的锐化强度 |
+| dmsc_sharpen_line_strength | int 0~4095 | 值越大，线条锐化强度越大 |
+| dmsc_sharpen_line_thr | int | 线条锐化阈值 |
+| dmsc_sharpen_line_thr_shift1 | int 0~10 | / |
+| dmsc_sharpen_r1 | int 0~256 | 锐化曲线参数 |
+| dmsc_sharpen_r2 | int 0~256 | 锐化曲线参数 |
+| dmsc_sharpen_r3 | int 0~256 | 锐化曲线参数 |
+| dmsc_sharpen_size | int 0~16 | 表示高频信号的呈现情况。值越小，表示锐化区域中的细节越多，更多的小细节会被锐化 |
+| dmsc_sharpen_t1 | int 0~2047 | 锐化曲线参数, 值点t1 |
+| dmsc_sharpen_t2_shift | int 0~11 | 锐化曲线参数, 值点(t1+(1<<t2_shift)) |
+| dmsc_sharpen_t3 | int 0~2047 | 锐化曲线参数, 值点t3 |
+| dmsc_sharpen_t4_shift | int 0~11 | 锐化曲线参数, 值点(t3+(1<<t4_shift)) |
+| dmsc_demoire_area_thr | int 0~32 | 去摩尔纹面积阈值，大于阈值的才进行去摩尔纹处理 |
+| dmsc_demoire_enable | bool | 去摩尔纹使能开关 |
+| dmsc_demoire_r1 | int 0~255 | 摩尔纹消除强度曲线参数, r1是小于t1的值点对应的矫正强度 |
+| dmsc_demoire_r2 | int 0~255 | 摩尔纹消除强度曲线参数, r2是大于(t1 + (1<<t2_shift))的值点对应的矫正强度 |
+| dmsc_demoire_t1 | int 0~255 | 摩尔纹消除强度曲线参数, 值点t1 |
+| dmsc_demoire_t2_shift | int 0~8 | 摩尔纹消除强度曲线参数, 值点(t1 + (1<<t2_shift)) |
+| demoire_edge_r1 | int 0~255 | 摩尔纹转换曲线参数, r1是小于t1的值点对应的摩尔率 |
+| demoire_edge_r2 | int 0~255 | 摩尔纹转换曲线参数，r2是大于(t1 + (1<<t2_shift))的值点对应的摩尔率 |
+| demoire_edge_t1 | int 0~511 | 摩尔纹转换曲线参数，值点t1 |
+| demoire_edge_t2_shift | int 0~9 | 摩尔纹转换曲线参数, 值点(t1 + (1<<t2_shift)) |
+| dmsc_demoire_sat_shrink | int 0~32 | 值越大，摩尔纹区域饱和度消减越强 |
+| dmsc_depurple_cbcr_mode | int [0,1,2,3] | depurple通道模式。0：关闭depurple，1：R通道depurple，2：B通道depurple，3：R&B通道depurple |
+| dmsc_depurple_enable | bool | depurple使能开关 |
+| dmsc_depurple_sat_shrink | int 0~8 | 紫边区域饱和度缩减值。值越大，饱和度缩减越强 |
+| dmsc_depurple_thr | int 8~255 | 检测紫边的强度阈值。值越小，被视为紫色条纹的像素就越多 |
 
 #### 调试策略
 
@@ -631,10 +631,10 @@ Demosaic模块实现的功能主要是通过插值算法将输入的bayer格式�
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述                       |
-| ----------- | ------------------- | -------------------------- |
-| driver_load | bool                | 表示是否加载该模块下的参数 |
-| gain        | float [4] 1.0~3.999 | 四通道的白平衡gain值       |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| driver_load | bool | 表示是否加载该模块下的参数 |
+| gain | float [4] 1.0~3.999 | 四通道的白平衡gain值 |
 
 ### CCM
 
@@ -644,11 +644,11 @@ Demosaic模块实现的功能主要是通过插值算法将输入的bayer格式�
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| ----------- | ----------------------------- | -------------------------- |
-| enable | bool                          | CCM开关 |
-| ccmatrix    | float ccMatrix[9] -8.0~7.996  | 色彩校准矩阵               |
-| ccoffset    | ccOffset[3] -2048~2047(12bit) | 偏移量                     |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | CCM开关 |
+| ccmatrix | float ccMatrix[9] -8.0~7.996 | 色彩校准矩阵 |
+| ccoffset | ccOffset[3] -2048~2047(12bit) | 偏移量 |
 
 ### Gamma
 
@@ -658,12 +658,12 @@ Gamma模块主要是对亮度空间进行非线性转化以适应一般的输出
 
 #### 主要参数
 
-| 参数         | 类型及取值范围 | 描述                       |
-| ------------ | -------------- | -------------------------- |
-| enable  | bool           | gamma使能开关 |
-| standard     | bool           | 标准gamma使能开关          |
-| standard_val | float          | gamma值的大小，默认2.2     |
-| curve        | int [64]       | 64个点的gamma曲线          |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | gamma使能开关 |
+| standard | bool | 标准gamma使能开关 |
+| standard_val | float | gamma值的大小，默认2.2 |
+| curve | int [64] | 64个点的gamma曲线 |
 
 #### 调试策略
 
@@ -677,15 +677,15 @@ EE模块用于对图像细节纹理的锐化增强，实现图像清晰度的提
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| :-------------- | :---------- | :----------------------------------------------------- |
-| enable          | bool        | EE功能的使能控制                                       |
-| ee_strength     | int 0~128   | EE强度                                                |
-| ee_src_strength | int 0~255   | 值越大，降噪强度越大。默认设为1                        |
-| ee_y_up_gain    | int 0~10000 | 亮边的gain强度                                         |
-| ee_y_down_gain  | int 0~10000 | 暗边的gain强度                                         |
-| ee_uv_gain      | int 0~1024  | 对边缘色彩饱和度的控制，值越大，饱和度下降越明显       |
-| ee_edge_gain    | int 0~10000 | 对边缘细节的检测强度。gain值越大，检测到的边缘细节越多 |
+| 参数 | 类型及取值范围 | 描述 |
+| :-- | :-- | :-- |
+| enable | bool | EE功能的使能控制 |
+| ee_strength | int 0~128 | EE强度 |
+| ee_src_strength | int 0~255 | 值越大，降噪强度越大。默认设为1 |
+| ee_y_up_gain | int 0~10000 | 亮边的gain强度 |
+| ee_y_down_gain | int 0~10000 | 暗边的gain强度 |
+| ee_uv_gain | int 0~1024 | 对边缘色彩饱和度的控制，值越大，饱和度下降越明显 |
+| ee_edge_gain | int 0~10000 | 对边缘细节的检测强度。gain值越大，检测到的边缘细节越多 |
 
 ### CA
 
@@ -695,12 +695,12 @@ CA模块是基于UV gain曲线去调节图像饱和度，它主要的功能是�
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| -------- | -------------- | ------------------------------------------------------------ |
-| ca_en    | bool           | CA模块的使能开关                                             |
-| curve_en | bool           | ca_curve和dci_curve的使能开关                                |
-| ca_mode  | int [0,1,2]    | 0：根据亮度调节饱和度；1：根据原饱和度调节饱和度；2：根据亮度和原饱和度调节饱和度 |
-| ca_curve | flaot          | 64个点的ca曲线                                               |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| ca_en | bool | CA模块的使能开关 |
+| curve_en | bool | ca_curve和dci_curve的使能开关 |
+| ca_mode | int [0,1,2] | 0：根据亮度调节饱和度；1：根据原饱和度调节饱和度；2：根据亮度和原饱和度调节饱和度 |
+| ca_curve | flaot | 64个点的ca曲线 |
 
 ### DCI
 
@@ -710,10 +710,10 @@ Dynamic Contrast Improve用于调整图像的全局对比度。
 
 #### 主要参数
 
-| 参数      | 类型及取值范围 | 描述            |
-| --------- | -------------- | --------------- |
-| dci_en    | bool           | dci使能开关     |
-| dci_curve | float          | 64个点的dci曲线 |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| dci_en | bool | dci使能开关 |
+| dci_curve | float | 64个点的dci曲线 |
 
 ### CProcess(Color Processing)
 
@@ -723,16 +723,16 @@ Dynamic Contrast Improve用于调整图像的全局对比度。
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| ----------- | ------------------- | ------------------------------------------------------------ |
-| enable | bool                | CProcess使能开关                                             |
-| luma_in     | int                 | luminance input range。0: Y_in range [64..940]，1: Y_in full range [0..1023] |
-| luma_out    | int                 | luminance output clipping range。0: Y_out clipping range [16..235]，1: Y_out clipping range [0..255] |
-| chroma_out  | int                 | chrominance pixel clipping range at output。0: CbCr_out clipping range [16..240]，1: Full UV_out clipping range [0..255] |
-| bright      | float -128~127      | 亮度调整值                                                   |
-| contrast    | float 0.3~1.9921875 | 对比度调整值                                                 |
-| hue         | float -90~89        | 色调调整值                                                   |
-| saturation  | float 0~1.9921875   | 饱和度调整值                                                 |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | CProcess使能开关 |
+| luma_in | int | luminance input range。0: Y_in range [64..940]，1: Y_in full range [0..1023] |
+| luma_out | int | luminance output clipping range。0: Y_out clipping range [16..235]，1: Y_out clipping range [0..255] |
+| chroma_out | int | chrominance pixel clipping range at output。0: CbCr_out clipping range [16..240]，1: Full UV_out clipping range [0..255] |
+| bright | float -128~127 | 亮度调整值 |
+| contrast | float 0.3~1.9921875 | 对比度调整值 |
+| hue | float -90~89 | 色调调整值 |
+| saturation | float 0~1.9921875 | 饱和度调整值 |
 
 ### Compand
 
@@ -742,17 +742,17 @@ Dynamic Contrast Improve用于调整图像的全局对比度。
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| ----------- | ------------------- | ------------------------------------------------------------ |
-| enable | bool        | 数据压缩扩展使能开关  |
-| compress_enable | bool        | 数据压缩使能开关  |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
+| enable | bool | 数据压缩扩展使能开关 |
+| compress_enable | bool | 数据压缩使能开关 |
 | compress_curve_x | int[64] 0~31 | 数据压缩x轴距离曲线 |
-| compress_use_out_y_curve| bool  | 数据压缩输出Y轴曲线使能开关  |
-| compress_curve_y| int[64] 0~16777216  | 数据压缩y轴数值曲线  |
-| expand_enable| bool  | 数据扩展使能开关  |
-| expand_curve_x| int[64] 0~31 | 数据扩展x轴距离曲线  |
-| expand_use_out_y_curve| bool  | 数据扩展输出Y轴曲线使能开关  |
-| expand_curve_y| int[64] 0~16777216  | 数据扩展y轴数值曲线  |
+| compress_use_out_y_curve | bool | 数据压缩输出Y轴曲线使能开关 |
+| compress_curve_y | int[64] 0~16777216 | 数据压缩y轴数值曲线 |
+| expand_enable | bool | 数据扩展使能开关 |
+| expand_curve_x | int[64] 0~31 | 数据扩展x轴距离曲线 |
+| expand_use_out_y_curve | bool | 数据扩展输出Y轴曲线使能开关 |
+| expand_curve_y | int[64] 0~16777216 | 数据扩展y轴数值曲线 |
 
 ### CAC (Chromatic Aberration Correction)
 
@@ -762,16 +762,16 @@ Dynamic Contrast Improve用于调整图像的全局对比度。
 
 #### 主要参数
 
-| 参数        | 类型及取值范围      | 描述      |
-| ----------- | ------------------- | ------------------------------------------------------------ |
+| 参数 | 类型及取值范围 | 描述 |
+| --- | --- | --- |
 | a_blue | float -16~15.9375 | 径向蓝移计算参数，根据公式 (a_blue \* r + b_blue \* r^2 + c_clue \* r^3)计算 |
-| a_red | float -16~15.9375 | 径向红移计算参数，根据公式 (a_red \* r + b_red \* r^2 + c_red \* r^3)计算  |
-| b_blue | float -16~15.9375 | 径向蓝移计算参数，根据公式 (a_blue \* r + b_blue \* r^2 + c_clue \* r^3)计算  |
-| b_red | float -16~15.9375 | 径向红移计算参数，根据公式 (a_red \* r + b_red \* r^2 + c_red \* r^3)计算  |
-| c_blue | float -16~15.9375 | 径向蓝移计算参数，根据公式 (a_blue \* r + b_blue \* r^2 + c_clue \* r^3)计算  |
-| c_red | float -16~15.9375 | 径向红移计算参数，根据公式 (a_red \* r + b_red \* r^2 + c_red \* r^3)计算  |
-| cac_enable | bool | CAC使能开关  |
-| center_h_offs | int |  图像中心和光学中心之间的水平距离 |
-| center_v_offs | int |  图像中心和光学中心之间的垂直距离 |
+| a_red | float -16~15.9375 | 径向红移计算参数，根据公式 (a_red \* r + b_red \* r^2 + c_red \* r^3)计算 |
+| b_blue | float -16~15.9375 | 径向蓝移计算参数，根据公式 (a_blue \* r + b_blue \* r^2 + c_clue \* r^3)计算 |
+| b_red | float -16~15.9375 | 径向红移计算参数，根据公式 (a_red \* r + b_red \* r^2 + c_red \* r^3)计算 |
+| c_blue | float -16~15.9375 | 径向蓝移计算参数，根据公式 (a_blue \* r + b_blue \* r^2 + c_clue \* r^3)计算 |
+| c_red | float -16~15.9375 | 径向红移计算参数，根据公式 (a_red \* r + b_red \* r^2 + c_red \* r^3)计算 |
+| cac_enable | bool | CAC使能开关 |
+| center_h_offs | int | 图像中心和光学中心之间的水平距离 |
+| center_v_offs | int | 图像中心和光学中心之间的垂直距离 |
 
 a_blue、b_blue、c_blue可从xml文件中CAC字段的blue_parameters中获得，a_red、b_red、c_red可从xml文件中CAC字段的red_parameters中获得，center_h_offs可从xml文件中CAC字段的x_offset获得，center_v_offs可从xml文件中CAC字段的y_offset获得。

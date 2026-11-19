@@ -1,141 +1,275 @@
-# K230 Touch API Reference
+# Touch Input (Touch) API Reference
 
 ## Overview
 
-K230's touch capability consists of two parts:
+K230's touch capabilities consist of two components:
 
-- Touch device management: dynamically register/remove touch devices via `canmv_misc`
-- Touch read/write HAL: read touch points and device information via `drv_touch` instance
+- Touch device management: dynamically registers/unregisters touch devices through canmv_misc
+- Touch read/write HAL: reads touch points and device information through drv_touch instances
 
 Related header files:
 
 - `src/rtsmart/libs/rtsmart_hal/components/canmv_misc/canmv_misc.h`
 - `src/rtsmart/libs/rtsmart_hal/drivers/touch/drv_touch.h`
 
-## Key Data Structures
+## API Reference
 
-### `struct drv_touch_config_t`
+### Device Management API (canmv_misc)
 
-Used to pass hardware configuration when creating a touch device:
+#### canmv_misc_create_touch_device
 
-- `touch_dev_index`: device index
-- `range_x` / `range_y`: coordinate range (0 can be left to system default)
-- `pin_intr` / `intr_value`: interrupt pin and active level (use `-1` when no interrupt)
-- `pin_reset` / `reset_value`: reset pin and active level (use `-1` when no reset)
-- `i2c_bus_index` / `i2c_bus_speed`: I2C bus number and speed
+**Description**
 
-### `struct drv_touch_data`
+Registers a touch device according to `cfg`.
 
-Single touch point data:
-
-- `event`: event type (`NONE`/`UP`/`DOWN`/`MOVE`)
-- `track_id`: touch point tracking ID
-- `x_coordinate` / `y_coordinate`: touch point coordinates
-- `width`: touch point width
-- `timestamp`: timestamp
-
-### `struct drv_touch_info`
-
-Device capability information:
-
-- `type`: touch type
-- `vendor`: vendor information
-- `point_num`: maximum number of touch points
-- `range_x` / `range_y`: coordinate range
-
-## Device Management API（canmv_misc）
-
-### `canmv_misc_create_touch_device`
+**Syntax**
 
 ```c
 int canmv_misc_create_touch_device(struct drv_touch_config_t* cfg);
 ```
 
-Register a touch device by `cfg`.
+**Parameters**
 
-- Return value: `0` on success, non-`0` on failure.
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `cfg` | Device configuration. | Input |
 
-### `canmv_misc_delete_touch_device`
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success. |
+| Non-`0` | Failure. |
+
+#### canmv_misc_delete_touch_device
+
+**Description**
+
+Unregisters a touch device by index.
+
+**Syntax**
 
 ```c
 int canmv_misc_delete_touch_device(int index);
 ```
 
-Unregister a touch device by index.
+**Parameters**
 
-- Return value: `0` on success, non-`0` on failure.
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `index` | Device index. | Input |
 
-## Read/Write HAL API (drv_touch)
+**Return Value**
 
-### `drv_touch_inst_create`
+| Return Value | Description |
+| --- | --- |
+| `0` | Success. |
+| Non-`0` | Failure. |
+
+### Read/Write HAL API (drv_touch)
+
+#### drv_touch_inst_create
+
+**Description**
+
+Creates a touch instance.
+
+**Syntax**
 
 ```c
 int drv_touch_inst_create(int id, drv_touch_inst_t** inst);
 ```
 
-Create a touch instance.
+**Parameters**
 
-- Common errors: `-1` parameter error, `-2` invalid device ID, `-3` out of memory.
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `id` | Device number. | Input |
+| `inst` | Driver instance handle. | Output |
 
-### `drv_touch_inst_destroy`
+**Return Value**
+
+Common errors: `-1` invalid parameter, `-2` invalid device ID, `-3` insufficient memory.
+
+#### drv_touch_inst_destroy
+
+**Description**
+
+Destroys the instance and releases resources.
+
+**Syntax**
 
 ```c
 void drv_touch_inst_destroy(drv_touch_inst_t** inst);
 ```
 
-Destroy the instance and release resources.
+**Parameters**
 
-### `drv_touch_read`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input/Output |
+
+**Return Value**
+
+None.
+
+#### drv_touch_read
+
+**Description**
+
+Reads touch points.
+
+**Syntax**
 
 ```c
 int drv_touch_read(drv_touch_inst_t* inst, struct drv_touch_data* touch_data, int max_points);
 ```
 
-Read touch points.
+**Parameters**
 
-- Return value: `>0` indicates the number of touch points, `0` no event, `<0` error (commonly `-1/-2`).
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+| `touch_data` | Touch point data buffer. | Output |
+| `max_points` | Maximum number of touch points to read. | Input |
 
-### `drv_touch_get_info`
+**Return Value**
+
+`>0` indicates the number of touch points, `0` indicates no events, and `<0` indicates an error (commonly `-1/-2`).
+
+#### drv_touch_get_info
+
+**Description**
+
+Queries device capability information.
+
+**Syntax**
 
 ```c
 int drv_touch_get_info(drv_touch_inst_t* inst, struct drv_touch_info* info);
 ```
 
-Query device capability information.
+**Parameters**
 
-### `drv_touch_get_config`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+| `info` | Device capability information. | Output |
+
+#### drv_touch_get_config
+
+**Description**
+
+Queries the current device configuration.
+
+**Syntax**
 
 ```c
 int drv_touch_get_config(drv_touch_inst_t* inst, struct drv_touch_config_t* cfg);
 ```
 
-Query the current device configuration.
+**Parameters**
 
-### `drv_touch_reset`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+| `cfg` | Device configuration. | Output |
+
+#### drv_touch_reset
+
+**Description**
+
+Resets the touch device.
+
+**Syntax**
 
 ```c
 int drv_touch_reset(drv_touch_inst_t* inst);
 ```
 
-Perform a touch device reset.
+**Parameters**
 
-### `drv_touch_get_default_rotate`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+
+#### drv_touch_get_default_rotate
+
+**Description**
+
+Reads the default rotation configuration (`0/90/180/270/swap_xy`).
+
+**Syntax**
 
 ```c
 int drv_touch_get_default_rotate(drv_touch_inst_t* inst, int* rotate);
 ```
 
-Read the default rotation configuration (`0/90/180/270/swap_xy`).
+**Parameters**
 
-## Recommended Call Flow
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+| `rotate` | Default rotation configuration. | Output |
 
-1. If a device needs to be dynamically created, first call `canmv_misc_create_touch_device()`.
-1. Call `drv_touch_inst_create()` to open the instance.
-1. First call `drv_touch_get_info()` / `drv_touch_get_config()` to confirm capabilities and coordinate ranges.
-1. Loop call `drv_touch_read()` to read touch events.
-1. Call `drv_touch_inst_destroy()` on exit.
+## Data Types
+
+### struct drv_touch_config_t
+
+**Description**
+
+Hardware configuration passed in when creating a touch device:
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `touch_dev_index` | Device index |
+| `range_x` / `range_y` | Coordinate range (0 can be left to the system default) |
+| `pin_intr` / `intr_value` | Interrupt pin and active level (`-1` can be used when there is no interrupt) |
+| `pin_reset` / `reset_value` | Reset pin and active level (`-1` can be used when there is no reset) |
+| `i2c_bus_index` / `i2c_bus_speed` | I2C bus number and speed |
+
+### struct drv_touch_data
+
+**Description**
+
+Data for a single touch point:
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `event` | Event type (`NONE`/`UP`/`DOWN`/`MOVE`) |
+| `track_id` | Touch point tracking ID |
+| `x_coordinate` / `y_coordinate` | Touch point coordinates |
+| `width` | Touch point width |
+| `timestamp` | Timestamp |
+
+### struct drv_touch_info
+
+**Description**
+
+Device capability information:
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `type` | Touch type |
+| `vendor` | Vendor information |
+| `point_num` | Maximum number of touch points |
+| `range_x` / `range_y` | Coordinate range |
+
+## Usage Workflow
+
+1. To dynamically create a device, first call `canmv_misc_create_touch_device()`.
+1. Call `drv_touch_inst_create()` to open an instance.
+1. First call `drv_touch_get_info()` / `drv_touch_get_config()` to confirm the capabilities and coordinate range.
+1. Repeatedly call `drv_touch_read()` to read touch events.
+1. When exiting, call `drv_touch_inst_destroy()`.
 1. If the device was dynamically created, finally call `canmv_misc_delete_touch_device()`.
 
-## Reference Example
+## Related Documentation
 
 - `src/rtsmart/examples/peripheral/touch/test_touch.c`

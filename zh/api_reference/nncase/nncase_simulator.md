@@ -8,11 +8,11 @@
 
 ### MemoryRange
 
-【描述】
+**描述**
 
 MemoryRange类, 用于表示内存范围。
 
-【定义】
+**语法**
 
 ```python
 py::class_<memory_range>(m, "MemoryRange")
@@ -24,26 +24,26 @@ py::class_<memory_range>(m, "MemoryRange")
     .def_readwrite("size", &memory_range::size);
 ```
 
-【属性】
+**属性**
 
-| 名称     | 类型           | 描述                                                                       |
-| -------- | -------------- | -------------------------------------------------------------------------- |
-| location | int            | 内存位置, 0表示input, 1表示output, 2表示rdata, 3表示data, 4表示shared_data |
-| dtype    | python数据类型 | 数据类型                                                                   |
-| start    | int            | 内存起始地址                                                               |
-| Size     | int            | 内存大小                                                                   |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| location | int | 内存位置, 0表示input, 1表示output, 2表示rdata, 3表示data, 4表示shared_data |
+| dtype | python数据类型 | 数据类型 |
+| start | int | 内存起始地址 |
+| Size | int | 内存大小 |
 
-【示例】
+**示例**
 
 `mr = nncase.MemoryRange()`
 
 ### RuntimeTensor
 
-【描述】
+**描述**
 
 RuntimeTensor类, 用于表示运行时tensor。
 
-【定义】
+**语法**
 
 ```python
 py::class_<runtime_tensor>(m, "RuntimeTensor")
@@ -81,90 +81,90 @@ py::class_<runtime_tensor>(m, "RuntimeTensor")
     })
 ```
 
-【属性】
+**属性**
 
-| 名称  | 类型           | 描述             |
-| ----- | -------------- | ---------------- |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
 | dtype | python数据类型 | Tensor的数据类型 |
-| shape | list           | tensor的形状     |
+| shape | list | tensor的形状 |
 
 ### from_numpy
 
-【描述】
+**描述**
 
 从numpy.ndarray构造RuntimeTensor对象。
 
-【定义】
+**语法**
 
 `from_numpy(py::array arr)`
 
-【参数】
+**参数**
 
-| 名称 | 类型          | 描述              |
-| ---- | ------------- | ----------------- |
-| Arr  | numpy.ndarray | numpy.ndarray对象 |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| Arr | numpy.ndarray | numpy.ndarray对象 |
 
-【返回值】
+**返回值**
 
 RuntimeTensor对象。
 
-【示例】
+**示例**
 
 `tensor = nncase.RuntimeTensor.from_numpy(self.inputs[i]['data'])`
 
 ### copy_to
 
-【描述】
+**描述**
 
 拷贝RuntimeTensor。
 
-【定义】
+**语法**
 
 `copy_to(RuntimeTensor to)`
 
-【参数】
+**参数**
 
-| 名称 | 类型          | 描述              |
-| ---- | ------------- | ----------------- |
-| to   | RuntimeTensor | RuntimeTensor对象 |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| to | RuntimeTensor | RuntimeTensor对象 |
 
-【返回值】
+**返回值**
 
 无。
 
-【示例】
+**示例**
 
 `sim.get_output_tensor(i).copy_to(to)`
 
 ### to_numpy
 
-【描述】
+**描述**
 
 将RuntimeTensor转换为numpy.ndarray对象。
 
-【定义】
+**语法**
 
 `to_numpy()`
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 numpy.ndarray对象。
 
-【示例】
+**示例**
 
 `arr = sim.get_output_tensor(i).to_numpy()`
 
 ### Simulator
 
-【描述】
+**描述**
 
 Simulator类, 用于在PC上推理kmodel。
 
-【定义】
+**语法**
 
 ```python
 py::class_<interpreter>(m, "Simulator")
@@ -181,206 +181,206 @@ py::class_<interpreter>(m, "Simulator")
     .def("run", [](interpreter &interp) { interp.run().unwrap_or_throw(); })
 ```
 
-【属性】
+**属性**
 
-| 名称         | 类型 | 描述     |
-| ------------ | ---- | -------- |
-| inputs_size  | int  | 输入个数 |
-| outputs_size | int  | 输出个数 |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| inputs_size | int | 输入个数 |
+| outputs_size | int | 输出个数 |
 
-【示例】
+**示例**
 
 `sim = nncase.Simulator()`
 
 ### load_model
 
-【描述】
+**描述**
 
 加载kmodel。
 
-【定义】
+**语法**
 
 `load_model(model_content)`
 
-【参数】
+**参数**
 
-| 名称          | 类型     | 描述         |
-| ------------- | -------- | ------------ |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
 | model_content | byte\[\] | kmodel字节流 |
 
-【返回值】
+**返回值**
 
 无。
 
-【示例】
+**示例**
 
 `sim.load_model(kmodel)`
 
 ### get_input_desc
 
-【描述】
+**描述**
 
 获取指定索引的输入的描述信息。
 
-【定义】
+**语法**
 
 `get_input_desc(index)`
 
-【参数】
+**参数**
 
-| 名称  | 类型 | 描述       |
-| ----- | ---- | ---------- |
-| index | int  | 输入的索引 |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| index | int | 输入的索引 |
 
-【返回值】
+**返回值**
 
 `MemoryRange`
 
-【示例】
+**示例**
 
 `input_desc_0 = sim.get_input_desc(0)`
 
 ### get_output_desc
 
-【描述】
+**描述**
 
 获取指定索引的输出的描述信息。
 
-【定义】
+**语法**
 
 `get_output_desc(index)`
 
-【参数】
+**参数**
 
-| 名称  | 类型 | 描述       |
-| ----- | ---- | ---------- |
-| index | int  | 输出的索引 |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| index | int | 输出的索引 |
 
-【返回值】
+**返回值**
 
 `MemoryRange`
 
-【示例】
+**示例**
 
 `output_desc_0 = sim.get_output_desc(0)`
 
 ### get_input_tensor
 
-【描述】
+**描述**
 
 获取指定索引的输入的RuntimeTensor。
 
-【定义】
+**语法**
 
 `get_input_tensor(index)`
 
-【参数】
+**参数**
 
-| 名称  | 类型 | 描述             |
-| ----- | ---- | ---------------- |
-| index | int  | 输入tensor的索引 |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| index | int | 输入tensor的索引 |
 
-【返回值】
+**返回值**
 
 `RuntimeTensor`
 
-【示例】
+**示例**
 
 `input_tensor_0 = sim.get_input_tensor(0)`
 
 ### set_input_tensor
 
-【描述】
+**描述**
 
 设置指定索引的输入的RuntimeTensor。
 
-【定义】
+**语法**
 
 `set_input_tensor(index, tensor)`
 
-【参数】
+**参数**
 
-| 名称   | 类型          | 描述             |
-| ------ | ------------- | ---------------- |
-| index  | int           | 输入tensor的索引 |
-| tensor | RuntimeTensor | 输入tensor       |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| index | int | 输入tensor的索引 |
+| tensor | RuntimeTensor | 输入tensor |
 
-【返回值】
+**返回值**
 
 无。
 
-【示例】
+**示例**
 
 `sim.set_input_tensor(0, nncase.RuntimeTensor.from_numpy(self.inputs[0]['data']))`
 
 ### get_output_tensor
 
-【描述】
+**描述**
 
 获取指定索引的输出的RuntimeTensor。
 
-【定义】
+**语法**
 
 `get_output_tensor(index)`
 
-【参数】
+**参数**
 
-| 名称  | 类型 | 描述             |
-| ----- | ---- | ---------------- |
-| index | int  | 输出tensor的索引 |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| index | int | 输出tensor的索引 |
 
-【返回值】
+**返回值**
 
 `RuntimeTensor`
 
-【示例】
+**示例**
 
 `output_arr_0 = sim.get_output_tensor(0).to_numpy()`
 
 ### set_output_tensor
 
-【描述】
+**描述**
 
 设置指定索引的输出的RuntimeTensor。
 
-【定义】
+**语法**
 
 `set_output_tensor(index, tensor)`
 
-【参数】
+**参数**
 
-| 名称   | 类型          | 描述             |
-| ------ | ------------- | ---------------- |
-| index  | int           | 输出tensor的索引 |
-| tensor | RuntimeTensor | 输出tensor       |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| index | int | 输出tensor的索引 |
+| tensor | RuntimeTensor | 输出tensor |
 
-【返回值】
+**返回值**
 
 无。
 
-【示例】
+**示例**
 
 `sim.set_output_tensor(0, tensor)`
 
 ### run
 
-【描述】
+**描述**
 
 运行kmodel推理。
 
-【定义】
+**语法**
 
 `run()`
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 无。
 
-【示例】
+**示例**
 
 `sim.run()`
 

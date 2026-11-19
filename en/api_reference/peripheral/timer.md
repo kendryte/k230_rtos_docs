@@ -1,356 +1,600 @@
-# Timer HAL Interface Documentation
+# Timer API Reference
 
-## Hardware Introduction
+## Overview
 
-The K230 integrates 6 hardware timers (Timer0~Timer5), supporting up-counting mode. Each timer can independently configure its frequency, period, and working mode. A software timer feature is also provided, implemented based on POSIX timer, which can be used in timing scenarios with lower precision requirements.
+The K230 integrates 6 hardware timers (Timer0~Timer5), supporting up-counting mode. Each timer can independently configure its frequency, period, and operating mode. It also provides a software timer function implemented based on POSIX timers, suitable for timing scenarios with low precision requirements.
 
----
+## API Reference
 
-## Data Structure Description
+### Hardware Timer Interfaces
 
-### `rt_hwtimer_info_t`
+#### drv_hard_timer_inst_create
 
-**Description**: Hardware timer feature information.
+**Description**
 
-- `maxfreq`: Maximum supported counting frequency
-- `minfreq`: Minimum supported counting frequency
-- `maxcnt`: Maximum counter value
-- `cntmode`: Counting mode (HWTIMER_CNTMODE_UP: up-counting)
+Creates a hardware timer instance.
 
-### `rt_hwtimer_mode_t`
+**Syntax**
 
-**Description**: Timer working mode enumeration.
+```c
+int drv_hard_timer_inst_create(int id, drv_hard_timer_inst_t** inst);
+```
 
-- `HWTIMER_MODE_ONESHOT`: One-shot trigger mode
-- `HWTIMER_MODE_PERIOD`: Periodic trigger mode
+**Parameters**
 
-### `timer_irq_callback`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `id` | Timer number, ranging from `[0, 5]` | Input |
+| `inst` | Used to store the pointer to the created timer instance | Output |
 
-**Description**: Timer interrupt callback function type.
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `负值` | Failure |
+
+#### drv_hard_timer_inst_destroy
+
+**Description**
+
+Destroys a hardware timer instance and releases its resources.
+
+**Syntax**
+
+```c
+void drv_hard_timer_inst_destroy(drv_hard_timer_inst_t** inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Pointer to the timer instance pointer | Input/Output |
+
+**Return Value**
+
+None.
+
+#### drv_hard_timer_get_info
+
+**Description**
+
+Gets information about the timer hardware features.
+
+**Syntax**
+
+```c
+int drv_hard_timer_get_info(drv_hard_timer_inst_t* inst, rt_hwtimer_info_t* info);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+| `info` | Pointer to the structure used to store timer information | Output |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_hard_timer_set_mode
+
+**Description**
+
+Sets the timer operating mode. It must be set while the timer is stopped.
+
+**Syntax**
+
+```c
+int drv_hard_timer_set_mode(drv_hard_timer_inst_t* inst, rt_hwtimer_mode_t mode);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+| `mode` | Operating mode (one-shot or periodic) | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_hard_timer_set_freq
+
+**Description**
+
+Sets the timer counting frequency. It must be set while the timer is stopped.
+
+**Syntax**
+
+```c
+int drv_hard_timer_set_freq(drv_hard_timer_inst_t* inst, uint32_t freq);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+| `freq` | Counting frequency (Hz), which must be within the range supported by the hardware | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_hard_timer_set_period
+
+**Description**
+
+Sets the timer period. It must be set while the timer is stopped.
+
+**Syntax**
+
+```c
+int drv_hard_timer_set_period(drv_hard_timer_inst_t* inst, uint32_t period_ms);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+| `period_ms` | Timer period (milliseconds) | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure (period out of range) |
+
+#### drv_hard_timer_get_freq
+
+**Description**
+
+Gets the current timer counting frequency.
+
+**Syntax**
+
+```c
+int drv_hard_timer_get_freq(drv_hard_timer_inst_t* inst, uint32_t* freq);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+| `freq` | Pointer used to store the frequency value (Hz) | Output |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_hard_timer_start
+
+**Description**
+
+Starts the timer.
+
+**Syntax**
+
+```c
+int drv_hard_timer_start(drv_hard_timer_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_hard_timer_stop
+
+**Description**
+
+Stops the timer.
+
+**Syntax**
+
+```c
+int drv_hard_timer_stop(drv_hard_timer_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_hard_timer_register_irq
+
+**Description**
+
+Registers a timer interrupt callback function. It must be registered while the timer is stopped.
+
+**Syntax**
+
+```c
+int drv_hard_timer_register_irq(drv_hard_timer_inst_t* inst, timer_irq_callback callback, void* userargs);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+| `callback` | Interrupt callback function | Input |
+| `userargs` | User parameters passed to the callback function | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_hard_timer_unregister_irq
+
+**Description**
+
+Unregisters the timer interrupt callback. It must be unregistered while the timer is stopped.
+
+**Syntax**
+
+```c
+int drv_hard_timer_unregister_irq(drv_hard_timer_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### Helper Functions
+
+##### drv_hard_timer_get_id
+
+**Description**
+
+Gets the timer number.
+
+**Syntax**
+
+```c
+int drv_hard_timer_get_id(drv_hard_timer_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+
+##### drv_hard_timer_is_started
+
+**Description**
+
+Queries whether the timer has been started.
+
+**Syntax**
+
+```c
+int drv_hard_timer_is_started(drv_hard_timer_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+
+### Software Timer Interface
+
+#### drv_soft_timer_create
+
+**Description**
+
+Creates a software timer instance. The system supports only one software timer instance.
+
+**Syntax**
+
+```c
+int drv_soft_timer_create(drv_soft_timer_inst_t** inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Used to store the pointer to the created timer instance | Output |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_soft_timer_destroy
+
+**Description**
+
+Destroys a software timer instance.
+
+**Syntax**
+
+```c
+void drv_soft_timer_destroy(drv_soft_timer_inst_t** inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Pointer to the timer instance pointer | Input/Output |
+
+**Return Value**
+
+None.
+
+#### drv_soft_timer_set_mode
+
+**Description**
+
+Sets the operating mode of the software timer. This must be set while the timer is stopped.
+
+**Syntax**
+
+```c
+int drv_soft_timer_set_mode(drv_soft_timer_inst_t* inst, rt_hwtimer_mode_t mode);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+| `mode` | Operating mode (one-shot or periodic) | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_soft_timer_set_period
+
+**Description**
+
+Sets the software timer period. This must be set while the timer is stopped.
+
+**Syntax**
+
+```c
+int drv_soft_timer_set_period(drv_soft_timer_inst_t* inst, int period_ms);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+| `period_ms` | Timer period (milliseconds) | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_soft_timer_start
+
+**Description**
+
+Starts the software timer.
+
+**Syntax**
+
+```c
+int drv_soft_timer_start(drv_soft_timer_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_soft_timer_stop
+
+**Description**
+
+Stops the software timer.
+
+**Syntax**
+
+```c
+int drv_soft_timer_stop(drv_soft_timer_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_soft_timer_register_irq
+
+**Description**
+
+Registers a software timer callback function. This must be registered while the timer is stopped.
+
+**Syntax**
+
+```c
+int drv_soft_timer_register_irq(drv_soft_timer_inst_t* inst, timer_irq_callback callback, void* userargs);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+| `callback` | Callback function | Input |
+| `userargs` | User parameters passed to the callback function | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_soft_timer_unregister_irq
+
+**Description**
+
+Unregisters the software timer callback. This must be unregistered while the timer is stopped.
+
+**Syntax**
+
+```c
+int drv_soft_timer_unregister_irq(drv_soft_timer_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+#### drv_soft_timer_is_started
+
+**Description**
+
+Queries whether the software timer has been started.
+
+**Syntax**
+
+```c
+int drv_soft_timer_is_started(drv_soft_timer_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Timer instance pointer | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `1` | Started |
+| `0` | Not started |
+
+## Data Types
+
+### rt_hwtimer_info_t
+
+**Description**
+
+Timer hardware feature information.
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `maxfreq` | Maximum supported counting frequency |
+| `minfreq` | Minimum supported counting frequency |
+| `maxcnt` | Maximum counter value |
+| `cntmode` | Counting mode (`HWTIMER_CNTMODE_UP`: count up) |
+
+### rt_hwtimer_mode_t
+
+**Description**
+
+Timer operating mode enumeration.
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `HWTIMER_MODE_ONESHOT` | One-shot trigger mode |
+| `HWTIMER_MODE_PERIOD` | Periodic trigger mode |
+
+### timer_irq_callback
+
+**Description**
+
+Timer interrupt callback function type.
+
+**Syntax**
 
 ```c
 typedef void (*timer_irq_callback)(void* args);
 ```
-
----
-
-## Hardware Timer Interface
-
-### `int drv_hard_timer_inst_create(int id, drv_hard_timer_inst_t** inst);`
-
-**Function**: Create a hardware timer instance.
-
-**Parameters**:
-
-- `id`: Timer number, range `[0, 5]`
-- `inst`: Used to store the created timer instance pointer
-
-**Return Value**:
-
-- `0`: Success
-- `Negative value`: Failure
-
----
-
-### `void drv_hard_timer_inst_destroy(drv_hard_timer_inst_t** inst);`
-
-**Function**: Destroy the hardware timer instance and release resources.
-
-**Parameters**:
-
-- `inst`: Pointer to the timer instance pointer
-
----
-
-### `int drv_hard_timer_get_info(drv_hard_timer_inst_t* inst, rt_hwtimer_info_t* info);`
-
-**Function**: Get timer hardware feature information.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-- `info`: Pointer to the structure used to store timer information
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_hard_timer_set_mode(drv_hard_timer_inst_t* inst, rt_hwtimer_mode_t mode);`
-
-**Function**: Set the timer working mode. Must be set when the timer is stopped.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-- `mode`: Working mode (one-shot or periodic)
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_hard_timer_set_freq(drv_hard_timer_inst_t* inst, uint32_t freq);`
-
-**Function**: Set the timer counting frequency. Must be set when the timer is stopped.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-- `freq`: Counting frequency (Hz), must be within the hardware-supported range
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_hard_timer_set_period(drv_hard_timer_inst_t* inst, uint32_t period_ms);`
-
-**Function**: Set the timer period. Must be set when the timer is stopped.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-- `period_ms`: Timer period (milliseconds)
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure (period out of range)
-
----
-
-### `int drv_hard_timer_get_freq(drv_hard_timer_inst_t* inst, uint32_t* freq);`
-
-**Function**: Get the current counting frequency of the timer.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-- `freq`: Pointer used to store the frequency value (Hz)
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_hard_timer_start(drv_hard_timer_inst_t* inst);`
-
-**Function**: Start the timer.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_hard_timer_stop(drv_hard_timer_inst_t* inst);`
-
-**Function**: Stop the timer.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_hard_timer_register_irq(drv_hard_timer_inst_t* inst, timer_irq_callback callback, void* userargs);`
-
-**Function**: Register the timer interrupt callback function. Must be registered when the timer is stopped.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-- `callback`: Interrupt callback function
-- `userargs`: User arguments passed to the callback function
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_hard_timer_unregister_irq(drv_hard_timer_inst_t* inst);`
-
-**Function**: Unregister the timer interrupt callback. Must be unregistered when the timer is stopped.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### Helper Functions
-
-#### `int drv_hard_timer_get_id(drv_hard_timer_inst_t* inst);`
-
-**Function**: Get the timer number.
-
-#### `int drv_hard_timer_is_started(drv_hard_timer_inst_t* inst);`
-
-**Function**: Query whether the timer has been started.
-
----
-
-## Software Timer Interface
-
-### `int drv_soft_timer_create(drv_soft_timer_inst_t** inst);`
-
-**Function**: Creates a software timer instance. The system supports only one software timer instance.
-
-**Parameters**:
-
-- `inst`: Pointer used to store the created timer instance pointer
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `void drv_soft_timer_destroy(drv_soft_timer_inst_t** inst);`
-
-**Function**: Destroys a software timer instance.
-
-**Parameters**:
-
-- `inst`: Pointer to the timer instance pointer
-
----
-
-### `int drv_soft_timer_set_mode(drv_soft_timer_inst_t* inst, rt_hwtimer_mode_t mode);`
-
-**Function**: Sets the software timer operating mode. Must be set when the timer is stopped.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-- `mode`: Operating mode (one-shot or periodic)
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_soft_timer_set_period(drv_soft_timer_inst_t* inst, int period_ms);`
-
-**Function**: Sets the software timer period. Must be set when the timer is stopped.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-- `period_ms`: Timer period (milliseconds)
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_soft_timer_start(drv_soft_timer_inst_t* inst);`
-
-**Function**: Starts the software timer.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_soft_timer_stop(drv_soft_timer_inst_t* inst);`
-
-**Function**: Stops the software timer.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_soft_timer_register_irq(drv_soft_timer_inst_t* inst, timer_irq_callback callback, void* userargs);`
-
-**Function**: Registers the software timer callback function. Must be registered when the timer is stopped.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-- `callback`: Callback function
-- `userargs`: User parameters passed to the callback function
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_soft_timer_unregister_irq(drv_soft_timer_inst_t* inst);`
-
-**Function**: Unregisters the software timer callback. Must be unregistered when the timer is stopped.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
----
-
-### `int drv_soft_timer_is_started(drv_soft_timer_inst_t* inst);`
-
-**Function**: Queries whether the software timer has been started.
-
-**Parameters**:
-
-- `inst`: Timer instance pointer
-
-**Return Value**:
-
-- `1`: Started
-- `0`: Not started
-
----
 
 ## Usage Example
 

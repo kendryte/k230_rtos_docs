@@ -1,4 +1,4 @@
-# Configuring and Burning the OTP Configuration File
+# OTP Configuration and Programming Guide
 
 ## OTP Description
 

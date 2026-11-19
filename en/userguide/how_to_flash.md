@@ -1,4 +1,4 @@
-# How to Flash Firmware
+# Firmware Flashing Guide
 
 This document describes how to flash firmware to a K230 development board via USB. It applies to both K230 RTOS firmware and CanMV/MicroPython firmware. Whether the firmware runs RTOS or MicroPython does not change how to enter USB flashing mode or use the flashing tool.
 

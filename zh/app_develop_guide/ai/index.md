@@ -11,13 +11,12 @@ usage_ai2d.md
 usage_kpu.md
 single_model_example.md
 double_model_example.md
-triple_camera_ai_example.md
 uvc_face_detection.md
+triple_camera_ai_example.md
 yolo.md
 cloudplat_deploy.md
 aidemo.md
 multi_object_tracking.md
-
 ```
 
 RT-Smart SDK 的 AI 应用示例位于 `src/rtsmart/examples/ai` 目录下。为了帮助你实现从“跑通 Demo”到“自主开发”的跨越，我们将示例划分为以下三大类：

@@ -1,1171 +1,347 @@
-# K230 DMA API参考
+# 图像旋转与内存搬运（GSDMA）API 参考
 
 ## 概述
 
-### 概述
+GSDMA 提供两类功能：GDMA 用于图像旋转和镜像，SDMA 用于内存搬运和填充。当前用户接口位于 `mpi_gsdma_api.h`，数据类型位于 `k_gsdma_comm.h`，链接 `libgsdma.a`。
 
-GSDMA：DMA 全称 Direct Memory Access，即直接存储器访问，将数据从一个地址空间复制到另一个地址空间，提供在存储器和存储器之间的高速数据传输。GDMA 全称 Graphic Direct Memory Access，负责将内存中的图像复制到另一块内存中，同时可以完成图像的旋转和镜像等功能。SDMA 全称 System Direct Memory Access，负责将内存中的数据复制到另一块内存中，即传统意义上的 DMA。
+应用按任务提交操作，无需使用旧版的创建通道、启动通道、取帧流程。如果只是为 VO 显示设置旋转或镜像，直接配置[图层的 `func` 属性](display.md#k_vo_layer_attr)即可。
 
-软件代码将 GSDMA 硬件的各个功能以 API 的方式提供给使用者使用，帮助用户快速实现图像传输、旋转、镜像、2D 功能及数据传输功能。同时实现了模块状态信息统计等功能。
-
-### 功能描述
-
-将 dma 硬件抽象为一个设备，八个通道，其中，通道 0\~3 是 gdma 通道，通道 4\~7 是 sdma 通道。
-
-#### gdma
-
-用户通过 gdma 来实现图像的旋转镜像工作，主要调用流程如下：
-
-1. 进行 dma 设备属性的配置；
-1. 启动 dma 设备。在调用此函数以后驱动会自动申请 VB 空间作为目的地址的数据缓冲区；
-1. 进行 gdma 通道属性的配置；
-1. 启动 gdma 通道；
-1. 用户在用户态申请 VB 空间作为源数据的数据缓冲区，调用 kd_mpi_dma_send_frame 发送数据的源地址给 gdma；
-1. 驱动会将源地址中的数据传输到步骤二中申请的目的地址数据缓冲区中；
-1. 用户调用 kd_mpi_dma_get_frame 获取目的地址中的数据地址。
-
-#### sdma
-
-用户通过 sdma 来实现数据搬移工作，主要调用流程如下：
-
-1. 进行 dma 设备属性的配置；
-1. 启动 dma 设备。在调用此函数以后驱动会自动申请 VB 空间作为目的地址的数据缓冲区；
-1. 进行 sdma 通道属性的配置；
-1. 启动 sdma 通道；
-1. 用户在用户态申请 VB 空间作为源数据的数据缓冲区，调用 kd_mpi_dma_send_frame 发送数据的源地址给 sdma；
-1. 驱动会将源地址中的数据传输到步骤二中申请的目的地址数据缓冲区中；
-1. 用户调用 kd_mpi_dma_get_frame 获取目的地址中的数据地址。
+除指针返回接口外，以下接口返回 `0` 表示成功，非 `0` 表示失败。处理图像前应初始化 VB 并准备好物理内存，见[系统控制](mpp_sys.md)。
 
 ## API 参考
 
-### DMA 使用
+### 设备管理
 
-该功能模块提供以下API：
+#### 初始化与设备属性
 
-- [kd_mpi_dma_set_dev_attr](#kd_mpi_dma_set_dev_attr)
-- [kd_mpi_dma_get_dev_attr](#kd_mpi_dma_get_dev_attr)
-- [kd_mpi_dma_start_dev](#kd_mpi_dma_start_dev)
-- [kd_mpi_dma_stop_dev](#kd_mpi_dma_stop_dev)
-- [kd_mpi_dma_set_chn_attr](#kd_mpi_dma_set_chn_attr)
-- [kd_mpi_dma_get_chn_attr](#kd_mpi_dma_get_chn_attr)
-- [kd_mpi_dma_start_chn](#kd_mpi_dma_start_chn)
-- [kd_mpi_dma_stop_chn](#kd_mpi_dma_stop_chn)
-- [kd_mpi_dma_send_frame](#kd_mpi_dma_send_frame)
-- [kd_mpi_dma_get_frame](#kd_mpi_dma_get_frame)
-- [kd_mpi_dma_release_frame](#kd_mpi_dma_release_frame)
+**描述**
 
-#### kd_mpi_dma_set_dev_attr
+初始化/退出 GSDMA，设置或读取设备属性。
 
-【描述】
-
-配置 dma 设备属性
-
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_dma_set_dev_attr(k_dma_dev_attr_t *attr);
+k_s32 kd_mpi_gsdma_init(void);
+k_s32 kd_mpi_gsdma_deinit(void);
+k_s32 kd_mpi_gsdma_set_dev_attr(k_gsdma_dev_attr_t *attr);
+k_s32 kd_mpi_gsdma_get_dev_attr(k_gsdma_dev_attr_t *attr);
 ```
 
-【参数】
-
-| 参数名称 | 描述                      | 输入/输出 |
-|----------|---------------------------|-----------|
-| attr     | dma 设备属性结构体指针。  | 输入      |
-
-【返回值】
-
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
-
-【注意】
-
-无
-
-【举例】
-
-无
-
-【相关主题】
-
-[k_dma_dev_attr_t](#k_dma_dev_attr_t)
-
-#### kd_mpi_dma_get_dev_attr
-
-【描述】
-
-获取已经配置的 dma 设备属性。
-
-【语法】
-
-```c
-k_s32 kd_mpi_dma_get_dev_attr(k_dma_dev_attr_t *attr);
-```
-
-【参数】
-
-| 参数名称 | 描述                   | 输入/输出 |
-|----------|------------------------|-----------|
-| attr     | dma 设备属性结构体指针 | 输入      |
-
-【返回值】
-
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
-
-【芯片差异】
-
-无
-
-【需求】
-
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
-
-【注意】
-
-需要在配置 dma 设备属性之后才可以获取 dma 设备属性。
-
-【举例】
-
-无
-
-【相关主题】
-
-[k_dma_dev_attr_t](#k_dma_dev_attr_t)
-
-#### kd_mpi_dma_start_dev
-
-【描述】
-
-启动 dma 设备。
-
-【语法】
-
-```c
-k_s32 kd_mpi_dma_start_dev();
-```
-
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|----------|------|-----------|
-| 无       | 无   | 无        |
+| --- | --- | --- |
+| attr | 设备属性，`set` 为输入，`get` 为输出，类型为 `k_gsdma_dev_attr_t`。 | 输入/输出 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| 非 `0` | 失败，参见对应模块错误码。 |
 
-【芯片差异】
+**需求**
 
-无
+- 头文件：`mpi_gsdma_api.h`
+- 库文件：`libgsdma.a`
 
-【需求】
+**注意事项**
 
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
+使用前初始化，结束所有任务后再退出。设备属性用于性能调节，普通应用通常无需修改。
 
-【注意】
+### 图像旋转与镜像
 
-- 需要配置 dma 设备属性之后才可以调用此函数启动 dma
+#### kd_mpi_gsdma_send_frame
 
-【举例】
+**描述**
 
-无
+将源图像旋转或镜像到应用提供的目标 VB 块，通过目标帧描述返回结果。
 
-【相关主题】
-
-无
-
-#### kd_mpi_dma_stop_dev
-
-【描述】
-
-停止 dma 设备。
-
-【语法】
+**语法**
 
 ```c
-kd_mpi_dma_stop_dev();
+k_s32 kd_mpi_gsdma_send_frame(k_gdma_chn_cfg_t* cfg, k_video_frame_info* src_frame, k_video_frame_info* dst_frame, k_vb_blk_handle blk_handle, k_s32 timeout_ms);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|----------|------|-----------|
-| 无       | 无   | 无        |
+| --- | --- | --- |
+| cfg | 旋转/镜像配置，设置 `rotation`，无需手动设置内部使用的 `dst_type`。 | 输入 |
+| src_frame | 源图像帧描述。 | 输入 |
+| dst_frame | 目标图像帧描述。 | 输出 |
+| blk_handle | 应用提供的目标 VB 块。 | 输入 |
+| timeout_ms | 毫秒等待时间，`-1` 为无限等待。 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| 非 `0` | 失败，参见对应模块错误码。 |
 
-【芯片差异】
+**需求**
 
-无
+- 头文件：`mpi_gsdma_api.h`
+- 库文件：`libgsdma.a`
 
-【需求】
+**注意事项**
 
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
+目标块须足够容纳处理结果，90°/270° 旋转时宽、高互换。源帧、目标 VB 块均由调用者管理。
 
-【注意】
+#### kd_mpi_gsdma_send_buffer
 
-- 只有启动 dma 设备之后才可以调用此函数来停止 dma 设备。
+**描述**
 
-【举例】
+将旋转或镜像结果写入指定的物理内存。
 
-无
-
-【相关主题】
-
-无
-
-#### kd_mpi_dma_set_chn_attr
-
-【描述】
-
-配置 dma 通道属性。
-
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_dma_set_chn_attr(k_u8 chn_num, k_dma_chn_attr_u *attr);
+k_s32 kd_mpi_gsdma_send_buffer(k_gdma_chn_cfg_t* cfg, k_video_frame_info* src_frame, k_u64 buffer_phys_addr, k_u64 buffer_size, k_s32 timeout_ms);
 ```
 
-【参数】
+**参数**
 
-| 参数名称 | 描述                                                                                                                             | 输入/输出 |
-|----------|----------------------------------------------------------------------------------------------------------------------------------|-----------|
-| chn_num  | 通道号                                                                                                                           | 输入      |
-| attr     | dma 通道属性，该参数是一个联合体，可以选择配置 gdma 通道属性，也可以选择配置 sdma 通道属性。通道 0\~3 是 gdma，通道 4\~7 是 sdma | 输入      |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| cfg | 旋转/镜像配置。 | 输入 |
+| src_frame | 源图像帧描述。 | 输入 |
+| buffer_phys_addr | 目标物理地址。 | 输入 |
+| buffer_size | 目标容量，单位为字节。 | 输入 |
+| timeout_ms | 等待超时，单位为毫秒。 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| 非 `0` | 失败，参见对应模块错误码。 |
 
-【芯片差异】
+**需求**
 
-无
+- 头文件：`mpi_gsdma_api.h`
+- 库文件：`libgsdma.a`
 
-【需求】
+### 内存复制和填充
 
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
+#### kd_mpi_gsdma_sdma_memcpy
 
-【注意】
+**描述**
 
-无
+在物理内存之间复制数据。
 
-【举例】
-
-无
-
-【相关主题】
-
-[k_dma_chn_attr_u](#k_dma_chn_attr_u)
-
-#### kd_mpi_dma_get_chn_attr
-
-【描述】
-
-获取已经配置的 dma 通道属性。
-
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_dma_get_chn_attr(k_u8 chn_num, k_dma_chn_attr_u *attr);
+k_s32 kd_mpi_gsdma_sdma_memcpy(k_sdma_memcpy_t* cfg);
 ```
 
-【参数】
+**参数**
 
-| 参数名称 | 描述                                                                                                                             | 输入/输出 |
-|----------|----------------------------------------------------------------------------------------------------------------------------------|-----------|
-| chn_num  | 通道号                                                                                                                           | 输入      |
-| attr     | dma 通道属性，该参数是一个联合体，可以选择获取 gdma 通道属性，也可以选择获取 sdma 通道属性。通道 0\~3 是 gdma，通道 4\~7 是 sdma | 输出      |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| cfg | 源/目标物理地址、复制字节数和超时配置，类型为 `k_sdma_memcpy_t`。 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| 非 `0` | 失败，参见对应模块错误码。 |
 
-【芯片差异】
+**需求**
 
-无
+- 头文件：`mpi_gsdma_api.h`
+- 库文件：`libgsdma.a`
 
-【需求】
+#### kd_mpi_gsdma_sdma_memset
 
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
+**描述**
 
-【注意】
+使用 1、2 或 4 字节的固定值填充物理内存。
 
-- 需要在配置 dma 通道属性之后才可以获取 dma 通道属性。
-
-【举例】
-
-无
-
-【相关主题】
-
-[k_dma_chn_attr_u](#k_dma_chn_attr_u)
-
-#### kd_mpi_dma_start_chn
-
-【描述】
-
-启动 dma 通道。
-
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_dma_start_chn(k_u8 chn_num);
+k_s32 kd_mpi_gsdma_sdma_memset(k_sdma_memset_t* cfg);
 ```
 
-【参数】
+**参数**
 
-| 参数名称 | 描述     | 输入/输出 |
-|----------|----------|-----------|
-| chn_num  | 通道号。 | 输入      |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| cfg | 目标物理地址、字节数、填充值、数据宽度和超时配置，类型为 `k_sdma_memset_t`。 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| 非 `0` | 失败，参见对应模块错误码。 |
 
-【芯片差异】
+**需求**
 
-无
+- 头文件：`mpi_gsdma_api.h`
+- 库文件：`libgsdma.a`
 
-【需求】
+#### kd_mpi_dma_memcpy / kd_mpi_dma_memset
 
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
+**描述**
 
-【注意】
+提供与 `memcpy`、`memset` 类似参数形式的辅助接口。
 
-- 只有在配置启动 dma 设备，配置 dma 通道属性之后才可以启动 dma 通道。
-
-【举例】
-
-无
-
-【相关主题】
-
-无
-
-#### kd_mpi_dma_stop_chn
-
-【描述】
-
-暂停 dma 通道
-
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_dma_stop_chn(k_u8 chn_num);
+void *kd_mpi_dma_memcpy(void *dst, const void *src, size_t n);
+void *kd_mpi_dma_memset(void *dst, int c, size_t n);
 ```
 
-【参数】
+**参数**
 
-| 参数名称 | 描述     | 输入/输出 |
-|----------|----------|-----------|
-| chn_num  | 通道号。 | 输入      |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dst | 目标指针。 | 输入 |
+| src | 源指针，供复制接口使用。 | 输入 |
+| c | 字节填充值，供填充接口使用。 | 输入 |
+| n | 操作字节数。 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
+返回指针；需要状态码的应用应使用对应的 `kd_mpi_gsdma_sdma_*` 接口。
 
-【芯片差异】
+**需求**
 
-无
+- 头文件：`mpi_gsdma_api.h`
+- 库文件：`libgsdma.a`
 
-【需求】
+**注意事项**
 
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
+需要显式指定物理地址、超时和检查传输状态时，使用 `kd_mpi_gsdma_sdma_*` 接口。
 
-【注意】
+#### kd_mpi_gsdma_mem_transfer
 
-- 只有启动 dma 通道之后才可以调用此函数来停止 dma 通道。
+**描述**
 
-【举例】
+执行一维/二维 SDMA 传输，适用于需要细化传输参数的场景。
 
-无
-
-【相关主题】
-
-无
-
-#### kd_mpi_dma_send_frame
-
-【描述】
-
-从用户空间发送数据到目的地址。
-
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_dma_send_frame(k_u8 chn_num, k_video_frame_info *df_info, k_s32 millisec);
+k_s32 kd_mpi_gsdma_mem_transfer(k_sdma_transfer_cfg_t* cfg);
 ```
 
-【参数】
+**参数**
 
-| 参数名称 | 描述                                                                                                                                                                  | 输入/输出 |
-|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|
-| chn_num  | 通道号。                                                                                                                                                              | 输入      |
-| df_info  | 发送数据的地址信息。                                                                                                                                                  | 输入      |
-| millisec | 等待时间。 当此参数设置为 -1 时，阻塞； 当此参数设置为 0 时，非阻塞； 当此参数设置为大于 0 的值时，会等待相应时间直到成功发送数据，如果超时后仍未成功发送，返回失败。 | 输入      |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| cfg | 一维/二维传输参数，类型为 `k_sdma_transfer_cfg_t`。 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| 非 `0` | 失败，参见对应模块错误码。 |
 
-【芯片差异】
+**需求**
 
-无
-
-【需求】
-
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
-
-【注意】
-
-无
-
-【举例】
-
-无
-
-【相关主题】
-
-[k_video_frame_info](#k_video_frame_info)
-
-#### kd_mpi_dma_get_frame
-
-【描述】
-
-获取 dma 搬运后的数据。
-
-【语法】
-
-```c
-k_s32 kd_mpi_dma_get_frame(k_u8 chn_num, k_video_frame_info *df_info, k_s32 millisec);
-```
-
-【参数】
-
-| 参数名称 | 描述                                                                                                                                                                  | 输入/输出 |
-|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|
-| chn_num  | 通道号。                                                                                                                                                              | 输入      |
-| df_info  | 获取数据的地址信息。                                                                                                                                                  | 输出      |
-| millisec | 等待时间。 当此参数设置为 -1 时，阻塞； 当此参数设置为 0 时，非阻塞； 当此参数设置为大于 0 的值时，会等待相应时间知道成功获取数据，如果超时后仍未成功发送，返回失败。 | 输入      |
-
-【返回值】
-
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
-
-【芯片差异】
-
-无
-
-【需求】
-
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
-
-【注意】
-
-无
-
-【举例】
-
-无
-
-【相关主题】
-
-[k_video_frame_info](#k_video_frame_info)
-
-#### kd_mpi_dma_release_frame
-
-【描述】
-
-释放获取的 dma 数据。
-
-【语法】
-
-```c
-k_s32 kd_mpi_dma_release_frame(k_u8 chn_num, k_video_frame_info *df_info);
-```
-
-【参数】
-
-| 参数名称 | 描述           | 输入/输出 |
-|----------|----------------|-----------|
-| chn_num  | 通道号。       | 输入      |
-| df_info  | 要释放的数据。 | 输入      |
-
-【返回值】
-
-| 返回值 | 描述                 |
-|--------|----------------------|
-| 0      | 成功                 |
-| 非0    | 失败，其值参见错误码 |
-
-【芯片差异】
-
-无
-
-【需求】
-
-- 头文件：mpi_dma_api.h
-- 库文件：libdma.a
-
-【注意】
-
-- 当前设计中 dma 输出 buffer 为 3，如果获取 3 帧数据都没有调用此函数进行释放，那么无法继续输入数据。因此，用户应该在获取数据，使用完之后及时释放。
-
-【举例】
-
-无
-
-【相关主题】
-
-[k_video_frame_info](#k_video_frame_info)
+- 头文件：`mpi_gsdma_api.h`
+- 库文件：`libgsdma.a`
 
 ## 数据类型
 
-### 公共数据类型
+### k_gsdma_dev_attr_t
 
-#### DMA_MAX_DEV_NUMS
+**成员**
 
-【说明】
+| `k_gsdma_dev_attr_t` 字段 | 类型 | 描述 |
+| --- | --- | --- |
+| `burst_len` | `k_u8` | 突发传输长度 |
+| `outstanding` | `k_u8` | 未完成传输数量配置 |
+| `ckg_bypass` | `k_u8` | 时钟门控旁路 |
+| `arbitration_weight` | `k_u32` | 仲裁权重 |
 
-DMA 最大设备数
+### k_gdma_chn_cfg_t
 
-【定义】
+**成员**
+
+`rotation` 为旋转/镜像模式，`dst_type` 由接口内部使用。旋转枚举定义如下：
+
+| 值 | 描述 |
+| --- | --- |
+| `GDMA_ROTATE_NONE` | 不旋转 |
+| `GDMA_ROTATE_DEGREE_0` | 0° |
+| `GDMA_ROTATE_DEGREE_90` | 90° |
+| `GDMA_ROTATE_DEGREE_180` | 180° |
+| `GDMA_ROTATE_DEGREE_270` | 270° |
+| `GDMA_ROTATE_MIRROR_HOR` | 水平镜像 |
+| `GDMA_ROTATE_MIRROR_VER` | 垂直镜像 |
+
+### k_sdma_memcpy_t
+
+**成员**
+
+| 成员名称 | 类型 | 描述 |
+| --- | --- | --- |
+| `dst_phys_addr` | `k_u64` | 目标物理地址 |
+| `src_phys_addr` | `k_u64` | 源物理地址 |
+| `size` | `k_u64` | 复制字节数 |
+| `timeout_ms` | `k_s32` | 等待超时，单位为毫秒 |
+
+### k_sdma_memset_t
+
+**成员**
+
+| `k_sdma_memset_t` 字段 | 类型 | 描述 |
+| --- | --- | --- |
+| `phys_addr` | `k_u64` | 目标物理地址 |
+| `size` | `k_u64` | 填充字节数 |
+| `data` | `k_u32` | 填充值 |
+| `data_size` | `k_sdma_data_size_e` | 每次使用填充值的 1、2 或 4 字节 |
+| `timeout_ms` | `k_s32` | 等待超时，单位为毫秒 |
+
+`data_size` 可选 `SDMA_DATA_SIZE_1_BYTE`、`SDMA_DATA_SIZE_2_BYTE`、`SDMA_DATA_SIZE_4_BYTE`。
+
+### k_sdma_transfer_cfg_t
+
+**成员**
+
+| `k_sdma_transfer_cfg_t` 字段 | 描述 |
+| --- | --- |
+| `src_addr`、`dst_addr` | 源、目标物理地址，字段类型为 `void *` |
+| `dimension` | `DIMENSION1` 为一维，`DIMENSION2` 为二维 |
+| `line_size` | 每行传输字节数；一维模式下为总传输长度 |
+| `line_num` | 二维模式的行数 |
+| `line_space` | 二维模式的行间隔 |
+| `user_data` | 固定值填充模式使用的数据 |
+| `timeout_ms` | 等待超时，单位为毫秒 |
+| `ch_cfg` | 数据模式、数据宽度、字节序等设置 |
+
+`ch_cfg` 类型为 `k_sdma_ch_cfg_t`。常用字段为 `dat_mode`、`dat_size` 和 `dat_endian`，枚举分别为 `k_sdma_data_mode_e`、`k_sdma_data_size_e`、`k_sdma_data_endian_e`。普通复制使用 `SDMA_DATA_MODE_NORMAL_MODE`，固定值填充使用 `SDMA_DATA_MODE_FIXED_MODE`。
+
+## 使用示例
+
+GSDMA 初始化后，下面的函数可复制应用已经分配好的物理内存。
 
 ```c
-#define DMA_MAX_DEV_NUMS (1)
-```
+#include "mpi_gsdma_api.h"
 
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-无
-
-#### DMA_MAX_CHN_NUMS
-
-【说明】
-
-DMA 最大通道数
-
-【定义】
-
-\#define DMA_MAX_CHN_NUMS (8)
-
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-无
-
-#### k_dma_mode_e
-
-【说明】
-
-定义 dma 工作模式。
-
-【定义】
-
-```c
-typedef enum
+k_s32 copy_phys(k_u64 dst, k_u64 src, k_u64 size)
 {
-    DMA_BIND,
-    DMA_UNBIND,
-} k_dma_mode_e;
+    k_sdma_memcpy_t cfg = {
+        .dst_phys_addr = dst,
+        .src_phys_addr = src,
+        .size = size,
+        .timeout_ms = 1000,
+    };
+    return kd_mpi_gsdma_sdma_memcpy(&cfg);
+}
 ```
 
-【成员】
+## 注意事项
 
-| 成员名称 | 描述       |
-|----------|------------|
-| BIND     | 绑定模式。 |
-| UNBIND   | 非绑定模式 |
+CPU 写入缓存映射的源图像后，提交给 DMA 前调用 `kd_mpi_sys_mmz_flush_cache()`。CPU 通过缓存映射读取 DMA 写入的目标图像前，调用 `kd_mpi_sys_mmz_invalidate_cache()`。源和目标内存在硬件使用期间必须保持有效，出错或超时不能作为硬件已经停止访问的证明。
 
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-[k_gdma_chn_attr_t](#k_gdma_chn_attr_t)
-[k_sdma_chn_attr_t](#k_sdma_chn_attr_t)
-
-#### k_dma_dev_attr_t
-
-【说明】
-
-定义 dma 设备属性。
-
-【定义】
-
-```c
-typedef struct
-{
-    k_u8 burst_len;
-    k_u8 outstanding;
-    k_bool ckg_bypass;
-} k_dma_dev_attr_t;
-```
-
-【成员】
-
-| 成员名称    | 描述                     |
-|-------------|--------------------------|
-| burst_len   | 配置 dma 的 burst length |
-| outstanding | 配置 dma outstanding     |
-| ckg_bypass  | 配置 clock gate bypass   |
-
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-[kd_mpi_dma_set_dev_attr](#kd_mpi_dma_set_dev_attr)
-[kd_mpi_dma_get_dev_attr](#kd_mpi_dma_get_dev_attr)
-
-#### k_dma_chn_attr_u
-
-【说明】
-
-定义 dma 通道属性。
-
-【定义】
-
-```c
-typedef union
-{
-    k_gdma_chn_attr_t gdma_attr;
-    k_sdma_chn_attr_t sdma_attr;
-} k_dma_chn_attr_u;
-```
-
-【成员】
-
-| 成员名称   | 描述                   |
-|------------|------------------------|
-| gdma_attr  | gdma 通道属性          |
-| sdma_attr  | sdma 通道属性          |
-| ckg_bypass | 配置 clock gate bypass |
-
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-[k_gdma_chn_attr_t](#k_gdma_chn_attr_t)
-[k_sdma_chn_attr_t](#k_sdma_chn_attr_t)
-[kd_mpi_dma_set_chn_attr](#kd_mpi_dma_set_chn_attr)
-[kd_mpi_dma_get_chn_attr](#kd_mpi_dma_get_chn_attr)
-
-#### k_video_frame_info
-
-【说明】
-
-定义 dma 数据地址。
-
-【定义】
-
-```c
-typedef struct
-{
-    k_video_frame v_frame;  /**< Video picture frame */
-    k_u32 pool_id;          /**< VB pool ID */
-    k_mod_id mod_id;        /**< Logical unit for generating video frames */
-} k_video_frame_info;
-```
-
-【成员】
-
-| 成员名称 | 描述                     |
-|----------|--------------------------|
-| v_frame  | 时间戳，绑定模式下有效。 |
-| pool_id  | 数据 vb 池的 pool id。   |
-| mod_id   | 模块 id                  |
-
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-[kd_mpi_dma_send_frame](#kd_mpi_dma_send_frame)
-[kd_mpi_dma_get_frame](#kd_mpi_dma_get_frame)
-[kd_mpi_dma_release_frame](#kd_mpi_dma_release_frame)
-
-#### k_video_frame
-
-【说明】
-
-定义 dma 数据地址。使用公用的数据结构 k_video_frame，只使用到了其中的一部分成员。
-
-【定义】
-
-```c
-typedef struct
-{
-    k_u64 phys_addr[3];
-    k_u64 virt_addr[3];
-    k_u32 time_ref;
-    k_u64 pts;
-} k_video_frame;
-```
-
-【成员】
-
-| 成员名称  | 描述                                                                                                                                         |
-|-----------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| phys_addr | 图像的物理地址，如果是单通道图像，只需配置第一个物理地址；如果是双通道图像，只需配置前两个物理地址；如果是三通道图像，需要配置三个物理地址。 |
-| virt_addr | 图像的虚拟地址，如果是单通道图像，只需配置第一个虚拟地址；如果是双通道图像，只需配置前两个虚拟地址；如果是三通道图像，需要配置三个虚拟地址。 |
-| time_ref  | 透传的帧号，在绑定模式下，由前级输入                                                                                                         |
-| pts       | 透传的时间戳，在绑定模式下，由前级输入                                                                                                       |
-
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-[kd_mpi_dma_send_frame](#kd_mpi_dma_send_frame)
-[kd_mpi_dma_get_frame](#kd_mpi_dma_get_frame)
-
-### gdma 通道数据类型
-
-该模块有如下数据类型
-
-- [GDMA_MAX_CHN_NUMS](#gdma_max_chn_nums)
-- [k_gdma_rotation_e](#k_gdma_rotation_e)
-- [k_pixel_format_dma_e](#k_pixel_format_dma_e)
-- [k_gdma_chn_attr_t](#k_gdma_chn_attr_t)
-
-#### GDMA_MAX_CHN_NUMS
-
-【说明】
-
-GDMA 最大通道数
-
-【定义】
-
-```c
-define GDMA_MAX_CHN_NUMS (4)
-```
-
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-无
-
-#### k_gdma_rotation_e
-
-【说明】
-
-定义 gdma 通道旋转角度。
-
-【定义】
-
-```c
-typedef enum
-{
-    DEGREE_0,       /**< Rotate 0 degrees */
-    DEGREE_90,      /**< Rotate 90 degrees */
-    DEGREE_180,     /**< Rotate 180 degrees */
-    DEGREE_270,     /**< Rotate 270 degrees */
-} k_gdma_rotation_e;
-```
-
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-[k_gdma_chn_attr_t](#k_gdma_chn_attr_t)
-
-#### k_pixel_format_dma_e
-
-【说明】
-
-定义 gdma 图像格式。
-
-【定义】
-
-```c
-typedef enum
-{
-    DMA_PIXEL_FORMAT_RGB_444 = 0,
-    DMA_PIXEL_FORMAT_RGB_555,
-    DMA_PIXEL_FORMAT_RGB_565,
-    DMA_PIXEL_FORMAT_RGB_888,
-
-    DMA_PIXEL_FORMAT_BGR_444,
-    DMA_PIXEL_FORMAT_BGR_555,
-    DMA_PIXEL_FORMAT_BGR_565,
-    DMA_PIXEL_FORMAT_BGR_888,
-
-    DMA_PIXEL_FORMAT_ARGB_1555,
-    DMA_PIXEL_FORMAT_ARGB_4444,
-    DMA_PIXEL_FORMAT_ARGB_8565,
-    DMA_PIXEL_FORMAT_ARGB_8888,
-
-    DMA_PIXEL_FORMAT_ABGR_1555,
-    DMA_PIXEL_FORMAT_ABGR_4444,
-    DMA_PIXEL_FORMAT_ABGR_8565,
-    DMA_PIXEL_FORMAT_ABGR_8888,
-
-    DMA_PIXEL_FORMAT_YVU_PLANAR_420_8BIT,
-    DMA_PIXEL_FORMAT_YVU_PLANAR_420_10BIT,
-    DMA_PIXEL_FORMAT_YVU_PLANAR_420_16BIT,
-    DMA_PIXEL_FORMAT_YVU_PLANAR_444_8BIT,
-    DMA_PIXEL_FORMAT_YVU_PLANAR_444_10BIT,
-
-    DMA_PIXEL_FORMAT_YUV_PLANAR_420_8BIT,
-    DMA_PIXEL_FORMAT_YUV_PLANAR_420_10BIT,
-    DMA_PIXEL_FORMAT_YUV_PLANAR_420_16BIT,
-
-    DMA_PIXEL_FORMAT_YVU_SEMIPLANAR_420_8BIT,
-    DMA_PIXEL_FORMAT_YVU_SEMIPLANAR_420_10BIT,
-    DMA_PIXEL_FORMAT_YVU_SEMIPLANAR_420_16BIT,
-
-    DMA_PIXEL_FORMAT_YUV_SEMIPLANAR_420_8BIT,
-    DMA_PIXEL_FORMAT_YUV_SEMIPLANAR_420_10BIT,
-    DMA_PIXEL_FORMAT_YUV_SEMIPLANAR_420_16BIT,
-
-    DMA_PIXEL_FORMAT_YUV_400_8BIT,
-    DMA_PIXEL_FORMAT_YUV_400_10BIT,
-    DMA_PIXEL_FORMAT_YUV_400_12BIT,
-    DMA_PIXEL_FORMAT_YUV_400_16BIT,
-
-    DMA_PIXEL_FORMAT_YUV_PACKED_444_8BIT,
-    DMA_PIXEL_FORMAT_YUV_PACKED_444_10BIT,
-
-    /* SVP data format */
-    DMA_PIXEL_FORMAT_BGR_888_PLANAR,
-} k_pixel_format_dma_e;
-```
-
-#### k_gdma_chn_attr_t
-
-【说明】
-
-定义 gdma 通道属性。
-
-【定义】
-
-```c
-typedef struct
-{
-    k_u8 buffer_num;
-    k_gdma_rotation_e rotation;
-    k_bool x_mirror;
-    k_bool y_mirror;
-    k_u16 width;
-    k_u16 height;
-    k_u16 src_stride[3];
-    k_u16 dst_stride[3];
-    k_dma_mode_e work_mode;
-    k_pixel_format_dma_e pixel_format;
-} k_gdma_chn_attr_t;
-```
-
-【成员】
-
-| 成员名称     | 描述                                                                                                                                                                                                                     |
-|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| buffer_num   | gdma 通道 buffer 数量，至少为 1。 |
-| rotation     | gdma 通道旋转角度。                                                                                                                                                                                                      |
-| x_mirror     | gdma 通道是否进行水平镜像                                                                                                                                                                                                |
-| y_mirror     | gdma 通道是否进行垂直镜像                                                                                                                                                                                                |
-| width        | gdma 通道宽度，以像素为单位。                                                                                                                                                                                            |
-| height       | gdma 通道高度，以像素为单位。                                                                                                                                                                                            |
-| src_stride   | gdma 源数据 stride。如果图像格式是单通道模式，只需配置`src_stride[0]`；如果图像格式是双通道模式，需要配置`src_stride[0]`，`src_stride[1]`；如果图像格式是三通道模式，需要配置 `src_stride[0]`，`src_stride[1]`，`src_stride[2]`。  |
-| dst_stride   | gdma目的数据 stride。如果图像格式是单通道模式，只需配置`dst_stride[0]`；如果图像格式是双通道模式，需要配置`dst_stride[0]`，`dst_stride[1]`；如果图像格式是三通道模式，需要配置 `dst_stride[0]`，`dst_stride[1]`，`dst_stride[2]`。 |
-| work_mode    | 工作模式，可以选择绑定模式或者非绑定模式。                                                                                                                                                                               |
-| pixel_format | 图像格式。                                                                                                                                                                                                               |
-
-【注意事项】
-
-- 无。
-
-【相关数据类型及接口】
-
-- [kd_mpi_dma_set_chn_attr](#kd_mpi_dma_set_chn_attr)
-- [kd_mpi_dma_get_chn_attr](#kd_mpi_dma_get_chn_attr)
-
-### sdma 通道数据类型
-
-本模块有如下数据类型
-
-- [SDMA_MAX_CHN_NUMS](#sdma_max_chn_nums)
-- [k_sdma_data_mode_e](#k_sdma_data_mode_e)
-- [k_sdma_chn_attr_t](#k_sdma_chn_attr_t)
-
-#### SDMA_MAX_CHN_NUMS
-
-【说明】
-
-SDMA 最大通道数
-
-【定义】
-
-```c
-#define SDMA_MAX_CHN_NUMS (4)
-```
-
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-无
-
-#### k_sdma_data_mode_e
-
-【说明】
-
-定义 sdma 通道传输数据的模式
-
-【定义】
-
-```c
-typedef enum
-{
-    DIMENSION1,
-    DIMENSION2,
-} k_sdma_data_mode_e;
-```
-
-【成员】
-
-| 成员名称   | 描述              |
-|------------|-------------------|
-| DIMENSION1 | 一维 dma 传输模式 |
-| DIMENSION1 | 二维 dma 传输模式 |
-
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-[k_sdma_chn_attr_t](#k_sdma_chn_attr_t)
-
-#### k_sdma_chn_attr_t
-
-【说明】
-
-定义 sdma 通道属性。
-
-【定义】
-
-```c
-typedef struct
-{
-    k_u8 buffer_num;
-    k_u32 line_size;
-    k_u16 line_num;
-    k_u16 line_space;
-    k_sdma_data_mode_e data_mode;
-    k_dma_mode_e work_mode;
-} k_sdma_chn_attr_t;
-```
-
-【成员】
-
-| 成员名称   | 描述                                                                       |
-|------------|----------------------------------------------------------------------------|
-| buffer_num | sdma 通道 buffer 数量，至少为 1。                                      |
-| line_size  | 对于 1d 模式来说，是传输数据的总长度；对于 2d 模式来说，是单行数据的长度。 |
-| line_num   | 对于 1d 模式来说，此成员无效；对于 2d 模式来说，是传输的行的个数。         |
-| line_space | 对于 1d 模式来说，此成员无效；对于 2d 模式来说，是行与行之间的间隔。       |
-| data_mode  | sdma 传输数据的模式，包括 1d 模式和 2d 模式。                              |
-| work_mode  | 工作模式，可以选择绑定模式或者非绑定模式。                                 |
-
-【注意事项】
-
-无
-
-【相关数据类型及接口】
-
-[k_dma_chn_attr_u](#k_dma_chn_attr_u)
-
-## 错误码
-
-### dma 错误码
-
-表 41
-
-| 错误代码    | 宏定义                  | 描述                         |
-|-------------|-------------------------|------------------------------|
-| 0xa0148001 | K_ERR_DMA_INVALID_DEVID | 无效的设备号                 |
-| 0xa0148002 | K_ERR_DMA_INVALID_CHNID | 无效的通道号                 |
-| 0xa0148003 | K_ERR_DMA_ILLEGAL_PARAM | 参数错误                     |
-| 0xa0148004 | K_ERR_DMA_EXIST         | DMA 设备已经存在             |
-| 0xa0148005 | K_ERR_DMA_UNEXIST       | DMA 设备不存在               |
-| 0xa0148006 | K_ERR_DMA_NULL_PTR      | 空指针错误                   |
-| 0xa0148007 | K_ERR_DMA_NOT_CONFIG    | 尚未配置 DMA                 |
-| 0xa0148008 | K_ERR_DMA_NOT_SUPPORT   | 不支持的功能                 |
-| 0xa0148009 | K_ERR_DMA_NOT_PERM      | 操作不允许                   |
-| 0xa014800c | K_ERR_DMA_NOMEM         | 分配内存失败，如系统内存不足 |
-| 0xa014800d | K_ERR_DMA_NOBUF         | BUFF 不足                    |
-| 0xa014800e | K_ERR_DMA_BUF_EMPTY     | BUFF 为空                    |
-| 0xa014800f | K_ERR_DMA_BUF_FULL      | BUFF 已满                    |
-| 0xa0148010 | K_ERR_DMA_NOTREADY      | 设备未就绪                   |
-| 0xa0148011 | K_ERR_DMA_BADADDR       | 错误的地址                   |
-| 0xa0148012 | K_ERR_DMA_BUSY          | DMA 处与忙状态               |
-
-## 调试信息
-
-### 概述
-
-调试信息采用了 proc 文件系统，可实时反映当前系统的运行状态，所记录的信息可供问题定位及分析时使用
-
-【文件目录】
-
-/proc/
-
-【文件清单】
-
-| 文件名称  | 描述                        |
-|-----------|-----------------------------|
-| umap/dma  | 记录当前 dma 模块的使用情况 |
-
-### 系统绑定
-
-#### 系统绑定调试信息
-
-【调试信息】
-
-```shell
-msh /\>cat /proc/umap/dma
--------------------------------dma dev attr info---------------------------------
-DevId burst_len outstanding ckg_bypass
-0 0 0 0
-
--------------------------------dma chn 0\~3 attr info-------------------------------
-ChnId rotation x_mirror y_mirror width height work_mode
-0 0 false false 0 0 BIND
-1 0 false false 0 0 BIND
-2 0 false false 0 0 BIND
-3 0 false false 0 0 BIND
-
--------------------------------dma chn 4\~7 attr info-------------------------------
-ChnId line_size line_num line_space data_mode work_mode
-4 0 0 0 1 DIMENSION BIND
-5 0 0 0 1 DIMENSION BIND
-6 0 0 0 1 DIMENSION BIND
-7 0 0 0 1 DIMENSION BIND
-```
-
-【调试信息分析】
-
-记录当前 dma 模块的使用情况
-
-【设备参数说明】
-
-| 参数        | **描述**         |
-|-------------|------------------|
-| DevId       | 设备号           |
-| burst_len   | dma burst length |
-| outstanding | dma outstanding  |
-
-【gdma 通道参数说明】
-
-| 参数      | **描述**               |
-|-----------|------------------------|
-| ChnId     | 通道号                 |
-| rotation  | 旋转度数               |
-| x_mirror  | 是否进行了水平镜像     |
-| y_mirror  | 是否进行了垂直镜像     |
-| width     | 图像宽度，以像素为单位 |
-| height    | 图像高度，以像素为单位 |
-| work_mode | 工作模式               |
-
-【sdma 通道参数说明】
-
-| 参数       | **描述**                                                                   |
-|------------|----------------------------------------------------------------------------|
-| ChnId      | 通道号                                                                     |
-| line_size  | 对于 1d 模式来说，是传输数据的总长度；对于 2d 模式来说，是单行数据的长度。 |
-| ine_num    | 对于 1d 模式来说，此成员无效；对于 2d 模式来说，是传输的行的个数。         |
-| line_space | 对于 1d 模式来说，此成员无效；对于 2d 模式来说，是行与行之间的间隔。       |
-| data_mode  | sdma 传输数据的模式，包括 1d 模式和 2d 模式                                |
-| work_mode  | 工作模式，可以选择绑定模式或者非绑定模式。                                 |
-
-## demo 描述
-
-### 非绑定模式 demo
-
-非绑定模式 demo 位于 /bin/sample_dma.elf，执行 /bin/sample_dma.elf 后开始循环运行，按 e + 回车结束运行。
-
-demo 主要实现了以下功能：
-
-- 使用通道 0 搬运分辨率为 1920\*1080，8bit，YUV400 单通道的图像，gdma 旋转 90 度后输出；
-- 使用通道 1 搬运分辨率为 1280\*720，8bit，YUV420 双通道的图像，gdma 旋转 180 度后输出；
-- 使用通道 2 搬运分辨率为 1280\*720，10bit，YUV420 三通道的图像，gdma 进行水平和垂直镜像后输出；
-- 使用通道 4 搬运数据，sdma 使用 1d 模式搬运；
-- 使用通道 5 搬运数据，sdma 使用 2d 模式搬运。
-
-### 绑定模式 demo
-
-绑定模式 demo 位于 /bin/sample_dma_bind.elf，执行 /bin/sample_dma_bind.elf 后开始循环运行，按 e + 回车结束运行。
-
-demo 主要实现了以下功能：
-
-- 以 vvi 模块作为 gsdma 前级绑定的模拟输入，实现绑定功能的测试；
-- 两个通道分别输入分辨率为 640\*320，8bit，YUV400 单通道的图像，gdma 分别旋转 90 度和 180 度后输出。
+本页接口替代旧版 `mpi_dma_api.h` 的通道式接口。旧版 `kd_mpi_dma_set_chn_attr()`、`kd_mpi_dma_start_chn()`、`kd_mpi_dma_get_frame()` 等不在当前用户 API 中，新增应用应按上述任务接口编写。

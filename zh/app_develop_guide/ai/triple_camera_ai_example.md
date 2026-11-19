@@ -1,4 +1,4 @@
-# 三摄AI应用开发指南
+# 三摄 AI 应用开发指南
 
 ## 概述
 
@@ -57,24 +57,24 @@ triple_camera_ai
 
 下面介绍已有的代码中不同文件的作用：
 
-| 文件名称                    |         作用     |
-|--------------------------- | -----------------|
-|ai_base.h|提供模型推理过程中使用的接口|
-|ai_bash.cc|提供ai_bash.h中定义的模型推理方法的接口实现|
-|ai_utils.h|提供共用的工具函数接口|
-|ai_utils.cc|提供ai_utils.h中定义的工具函数实现|
-|scoped_timing.h|提供计时工具，帮助开发调试|
-|setting.h|提供配置参数的接口，实现显示设备参数配置和AI推理图像分辨率的配置|
-|video_pipeline.h|提供三路摄像头配置流程的接口，包括摄像头初始化、显示设备初始化、dump一帧AI推理图像、插入一帧显示图像等|
-|video_pipeline.cc|提供video_pipeline.h中定义的三路摄像头配置流程接口实现|
-|face_detection.h|提供具体任务场景（这里是人脸检测）的预处理、推理、后处理、结果绘制等接口|
-|face_detection.cc|提供了face_detection.h定义的任务场景接口实现|
-|hand_detection.h|提供具体任务场景（这里是手掌检测）的预处理、推理、后处理、结果绘制等接口|
-|hand_detection.cc|提供了hand_detection.h定义的任务场景接口实现|
-|yolov8_detect.h|提供具体任务场景（这里是YOLO 80类别检测）的预处理、推理、后处理、结果绘制等接口|
-|yolov8_detect.cc|提供了yolov8_detect.h定义的任务场景接口实现|
-|anchors_320.cc|人脸检测任务使用到的anchors数据|
-|main.cc|主函数实现，基于face_detection.h、hand_detection.h和yolov8_detect.h提供的接口实现具体的AI应用场景，使用三个任务场景分别对三路摄像头捕获的图像进行人脸检测、手掌检测和YOLO 80类别检测，多线程之间KPU独占，需要添加线程同步锁|
+| 文件名称 | 作用 |
+| --- | --- |
+| ai_base.h | 提供模型推理过程中使用的接口 |
+| ai_bash.cc | 提供ai_bash.h中定义的模型推理方法的接口实现 |
+| ai_utils.h | 提供共用的工具函数接口 |
+| ai_utils.cc | 提供ai_utils.h中定义的工具函数实现 |
+| scoped_timing.h | 提供计时工具，帮助开发调试 |
+| setting.h | 提供配置参数的接口，实现显示设备参数配置和AI推理图像分辨率的配置 |
+| video_pipeline.h | 提供三路摄像头配置流程的接口，包括摄像头初始化、显示设备初始化、dump一帧AI推理图像、插入一帧显示图像等 |
+| video_pipeline.cc | 提供video_pipeline.h中定义的三路摄像头配置流程接口实现 |
+| face_detection.h | 提供具体任务场景（这里是人脸检测）的预处理、推理、后处理、结果绘制等接口 |
+| face_detection.cc | 提供了face_detection.h定义的任务场景接口实现 |
+| hand_detection.h | 提供具体任务场景（这里是手掌检测）的预处理、推理、后处理、结果绘制等接口 |
+| hand_detection.cc | 提供了hand_detection.h定义的任务场景接口实现 |
+| yolov8_detect.h | 提供具体任务场景（这里是YOLO 80类别检测）的预处理、推理、后处理、结果绘制等接口 |
+| yolov8_detect.cc | 提供了yolov8_detect.h定义的任务场景接口实现 |
+| anchors_320.cc | 人脸检测任务使用到的anchors数据 |
+| main.cc | 主函数实现，基于face_detection.h、hand_detection.h和yolov8_detect.h提供的接口实现具体的AI应用场景，使用三个任务场景分别对三路摄像头捕获的图像进行人脸检测、手掌检测和YOLO 80类别检测，多线程之间KPU独占，需要添加线程同步锁 |
 
 - `ai_base.h`和 `ai_base.cc` 实现了模型推理的封装基类，实现了 `kmodel` 初始化、模型输入输出初始化、运行和获取输出的接口，代码见文件注释；`scoped_timing.h` 提供了计时工具；**这几个文件一般是不需要更改的**。
 
@@ -90,20 +90,20 @@ triple_camera_ai
 
 `setting.h`中配置的宏定义参数主要用于设置摄像头出图、屏幕显示、OSD层、获取AI推理图像的分辨率等。
 
-|宏定义参数|说明|
-|:-:|:-:|
-|`ISP_WIDTH`|ISP输出宽度|
-|`ISP_HEIGHT`|ISP输出高度|
-|`DISPLAY_MODE`|显示模式，0为1920×1080 LT9611，1为800×480 ST7701|
-|`DISPLAY_WIDTH`|显示屏幕宽度|
-|`DISPLAY_HEIGHT`|显示屏幕高度|
-|`AI_FRAME_WIDTH`|AI推理帧宽度|
-|`AI_FRAME_HEIGHT`|AI推理帧高度|
-|`AI_FRAME_CHANNEL`|AI推理帧通道数|
-|`USE_OSD`|是否使用OSD，0为不使用，1为使用|
-|`OSD_WIDTH`|OSD图层宽度,用于显示AI推理结果|
-|`OSD_HEIGHT`|OSD图层高度,用于显示AI推理结果|
-|`OSD_CHANNEL`|OSD图层通道数|
+| 宏定义参数 | 说明 |
+| :-: | :-: |
+| `ISP_WIDTH` | ISP输出宽度 |
+| `ISP_HEIGHT` | ISP输出高度 |
+| `DISPLAY_MODE` | 显示模式，0为1920×1080 LT9611，1为800×480 ST7701 |
+| `DISPLAY_WIDTH` | 显示屏幕宽度 |
+| `DISPLAY_HEIGHT` | 显示屏幕高度 |
+| `AI_FRAME_WIDTH` | AI推理帧宽度 |
+| `AI_FRAME_HEIGHT` | AI推理帧高度 |
+| `AI_FRAME_CHANNEL` | AI推理帧通道数 |
+| `USE_OSD` | 是否使用OSD，0为不使用，1为使用 |
+| `OSD_WIDTH` | OSD图层宽度,用于显示AI推理结果 |
+| `OSD_HEIGHT` | OSD图层高度,用于显示AI推理结果 |
+| `OSD_CHANNEL` | OSD图层通道数 |
 
 下面进行详细介绍：
 
@@ -252,12 +252,12 @@ class YourTask : public AIBase
 
 这个类主要负责 4 件事：
 
-| 模块                    | 是否必须自己写 | 作用              |
-| --------------------- | ------- | --------------- |
-| **前处理 (Preprocess)**  | ✅必须实现   | 把输入图像转换为模型需要的格式 |
-| **模型推理 (Inference)**  |  ✅直接调用AIBase中的接口   | 已由 AIBase 封装    |
-| **后处理 (Postprocess)** | ✅ 必须实现  | 把模型输出转成可理解的结果   |
-| **结果绘制 (Draw)**       | ✅ 必须实现  | 把结果画到图像上        |
+| 模块 | 是否必须自己写 | 作用 |
+| --- | --- | --- |
+| **前处理 (Preprocess)** | ✅必须实现 | 把输入图像转换为模型需要的格式 |
+| **模型推理 (Inference)** | ✅直接调用AIBase中的接口 | 已由 AIBase 封装 |
+| **后处理 (Postprocess)** | ✅ 必须实现 | 把模型输出转成可理解的结果 |
+| **结果绘制 (Draw)** | ✅ 必须实现 | 把结果画到图像上 |
 
 这里假设应用场景类的头文件和实现为`myapp.h`和`myapp.cc`，其中`myapp.h`的结构可以仿照`face_detection.h`编写：
 
@@ -423,7 +423,7 @@ std::atomic<bool> hand_det_isp_stop(false);
 对于源码目录中的`src/CMakeLists.txt`，需要修改添加需要编译的子目录，这里将源码拆分成了两个`CMakeLists.txt`，也可以合成一个，对这部分不熟悉的用户可以忽略：
 
 ```cmake
-add_subdirectory(src) 
+add_subdirectory(src)
 ```
 
 对于三摄AI应用任务子目录内的 `triple_camera_ai/src/CMakeLists.txt`，需要修改待编译的文件和生成的可执行文件elf名称：

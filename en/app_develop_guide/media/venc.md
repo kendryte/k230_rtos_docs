@@ -1,4 +1,4 @@
-# venc demo
+# Video Encoding Example
 
 ## Venc_demo Introduction
 

@@ -13,7 +13,7 @@ This document provides detailed descriptions and examples of the API interfaces 
 ### Module List
 
 | Module | Description |
-|---|---|
+| --- | --- |
 | rtsp-server | RTSP server that sends audio and video data from the board to clients over the RTSP protocol |
 | rtsp-client | RTSP client that obtains audio and video data from an RTSP server |
 | rtsp-pusher | RTSP pusher that pushes video data from the board to a third-party streaming server |
@@ -95,287 +95,288 @@ KdRtspServer provides the following APIs:
 
 #### KdRtspServer::Init
 
-【Description】
+**Description**
 
 Initializes rtsp-server.
 
-【Syntax】
+**Syntax**
 
 ```c
 int Init(Port port = 8554, IOnBackChannel *back_channel = nullptr);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| port  | rtsp service port. | Input      |
-| back_channel     | Callback pointer for incoming audio data from the peer.   | Input      |
+| --- | --- | --- |
+| port | rtsp service port. | Input |
+| back_channel | Callback pointer for incoming audio data from the peer. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
-| 0      | Success.                        |
-| Non-zero    | Failure.                        |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_server.h
 - Library file: librtsp_server.a
 
-【Note】
+**Notes**
 
 None.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 #### KdRtspServer::DeInit
 
-【Description】
+**Description**
 
 Deinitializes.
 
-【Syntax】
+**Syntax**
 
 ```c
 void DeInit();
 ```
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_server.h
 - Library file: librtsp_server.a
 
-【Example】
+**Example**
 
 None.
 
 #### KdRtspServer::CreateSession
 
-【Description】
+**Description**
 
 Creates an RtspSession.
 
-【Syntax】
+**Syntax**
 
 ```c
 int CreateSession(const std::string &session_name, const SessionAttr &session_attr);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | session_name | stream url. | Input |
 | session_attr | session configuration parameters. | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                          |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Non-zero    | Failure. |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_server.h
 - Library file: librtsp_server.a
 
-【Note】
+**Important Notes**
 
-【Example】
+**Example**
 
 None.
 
 #### KdRtspServer::DestroySession
 
-【Description】
+**Description**
 
 Destroys an rtsp session.
 
-【Syntax】
+**Syntax**
 
 ```c
 int DestroySession(const std::string &session_name);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| session_name | stream url.| Input |
+| --- | --- | --- |
+| session_name | stream url. | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                          |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Non-zero    | Failure. |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_server.h
 - Library file: librtsp_server.a
 
-【Note】
+**Precautions**
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 #### KdRtspServer::Start
 
-【Description】
+**Description**
 
 Starts the rtsp server service.
 
-【Syntax】
+**Syntax**
 
 ```c
 void Start();
 ```
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp-server.h
 - Library file: librtsp_server.a
 
-【Note】
+**Notes**
+
 None
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 #### KdRtspServer::Stop
 
-【Description】
+**Description**
 
 Stops the rtsp-server service.
 
-【Syntax】
+**Syntax**
 
 ```c
 void Stop();
 ```
 
-【Parameters】
+**Parameters**
 
 None
 
-【Return Value】
+**Return Value**
 
 None
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_server.h
 - Library file: librtsp_server.a
 
-【Note】
+**Attention**
 
-【Example】
+**Example**
 
 None.
 
 #### KdRtspServer::SendVideoData
 
-【Description】
+**Description**
 
 Writes video bitstream data.
 
-【Syntax】
+**Syntax**
 
 ```c
 int SendVideoData(const std::string &session_name, const uint8_t *data, size_t size, uint64_t timestamp);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| session_name  | stream url | Input |
-| data   | Video bitstream address. | Input |
-| size   | Video bitstream size. | Input |
-| timestamp   | Bitstream timestamp (milliseconds) | Input |
+| --- | --- | --- |
+| session_name | stream url | Input |
+| data | Video bitstream address. | Input |
+| size | Video bitstream size. | Input |
+| timestamp | Bitstream timestamp (milliseconds) | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
-| 0      | Success.                        |
-| Non-zero    | Failure. |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_server.h
 - Library file: librtsp_server.a
 
-【Example】
+**Example**
 
 None.
 
 #### KdRtspServer::SendAudioData
 
-【Description】
+**Description**
 
 Writes audio bitstream data.
 
-【Syntax】
+**Syntax**
 
 ```c
 int SendAudioData(const std::string &session_name, const uint8_t *data, size_t size, uint64_t timestamp);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| session_name  | stream url | Input |
-| data   | Audio bitstream address. | Input |
-| size   | Audio bitstream size. | Input |
-| timestamp   | Bitstream timestamp (milliseconds) | Input |
+| --- | --- | --- |
+| session_name | stream url | Input |
+| data | Audio bitstream address. | Input |
+| size | Audio bitstream size. | Input |
+| timestamp | Bitstream timestamp (milliseconds) | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
-| 0      | Success.                        |
-| Non-zero    | Failure.  |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_server.h
 - Library file: librtsp_server.a
 
-【Example】
+**Example**
 
 None.
 
@@ -391,21 +392,21 @@ The KdRtspClient module provides the following APIs:
 
 #### KdRtspClient::Init
 
-【Description】
+**Description**
 
 Initialization。
 
-【Syntax】
+**Syntax**
 
 ```c
 int Init(const RtspClientInitParam &param);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| param  | rtspclient initialization parameters | Input |
+| --- | --- | --- |
+| param | rtspclient initialization parameters | Input |
 
 ```c
     class IOnAudioData {
@@ -429,188 +430,188 @@ int Init(const RtspClientInitParam &param);
     };
 
     struct RtspClientInitParam {
-        IOnVideoData *on_video_data{nullptr}; // Video bitstream frame callback received from the server side
-        IOnAudioData *on_audio_data{nullptr}; // Audio bitstream frame callback received from the server side
+        IOnVideoData *on_video_data{nullptr}; // Callback for video bitstream frames received from the server side
+        IOnAudioData *on_audio_data{nullptr}; // Callback for audio bitstream frames received from the server side
         IRtspClientEvent *on_event{nullptr};  // rtspclient event callback
-        bool enableBackchanel{false};         // Whether to enable audio backchannel
+        bool enableBackchanel{false};         // Whether to enable the audio backchannel
     };
 ```
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                      |
-|--------|-------------------------------|
-| 0      | Success。                        |
-| Non-zero    | Failure。 |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success。 |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_client.h
 - Library file: librtsp_client.a
 
-【Note】
+**Notes**
 
 None。
 
-【Example】
+**Example**
 
 None。
 
-【Related Topics】
+**Relevant themes**
 
 None。
 
 #### KdRtspClient::Deinit
 
-【Description】
+**Description**
 
 Deinitialization。
 
-【Syntax】
+**Syntax**
 
 void DeInit();
 
-【Parameters】
+**Parameters**
 
 None。
 
-【Return Value】
+**Return Value**
 
 None。
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_client.h
 - Library file: librtsp_client.a
 
-【Note】
+**Precautions**
 
 None。
 
-【Example】
+**Example**
 
 None。
 
-【Related Topics】
+**Relevant themes**
 
 None。
 
 #### KdRtspClient::Open
 
-【Description】
+**Description**
 
 Opens and runs the rtspclient connection。
 
-【Syntax】
+**Syntax**
 
 ```c
 int Open(const char *url);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| url  | rtsp url。 | Input |
+| --- | --- | --- |
+| url | rtsp url。 | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                      |
-|--------|-------------------------------|
-| 0      | Success。                        |
-| Non-zero    | Failure。 |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success。 |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_client.h
 - Library file: librtsp_client.a
 
-【Note】
+**Notes**
 
 None。
 
-【Example】
+**Example**
 
 None。
 
-【Related Topics】
+**Relevant themes**
 
 None。
 
 #### KdRtspClient::Close
 
-【Description】
+**Description**
 
 Closes the rtsp client。
 
-【Syntax】
+**Syntax**
 
 ```c
 void Close();
 ```
 
-【Parameters】
+**Parameters**
 
-【Return Value】
+**Return Value**
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_client.h
 - Library file: librtsp_client.a
 
-【Note】
+**Notes**
 
 None。
 
-【Example】
+**Example**
 
 None。
 
-【Related Topics】
+**Relevant themes**
 
 None。
 
 #### KdRtspClient::SendAudioData
 
-【Description】
+**Description**
 
 Writes audio back channnel bitstream data。
 
-【Syntax】
+**Syntax**
 
 ```c
 int SendAudioData(const uint8_t *data, size_t size, uint64_t timestamp);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| data  | Audio bitstream data address | Input |
-| size  | Audio bitstream data size | Output |
+| --- | --- | --- |
+| data | Audio bitstream data address | Input |
+| size | Audio bitstream data size | Output |
 | timestamp | Audio bitstream data timestamp（milliseconds） | Output |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                      |
-|--------|-------------------------------|
-| 0      | Success。                        |
-| Non-zero    | Failure。 |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success。 |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_client.h
 - Library file: librtsp_client.a
 
-【Note】
+**Notes**
 
 None。
 
-【Example】
+**Example**
 
 None。
 
-【Related Topics】
+**Relevant themes**
 
 None。
 
@@ -627,246 +628,246 @@ The KdPlayer module provides the following APIs:
 
 #### kd_player_init
 
-【Description】
+**Description**
 
 Player initialization.
 
-【Syntax】
+**Syntax**
 
 ```c
 k_s32 kd_player_init();
 ```
 
-【Parameters】
+**Parameters**
 
 None
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                      |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Nonzero | Failure.                        |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: kplayer.h
 - Source location: src/rtsmart/examples/mpp/sample_player (compiled directly into the sample_player example and no longer packaged as a standalone library)
 
-【Notes】
+**Notes**
 
 None.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 #### kd_player_deinit
 
-【Description】
+**Description**
 
 Deinitialization.
 
-【Syntax】
+**Syntax**
 
 ```c
 k_s32 kd_player_deinit();
 ```
 
-【Parameters】
+**Parameters**
 
 None
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                      |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Nonzero | Failure.                        |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: kplayer.h
 - Source location: src/rtsmart/examples/mpp/sample_player (compiled directly into the sample_player example and no longer packaged as a standalone library)
 
-【Notes】
+**Important Notes**
 
 None.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 #### kd_player_setdatasource
 
-【Description】
+**Description**
 
 Deinitialization.
 
-【Syntax】
+**Syntax**
 
 ```c
 k_s32 kd_player_setdatasource(const k_char* filePath);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| filePath  | Media file path | Input |
+| --- | --- | --- |
+| filePath | Media file path | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                      |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Nonzero | Failure.                        |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: kplayer.h
 - Source location: src/rtsmart/examples/mpp/sample_player (compiled directly into the sample_player example and no longer packaged as a standalone library)
 
-【Notes】
+**Notes**
 
 None.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 #### kd_player_regcallback
 
-【Description】
+**Description**
 
 Registers a player event callback.
 
-【Syntax】
+**Syntax**
 
 ```c
 k_s32 kd_player_regcallback( K_PLAYER_EVENT_FN pfnCallback,void* pData);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| pfnCallback  | Callback function pointer | Input |
-| pData  | Callback data pointer | Input |
+| --- | --- | --- |
+| pfnCallback | Callback function pointer | Input |
+| pData | Callback data pointer | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                      |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Nonzero | Failure.                        |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Requirements**
 
 - Header file: kplayer.h
 - Source location: src/rtsmart/examples/mpp/sample_player (compiled directly into the sample_player example and no longer packaged as a standalone library)
 
-【Notes】
+**Cautions**
 
 None.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Related Topics**
 
 None.
 
 #### kd_player_start
 
-【Description】
+**Description**
 
 Starts playback.
 
-【Syntax】
+**Syntax**
 
 ```c
 k_s32 kd_player_start();
 ```
 
-【Parameters】
+**Parameters**
 
 None
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                      |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Nonzero | Failure.                        |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: kplayer.h
 - Source location: src/rtsmart/examples/mpp/sample_player (compiled directly into the sample_player example and no longer packaged as a standalone library)
 
-【Notes】
+**Precautions**
 
 None.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 #### kd_player_stop
 
-【Description】
+**Description**
 
 Stops playback.
 
-【Syntax】
+**Syntax**
 
 ```c
 k_s32 kd_player_stop();
 ```
 
-【Parameters】
+**Parameters**
 
 None
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                      |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Nonzero | Failure.                        |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: kplayer.h
 - Source location: src/rtsmart/examples/mpp/sample_player (compiled directly into the sample_player example and no longer packaged as a standalone library)
 
-【Notes】
+**Notes**
 
 None.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
@@ -885,351 +886,351 @@ The MP4 format muxing and demuxing APIs are as follows:
 
 #### kd_mp4_create
 
-【Description】
+**Description**
 
 Create an MP4 instance
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_mp4_create(KD_HANDLE *mp4_handle, k_mp4_config_s *mp4_cfg);
 ```
 
-【Parameters】
+**Parameters**
 
-|     Parameter   |     Description    |   Input/Output   |
-|------------|------------|--------------|
-| mp4_handle | MP4 instance handle |     Output     |
-| mp4_cfg    | Parameter configuration information |     Input     |
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| mp4_handle | MP4 instance handle | Output |
+| mp4_cfg | Parameter configuration information | Input |
 
-【Return Value】
+**Return Value**
 
-|  Return Value  |   Description  |
-|----------|--------|
-|    0     |  Success  |
-|   Non-0    |  Failure  |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success |
+| Non-0 | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: mp4_format.h
 - Library file: libmp4_format.a
 
-【Notes】
+**Notes**
 
 The muxer instance or demuxer instance of the MP4 instance being created can be specified through the mp4_cfg configuration information
 
-【Example】
+**Example**
 
 Refer to mp4_muxer and mp4_demuxer under samples
 
-【Related Topics】
+**Relevant themes**
 
 None
 
 #### kd_mp4_destroy
 
-【Description】
+**Description**
 
 Destroy an MP4 instance
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_mp4_destroy(KD_HANDLE mp4_handle);
 ```
 
-【Parameters】
+**Parameters**
 
-|    Parameter    |    Description    |    Input/Output    |
-|------------|------------|----------------|
-| mp4_handle | MP4 instance handle |     Input       |
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| mp4_handle | MP4 instance handle | Input |
 
-【Return Value】
+**Return Value**
 
-|    Return Value    |    Description    |
-|--------------|-----------|
-|      0       |    Success    |
-|     Non-0      |    Failure     |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success |
+| Non-0 | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: mp4_format.h
 - Library file: libmp4_format.a
 
-【Notes】
+**Precautions**
 
 None
 
-【Example】
+**Example**
 
 Refer to mp4_muxer and mp4_demuxer under samples
 
-【Related Topics】
+**Relevant themes**
 
 None
 
 #### kd_mp4_create_track
 
-【Description】
+**Description**
 
 Create a track for MP4
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_mp4_create_track(KD_HANDLE mp4_handle, KD_HANDLE *track_handle, k_mp4_track_info_s *mp4_track_info);
 ```
 
-【Parameters】
+**Parameters**
 
-|    Parameter    |    Description    |    Input/Output    |
-|------------|------------|----------------|
-| mp4_handle | MP4 instance handle |    Input        |
-|track_handle| Track handle   |    Output        |
-|mp4_track_info| Track configuration |    Input        |
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| mp4_handle | MP4 instance handle | Input |
+| track_handle | Track handle | Output |
+| mp4_track_info | Track configuration | Input |
 
-【Return Value】
+**Return Value**
 
-|    Return Value   |    Description    |
-|-------------|------------|
-|     0       |    Success     |
-|    Non-0      |    Failure     |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success |
+| Non-0 | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: mp4_format.h
 - Library file: libmp4_format.a
 
-【Notes】
+**Notes**
 
 - This is a muxer API and is used when the created MP4 instance is a muxer instance
 - Currently, each MP4 instance supports the creation of up to 3 tracks
 
-【Example】
+**Example**
 
 Refer to mp4_muxer under samples
 
-【Related Topics】
+**Relevant themes**
 
 None
 
 #### kd_mp4_destroy_tracks
 
-【Description】
+**Description**
 
 Destroy all tracks in MP4
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_mp4_destroy_tracks(KD_HANDLE mp4_handle);
 ```
 
-【Parameters】
+**Parameters**
 
-|    Parameter    |    Description    |    Input/Output    |
-|------------|------------|----------------|
-| mp4_handle |  MP4 instance   |   Input          |
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| mp4_handle | MP4 instance | Input |
 
-【Return Value】
+**Return Value**
 
-|    Return Value    |    Description    |
-|--------------|-----------|
-|     0        |   Success     |
-|    Non-0       |   Failure     |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success |
+| Non-0 | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: mp4_format.h
 - Library file: libmp4_format.a
 
-【Notes】
+**Notes**
 
 - This is a muxer API and is used when the created MP4 instance is a muxer instance
 - Call this interface after creating the MP4 instance and track
 
-【Example】
+**Example**
 
 Refer to mp4_muxer under samples
 
-【Related Topics】
+**Relevant themes**
 
 None
 
 #### kd_mp4_write_frame
 
-【Description】
+**Description**
 
 Write frame data to MP4
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_mp4_write_frame(KD_HANDLE mp4_handle, KD_HANDLE track_handle, k_mp4_frame_data_s *frame_data);
 ```
 
-【Parameters】
+**Parameters**
 
-|    Parameter    |    Description    |    Input/Output    |
-|------------|------------|----------------|
-|  mp4_handle| MP4 instance handle |  Input          |
-| track_handle| Track handle  |  Input          |
-| frame_data  |  Frame data information |  Input         |
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| mp4_handle | MP4 instance handle | Input |
+| track_handle | Track handle | Input |
+| frame_data | Frame data information | Input |
 
-【Return Value】
+**Return Value**
 
-|    Return Value    |    Description    |
-|--------------|-----------|
-|      0       |    Success    |
-|     Non-0      |    Failure    |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success |
+| Non-0 | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: mp4_format.h
 - Library file: libmp4_format.a
 
-【Notes】
+**Notes**
 
 - This is a muxer API and is used when the created MP4 instance is a muxer instance
 - Call this interface after creating the MP4 instance and track
 - The unit of frame_data->time_stamp is microseconds
 
-【Example】
+**Example**
 
 Refer to mp4_muxer under samples
 
-【Related Topics】
+**Relevant themes**
 
 None
 
 #### kd_mp4_get_file_info
 
-【Description】
+**Description**
 
 Get MP4 file information
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_mp4_get_file_info(KD_HANDLE mp4_handle, k_mp4_file_info_s *file_info);
 ```
 
-【Parameters】
+**Parameters**
 
-|    Parameter    |    Description    |    Input/Output    |
-|------------|------------|----------------|
-| mp4_handle | MP4 instance handle |   Input         |
-| file_info  | MP4 file information |   Output         |
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| mp4_handle | MP4 instance handle | Input |
+| file_info | MP4 file information | Output |
 
-【Return Value】
+**Return Value**
 
-|    Return Value    |    Description    |
-|--------------|-----------|
-|      0       |    Success    |
-|     Non-0      |    Failure    |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success |
+| Non-0 | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: mp4_format.h
 - Library file: libmp4_format.a
 
-【Notes】
+**Notes**
 
 - This is a demuxer API and is used when the created MP4 instance is a demuxer instance
 
-【Example】
+**Example**
 
 Refer to mp4_demuxer under samples
 
-【Related Topics】
+**Relevant themes**
 
 None
 
 #### kd_mp4_get_track_by_index
 
-【Description】
+**Description**
 
 Get track information by index
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_mp4_get_track_by_index(KD_HANDLE mp4_handle, uint32_t index, k_mp4_track_info_s *mp4_track_info);
 ```
 
-【Parameters】
+**Parameters**
 
-|    Parameter    |    Description    |    Input/Output    |
-|------------|------------|----------------|
-| mp4_handle | MP4 instance handle|   Input          |
-|   index    |   Index     |   Input          |
-| mp4_track_info | Track information | Output         |
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| mp4_handle | MP4 instance handle | Input |
+| index | Index | Input |
+| mp4_track_info | Track information | Output |
 
-【Return Value】
+**Return Value**
 
-|    Return Value    |    Description    |
-|--------------|------------|
-|      0       |    Success     |
-|     Non-0      |    Failure     |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success |
+| Non-0 | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: mp4_format.h
 - Library file: libmp4_format.a
 
-【Notes】
+**Notes**
 
 - This is a demuxer API and is used when the created MP4 instance is a demuxer instance
 
-【Example】
+**Example**
 
 Refer to mp4_demuxer under samples
 
-【Related Topics】
+**Relevant themes**
 
 None
 
 #### kd_mp4_get_frame
 
-【Description】
+**Description**
 
 Get track bitstream information
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_mp4_get_frame(KD_HANDLE mp4_handle, k_mp4_frame_data_s *frame_data);
 ```
 
-【Parameters】
+**Parameters**
 
-|    Parameter    |    Description    |    Input/Output    |
-|------------|------------|----------------|
-| mp4_handle |  MP4 instance handle|    Input        |
-| frame_data |  Bitstream information   |    Output        |
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| mp4_handle | MP4 instance handle | Input |
+| frame_data | Bitstream information | Output |
 
-【Return Value】
+**Return Value**
 
-|    Return Value    |    Description    |
-|--------------|-----------|
-|      0       |   Success     |
-|     Non-0      |   Failure     |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success |
+| Non-0 | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: mp4_format.h
 - Library file: libmp4_format.a
 
-【Notes】
+**Notes**
 
 - This is a demuxer API and is used when the created MP4 instance is a demuxer instance
 - The unit of frame_data->time_stamp is microseconds
 
-【Example】
+**Example**
 
 Refer to mp4_demuxer under samples
 
-【Related Topics】
+**Relevant themes**
 
 None
 
@@ -1245,21 +1246,21 @@ The RTSP pusher provides the following APIs:
 
 #### KdRtspPusher::Init
 
-【Description】
+**Description**
 
 Initializes the instance.
 
-【Syntax】
+**Syntax**
 
 ```c
 int Init(const RtspPusherInitParam &param);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| param  | RTSP pusher initialization parameters | Input |
+| --- | --- | --- |
+| param | RTSP pusher initialization parameters | Input |
 
 ```c
 class IRtspPusherEvent {
@@ -1276,173 +1277,174 @@ struct RtspPusherInitParam {
 };
 ```
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                          |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Non-zero    | Failure. |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_pusher.h
 - Library file: librtsp_pusher.a
 
-【Note】
+**Notes**
 
 None.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 #### KdRtspPusher::Deinit
 
-【Description】
+**Description**
 
 Deinitializes the instance.
 
-【Syntax】
+**Syntax**
 
 void DeInit();
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_pusher.h
 - Library file: librtsp_pusher.a
 
-【Note】
+**Notes**
 
 None.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 #### KdRtspPusher::Open
 
-【Description】
+**Description**
 
 Establishes an RTSP streaming connection with the streaming media server.
 
-【Syntax】
+**Syntax**
 
 int Open();
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                          |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Non-zero    | Failure. |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_pusher.h
 - Library file: librtsp_pusher.a
 
-【Note】
+**Cautions**
 
 None.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 #### KdRtspPusher::Close
 
-【Description】
+**Description**
 
 Closes the connection to the streaming media server.
 
-【Syntax】
+**Syntax**
 
 void Close();
 
-【Parameters】
+**Parameters**
 
-【Return Value】
+**Return Value**
 
-【Requirements】
+**Requirements**
 
 - Header file: rtsp_pusher.h
 - Library file: librtsp_pusher.a
 
-【Note】
+**Precautions**
 
 None.
 
-【Example】
+**Example**
 
 None.
-【Related Topics】
+
+**Related Topics**
 
 None.
 
 #### KdRtspPusher::PushVideoData
 
-【Description】
+**Description**
 
 Pushes video data to the streaming media.
 
-【Syntax】
+**Syntax**
 
 int  PushVideoData(const uint8_t *data, size_t size, bool key_frame,uint64_t timestamp);
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
-| data  | Video bitstream data address | Input |
-| size  | Video bitstream data size | Input |
-| key_frame  | Whether it is a key frame | Input |
+| --- | --- | --- |
+| data | Video bitstream data address | Input |
+| size | Video bitstream data size | Input |
+| key_frame | Whether it is a key frame | Input |
 | timestamp | Video bitstream data timestamp (microseconds) | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                          |
-|--------|-------------------------------|
-| 0      | Success.                        |
-| Non-zero    | Failure. |
+| Return Value | Description |
+| --- | --- |
+| 0 | Success. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: rtsp_pusher.h
 - Library file: librtsp_pusher.a
 
-【Note】
+**Important Notes**
 
-The current version only supports H.264 encoded streaming.
+The current version only supports 264 pushing.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
@@ -1502,27 +1504,27 @@ typedef void (*kd_ogg_frame_callback)(const uint8_t *data, size_t len, void *use
 
 ###### kd_ogg_muxer_init
 
-【Description】
+**Description**
 
 Initializes an Ogg muxer instance.
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_ogg_muxer_init(kd_ogg_muxer **ogg_muxer, kd_ogg_muxer_params *params);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | ogg_muxer | Output muxer handle | Output |
 | params | Initialization parameters (see the table below) | Input |
 
 `kd_ogg_muxer_params` structure members:
 
 | Member | Description |
-|---|---|
+| --- | --- |
 | filename[128] | If non-empty, writes to a file; if empty, uses write_cb for streaming output |
 | sample_rate | Audio sample rate (such as 48000) |
 | channels | Number of channels (such as 1 or 2) |
@@ -1530,139 +1532,139 @@ int kd_ogg_muxer_init(kd_ogg_muxer **ogg_muxer, kd_ogg_muxer_params *params);
 | write_cb | Write callback for stream mode (must be provided when filename is empty) |
 | user_data | User data pointer passed to the callback |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success |
-| Non-zero | Failure |
+| Nonzero | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: libogg.h
 - Library file: libogg.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ###### kd_ogg_write_frame
 
-【Description】
+**Description**
 
 Writes one frame of audio data to the Ogg muxer.
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_ogg_write_frame(kd_ogg_muxer *ogg_muxer, kd_ogg_frame_params *frame);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | ogg_muxer | Initialized muxer handle | Input |
 | frame | Frame information containing data, len, and frame_samples | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success |
-| Non-zero | Failure |
+| Nonzero | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: libogg.h
 - Library file: libogg.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ###### kd_ogg_write_frame_ex
 
-【Description】
+**Description**
 
 Extended version that supports retrieving the generated Ogg page data (suitable for scenarios requiring manual page handling).
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_ogg_write_frame_ex(kd_ogg_muxer *ogg_muxer, kd_ogg_frame_params_ex *frame);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | ogg_muxer | Initialized muxer handle | Input |
 | frame | Extended frame information containing input frame data and the output page buffer | Input/Output |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success |
-| Non-zero | Failure |
+| Nonzero | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: libogg.h
 - Library file: libogg.a
 
-【Note】
+**Precautions**
 
 The caller must ensure that the out_page buffer is sufficiently large.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ###### kd_ogg_muxer_destroy
 
-【Description】
+**Description**
 
 Destroys the Ogg muxer instance and releases resources.
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_ogg_muxer_destroy(kd_ogg_muxer *ogg_muxer);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | ogg_muxer | Initialized muxer handle | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success |
-| Non-zero | Failure |
+| Nonzero | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: libogg.h
 - Library file: libogg.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
@@ -1670,167 +1672,167 @@ None.
 
 ###### kd_ogg_demuxer_init
 
-【Description】
+**Description**
 
 Initializes an Ogg demuxer instance.
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_ogg_demuxer_init(kd_ogg_demuxer **ogg_demuxer, kd_ogg_demuxer_params *params);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | ogg_demuxer | Output demuxer handle | Output |
 | params | Initialization parameters (see the table below) | Input |
 
 `kd_ogg_demuxer_params` structure members:
 
 | Member | Description |
-|---|---|
+| --- | --- |
 | filename[128] | If not empty, reads from the file; if empty, data must be supplied through feed_page |
 | frame_cb | Callback that receives demuxed audio frames (must be provided) |
 | user_data | User data passed to the callback |
 | sample_rate | Populated with the actual value by the demuxer after initialization |
 | channels | Populated with the actual value by the demuxer after initialization |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success |
 | Nonzero | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: libogg.h
 - Library file: libogg.a
 
-【Notes】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ###### kd_ogg_demuxer_feed_page
 
-【Description】
+**Description**
 
 Inputs one complete Ogg page of data into the demuxer (for streaming mode).
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_ogg_demuxer_feed_page(kd_ogg_demuxer *ogg_demuxer, const uint8_t *page_data, size_t page_size);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | ogg_demuxer | Initialized demuxer handle | Input |
 | page_data | Ogg page data address | Input |
 | page_size | Ogg page data size | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success |
 | Nonzero | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: libogg.h
 - Library file: libogg.a
 
-【Notes】
+**Important Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ###### kd_ogg_demuxer_feed_page_ex
 
-【Description】
+**Description**
 
 Extended version that supports extracting raw frame data from a page into a specified buffer.
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_ogg_demuxer_feed_page_ex(kd_ogg_demuxer *ogg_demuxer, kd_ogg_page_params_ex *page);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | ogg_demuxer | Initialized demuxer handle | Input |
 | page | Extended page information containing the input page data and output frame buffer | Input/Output |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success |
 | Nonzero | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: libogg.h
 - Library file: libogg.a
 
-【Notes】
+**Attention**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ###### kd_ogg_demuxer_destroy
 
-【Description】
+**Description**
 
 Destroys an Ogg demuxer instance.
 
-【Syntax】
+**Syntax**
 
 ```c
 int kd_ogg_demuxer_destroy(kd_ogg_demuxer *ogg_demuxer);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | ogg_demuxer | Initialized demuxer handle | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success |
 | Nonzero | Failure |
 
-【Requirements】
+**Needs**
 
 - Header file: libogg.h
 - Library file: libogg.a
 
-【Notes】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
@@ -1849,7 +1851,7 @@ The WebRTC module is based on the libpeer library and provides the following thr
 - **PeerConnection**: WebRTC connection management, including SDP negotiation, ICE candidates, audio and video transmission, DataChannel, etc.
 - **PeerSignaling**: Signaling service connection and communication.
 
-```{admonition} Usage notes
+```{admonition} Use hints
 `peer_connection_loop()` must be called continuously by the application to drive ICE, DTLS, and reception processing. Media should be sent after `PEER_CONNECTION_COMPLETED`; H.264/H.265 video requires the corresponding parameter sets to be provided before keyframes. For complete K230 usage instructions and runnable examples, see the [libpeer documentation](../../app_develop_guide/3rd-party/libpeer.md) and [WebRTC Demo](../../app_develop_guide/media/webrtc.md).
 ```
 
@@ -1862,78 +1864,78 @@ The Peer module provides the following APIs:
 
 ##### peer_init
 
-【Description】
+**Description**
 
 Performs global WebRTC initialization and must be called before using any other WebRTC API.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_init();
 ```
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
 | Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer.h
 - Library file: libpeer.a
 
-【Notes】
+**Notes**
 
 This function must be called before creating a PeerConnection or connecting to the signaling service.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_deinit
 
-【Description】
+**Description**
 
 Performs global WebRTC deinitialization and releases global resources. Call it when the WebRTC functionality is no longer needed.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_deinit();
 ```
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer.h
 - Library file: libpeer.a
 
-【Notes】
+**Precautions**
 
 This function should be called after all PeerConnection instances have been destroyed and signaling connections have been disconnected.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
@@ -1977,7 +1979,7 @@ The PeerConnection module uses the following data types and enumerations:
 SDP type enumeration used to distinguish Offers and Answers.
 
 | Enumeration Value | Description |
-|---|---|
+| --- | --- |
 | SDP_TYPE_OFFER | SDP Offer. |
 | SDP_TYPE_ANSWER | SDP Answer. |
 
@@ -1986,7 +1988,7 @@ SDP type enumeration used to distinguish Offers and Answers.
 PeerConnection connection state enumeration.
 
 | Enumeration Value | Description |
-|---|---|
+| --- | --- |
 | PEER_CONNECTION_CLOSED | The connection has been closed. |
 | PEER_CONNECTION_NEW | A new connection that has not yet begun ICE negotiation. |
 | PEER_CONNECTION_CHECKING | ICE connection checks are in progress. |
@@ -2000,7 +2002,7 @@ PeerConnection connection state enumeration.
 DataChannel data type enumeration.
 
 | Enumeration Value | Description |
-|---|---|
+| --- | --- |
 | DATA_CHANNEL_NONE | No DataChannel. |
 | DATA_CHANNEL_STRING | String-type DataChannel. |
 | DATA_CHANNEL_BINARY | Binary-type DataChannel. |
@@ -2010,7 +2012,7 @@ DataChannel data type enumeration.
 DataChannel transport reliability type enumeration used to specify transport characteristics when creating a DataChannel.
 
 | Enumeration Value | Description |
-|---|---|
+| --- | --- |
 | DATA_CHANNEL_RELIABLE | Reliable, ordered transmission. |
 | DATA_CHANNEL_RELIABLE_UNORDERED | Reliable, unordered transmission. |
 | DATA_CHANNEL_PARTIAL_RELIABLE_REXMIT | Partially reliable with retransmission guarantees. |
@@ -2023,7 +2025,7 @@ DataChannel transport reliability type enumeration used to specify transport cha
 Media codec type enumeration.
 
 | Enumeration Value | Description |
-|---|---|
+| --- | --- |
 | CODEC_NONE | No codec. |
 | CODEC_H264 | H.264 video codec. |
 | CODEC_H265 | H.265 video codec. |
@@ -2051,520 +2053,520 @@ PeerConnection configuration structure passed when creating a PeerConnection.
 
 ```c
 typedef struct PeerConfiguration {
-  IceServer ice_servers[5];           // ICE server list, up to 5 entries
+  IceServer ice_servers[5];           // ICE server list, up to 5
   MediaCodec audio_codec;             // Audio codec type
-  uint32_t audio_sample_rate;         // Audio sample rate (Hz, e.g. 8000), used for Opus fmtp constraints on browser encoders
+  uint32_t audio_sample_rate;         // Audio sample rate (Hz, e.g. 8000), used to constrain browser encoders with Opus fmtp
   MediaCodec video_codec;             // Video codec type
   DataChannelType datachannel;        // DataChannel data type
-  void (*onaudiotrack)(uint8_t* data, size_t size, void* userdata);   // Audio frame reception callback
-  void (*onvideotrack)(uint8_t* data, size_t size, void* userdata);   // Video frame reception callback
-  void (*on_request_keyframe)(void* userdata);                        // Keyframe request callback
-  void* user_data;                    // User data pointer passed to each callback function
+  void (*onaudiotrack)(uint8_t* data, size_t size, void* userdata);   // Callback for receiving audio frames
+  void (*onvideotrack)(uint8_t* data, size_t size, void* userdata);   // Callback for receiving video frames
+  void (*on_request_keyframe)(void* userdata);                        // Callback for requesting a key frame
+  void* user_data;                    // User data pointer, passed to each callback function
 } PeerConfiguration;
 ```
 
 ##### peer_connection_create
 
-【Description】
+**Description**
 
 Creates a PeerConnection instance.
 
-【Syntax】
+**Syntax**
 
 ```c
 PeerConnection* peer_connection_create(PeerConfiguration* config);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | config | PeerConnection configuration parameters. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | Non-NULL | Success. Returns a PeerConnection instance pointer. |
 | NULL | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Important Notes**
 
 peer_init() must be called before invocation to complete global initialization.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_destroy
 
-【Description】
+**Description**
 
 Destroys a PeerConnection instance and releases its resources.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_connection_destroy(PeerConnection* pc);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 peer_connection_close() should be called before destruction to close the connection.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_close
 
-【Description】
+**Description**
 
 Closes the PeerConnection connection.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_connection_close(PeerConnection* pc);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Important Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_loop
 
-【Description】
+**Description**
 
 Drives the PeerConnection event loop to handle network transmission and reception and state updates. It must be called periodically in the main loop.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_loop(PeerConnection* pc);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
-| Nonzero | Failure. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 This function should continue to be called after the connection has been established to maintain normal connection operation.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_get_state
 
-【Description】
+**Description**
 
 Gets the current PeerConnection connection state.
 
-【Syntax】
+**Syntax**
 
 ```c
 PeerConnectionState peer_connection_get_state(PeerConnection* pc);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | PeerConnectionState enumeration value | Current connection state. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Cautions**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_state_to_string
 
-【Description】
+**Description**
 
 Converts a PeerConnectionState enumeration value to a readable string.
 
-【Syntax】
+**Syntax**
 
 ```c
 const char* peer_connection_state_to_string(PeerConnectionState state);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | state | PeerConnection connection state enumeration value. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | Non-NULL | Success. Returns the string corresponding to the state. |
 | NULL | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_create_offer
 
-【Description】
+**Description**
 
 Creates an SDP Offer to initiate WebRTC connection negotiation. After the call, use the peer_connection_onicecandidate callback to obtain ICE candidate information.
 
-【Syntax】
+**Syntax**
 
 ```c
 const char* peer_connection_create_offer(PeerConnection* pc);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | Non-NULL | Success. Returns the SDP Offer string. |
 | NULL | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Precautions**
 
 The returned SDP string remains valid until the next call to this function. Make a copy yourself if it must be retained long-term.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_create_answer
 
-【Description】
+**Description**
 
 Creates an SDP Answer to respond to a remote SDP Offer. It must be called after calling peer_connection_set_remote_description to set the remote Offer.
 
-【Syntax】
+**Syntax**
 
 ```c
 const char* peer_connection_create_answer(PeerConnection* pc);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | Non-NULL | Success. Returns the SDP Answer string. |
 | NULL | Failure. |
 
-【Requirements】
+**Requirements**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Precautions**
 
 The returned SDP string remains valid until the next call to this function. Make a copy yourself if it must be retained long-term.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_set_local_description
 
-【Description】
+**Description**
 
 Sets the local SDP description.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_connection_set_local_description(PeerConnection* pc, const char* sdp, SdpType sdp_type);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | sdp | SDP description string. | Input |
 | sdp_type | SDP type (Offer or Answer). | Input |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Precautions**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_set_remote_description
 
-【Description】
+**Description**
 
 Sets the remote SDP description.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_connection_set_remote_description(PeerConnection* pc, const char* sdp, SdpType sdp_type);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | sdp | Remote SDP description string. | Input |
 | sdp_type | SDP type (Offer or Answer). | Input |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Precautions**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_add_ice_candidate
 
-【Description】
+**Description**
 
 Adds remote ICE candidate information.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_add_ice_candidate(PeerConnection* pc, char* ice_candidate);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | ice_candidate | ICE candidate string. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
 | -1 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_onicecandidate
 
-【Description】
+**Description**
 
 Registers an ICE candidate callback function, which is triggered when a new ICE candidate is discovered.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_connection_onicecandidate(PeerConnection* pc, void (*onicecandidate)(char* sdp_text, void* userdata));
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | onicecandidate | ICE candidate callback function. Callback parameters: sdp_text is the ICE candidate SDP text, and userdata is user data. | Input |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Precautions**
 
 The ICE candidate obtained in the callback must be sent to the peer through the signaling channel.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_oniceconnectionstatechange
 
-【Description】
+**Description**
 
 Registers an ICE connection state change callback function, which is triggered when the ICE connection state changes.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_connection_oniceconnectionstatechange(PeerConnection* pc,
     void (*oniceconnectionstatechange)(PeerConnectionState state, void* userdata));
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | oniceconnectionstatechange | ICE connection state change callback function. Callback parameters: state is the current connection state, and userdata is user data. | Input |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_ondatachannel
 
-【Description】
+**Description**
 
 Registers DataChannel event callback functions, including message reception, channel open, and channel close events.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_connection_ondatachannel(PeerConnection* pc,
@@ -2573,49 +2575,49 @@ void peer_connection_ondatachannel(PeerConnection* pc,
     void (*onclose)(void* userdata));
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | onmessage | Message reception callback function. Callback parameters: msg is the message content, len is the message length, userdata is user data, and sid is the Stream ID. | Input |
 | onopen | DataChannel open callback function. Callback parameter: userdata is user data. | Input |
 | onclose | DataChannel close callback function. Callback parameter: userdata is user data. | Input |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Important Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_create_datachannel
 
-【Description】
+**Description**
 
 Creates a DataChannel.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_create_datachannel(PeerConnection* pc, DecpChannelType channel_type,
     uint16_t priority, uint32_t reliability_parameter, char* label, char* protocol);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | channel_type | DataChannel transport reliability type. | Input |
 | priority | DataChannel priority. | Input |
@@ -2623,43 +2625,43 @@ int peer_connection_create_datachannel(PeerConnection* pc, DecpChannelType chann
 | label | DataChannel label name. | Input |
 | protocol | DataChannel protocol name. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
-| Nonzero | Failure. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_create_datachannel_sid
 
-【Description】
+**Description**
 
 Creates a DataChannel with the specified Stream ID.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_create_datachannel_sid(PeerConnection* pc, DecpChannelType channel_type,
     uint16_t priority, uint32_t reliability_parameter, char* label, char* protocol, uint16_t sid);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | channel_type | DataChannel transport reliability type. | Input |
 | priority | DataChannel priority. | Input |
@@ -2668,421 +2670,421 @@ int peer_connection_create_datachannel_sid(PeerConnection* pc, DecpChannelType c
 | protocol | DataChannel protocol name. | Input |
 | sid | Specified Stream ID. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
-| Nonzero | Failure. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_datachannel_send
 
-【Description】
+**Description**
 
 Sends a text message through a DataChannel.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_datachannel_send(PeerConnection* pc, char* message, size_t len);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | message | Message buffer. | Input |
 | len | Message length. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
-| Nonzero | Failure. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_datachannel_send_sid
 
-【Description】
+**Description**
 
 Sends a text message through the DataChannel with the specified Stream ID.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_datachannel_send_sid(PeerConnection* pc, char* message, size_t len, uint16_t sid);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | message | Message buffer. | Input |
 | len | Message length. | Input |
 | sid | Stream ID. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
-| Nonzero | Failure. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Important Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_datachannel_send_binary
 
-【Description】
+**Description**
 
 Sends binary data through a DataChannel (PPID=53).
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_datachannel_send_binary(PeerConnection* pc, const char* data, size_t len);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | data | Data buffer. | Input |
 | len | Data length. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
 | -1 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_datachannel_send_binary_sid
 
-【Description】
+**Description**
 
 Sends binary data through the DataChannel with the specified Stream ID (PPID=53).
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_datachannel_send_binary_sid(PeerConnection* pc, const char* data, size_t len, uint16_t sid);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | data | Data buffer. | Input |
 | len | Data length. | Input |
 | sid | Stream ID. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
 | -1 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_lookup_sid
 
-【Description】
+**Description**
 
 Looks up the corresponding Stream ID by the DataChannel label.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_lookup_sid(PeerConnection* pc, const char* label, uint16_t* sid);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | label | DataChannel label name. | Input |
 | sid | Output Stream ID. | Output |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
 | Nonzero | Failure (the corresponding DataChannel was not found). |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_lookup_sid_label
 
-【Description】
+**Description**
 
 Looks up the DataChannel label by Stream ID.
 
-【Syntax】
+**Syntax**
 
 ```c
 char* peer_connection_lookup_sid_label(PeerConnection* pc, uint16_t sid);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | sid | Stream ID. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | Non-NULL | Success. Returns the label string. |
 | NULL | Failure (the corresponding DataChannel was not found). |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Important Notes**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_send_audio
 
-【Description】
+**Description**
 
 Sends audio data.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_send_audio(PeerConnection* pc, const uint8_t* packet, size_t bytes, uint64_t timestamp_us);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | packet | Audio data buffer. | Input |
 | bytes | Audio data size (in bytes). | Input |
 | timestamp_us | Timestamp (microseconds). | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
-| Nonzero | Failure. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Precautions**
 
 The audio data format must match the audio_codec configured in PeerConfiguration.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_send_video
 
-【Description】
+**Description**
 
 Sends video data.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_connection_send_video(PeerConnection* pc, const uint8_t* packet, size_t bytes, uint64_t timestamp_us);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | packet | Video data buffer. | Input |
 | bytes | Video data size (in bytes). | Input |
 | timestamp_us | Timestamp (microseconds). | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
-| Nonzero | Failure. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 The video data format must match the video_codec configured in PeerConfiguration.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_on_receiver_packet_loss
 
-【Description】
+**Description**
 
 Registers a receiver packet loss callback function, which is triggered when an RTCP receiver report is received.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_connection_on_receiver_packet_loss(PeerConnection* pc,
     void (*on_receiver_packet_loss)(float fraction_loss, uint32_t total_loss, void* userdata));
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 | on_receiver_packet_loss | Packet loss callback function. Callback parameters: fraction_loss is the packet loss rate (0.0~1.0), total_loss is the total number of lost packets, and userdata is user data. | Input |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 Encoding parameters may be dynamically adjusted or a keyframe may be requested based on the packet loss rate.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_connection_get_sctp
 
-【Description】
+**Description**
 
 Gets the SCTP instance pointer for low-level SCTP protocol operations.
 
-【Syntax】
+**Syntax**
 
 ```c
 void* peer_connection_get_sctp(PeerConnection* pc);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection instance pointer. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | Non-NULL | Success. Returns the SCTP instance pointer. |
 | NULL | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_connection.h
 - Library file: libpeer.a
 
-【Note】
+**Precautions**
 
 This is a low-level interface and is generally not required by applications.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
@@ -3100,133 +3102,133 @@ The PeerSignaling module provides the following APIs:
 
 ##### peer_signaling_connect
 
-【Description】
+**Description**
 
 Connects to the signaling server and establishes a communication channel with the signaling service.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_signaling_connect(const char* url, const char* token, PeerConnection* pc);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | url | Signaling server URL. | Input |
 | token | Authentication token. | Input |
 | pc | Pointer to a PeerConnection instance. | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
-| Nonzero | Failure. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_signaling.h
 - Library file: libpeer.a
 
-【Note】
+**Important Notes**
 
 A PeerConnection instance must be created before calling this function.
 
-【Example】
+**Example**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_signaling_disconnect
 
-【Description】
+**Description**
 
 Disconnects from the signaling server.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_signaling_disconnect();
 ```
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer_signaling.h
 - Library file: libpeer.a
 
-【Note】
+**Cautions**
 
 None.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_signaling_loop
 
-【Description】
+**Description**
 
 Drives the signaling event loop and processes the sending and receiving of signaling messages. It must be called periodically in the main loop.
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_signaling_loop();
 ```
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
-| Nonzero | Failure. |
+| Non-0 | Failure. |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_signaling.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
 This function should be called continuously after the signaling connection has been established to maintain normal signaling communication.
 
-【Related Topics】
+**Related Topics**
 
 None.
 
 ##### peer_signaling_set_custom_rpc_handler
 
-【Description】
+**Description**
 
 Registers a callback for handling custom RPC methods, which is used to process application-layer custom RPC methods not recognized by the signaling layer. It must be called after peer_signaling_connect(). Only one handler callback can be registered at a time, and subsequent calls replace the previous callback. Passing NULL cancels the registration.
 
-【Syntax】
+**Syntax**
 
 ```c
 void peer_signaling_set_custom_rpc_handler(peer_signaling_custom_rpc_cb cb, void* userdata);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | cb | Custom RPC method handler callback function. | Input |
 | userdata | Pointer to user data passed to the callback function. | Input |
 
@@ -3240,7 +3242,7 @@ typedef int (*peer_signaling_custom_rpc_cb)(const char* method, cJSON* params, i
 Callback parameter descriptions:
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | method | RPC method name (such as "list_recordings"). | Input |
 | params | cJSON object for the "params" field (may be NULL). | Input |
 | id | JSON-RPC request ID. | Input |
@@ -3251,64 +3253,64 @@ Callback parameter descriptions:
 Callback return value:
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | The method was handled (result or error must be set). |
 | -1 | The method was not handled (the signaling layer will return METHOD_NOT_FOUND). |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Requirements】
+**Needs**
 
 - Header file: peer_signaling.h
 - Library file: libpeer.a
 
-【Note】
+**Important Notes**
 
 The callback function is invoked in the signaling thread (peer_signaling_loop), and thread safety must be ensured during implementation.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 
 ##### peer_signaling_publish
 
-【Description】
+**Description**
 
 Publishes a message to a specified MQTT topic through the existing MQTT connection at the signaling layer, reusing the MQTT connection established by peer_signaling_connect() without creating an additional MQTT client. It is available only in MQTT mode (proto == 0).
 
-【Syntax】
+**Syntax**
 
 ```c
 int peer_signaling_publish(const char* topic, const char* message);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|---|---|---|
+| --- | --- | --- |
 | topic | MQTT topic (such as "/devices/heartbeat"). | Input |
 | message | Message content (JSON string). | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-|---|---|
+| --- | --- |
 | 0 | Success. |
 | -1 | Failure (HTTP mode or the MQTT connection has not been established). |
 
-【Requirements】
+**Needs**
 
 - Header file: peer_signaling.h
 - Library file: libpeer.a
 
-【Note】
+**Notes**
 
-- Available only in MQTT signaling mode; calling it in HTTP mode returns -1.
+- Available only in MQTT command mode, where HTTP mode calls return-1.
 - Must be called after peer_signaling_connect() has successfully established the MQTT connection.
 
-【Related Topics】
+**Relevant themes**
 
 None.
 

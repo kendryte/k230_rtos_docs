@@ -1,4 +1,4 @@
-# Sensor Demo
+# Image Sensor Example
 
 ## Introduction
 

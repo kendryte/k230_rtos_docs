@@ -1,4 +1,4 @@
-# Cipher Demo
+# Encryption and Hashing Examples
 
 ## Introduction
 

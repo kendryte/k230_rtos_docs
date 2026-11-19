@@ -1,4 +1,4 @@
-# RTOS UVC Host 使用说明
+# UVC Host 使用指南
 
 ## 概述
 
@@ -41,7 +41,7 @@ struct uvc_format {
 字段说明：
 
 | 字段 | 说明 |
-|---|---|
+| --- | --- |
 | `width` | 期望或协商后的图像宽度 |
 | `height` | 期望或协商后的图像高度 |
 | `fourcc` | 图像格式，使用 `USBH_VIDEO_FOURCC_*` |
@@ -69,7 +69,7 @@ struct uvc_frame {
 字段说明：
 
 | 字段 | 说明 |
-|---|---|
+| --- | --- |
 | `index` | 当前帧对应的 UVC buffer 索引 |
 | `bytesused` | 当前帧实际有效数据长度 |
 | `userptr` | 当前帧的用户态虚拟地址 |
@@ -371,7 +371,7 @@ Usage: ./sample_uvc_host [connector_type] [rotation] [fourcc] [width] [height] [
 参数说明：
 
 | 参数 | 说明 |
-|---|---|
+| --- | --- |
 | `connector_type` | 屏幕类型枚举值 |
 | `rotation` | 是否旋转，`0` 或 `1` |
 | `fourcc` | 支持 `YUY2` / `UYVY` / `NV12` / `I420` / `MJPEG`，也支持直接传数值 |

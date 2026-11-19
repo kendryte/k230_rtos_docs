@@ -1,4 +1,4 @@
-# K230 Integrated Demo - Single-Channel Smart IPC
+# Single-Channel Smart IPC Comprehensive Example
 
 ## Function Overview
 
@@ -43,27 +43,27 @@ View help parameter information:
 
 The following is a detailed description of command line parameters:
 
-| Option                 | Description                                                  | Default                    |
-|------------------------|--------------------------------------------------------------|----------------------------|
-| `-H`                   | Display help information                                     | -                          |
-| `-S`                   | sensor type (default auto-detect sensor type)                | SENSOR_TYPE_MAX            |
-| `-V`                   | Whether to enable audio capture (enabled by default)         | 1                          |
-| `-a <audio_sample>`    | Audio sample rate                                            | 8000                       |
-| `-c <channel_count>`   | Audio channel count                                          | 1                          |
-| `-t <codec_type>`      | Video codec type, h264/h265                                 | h264                       |
-| `-w <width>`           | Video encoding width                                         | 1280                       |
-| `-h <height>`          | Video encoding height                                        | 720                        |
-| `-b <bitrate_kbps>`    | Video encoding bitrate (kbps)                                | 2000                       |
-| `-D`                   | Encoding data source 0: Get original image encoding from sensor channel 1: Get composite image encoding from vo wbc | 0 |
-| `-C <connector_type>`  | Video output connector type (0:HDMI,1:LCD)                   | HDMI                       |
-| `-A <ai_input_width>`  | AI analysis input width                                      | 1280                       |
-| `-I <ai_input_height>` | AI analysis input height                                     | 720                        |
-| `-K <kmodel_file>`     | kmodel file path                                             | face_detection_320.kmodel  |
-| `-T <obj_thresh>`      | Face detection threshold                                     | 0.6                        |
-| `-N <nms_thresh>`      | Face detection NMS threshold                                 | 0.4                        |
-| `-E`                   | Whether to enable screen rendering function (0:disable, 1:enable) | 1                      |
-| `-F`                   | Whether to enable ai analysis function (0:disable, 1:enable) | 1                          |
-| `-G`                   | Whether to enable video encoding streaming function (0:disable, 1:enable) | 1             |
+| Option | Description | Default |
+| --- | --- | --- |
+| `-H` | Display help information | - |
+| `-S` | sensor type (default auto-detect sensor type) | SENSOR_TYPE_MAX |
+| `-V` | Whether to enable audio capture (enabled by default) | 1 |
+| `-a <audio_sample>` | Audio sample rate | 8000 |
+| `-c <channel_count>` | Audio channel count | 1 |
+| `-t <codec_type>` | Video codec type, h264/h265 | h264 |
+| `-w <width>` | Video encoding width | 1280 |
+| `-h <height>` | Video encoding height | 720 |
+| `-b <bitrate_kbps>` | Video encoding bitrate (kbps) | 2000 |
+| `-D` | Encoding data source 0: Get original image encoding from sensor channel 1: Get composite image encoding from vo wbc | 0 |
+| `-C <connector_type>` | Video output connector type (0:HDMI,1:LCD) | HDMI |
+| `-A <ai_input_width>` | AI analysis input width | 1280 |
+| `-I <ai_input_height>` | AI analysis input height | 720 |
+| `-K <kmodel_file>` | kmodel file path | face_detection_320.kmodel |
+| `-T <obj_thresh>` | Face detection threshold | 0.6 |
+| `-N <nms_thresh>` | Face detection NMS threshold | 0.4 |
+| `-E` | Whether to enable screen rendering function (0:disable, 1:enable) | 1 |
+| `-F` | Whether to enable ai analysis function (0:disable, 1:enable) | 1 |
+| `-G` | Whether to enable video encoding streaming function (0:disable, 1:enable) | 1 |
 
 ## Key Code Analysis
 
@@ -109,8 +109,8 @@ If you need to output the image through HDMI, please connect the HDMI output por
 
 ```sh
 cd /sdcard/app/examples/integrated_poc/smart_ipc
-./smart_ipc.elf -C 0 -D 0 # HDMI output, rtsp transmits original image
-./smart_ipc.elf -C 1 -D 1 # LCD output, rtsp transmits composite image with AI analysis results
+./smart_ipc.elf -C 0 -D 0 # HDMI输出，rtsp传输原始画面
+./smart_ipc.elf -C 1 -D 1 # LCD输出，rtsp传输带AI分析结果的合成画面
 ```
 
 At the same time, check the serial port output, there will be a prompt "Play this stream using the URL `rtsp://<IP>:8554/test`". Open this URL using VLC player on the PC to receive the real-time image through the network.

@@ -1,4 +1,4 @@
-# FreeType 示例
+# FreeType 使用示例
 
 ## 简介
 

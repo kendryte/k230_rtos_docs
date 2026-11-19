@@ -1,4 +1,4 @@
-# K230 ADB User Guide
+# ADB User Guide
 
 ## ADB Function Description
 

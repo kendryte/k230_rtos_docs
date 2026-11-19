@@ -40,12 +40,12 @@ The `Resize` method is a widely used operation in image preprocessing, primarily
 
 <div class="mermaid">
 graph TD;
-    ReadData("Read Data<br>(from pictures/camera)") -->SetInput("Initialize AI2D input tensor")-->SetOutput("Initialize AI2D output tensor<br>according to preprocessed shape")-->SetParam("Configure Resize parameters<br>ai2d_resize_param_t")-->InitBuilder("Construct ai2d_builder instance<br>execute build_schedule")-->Run("Call invoke interface to run<br>configured preprocessing method")-->GetOutput("Get output data from<br>configured AI2D output tensor");
+    ReadData("read Data") <br> (from pictures/camera) - >SetInput("Initiating AI2D inputtensor") - >SetOutput("based on pre-processedshape) <br> Initializing AI2D output tansor -- >SetParam("Configure Resize Arguments) <br> ai2d_resize_param_t "--"InitBuilder" ai2d_builder Example <br> Execution build_schedule "------Run("The pre-processing method to call the invoke interface to run configurations"-->GetOutput("Get output data from the configured AI2D output tensor");
 </div>
 
-Here is example code that uses `AI2D` to implement the `Resize` process, resizing the read image to a resolution of `640*320`.
+Here's the use. `AI2D` Achieved `Resize` process to achieve the image to be read `resize` Okay. `640*320` A resolution image.
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;
@@ -57,7 +57,7 @@ int main(int argc, char *argv[])
 
     int debug_mode=atoi(argv[2]);
 
-    // Read image and process data into CHW and RGB format
+    // Read the image and process the data into CHW and RGB format
     cv::Mat ori_img = cv::imread(argv[1]);
     int ori_w = ori_img.cols;
     int ori_h = ori_img.rows;
@@ -70,7 +70,7 @@ int main(int argc, char *argv[])
         chw_vec.insert(chw_vec.end(), data.begin(), data.end());
     }
 
-    // Create AI2D input tensor, copy CHW_RGB data into the tensor, and write back to DDR
+    // Create the AI2D input tensor, copy the CHW_RGB data into the tensor, and write it back to DDR
     dims_t ai2d_in_shape{1, 3, ori_h, ori_w};
     runtime_tensor ai2d_in_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, ai2d_in_shape, hrt::pool_shared).expect("cannot create input tensor");
     auto input_buf = ai2d_in_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
@@ -82,11 +82,11 @@ int main(int argc, char *argv[])
     int out_h=320;
     int size=out_w*out_h;
 
-    // Create AI2D output tensor
+    // Create the AI2D output tensor
     dims_t ai2d_out_shape{1, 3, out_h, out_w};
     runtime_tensor ai2d_out_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, ai2d_out_shape, hrt::pool_shared).expect("cannot create input tensor");
 
-    // Set AI2D parameters; AI2D supports 5 preprocessing methods: crop/shift/pad/resize/affine. Enable resize here
+    // Set the AI2D parameters. AI2D supports 5 preprocessing methods: crop/shift/pad/resize/affine. Here, resize is enabled
     ai2d_datatype_t ai2d_dtype{ai2d_format::NCHW_FMT, ai2d_format::NCHW_FMT, ai2d_in_tensor.datatype(), ai2d_out_tensor.datatype()};
     ai2d_crop_param_t crop_param{false, 0, 0, 0, 0};
     ai2d_shift_param_t shift_param{false, 0};
@@ -97,10 +97,10 @@ int main(int argc, char *argv[])
     // Construct ai2d_builder
     ai2d_builder builder(ai2d_in_shape, ai2d_out_shape, ai2d_dtype, crop_param, shift_param, pad_param, resize_param, affine_param);
     builder.build_schedule();
-    // Execute ai2d to implement the preprocessing process from ai2d_in_tensor->ai2d_out_tensor
+    // Execute ai2d and implement the preprocessing process from ai2d_in_tensor->ai2d_out_tensor
     builder.invoke(ai2d_in_tensor,ai2d_out_tensor).expect("error occurred in ai2d running");
 
-    // Get processing result and save it as an image
+    // Get the processing result and save it as an image
     auto output_buf = ai2d_out_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
     cv::Mat image_r = cv::Mat(out_h, out_w, CV_8UC1, output_buf.data());
     cv::Mat image_g = cv::Mat(out_h, out_w, CV_8UC1, output_buf.data()+size);
@@ -135,12 +135,12 @@ The `Crop` method is an operation used to extract (crop) a region of interest (R
 
 <div class="mermaid">
 graph TD;
-    ReadData("Read Data<br>(from pictures/camera)") -->SetInput("Initialize AI2D input tensor")-->SetOutput("Initialize AI2D output tensor<br>according to preprocessed shape")-->SetParam("Configure Crop parameters<br>ai2d_crop_param_t")-->InitBuilder("Construct ai2d_builder instance<br>execute build_schedule")-->Run("Call invoke interface to run<br>configured preprocessing method")-->GetOutput("Get output data from<br>configured AI2D output tensor");
+    ReadData("read Data") <br> (from pictures/camera) - >SetInput("Initiating AI2D inputtensor") - >SetOutput("based on pre-processedshape) <br> Initializing AI2D outputtensor -- >SetParam("Configure Crop Arguments) <br> ai2d_crop_param_t "--"InitBuilder" ai2d_builder Example <br> Execution build_schedule "------Run("The pre-processing method to call the invoke interface to run configurations"-->GetOutput("Get output data from the configured AI2D output tensor");
 </div>
 
 Here is example code that uses AI2D to implement the `Crop` process, cropping the read image at position `[10,10]` to a resolution of `[400,400]`.
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;
@@ -152,7 +152,7 @@ int main(int argc, char *argv[])
 
     int debug_mode=atoi(argv[2]);
 
-    // Read image and process data into CHW and RGB format
+    // Read the image and process the data into CHW and RGB format
     cv::Mat ori_img = cv::imread(argv[1]);
     int ori_w = ori_img.cols;
     int ori_h = ori_img.rows;
@@ -165,7 +165,7 @@ int main(int argc, char *argv[])
         chw_vec.insert(chw_vec.end(), data.begin(), data.end());
     }
 
-    // Create AI2D input tensor, copy CHW_RGB data into the tensor, and write back to DDR
+    // Create the AI2D input tensor, copy the CHW_RGB data into the tensor, and write it back to DDR
     dims_t ai2d_in_shape{1, 3, ori_h, ori_w};
     runtime_tensor ai2d_in_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, ai2d_in_shape, hrt::pool_shared).expect("cannot create input tensor");
     auto input_buf = ai2d_in_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
@@ -178,11 +178,11 @@ int main(int argc, char *argv[])
     int crop_w=400;
     int crop_h=400;
 
-    // Create AI2D output tensor
+    // Create the AI2D output tensor
     dims_t ai2d_out_shape{1, 3,crop_h, crop_w};
     runtime_tensor ai2d_out_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, ai2d_out_shape, hrt::pool_shared).expect("cannot create input tensor");
 
-    // Set AI2D parameters; AI2D supports 5 preprocessing methods: crop/shift/pad/resize/affine. Enable crop here
+    // Set the AI2D parameters. AI2D supports five preprocessing methods: crop/shift/pad/resize/affine. Enable crop here
     ai2d_datatype_t ai2d_dtype{ai2d_format::NCHW_FMT, ai2d_format::NCHW_FMT, ai2d_in_tensor.datatype(), ai2d_out_tensor.datatype()};
     ai2d_crop_param_t crop_param{true, crop_x, crop_y, crop_w, crop_h};
     ai2d_shift_param_t shift_param{false, 0};
@@ -190,13 +190,13 @@ int main(int argc, char *argv[])
     ai2d_resize_param_t resize_param{false, ai2d_interp_method::tf_bilinear, ai2d_interp_mode::half_pixel};
     ai2d_affine_param_t affine_param{false, ai2d_interp_method::cv2_bilinear, 0, 0, 127, 1, {0.5, 0.1, 0.0, 0.1, 0.5, 0.0}};
 
-    // Construct ai2d_builder
+    // Construct the ai2d_builder
     ai2d_builder builder(ai2d_in_shape, ai2d_out_shape, ai2d_dtype, crop_param, shift_param, pad_param, resize_param, affine_param);
     builder.build_schedule();
     // Execute ai2d to implement the preprocessing process from ai2d_in_tensor->ai2d_out_tensor
     builder.invoke(ai2d_in_tensor,ai2d_out_tensor).expect("error occurred in ai2d running");
 
-    // Get processing result and save it as an image
+    // Get the processing result and save it as an image
     auto output_buf = ai2d_out_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
     cv::Mat image_r = cv::Mat(crop_h, crop_w, CV_8UC1, output_buf.data());
     cv::Mat image_g = cv::Mat(crop_h, crop_w, CV_8UC1, output_buf.data()+crop_h*crop_w);
@@ -231,12 +231,12 @@ The `Pad` (padding) method is a technique used in the image preprocessing stage 
 
 <div class="mermaid">
 graph TD;
-    ReadData("Read Data<br>(from pictures/camera)") -->SetInput("Initialize AI2D input tensor")-->SetOutput("Initialize AI2D output tensor<br>according to preprocessed shape")-->SetParam("Configure Pad parameters<br>ai2d_pad_param_t")-->InitBuilder("Construct ai2d_builder instance<br>execute build_schedule")-->Run("Call invoke interface to run<br>configured preprocessing method")-->GetOutput("Get output data from<br>configured AI2D output tensor");
+    ReadData("read Data") <br> (from pictures/camera) - >SetInput("Initiating AI2D inputtensor") - >SetOutput("based on pre-processedshape) <br> Initializing AI2D output tansor -- >SetParam("ConfigurePad Arguments) <br> ai2d_pad_param_t "--"InitBuilder" ai2d_builder Example <br> Execution build_schedule "------Run("The pre-processing method to call the invoke interface to run configurations"-->GetOutput("Get output data from the configured AI2D output tensor");
 </div>
 
 Here is example code that uses AI2D to implement the `Pad` process, padding the read image with 100, 100, 200, 200 pixels at top, bottom, left, and right respectively.
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;
@@ -248,7 +248,7 @@ int main(int argc, char *argv[])
 
     int debug_mode=atoi(argv[2]);
 
-    // Read image and process data into CHW and RGB format
+    // Read the image and process the data into CHW and RGB format
     cv::Mat ori_img = cv::imread(argv[1]);
     int ori_w = ori_img.cols;
     int ori_h = ori_img.rows;
@@ -261,14 +261,14 @@ int main(int argc, char *argv[])
         chw_vec.insert(chw_vec.end(), data.begin(), data.end());
     }
 
-    // Create AI2D input tensor, copy CHW_RGB data into the tensor, and write back to DDR
+    // Create an AI2D input tensor, copy the CHW_RGB data into the tensor, and write it back to DDR
     dims_t ai2d_in_shape{1, 3, ori_h, ori_w};
     runtime_tensor ai2d_in_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, ai2d_in_shape, hrt::pool_shared).expect("cannot create input tensor");
     auto input_buf = ai2d_in_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
     memcpy(reinterpret_cast<char *>(input_buf.data()), chw_vec.data(), chw_vec.size());
     hrt::sync(ai2d_in_tensor, sync_op_t::sync_write_back, true).expect("write back input failed");
 
-    // padding parameters
+    // Padding parameters
     int pad_top=100;
     int pad_bottom=100;
     int pad_left=200;
@@ -278,11 +278,11 @@ int main(int argc, char *argv[])
     int out_h=ori_h+pad_top+pad_bottom;
     int size=(ori_w+pad_left+pad_right)*(ori_h+pad_top+pad_bottom);
 
-    // Create AI2D output tensor
+    // Create an AI2D output tensor
     dims_t ai2d_out_shape{1, 3, out_h, out_w};
     runtime_tensor ai2d_out_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, ai2d_out_shape, hrt::pool_shared).expect("cannot create input tensor");
 
-    // Set AI2D parameters; AI2D supports 5 preprocessing methods: crop/shift/pad/resize/affine. Enable pad here
+    // Set the AI2D parameters. AI2D supports 5 preprocessing methods: crop/shift/pad/resize/affine. Enable pad here
     ai2d_datatype_t ai2d_dtype{ai2d_format::NCHW_FMT, ai2d_format::NCHW_FMT, ai2d_in_tensor.datatype(), ai2d_out_tensor.datatype()};
     ai2d_crop_param_t crop_param{false, 0, 0, 0, 0};
     ai2d_shift_param_t shift_param{false, 0};
@@ -293,10 +293,10 @@ int main(int argc, char *argv[])
     // Construct ai2d_builder
     ai2d_builder builder(ai2d_in_shape, ai2d_out_shape, ai2d_dtype, crop_param, shift_param, pad_param, resize_param, affine_param);
     builder.build_schedule();
-    // Execute ai2d to implement the preprocessing process from ai2d_in_tensor->ai2d_out_tensor
+    // Execute ai2d, implementing the preprocessing process from ai2d_in_tensor->ai2d_out_tensor
     builder.invoke(ai2d_in_tensor,ai2d_out_tensor).expect("error occurred in ai2d running");
 
-    // Get processing result and save it as an image
+    //Get the processing result and save it as an image
     auto output_buf = ai2d_out_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
     cv::Mat image_r = cv::Mat(out_h, out_w, CV_8UC1, output_buf.data());
     cv::Mat image_g = cv::Mat(out_h, out_w, CV_8UC1, output_buf.data()+size);
@@ -331,12 +331,12 @@ The `Affine` (affine transformation) method is a technique used in image preproc
 
 <div class="mermaid">
 graph TD;
-    ReadData("Read Data<br>(from pictures/camera)") -->SetInput("Initialize AI2D input tensor")-->SetOutput("Initialize AI2D output tensor<br>according to preprocessed shape")-->SetParam("Configure Affine parameters<br>ai2d_affine_param_t")-->InitBuilder("Construct ai2d_builder instance<br>execute build_schedule")-->Run("Call invoke interface to run<br>configured preprocessing method")-->GetOutput("Get output data from<br>configured AI2D output tensor");
+    ReadData("read Data") <br> (from pictures/camera) - >SetInput("Initiating AI2D inputtensor") - >SetOutput("based on pre-processedshape) <br> Initializing AI2D output tensor -- >SetParam("Configure Afferine Arguments) <br> ai2d_affine_param_t "--"InitBuilder" ai2d_builder Example <br> Execution build_schedule "------Run("The pre-processing method to call the invoke interface to run configurations"-->GetOutput("Get output data from the configured AI2D output tensor");
 </div>
 
-Here is example code that uses AI2D to implement the `Affine` process, scaling the read image by 0.5x and translating it by 200 pixels in both the x and y directions.
+This gives an example code using AI2D to achieve the `Affine` process, achieves 0.5 times the size of the picture read and moves 200 pixels in x, y, respectively.
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;
@@ -348,7 +348,7 @@ int main(int argc, char *argv[])
 
     int debug_mode=atoi(argv[2]);
 
-    // Read image and process data into CHW and RGB format
+    // Read the image and process the data into CHW and RGB format
     cv::Mat ori_img = cv::imread(argv[1]);
     int ori_w = ori_img.cols;
     int ori_h = ori_img.rows;
@@ -361,25 +361,25 @@ int main(int argc, char *argv[])
         chw_vec.insert(chw_vec.end(), data.begin(), data.end());
     }
 
-    // Create AI2D input tensor, copy CHW_RGB data into the tensor, and write back to DDR
+    // Create the AI2D input tensor, copy the CHW_RGB data into the tensor, and write it back to DDR
     dims_t ai2d_in_shape{1, 3, ori_h, ori_w};
     runtime_tensor ai2d_in_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, ai2d_in_shape, hrt::pool_shared).expect("cannot create input tensor");
     auto input_buf = ai2d_in_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
     memcpy(reinterpret_cast<char *>(input_buf.data()), chw_vec.data(), chw_vec.size());
     hrt::sync(ai2d_in_tensor, sync_op_t::sync_write_back, true).expect("write back input failed");
 
-    // affine parameters, create affine transformation matrix, scale by 0.5x, translate 200px in X/Y directions
+    // affine parameters; create the affine transformation matrix, scale by 0.5, and translate 200px in the X/Y directions
     std::vector<float> affine_matrix = {0.5,0.0,200.0,
                                         0.0,0.5,200.0};
     int out_w=0.5*ori_w;
     int out_h=0.5*ori_h;
     int size=out_w*out_h;
 
-    // Create AI2D output tensor
+    // Create the AI2D output tensor
     dims_t ai2d_out_shape{1, 3, out_h, out_w};
     runtime_tensor ai2d_out_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, ai2d_out_shape, hrt::pool_shared).expect("cannot create input tensor");
 
-    // Set AI2D parameters; AI2D supports 5 preprocessing methods: crop/shift/pad/resize/affine. Enable affine here
+    // Set the AI2D parameters. AI2D supports 5 preprocessing methods: crop/shift/pad/resize/affine. Enable affine here
     ai2d_datatype_t ai2d_dtype{ai2d_format::NCHW_FMT, ai2d_format::NCHW_FMT, ai2d_in_tensor.datatype(), ai2d_out_tensor.datatype()};
     ai2d_crop_param_t crop_param{false, 0, 0, 0, 0};
     ai2d_shift_param_t shift_param{false, 0};
@@ -393,7 +393,7 @@ int main(int argc, char *argv[])
     // Execute ai2d to implement the preprocessing process from ai2d_in_tensor->ai2d_out_tensor
     builder.invoke(ai2d_in_tensor,ai2d_out_tensor).expect("error occurred in ai2d running");
 
-    // Get processing result and save it as an image
+    // Get the processing result and save it as an image
     auto output_buf = ai2d_out_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
     cv::Mat image_r = cv::Mat(out_h, out_w, CV_8UC1, output_buf.data());
     cv::Mat image_g = cv::Mat(out_h, out_w, CV_8UC1, output_buf.data()+size);
@@ -428,12 +428,12 @@ The `Shift` method is a bitwise right-shift method in data preprocessing; each r
 
 <div class="mermaid">
 graph TD;
-    ReadData("Read Data<br>(from pictures/camera)") -->SetInput("Initialize AI2D input tensor")-->SetOutput("Initialize AI2D output tensor<br>according to preprocessed shape")-->SetParam("Configure Shift parameters<br>ai2d_shift_param_t")-->InitBuilder("Construct ai2d_builder instance<br>execute build_schedule")-->Run("Call invoke interface to run<br>configured preprocessing method")-->GetOutput("Get output data from<br>configured AI2D output tensor");
+    ReadData("read Data") <br> (from pictures/camera) - >SetInput("Initiating AI2D inputtensor") - >SetOutput("based on pre-processedshape) <br> Initializing AI2D outputtensor -- >SetParam("ConfigureShift Arguments) <br> ai2d_shift_param_t "--"InitBuilder" ai2d_builder Example <br> Execution build_schedule "------Run("The pre-processing method to call the invoke interface to run configurations"-->GetOutput("Get output data from the configured AI2D output tensor");
 </div>
 
-Here is example code that uses AI2D to implement the `Shift` process; here, data filled entirely with 240 is created, and through a right shift of one bit using `Shift`, all the data becomes 120.
+This gives an example code for using AI2D to achieve `Shift`, which creates a data set of 240, moves one by one by `Shift`, turning all data into 120.
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;
@@ -445,7 +445,7 @@ int main(int argc, char *argv[])
 
     int debug_mode=atoi(argv[1]);
 
-    // Create original data with bit depth of 16, initialized to 240
+    // Create raw data with a bit depth of 16, initialized to 240
     cv::Mat ori_img(320, 320, CV_16UC3, cv::Scalar(240, 240, 240));
     cv::imwrite("ori_img.jpg",ori_img);
 
@@ -466,7 +466,7 @@ int main(int argc, char *argv[])
     dims_t ai2d_out_shape{1,out_h, out_w,3};
     runtime_tensor ai2d_out_tensor = host_runtime_tensor::create(typecode_t::dt_uint16, ai2d_out_shape, hrt::pool_shared).expect("cannot create input tensor");
 
-    // Set AI2D parameters; AI2D supports 5 preprocessing methods: crop/shift/pad/resize/affine. Enable shift here, right shift by 1 bit, data becomes 1/2 of original
+    // Set AI2D parameters. AI2D supports 5 preprocessing methods: crop/shift/pad/resize/affine. Here shift is enabled, shifting right by 1 bit, so the data becomes 1/2 of the original
     ai2d_datatype_t ai2d_dtype{ai2d_format::RAW16, ai2d_format::RAW16, ai2d_in_tensor.datatype(), ai2d_out_tensor.datatype()};
     ai2d_crop_param_t crop_param{false, 0, 0, 0, 0};
     ai2d_shift_param_t shift_param{true, 1};
@@ -480,7 +480,7 @@ int main(int argc, char *argv[])
     // Execute ai2d to implement the preprocessing process from ai2d_in_tensor->ai2d_out_tensor
     builder.invoke(ai2d_in_tensor,ai2d_out_tensor).expect("error occurred in ai2d running");
 
-    // Get processing result and save it as an image
+    // Obtain the processing result and save it as an image
     auto output_buf = ai2d_out_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
     cv::Mat image_r = cv::Mat(out_h, out_w, CV_16UC3, output_buf.data());
     cv::imwrite("test_shift.jpg", image_r);

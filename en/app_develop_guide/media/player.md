@@ -1,4 +1,4 @@
-# Player Example
+# Media Player Example
 
 ## Introduction
 
@@ -34,7 +34,7 @@ This example demonstrates the usage of the player:
 ### Player Events
 
 | Event | Description |
-|------|------|
+| --- | --- |
 | K_PLAYER_EVENT_EOF | Playback ended |
 | K_PLAYER_EVENT_ERROR | Playback error |
 
@@ -57,7 +57,7 @@ In the `K230 RTOS SDK` root directory, use `make menuconfig` to configure the co
 ### Parameter Description
 
 | Parameter Name | Description |
-|--------|------|
+| --- | --- |
 | file_path | The path of the mp4 file to play |
 | connect_type | VO connector type, run `list_connector` on the board to see the supported types |
 
@@ -94,6 +94,6 @@ disp_play>ch 0, receive eos
 vpu_exit>q_wm 16
 ```
 
-```{admonition} Tip
+```{admonition} Message
 The player module is based on K230's multimedia pipeline (MPP) and codec implementation, providing a simpler interface than directly using MPI. For the specific interfaces of the player module, please refer to the [Multimedia Middleware API Documentation](../../api_reference/middleware/multimedia_middleware.md).
 ```

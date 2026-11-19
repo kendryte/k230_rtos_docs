@@ -1,4 +1,4 @@
-# K230 Secure Boot 使用说明
+# Secure Boot 使用指南
 
 本文档说明如何在 K230 RTOS SDK 中配置、构建、烧录并验证 Secure Boot。
 
@@ -35,7 +35,7 @@ graph TD;
 
 理解这四点后，后面的配置、构建和烧录步骤就可以直接按“先确定阶段配置，再生成 OTP，最后烧录并验证启动”的思路来执行。
 
-## 1. 先看整体流程
+## 先看整体流程
 
 如果只关心怎么落地，可以直接按下面流程操作：
 
@@ -54,9 +54,9 @@ graph TD;
 1. 确认 `otp_config.json` 中的 key/hash 槽位和锁策略正确后，再烧录 OTP。
 1. 最后烧录加密镜像并做串口启动验证。
 
-## 2. Secure Boot 模型
+## Secure Boot 模型
 
-### 2.1 模式
+### 模式
 
 | 模式值 | 算法组合 | 说明 |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ graph TD;
 | `1` | SM4 + SM2 | 国密方案 |
 | `2` | AES + RSA | 国际方案 |
 
-### 2.2 只有两个配置阶段
+### 只有两个配置阶段
 
 | 配置阶段 | 典型镜像 | 谁负责解密/校验 |
 | --- | --- | --- |
@@ -76,9 +76,9 @@ graph TD;
 - JSON 顶层只允许 `spl` 和 `firmware` 两个对象。
 - `u-boot.bin`、`opensbi_rtt_system.bin`、`rtapp.elf.gz` 共用同一套 `firmware` 密钥和 OTP 槽位策略；其中 `AES-GCM IV` 和 `SM4-CBC IV` 都按镜像动态生成。
 
-## 3. 使用前必须知道的规则
+## 使用前必须知道的规则
 
-### 3.1 `spl` 的 IV 不能自定义
+### `spl` 的 IV 不能自定义
 
 `spl` 阶段必须使用 BROM 固定 IV。
 
@@ -87,7 +87,7 @@ graph TD;
 
 因此，`spl` 的 IV 以硬件规则为准，不以 JSON 中的填写值为准。
 
-### 3.2 `firmware` 的 AES IV 按镜像动态生成，不写入 OTP
+### `firmware` 的 AES IV 按镜像动态生成，不写入 OTP
 
 下游 `firmware` 的 `AES + RSA` 流程如下：
 
@@ -101,7 +101,7 @@ graph TD;
 - `firmware` 的 `AES-GCM IV` 不通过头文件固化进 U-Boot。
 - 如果你看到 `otp_config.json` 中没有 IV 字段，这是符合当前设计的。
 
-### 3.3 `firmware` 的 SM4 IV 也按镜像动态生成
+### `firmware` 的 SM4 IV 也按镜像动态生成
 
 下游 `firmware` 的 `SM4 + SM2` 流程如下：
 
@@ -115,7 +115,7 @@ graph TD;
 - `firmware` 的 `SM4 IV` 不通过头文件固化进 U-Boot。
 - 如果你看到 `otp_config.json` 中没有 `SM4 IV` 字段，这是符合当前设计的。
 
-### 3.4 `firmware` 共用一组 OTP 槽位
+### `firmware` 共用一组 OTP 槽位
 
 OTP 槽位策略如下：
 
@@ -131,7 +131,7 @@ OTP 槽位策略如下：
 - `AES + RSA` 使用 `OTPKEY_3` 和 `OTPKEY_8`
 - `SM4 + SM2` 使用 `OTPKEY_5` 和 `OTPKEY_9`
 
-### 3.5 OTP 里只放对称密钥和公钥哈希，不放 IV 或签名随机数
+### OTP 里只放对称密钥和公钥哈希，不放 IV 或签名随机数
 
 `tools/gen_otp_config.py` 会为每个阶段生成两类 OTP 条目：
 
@@ -151,7 +151,7 @@ OTP 槽位策略如下：
 - `SM4 IV`：`spl` 使用固定 BROM IV，`firmware` 使用镜像中携带的动态 IV。
 - `SM2 random_k`：仅在签名时作为一次性随机数使用，运行期验签不需要，也不应固化到 OTP。
 
-### 3.6 对称密钥和公钥哈希的默认锁策略
+### 对称密钥和公钥哈希的默认锁策略
 
 `tools/gen_otp_config.py` 的锁策略是：
 
@@ -169,7 +169,7 @@ OTP 槽位策略如下：
 
 这不是异常行为。U-Boot 在运行时并不会去直接读取明文密钥，而是通过 PUFS API 按 `OTPKEY_x` 槽位调用硬件加解密单元。密钥可以被锁为 `NA`，但硬件仍然可以按槽位使用它。
 
-### 3.7 RT-Smart 运行期代码执行约束
+### RT-Smart 运行期代码执行约束
 
 Secure Boot 只信任启动链中已经被 `firmware` 规则保护的内容，不信任运行期从文件系统重新读入的原始可执行文件。
 
@@ -185,9 +185,9 @@ Secure Boot 只信任启动链中已经被 `firmware` 规则保护的内容，�
 - 该配置必须以 `@preload` 开头。
 - 如果配置成其他命令，系统会在启动时打印提示并跳过 auto exec，而不会回退去执行文件系统中的应用。
 
-## 4. 如何配置
+## 如何配置
 
-### 4.1 Kconfig 选项
+### Kconfig 选项
 
 Secure Boot 相关配置项包括一组 `spl` 和一组 `firmware`：
 
@@ -221,7 +221,7 @@ make k230_rtos_evb_secureboot_defconfig
 
 一个 `AES + RSA` 的 `.config` 片段示例如下：
 
-```config
+```kconfig
 CONFIG_SECURE_BOOT_CONFIG_FILE="secureboot/secure_config_aes_rsa_pem.json"
 CONFIG_SECURE_BOOT_SPL_ENABLE=y
 CONFIG_SECURE_BOOT_SPL_AES_RSA=y
@@ -231,11 +231,11 @@ CONFIG_SECURE_BOOT_FIRMWARE_AES_RSA=y
 
 建议将 `CONFIG_SECURE_BOOT_CONFIG_FILE` 配置为你自己生成的板级相对路径，例如：
 
-```config
+```kconfig
 CONFIG_SECURE_BOOT_CONFIG_FILE="secureboot_local/secure_config_sm4_sm2.json"
 ```
 
-### 4.2 JSON 配置文件结构
+### JSON 配置文件结构
 
 不要直接拿仓库里的 demo 配置量产。
 
@@ -301,7 +301,7 @@ JSON 顶层结构如下：
 - 对于 `AES + RSA`：通常不需要在 JSON 中填写 `aes.iv`；`spl` 会使用 BROM 固定 IV，`firmware` 则按镜像动态生成 IV。
 - 对于 `SM4 + SM2`：`spl.sm4.iv` 使用 BROM 固定 IV，生成脚本会写入这个固定值；`firmware` 按镜像动态生成 IV，JSON 中通常不包含 `firmware.sm4.iv`。
 
-### 4.3 字段说明
+### 字段说明
 
 #### 通用字段
 
@@ -323,9 +323,9 @@ JSON 顶层结构如下：
 - `sm2.private_key`、`sm2.public_key_x`、`sm2.public_key_y`、`sm2.id`：SM2 必填材料。
 - `sm2.random_k`：不再要求用户配置。当前签名流程会为每次签名自动生成新的随机 `k`，即使 JSON 中保留该字段也会被忽略。
 
-## 5. 构建步骤
+## 构建步骤
 
-### 5.1 激活环境并选择配置
+### 激活环境并选择配置
 
 ```sh
 source ~/.canmv_venv/bin/activate # 可选
@@ -335,7 +335,7 @@ make menuconfig
 
 如果不使用 `k230_rtos_evb_secureboot_defconfig`，也可以先选择自己的板级 defconfig，再在 `menuconfig` 中手动打开 Secure Boot。
 
-### 5.2 先编译源码版 U-Boot
+### 先编译源码版 U-Boot
 
 ```sh
 make uboot
@@ -348,7 +348,7 @@ make uboot
 
 如果你修改了密钥配置或者 Secure Boot 模式，这一步必须重跑。`firmware` 镜像使用的动态 IV 由镜像打包阶段写入载荷，不依赖头文件中的固定值。
 
-### 5.3 再构建完整镜像
+### 再构建完整镜像
 
 ```sh
 make -j9
@@ -363,7 +363,7 @@ make -j9
 
 其中 `u-boot.bin`、`opensbi_rtt_system.bin`、`rtapp.elf.gz` 都会使用同一套 `firmware` Secure Boot 配置。
 
-## 6. 构建完成后重点检查哪些文件
+## 构建完成后重点检查哪些文件
 
 以 `k230_rtos_evb_secureboot_defconfig` 为例，建议重点检查下面这些输出物：
 
@@ -378,9 +378,9 @@ make -j9
 | `output/k230_rtos_evb_secureboot_defconfig/images/uboot/otp_key_lock.kdimg` | 仅包含 OTP 锁位区的 kdimg |
 | `output/k230_rtos_evb_secureboot_defconfig/images/uboot/otp_full.kdimg` | 同时包含 OTP 数据区和锁位区的 kdimg |
 
-## 7. OTP 文件怎么理解
+## OTP 文件怎么理解
 
-### 7.1 `otp_config.json`
+### `otp_config.json`
 
 这个文件是最重要的检查入口。烧录前请先确认：
 
@@ -399,7 +399,7 @@ make -j9
 - `spl` 写入 `OTPKEY_4` 和 `OTPKEY_7`
 - `firmware` 写入 `OTPKEY_5` 和 `OTPKEY_9`
 
-### 7.2 `otp_data.kdimg`
+### `otp_data.kdimg`
 
 这是一个 kdimg 容器，内部只有一个分区项：
 
@@ -407,7 +407,7 @@ make -j9
 - 烧录目标 offset 为 `0`
 - 内容只覆盖 OTP 数据区，不包含锁位区
 
-### 7.3 `otp_key_lock.kdimg`
+### `otp_key_lock.kdimg`
 
 这也是一个 kdimg 容器，内部只有一个分区项：
 
@@ -423,7 +423,7 @@ make -j9
 
 如果同时启用了 `spl` 和 `firmware`，理论上应该能在对应槽位位置看到两组锁位，而不只是一组。
 
-### 7.4 `otp_full.kdimg`
+### `otp_full.kdimg`
 
 这是一个包含两个分区项的 kdimg：
 
@@ -432,7 +432,7 @@ make -j9
 
 适合一次性烧录完整 OTP 内容。
 
-### 7.5 运行期 OTP 安全配置接口
+### 运行期 OTP 安全配置接口
 
 除了离线生成 `otp_config.json` 和 kdimg 之外，SDK 还提供了运行期的 OTP 安全配置接口，主要用于查询状态、设置少量安全位以及在确认后锁定配置字。
 
@@ -509,7 +509,7 @@ pufs_otp_sec write spi2axi
 
 这组命令主要用于板上验证，不替代量产阶段的 OTP 生成和烧录流程。
 
-### 7.6 Dry-run 行为怎么理解
+### Dry-run 行为怎么理解
 
 `RT_PUFS_OTP_WRITE_ENABLE` 默认关闭。在默认配置下，OTP 相关操作不会真的写硬件，而是进入 dry-run 模式。
 
@@ -530,15 +530,15 @@ RT OTP 和 CDE OTP 的 dry-run 日志都已经细化到逐 word 级别，典型�
 - `cur` 和 `new` 的差异是否符合预期
 - 是否只发生了允许的 `0 -> 1` 置位
 
-## 8. 烧录和验证建议
+## 烧录和验证建议
 
-### 8.1 烧录 OTP 前先做三件事
+### 烧录 OTP 前先做三件事
 
 1. 确认板级电压、启动介质和串口配置正确。
 1. 打开 `otp_config.json`，逐项确认槽位、算法和写入值。
 1. 确认当前镜像已经能正常构建，并且明文启动流程没有问题。
 
-### 8.2 烧录 OTP
+### 烧录 OTP
 
 OTP 烧录操作请配合 `how_to_change_otp.md` 一起使用。
 
@@ -551,7 +551,7 @@ OTP 烧录操作请配合 `how_to_change_otp.md` 一起使用。
 1. 再烧录加密后的镜像。
 1. 最后上电检查串口日志。
 
-### 8.3 启动验证
+### 启动验证
 
 正常情况下应能看到：
 
@@ -559,7 +559,7 @@ OTP 烧录操作请配合 `how_to_change_otp.md` 一起使用。
 - `u-boot`、`opensbi_rtt_system.bin` 或 `rtapp.elf.gz` 能被正常解密加载。
 - OpenSBI、RT-Smart 和应用流程继续启动。
 
-## 9. 常见失败现象
+## 常见失败现象
 
 | 日志或报错 | 常见原因 |
 | --- | --- |
@@ -576,13 +576,13 @@ OTP 烧录操作请配合 `how_to_change_otp.md` 一起使用。
 | `OTP WRITE DENIED ... bit 1->0` | 试图把已经置位的 OTP bit 清回 `0`，违反 OTP 只能 `0 -> 1` 的规则 |
 | `OTP WRITE DENIED ... locked (RO/NA)` | 目标配置字或槽位已经被锁，运行期写入被拒绝 |
 
-## 10. 使用建议
+## 使用建议
 
-### 10.1 调试阶段不要依赖预编译 U-Boot
+### 调试阶段不要依赖预编译 U-Boot
 
 调试 Secure Boot 时，建议关闭预编译模式，优先使用源码版 U-Boot。这样在你修改密钥配置或算法后，辅助头文件和 U-Boot 本体能够同步更新。
 
-### 10.2 先验证普通启动，再烧录 OTP
+### 先验证普通启动，再烧录 OTP
 
 推荐顺序是：
 
@@ -592,7 +592,7 @@ OTP 烧录操作请配合 `how_to_change_otp.md` 一起使用。
 
 这样可以把镜像问题和 OTP 问题分开排查。
 
-### 10.3 修改安全材料后先重编 U-Boot
+### 修改安全材料后先重编 U-Boot
 
 只要修改了下游 `firmware` 的密钥或算法，就应该先重新执行：
 
@@ -602,7 +602,7 @@ make uboot
 
 否则辅助头文件和相关打包产物仍可能保留旧配置。
 
-### 10.4 先用运行期查询命令核对板上状态
+### 先用运行期查询命令核对板上状态
 
 如果板子已经写入过部分 OTP，建议在继续操作前先通过命令读取当前状态：
 
@@ -618,7 +618,7 @@ pufs_otp read 0x000C 4
 - 对应配置字是否已经被锁定
 - 板上状态是否和 `otp_config.json`、量产预期一致
 
-### 10.5 在开发阶段把文件系统执行面收紧理解清楚
+### 在开发阶段把文件系统执行面收紧理解清楚
 
 Secure Boot 打开后，启动链信任的是 `spl -> firmware`，不信任运行期从文件系统重新取回的原始 ELF。
 
@@ -630,7 +630,7 @@ Secure Boot 打开后，启动链信任的是 `spl -> firmware`，不信任运�
 
 如果确实需要做后装应用分发，应该设计新的受保护应用格式，并复用现有 firmware 级别的验签/解密链路。
 
-## 11. 相关文件
+## 相关文件
 
 如需继续查看实现细节，可参考：
 

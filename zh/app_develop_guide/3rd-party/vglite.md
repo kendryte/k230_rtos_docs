@@ -1,4 +1,4 @@
-# VG-Lite GPU 与示例
+# VG-Lite GPU 使用示例
 
 ## 概述
 

@@ -1,4 +1,4 @@
-# K230D USB OTG Usage Guide
+# USB OTG User Guide (K230D)
 
 ## 1. OTG Function Description
 

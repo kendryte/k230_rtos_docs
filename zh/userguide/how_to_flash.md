@@ -1,4 +1,4 @@
-# 如何烧录固件
+# 固件烧录指南
 
 本文介绍如何通过 USB 将固件烧录到 K230 开发板，同时适用于 K230 RTOS 固件和 CanMV/MicroPython 固件。固件中运行的是 RTOS 还是 MicroPython，不会改变进入 USB 烧录模式和使用烧录工具的方法。
 

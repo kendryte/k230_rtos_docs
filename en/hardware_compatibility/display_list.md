@@ -16,7 +16,7 @@ Each display solution generally consists of two parts:
 The current drivers support multiple panels and bridge chips, and provide configuration options for different resolutions. The system supports a maximum display output of 1920×1080@60Hz or an equivalent bandwidth capacity.
 
 | Panel/Bridge Chip | Configuration Macro |
-| :--- | :--- |
+| :-- | :-- |
 | HDMI Bridge: LT9611 | `MPP_DSI_ENABLE_HDMI_LT9611` |
 | LCD Panel: HX8399 | `MPP_DSI_ENABLE_LCD_HX8399` |
 | LCD Panel: ST7701 | `MPP_DSI_ENABLE_LCD_ST7701` |

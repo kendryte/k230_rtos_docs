@@ -14,34 +14,34 @@
 
 ### 支持的格式转换
 
-| 输入格式         | 输出格式               | 备注                  |
-| ---------------- | ---------------------- | --------------------- |
-| YUV420_NV12      | RGB_planar/YUV420_NV12 |                       |
-| YUV420_NV21      | RGB_planar/YUV420_NV21 |                       |
-| YUV420_I420      | RGB_planar/YUV420_I420 |                       |
-| YUV400           | YUV400                 |                       |
-| NCHW(RGB_planar) | NCHW(RGB_planar)       |                       |
-| RGB_packed       | RGB_planar/RGB_packed  |                       |
-| RAW16            | RAW16/8                | 深度图，执行shift操作 |
+| 输入格式 | 输出格式 | 备注 |
+| --- | --- | --- |
+| YUV420_NV12 | RGB_planar/YUV420_NV12 | |
+| YUV420_NV21 | RGB_planar/YUV420_NV21 | |
+| YUV420_I420 | RGB_planar/YUV420_I420 | |
+| YUV400 | YUV400 | |
+| NCHW(RGB_planar) | NCHW(RGB_planar) | |
+| RGB_packed | RGB_planar/RGB_packed | |
+| RAW16 | RAW16/8 | 深度图，执行shift操作 |
 
 ### 功能描述
 
-| 功能                | 描述                                                                                                            | 备注              |
-| ------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------- |
-| Affine              | 支持输入格式YUV420、YUV400、RGB（planar/packed）  支持深度图RAW16格式  支持输出格式YUV400、RGB、深度图          |                   |
+| 功能 | 描述 | 备注 |
+| --- | --- | --- |
+| Affine | 支持输入格式YUV420、YUV400、RGB（planar/packed）  支持深度图RAW16格式  支持输出格式YUV400、RGB、深度图 | |
 | Crop/Resize/Padding | 支持输入YUV420、YUV400、RGB  支持深度图RAW16格式  Resize支持中间NCHW的排列格式  支持输出格式YUV420、YUV400、RGB | 只支持padding常数 |
-| Shift               | 支持输入格式Raw16  支持输出格式Raw8                                                                             |                   |
-| 符号位              | 支持有符号和无符号输入                                                                                          |                   |
+| Shift | 支持输入格式Raw16  支持输出格式Raw8 | |
+| 符号位 | 支持有符号和无符号输入 | |
 
 ## 参数类型介绍
 
 ### ai2d_format
 
-【描述】
+**描述**
 
 ai2d_format用于配置输入输出的可选数据格式。
 
-【定义】
+**语法**
 
 ```cpp
 enum class ai2d_format
@@ -57,11 +57,11 @@ enum class ai2d_format
 
 ### ai2d_interp_method
 
-【描述】
+**描述**
 
 ai2d_interp_method用于配置可选的插值方式。
 
-【定义】
+**语法**
 
 ```cpp
  enum class ai2d_interp_method
@@ -75,11 +75,11 @@ ai2d_interp_method用于配置可选的插值方式。
 
 ### ai2d_interp_mode
 
-【描述】
+**描述**
 
 ai2d_interp_mode 用于配置可选的插值模式。
 
-【定义】
+**语法**
 
 ```cpp
 enum class ai2d_interp_mode
@@ -92,11 +92,11 @@ enum class ai2d_interp_mode
 
 ### ai2d_pad_mode
 
-【描述】
+**描述**
 
 ai2d_pad_mode用于配置可选的padding模式，目前只支持常数padding。
 
-【定义】
+**语法**
 
 ```cpp
 enum class ai2d_pad_mode
@@ -109,11 +109,11 @@ enum class ai2d_pad_mode
 
 ### ai2d_datatype_t
 
-【描述】
+**描述**
 
 ai2d_datatype_t 用于设置AI2D计算过程中的数据类型。
 
-【定义】
+**语法**
 
 ```cpp
 struct ai2d_datatype_t
@@ -127,18 +127,18 @@ struct ai2d_datatype_t
 }
 ```
 
-【参数】
+**参数**
 
-| 名称       | 类型          | 描述                  |
-| ---------- | ------------- | --------------------- |
-| src_format | ai2d_format   | 输入数据格式          |
-| dst_format | ai2d_format   | 输出数据格式          |
-| src_type   | datatype_t    | 输入数据类型          |
-| dst_type   | datatype_t    | 输出数据类型          |
-| src_loc    | ai2d_data_loc | 输入数据位置，默认ddr |
-| dst_loc    | ai2d_data_loc | 输出数据位置，默认ddr |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| src_format | ai2d_format | 输入数据格式 |
+| dst_format | ai2d_format | 输出数据格式 |
+| src_type | datatype_t | 输入数据类型 |
+| dst_type | datatype_t | 输出数据类型 |
+| src_loc | ai2d_data_loc | 输入数据位置，默认ddr |
+| dst_loc | ai2d_data_loc | 输出数据位置，默认ddr |
 
-【示例】
+**示例**
 
 ```cpp
 ai2d_datatype_t ai2d_dtype { ai2d_format::RAW16, ai2d_format::NCHW_FMT, datatype_t::dt_uint16, datatype_t::dt_uint8 };
@@ -146,11 +146,11 @@ ai2d_datatype_t ai2d_dtype { ai2d_format::RAW16, ai2d_format::NCHW_FMT, datatype
 
 ### ai2d_crop_param_t
 
-【描述】
+**描述**
 
 ai2d_crop_param_t用于配置crop相关的参数。
 
-【定义】
+**语法**
 
 ```cpp
 struct ai2d_crop_param_t
@@ -163,17 +163,17 @@ struct ai2d_crop_param_t
 }
 ```
 
-【参数】
+**参数**
 
-| 名称      | 类型 | 描述               |
-| --------- | ---- | ------------------ |
-| crop_flag | bool | 是否开启crop功能   |
-| start_x   | int  | 宽度方向的起始像素 |
-| start_y   | int  | 高度方向的起始像素 |
-| width     | int  | 宽度方向的crop长度 |
-| height    | int  | 高度方向的crop长度 |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| crop_flag | bool | 是否开启crop功能 |
+| start_x | int | 宽度方向的起始像素 |
+| start_y | int | 高度方向的起始像素 |
+| width | int | 宽度方向的crop长度 |
+| height | int | 高度方向的crop长度 |
 
-【示例】
+**示例**
 
 ```cpp
 ai2d_crop_param_t crop_param { true, 40, 30, 400, 600 };
@@ -181,11 +181,11 @@ ai2d_crop_param_t crop_param { true, 40, 30, 400, 600 };
 
 ### ai2d_shift_param_t
 
-【描述】
+**描述**
 
 ai2d_shift_param_t用于配置shift相关的参数。
 
-【定义】
+**语法**
 
 ```cpp
 struct ai2d_shift_param_t
@@ -195,24 +195,24 @@ struct ai2d_shift_param_t
 }
 ```
 
-【参数】
+**参数**
 
-| 名称       | 类型 | 描述              |
-| ---------- | ---- | ----------------- |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
 | shift_flag | bool | 是否开启shift功能 |
-| shift_val  | int  | 右移的比特数      |
+| shift_val | int | 右移的比特数 |
 
-【示例】
+**示例**
 
 `ai2d_shift_param_t shift_param { true, 2 };`
 
 ### ai2d_pad_param_t
 
-【描述】
+**描述**
 
 ai2d_pad_param_t 用于配置pad相关的参数。
 
-【定义】
+**语法**
 
 ```cpp
 struct ai2d_pad_param_t
@@ -224,16 +224,16 @@ struct ai2d_pad_param_t
 }
 ```
 
-【参数】
+**参数**
 
-| 名称     | 类型                   | 描述                                                                                                  |
-| -------- | ---------------------- | ----------------------------------------------------------------------------------------------------- |
-| pad_flag | bool                   | 是否开启pad功能                                                                                       |
-| paddings | runtime_paddings_t     | 各个维度的padding, shape=`[4, 2]`，分别表示dim0到dim4的前后padding的个数，其中dim0/dim1固定配置{0, 0} |
-| pad_mode | ai2d_pad_mode          | padding模式，只支持constant padding                                                                   |
-| pad_val  | std::vector\<int32_t\> | 每个channel的padding value                                                                            |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| pad_flag | bool | 是否开启pad功能 |
+| paddings | runtime_paddings_t | 各个维度的padding, shape=`[4, 2]`，分别表示dim0到dim4的前后padding的个数，其中dim0/dim1固定配置{0, 0} |
+| pad_mode | ai2d_pad_mode | padding模式，只支持constant padding |
+| pad_val | std::vector\<int32_t\> | 每个channel的padding value |
 
-【示例】
+**示例**
 
 ```cpp
 ai2d_pad_param_t pad_param { false, { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 60, 60 } }, ai2d_pad_mode::constant, { 255 } };
@@ -241,11 +241,11 @@ ai2d_pad_param_t pad_param { false, { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 60, 60 } }
 
 ### ai2d_resize_param_t
 
-【描述】
+**描述**
 
 ai2d_resize_param_t 用于配置resize相关的参数。
 
-【定义】
+**语法**
 
 ```cpp
 struct ai2d_resize_param_t
@@ -256,15 +256,15 @@ struct ai2d_resize_param_t
 }
 ```
 
-【参数】
+**参数**
 
-| 名称          | 类型               | 描述               |
-| ------------- | ------------------ | ------------------ |
-| resize_flag   | bool               | 是否开启resize功能 |
-| interp_method | ai2d_interp_method | resize插值方法     |
-| interp_mode   | ai2d_interp_mode   | resize模式         |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| resize_flag | bool | 是否开启resize功能 |
+| interp_method | ai2d_interp_method | resize插值方法 |
+| interp_mode | ai2d_interp_mode | resize模式 |
 
-【示例】
+**示例**
 
 ```cpp
 ai2d_resize_param_t resize_param { true, ai2d_interp_method::tf_bilinear, ai2d_interp_mode::half_pixel };
@@ -272,11 +272,11 @@ ai2d_resize_param_t resize_param { true, ai2d_interp_method::tf_bilinear, ai2d_i
 
 ### ai2d_affine_param_t
 
-【描述】
+**描述**
 
 ai2d_affine_param_t 用于配置affine相关的参数。
 
-【定义】
+**语法**
 
 ```cpp
 struct ai2d_affine_param_t
@@ -291,19 +291,19 @@ struct ai2d_affine_param_t
 }
 ```
 
-【参数】
+**参数**
 
-| 名称          | 类型                 | 描述                                                                                                                         |
-| ------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| affine_flag   | bool                 | 是否开启affine功能                                                                                                           |
-| interp_method | ai2d_interp_method   | Affine采用的插值方法                                                                                                         |
-| cord_round    | uint32_t             | 整数边界0或者1                                                                                                               |
-| bound_ind     | uint32_t             | 边界像素模式0或者1                                                                                                           |
-| bound_val     | uint32_t             | 边界填充值                                                                                                                   |
-| bound_smooth  | uint32_t             | 边界平滑0或者1                                                                                                               |
-| M             | std::vector\<float\> | 仿射变换矩阵对应的vector，仿射变换为$Y=\[a_0, a_1; a_2, a_3\] \cdot X + \[b_0, b_1\] $, 则 $ M=\{a_0,a_1,b_0,a_2,a_3,b_1\} $ |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| affine_flag | bool | 是否开启affine功能 |
+| interp_method | ai2d_interp_method | Affine采用的插值方法 |
+| cord_round | uint32_t | 整数边界0或者1 |
+| bound_ind | uint32_t | 边界像素模式0或者1 |
+| bound_val | uint32_t | 边界填充值 |
+| bound_smooth | uint32_t | 边界平滑0或者1 |
+| M | std::vector\<float\> | 仿射变换矩阵对应的vector，仿射变换为$Y=\[a_0, a_1; a_2, a_3\] \cdot X + \[b_0, b_1\] $, 则 $ M=\{a_0,a_1,b_0,a_2,a_3,b_1\} $ |
 
-【示例】
+**示例**
 
 ```cpp
 ai2d_affine_param_t affine_param { true, ai2d_interp_method::cv2_bilinear, 0, 0, 127, 1, { 0.5, 0.1, 0.0, 0.1, 0.5, 0.0 } };
@@ -313,103 +313,101 @@ ai2d_affine_param_t affine_param { true, ai2d_interp_method::cv2_bilinear, 0, 0,
 
 ### ai2d_builder:: ai2d_builder
 
-【描述】
+**描述**
 
 ai2d_builder的构造函数。
 
-【定义】
+**语法**
 
 ```cpp
 ai2d_builder(dims_t &input_shape, dims_t &output_shape, ai2d_datatype_t ai2d_dtype, ai2d_crop_param_t crop_param, ai2d_shift_param_t shift_param, ai2d_pad_param_t pad_param, ai2d_resize_param_t resize_param, ai2d_affine_param_t affine_param);
 ```
 
-【参数】
+**参数**
 
-| 名称         | 类型                | 描述           |
-| ------------ | ------------------- | -------------- |
-| input_shape  | dims_t              | 输入形状       |
-| output_shape | dims_t              | 输出形状       |
-| ai2d_dtype   | ai2d_datatype_t     | ai2d数据类型   |
-| crop_param   | ai2d_crop_param_t   | crop相关参数   |
-| shift_param  | ai2d_shift_param_t  | shift相关参数  |
-| pad_param    | ai2d_pad_param_t    | pad相关参数    |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| input_shape | dims_t | 输入形状 |
+| output_shape | dims_t | 输出形状 |
+| ai2d_dtype | ai2d_datatype_t | ai2d数据类型 |
+| crop_param | ai2d_crop_param_t | crop相关参数 |
+| shift_param | ai2d_shift_param_t | shift相关参数 |
+| pad_param | ai2d_pad_param_t | pad相关参数 |
 | resize_param | ai2d_resize_param_t | resize相关参数 |
 | affine_param | ai2d_affine_param_t | affine相关参数 |
 
-【返回值 】
+**返回值**
 
 无
 
-【示例】
+**示例**
 
 ```cpp
-dims_t in_shape { 1, ai2d_input_c_, ai2d_input_h_, ai2d_input_w_ };          
-auto out_span = ai2d_out_tensor_.shape();                                    
-dims_t out_shape { out_span.begin(), out_span.end() };                       
+dims_t in_shape { 1, ai2d_input_c_, ai2d_input_h_, ai2d_input_w_ };
+auto out_span = ai2d_out_tensor_.shape();
+dims_t out_shape { out_span.begin(), out_span.end() };
 ai2d_datatype_t ai2d_dtype { ai2d_format::NCHW_FMT, ai2d_format::NCHW_FMT, typecode_t::dt_uint8, typecode_t::dt_uint8 };
-ai2d_crop_param_t crop_param { false, 0, 0, 0, 0 };                          
-ai2d_shift_param_t shift_param { false, 0 };                                 
+ai2d_crop_param_t crop_param { false, 0, 0, 0, 0 };
+ai2d_shift_param_t shift_param { false, 0 };
 ai2d_pad_param_t pad_param { true, { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 70, 70 } }, ai2d_pad_mode::constant, { 0, 0, 0 } };
 ai2d_resize_param_t resize_param { true, ai2d_interp_method::tf_bilinear, ai2d_interp_mode::half_pixel };
-ai2d_affine_param_t affine_param { false };                                  
+ai2d_affine_param_t affine_param { false };
 ai2d_builder_.reset(new ai2d_builder(in_shape, out_shape, ai2d_dtype, crop_param, shift_param, pad_param, resize_param, affine_param));
 ```
 
 ### ai2d_builder:: build_schedule
 
-【描述】
+**描述**
 
 生成AI2D计算需要的参数。
 
-【定义】
+**语法**
 
-```c++
+```cpp
 result<void> build_schedule();
 ```
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 `result<void>`
 
-【示例】
+**示例**
 
-```c++
+```cpp
 ai2d_builder_->build_schedule();
 ```
 
 ### ai2d_builder::invoke
 
-【描述】
+**描述**
 
 配置寄存器并启动AI2D的计算。
 
-【定义】
+**语法**
 
-```c++
+```cpp
 result<void> invoke(runtime_tensor &input, runtime_tensor &output);
 ```
 
-【参数】
+**参数**
 
-| 名称   | 类型           | 描述       |
-| ------ | -------------- | ---------- |
-| input  | runtime_tensor | 输入tensor |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| input | runtime_tensor | 输入tensor |
 | output | runtime_tensor | 输出tensor |
 
-【返回值 】
+**返回值**
 
-```c
-result<void>。
-```
+`result<void>`。
 
-【示例】
+**示例**
 
-```c++
-// run ai2d                                                                  
+```cpp
+// run ai2d
 ai2d_builder_->invoke(ai2d_in_tensor, ai2d_out_tensor_).expect("error occurred in ai2d running");
 ```
 

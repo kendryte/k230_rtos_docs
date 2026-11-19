@@ -24,6 +24,7 @@ how_to_tune_isp.md
 memory.md
 how_to_use_adb.md
 how_to_use_cklink_gdb.md
+how_to_use_low_power.md
 how_to_use_wifi.md
 how_to_use_lwip.md
 how_to_use_nat.md

@@ -1,4 +1,4 @@
-# How to Run and Add a HelloWorld Application
+# HelloWorld Application Running and Development Guide
 
 This document is divided into two parts:
 
@@ -16,7 +16,7 @@ ls src/applications/helloworld
 
 If the directory contains `Kconfig`, `Makefile`, and `main.c`, the example is ready.
 
-### 1. Enable the HelloWorld Build Switch
+### Enable the HelloWorld Build Switch
 
 ```bash
 make menuconfig
@@ -28,7 +28,7 @@ Enable in the menu:
 Application Configuration > Enable Application HelloWorld
 ```
 
-### 2. Compile and Flash
+### Compile and Flash
 
 ```bash
 make
@@ -36,7 +36,7 @@ make
 
 After flashing is complete, the application will be packaged into the `/sdcard/app/` directory on the board.
 
-### 3. Run on the Board
+### Run on the Board
 
 ```bash
 /sdcard/app/helloworld

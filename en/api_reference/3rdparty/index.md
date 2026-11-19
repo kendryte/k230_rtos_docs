@@ -1,4 +1,4 @@
-# Third-Party Library Reference
+# Third-Party Libraries
 
 This chapter summarizes the interface descriptions and usage constraints of third-party libraries integrated by the SDK, facilitating quick location of dependency component capabilities.
 

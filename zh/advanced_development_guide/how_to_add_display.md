@@ -1,4 +1,4 @@
-# 如何新增一个屏幕驱动
+# 显示屏驱动适配指南
 
 本文档介绍当前显示驱动框架下新增屏幕的推荐流程。新框架已经移除了旧版的 `DSI Debugger` 调试路径，新增屏幕时应先在 `make menuconfig` 中完成显示驱动、引脚和面板选择，再按当前 connector/panel 框架补齐代码。
 
@@ -241,7 +241,7 @@ cmd_type, delay_ms, cmd_data_length, cmd_data0 ... cmd_dataN
 
 当前框架不是简单复制一份旧面板文件再改名字，而是围绕 `connector_type`、`panel_desc`、`panel_ops` 和 `panel_drv` 组织。
 
-### 1. 先定义或确认 `connector_type`
+### 先定义或确认 `connector_type`
 
 屏幕类型定义位于：
 
@@ -256,7 +256,7 @@ cmd_type, delay_ms, cmd_data_length, cmd_data0 ... cmd_dataN
 
 如果只是为现有芯片增加一个新分辨率变体，也应优先沿用现有芯片命名方式，而不是单独发明一套类型编码。
 
-### 2. 在 panel 源文件中补齐初始化和描述符
+### 在 panel 源文件中补齐初始化和描述符
 
 DSI 面板的实现通常位于：
 
@@ -299,7 +299,7 @@ DSI 面板的实现通常位于：
 
 这也是为什么新增屏幕之前，应该先在 `Display Configuration` 中把引脚配置清楚。
 
-### 3. 把新 panel 挂到当前驱动框架中
+### 把新 panel 挂到当前驱动框架中
 
 connector 核心会从 `connector_drv_list[]` 里查找可用 panel。相关逻辑位于：
 
@@ -313,7 +313,7 @@ connector 核心会从 `connector_drv_list[]` 里查找可用 panel。相关逻�
 
 因此新增面板时，需要确保新 panel 最终能进入某个 `panel_drv` 的 `panel_variants`，并且该驱动本身会被编译进镜像。
 
-### 4. 在 Kconfig 和 Makefile 中接入新 panel
+### 在 Kconfig 和 Makefile 中接入新 panel
 
 完成 panel 源码后，还需要把它接进构建系统。
 
@@ -330,13 +330,13 @@ MPP Configuration -> Display Configuration -> Display Panel Drivers Configuratio
 
 Makefile 负责根据 Kconfig 选项决定是否编译对应源文件。例如当前 DSI 面板的接入方式是：
 
-```make
+```makefile
 src-$(CONFIG_MPP_DSI_ENABLE_LCD_ST7701) += src/panels/mipi_st7701.c
 ```
 
 新增面板时，应按同样方式补一项，并在 `Kconfig` 中增加一个对应的 `config` 条目。
 
-### 5. 如需 CanMV Python 接口支持，再补充映射
+### 如需 CanMV Python 接口支持，再补充映射
 
 如果该面板不仅在 C sample 中使用，也希望在 CanMV Python 接口中可选，还需要同步修改：
 
@@ -365,7 +365,7 @@ src-$(CONFIG_MPP_DSI_ENABLE_LCD_ST7701) += src/panels/mipi_st7701.c
 
 ## 常见问题
 
-### 1. menuconfig 中看不到某个 panel 选项
+### menuconfig 中看不到某个 panel 选项
 
 优先检查：
 
@@ -373,7 +373,7 @@ src-$(CONFIG_MPP_DSI_ENABLE_LCD_ST7701) += src/panels/mipi_st7701.c
 1. Kconfig 条目是否 `depends on` 了某个上层驱动开关
 1. 新 panel 对应的 Kconfig 配置是否已经接入
 
-### 2. 已经编译通过，但 `list_connector` 看不到新 panel
+### 已经编译通过，但 `list_connector` 看不到新 panel
 
 优先检查：
 
@@ -383,7 +383,7 @@ src-$(CONFIG_MPP_DSI_ENABLE_LCD_ST7701) += src/panels/mipi_st7701.c
 
 > `list_connector` 仅在 RTOS SDK 中被编译
 
-### 3. 屏幕上电但不显示图像
+### 屏幕上电但不显示图像
 
 优先检查：
 

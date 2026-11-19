@@ -1,26 +1,26 @@
-# K230 FFT API Reference
+# Fast Fourier Transform (FFT) API Reference
 
 ## Overview
 
-The user-space access interface for the FFT hardware in the current SDK has been adjusted to an RT-Smart HAL wrapper, with the public header file `drv_fft.h`.
+User-space access to the FFT hardware in the current SDK has been adjusted to use the RT-Smart HAL wrapper, with the public header file `drv_fft.h`.
 
-The characteristics of the current interface are as follows:
+The current interface has the following features:
 
-- Open the `/dev/fft` device via `drv_fft_open()` and obtain the instance handle.
-- `drv_fft_open()` pre-allocates input/output MMZ buffers, which by default cover the maximum 4096-point scenario.
-- Perform FFT computation via `drv_fft_run()` or `drv_fft_fft()` / `drv_fft_ifft()`.
-- The HAL internally handles MMZ buffer allocation, cache synchronization, and ioctl calls; the application layer only needs to provide the input and output arrays.
+- Open the `/dev/fft` device and obtain an instance handle through `drv_fft_open()`.
+- `drv_fft_open()` pre-allocates input/output MMZ buffers, covering a maximum of 4096 points by default.
+- Perform FFT calculations through `drv_fft_run()` or `drv_fft_fft()` / `drv_fft_ifft()`.
+- The HAL handles MMZ buffer allocation, cache synchronization, and ioctl calls internally; the application layer only needs to provide input and output arrays.
 - Supports querying and adjusting the internal DMA/MMZ buffer sizes of the HAL.
-- Supports 64, 128, 256, 512, 1024, 2048, 4096 points.
-- Input and output data are in `short` (`int16_t`) format.
-- Supports three input formats `RIRI`, `RRRR`, `RR_II`, and two output formats `RIRI_OUT`, `RR_II_OUT`.
+- Supports 64, 128, 256, 512, 1024, 2048, and 4096 points.
+- Both input and output data use the `short` (`int16_t`) format.
+- Supports three input formats: `RIRI`, `RRRR`, and `RR_II`, as well as two output formats: `RIRI_OUT` and `RR_II_OUT`.
 
-## Header File and Linking
+### Header File and Linking
 
 - Header file: `drv_fft.h`
-- The example project typically introduces the FFT HAL library through `librtsmart_hal.mk`
+- Sample projects typically include the FFT HAL library through `librtsmart_hal.mk`
 
-## API List
+### Interface Index
 
 - [drv_fft_open](#drv_fft_open)
 - [drv_fft_close](#drv_fft_close)
@@ -32,156 +32,170 @@ The characteristics of the current interface are as follows:
 - [drv_fft_fft](#drv_fft_fft)
 - [drv_fft_ifft](#drv_fft_ifft)
 
-## Function Descriptions
+## API Reference
 
 ### drv_fft_open
 
-【Description】
+**Description**
 
-Open the FFT device and create a HAL instance.
+Opens the FFT device and creates a HAL instance.
 
-【Syntax】
+**Syntax**
 
 ```c
 int drv_fft_open(drv_fft_inst_t **inst);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-| -------- | ---- | --------- |
+| --- | --- | --- |
 | inst | Returns the FFT instance handle | Output |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-| ------ | ---- |
+| --- | --- |
 | 0 | Success |
-| Negative | Failure, returns a negative errno-style error code |
+| Negative value | Failure; returns a negative errno-style error code |
 
-【Notes】
+**Notes**
 
-- After success, `drv_fft_close()` must be called in pairs to release.
-- If `/dev/fft` does not exist or the driver is not initialized, opening will fail.
-- The current implementation pre-allocates input/output MMZ buffers during the open phase, with the default size being the capacity required for the maximum FFT scenario.
+- On success, `drv_fft_close()` must be called in pairs to release the instance.
+- Opening fails if `/dev/fft` does not exist or the driver has not been initialized.
+- The current implementation preallocates the input/output MMZ buffers during opening, with both defaulting to the capacity required for the maximum FFT scenario.
 
 ### drv_fft_close
 
-【Description】
+**Description**
 
-Close the FFT device and release the instance.
+Closes the FFT device and releases the instance.
 
-【Syntax】
+**Syntax**
 
 ```c
 void drv_fft_close(drv_fft_inst_t **inst);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-| -------- | ---- | --------- |
+| --- | --- | --- |
 | inst | Address of the FFT instance handle to close | Input/Output |
 
-【Notes】
+**Return Value**
 
-- When `NULL` or `*inst == NULL` is passed in, the function returns directly.
-- After a successful call, `*inst` will be set to `NULL`.
+None.
+
+**Notes**
+
+- The function returns immediately if `NULL` is passed or `*inst == NULL`.
+- After a successful call, `*inst` is set to `NULL`.
 - `drv_fft_close()` also releases the internal MMZ input/output buffers.
 
 ### drv_fft_set_input_alloc_size
 
-【Description】
+**Description**
 
-Adjust the internal input MMZ buffer size of the FFT HAL.
+Adjusts the size of the internal input MMZ buffer in the FFT HAL.
 
-【Syntax】
+**Syntax**
 
 ```c
 int drv_fft_set_input_alloc_size(drv_fft_inst_t *inst, uint32_t size);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-| -------- | ---- | --------- |
+| --- | --- | --- |
 | inst | FFT instance handle | Input |
 | size | New input buffer size in bytes | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-| ------ | ---- |
+| --- | --- |
 | 0 | Success |
-| Negative | Failure, returns a negative errno-style error code |
+| Negative value | Failure; returns a negative errno-style error code |
 
-【Notes】
+**Notes**
 
-- If the current size already equals `size`, the function returns success directly.
-- If the adjustment is successful, the old MMZ buffer will be released and replaced with a new one.
+- If the current size already equals `size`, the function returns success immediately.
+- If the adjustment succeeds, the old MMZ buffer is released and replaced with a new buffer.
 
 ### drv_fft_set_output_alloc_size
 
-【Description】
+**Description**
 
-Adjust the internal output MMZ buffer size of the FFT HAL.
+Adjusts the size of the internal output MMZ buffer in the FFT HAL.
 
-【Syntax】
+**Syntax**
 
 ```c
 int drv_fft_set_output_alloc_size(drv_fft_inst_t *inst, uint32_t size);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-| -------- | ---- | --------- |
+| --- | --- | --- |
 | inst | FFT instance handle | Input |
 | size | New output buffer size in bytes | Input |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-| ------ | ---- |
+| --- | --- |
 | 0 | Success |
-| Negative | Failure, returns a negative errno-style error code |
+| Negative value | Failure; returns a negative errno-style error code |
 
 ### drv_fft_get_input_alloc_size
 
-【Description】
+**Description**
 
-Get the current input MMZ buffer size.
+Gets the current input MMZ buffer size.
 
-【Syntax】
+**Syntax**
 
 ```c
 uint32_t drv_fft_get_input_alloc_size(const drv_fft_inst_t *inst);
 ```
 
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+
 ### drv_fft_get_output_alloc_size
 
-【Description】
+**Description**
 
-Get the current output MMZ buffer size.
+Gets the current output MMZ buffer size.
 
-【Syntax】
+- The query interfaces above return `0` when `inst == NULL`.
+- By default, both the input and output buffers are preallocated after opening.
+
+**Syntax**
 
 ```c
 uint32_t drv_fft_get_output_alloc_size(const drv_fft_inst_t *inst);
 ```
 
-【Description】
+**Parameters**
 
-- When `inst == NULL`, the above query interface returns `0`.
-- By default, after opening, the input and output buffers have both been pre-allocated.
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
 
 ### drv_fft_run
 
-【Description】
+**Description**
 
-Directly execute an FFT or IFFT according to the mode specified in `drv_fft_cfg_t`.
+Directly performs one FFT or IFFT operation using the mode specified in `drv_fft_cfg_t`.
 
-【Syntax】
+**Syntax**
 
 ```c
 int drv_fft_run(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
@@ -189,39 +203,39 @@ int drv_fft_run(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
                 short *out_real, short *out_imag);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-| -------- | ---- | --------- |
+| --- | --- | --- |
 | inst | FFT instance handle | Input |
-| cfg | FFT configuration structure, see [drv_fft_cfg_t](#drv_fft_cfg_t) | Input |
-| in_real | Input real part array, length is `cfg->point` | Input |
-| in_imag | Input imaginary part array, length is `cfg->point`; can be `NULL` when `input_mode == RRRR` | Input |
-| out_real | Output real part array, length is `cfg->point` | Output |
-| out_imag | Output imaginary part array, length is `cfg->point` | Output |
+| cfg | FFT configuration structure; see [drv_fft_cfg_t](#drv_fft_cfg_t) | Input |
+| in_real | Input real-part array with a length of `cfg->point` | Input |
+| in_imag | Input imaginary-part array with a length of `cfg->point`; may be `NULL` when `input_mode == RRRR` | Input |
+| out_real | Output real-part array with a length of `cfg->point` | Output |
+| out_imag | Output imaginary-part array with a length of `cfg->point` | Output |
 
-【Return Value】
+**Return Value**
 
 | Return Value | Description |
-| ------ | ---- |
+| --- | --- |
 | 0 | Success |
-| Negative | Failure, returns a negative errno-style error code |
+| Negative value | Failure; returns a negative errno-style error code |
 
-【Notes】
+**Notes**
 
-- `cfg->point` only supports `64/128/256/512/1024/2048/4096`.
-- `cfg->mode` determines whether to execute FFT or IFFT.
-- Writing `0` to `timeout_ms` means that the FFT timeout reporting is not enabled; the current example uses `0` by default.
-- If the required input/output bytes for this run exceed the current internal buffer size, `-ENOMEM` will be returned.
-- In `RRRR` input mode, `in_imag` can be `NULL`.
+- `cfg->point` supports only `64/128/256/512/1024/2048/4096`.
+- `cfg->mode` determines whether FFT or IFFT is performed.
+- Setting `timeout_ms` to `0` disables FFT timeout reporting; the current example uses `0` by default.
+- If the input/output byte size required for the current operation exceeds the current internal buffer size, `-ENOMEM` is returned.
+- In `RRRR` input mode, `in_imag` may be `NULL`.
 
 ### drv_fft_fft
 
-【Description】
+**Description**
 
-Execute FFT. This interface ignores the `cfg->mode` passed in by the caller and is internally forced to `FFT_MODE`.
+Performs FFT. This interface ignores the `cfg->mode` passed by the caller and forcibly sets it to `FFT_MODE` internally.
 
-【Syntax】
+**Syntax**
 
 ```c
 int drv_fft_fft(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
@@ -229,17 +243,17 @@ int drv_fft_fft(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
                 short *out_real, short *out_imag);
 ```
 
-【Parameters】
+**Parameters**
 
 Same as [drv_fft_run](#drv_fft_run).
 
 ### drv_fft_ifft
 
-【Description】
+**Description**
 
-Execute IFFT. This interface ignores the `cfg->mode` passed in by the caller and is internally forced to `IFFT_MODE`.
+Performs IFFT. This interface ignores the `cfg->mode` passed by the caller and forcibly sets it to `IFFT_MODE` internally.
 
-【Syntax】
+**Syntax**
 
 ```c
 int drv_fft_ifft(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
@@ -247,7 +261,7 @@ int drv_fft_ifft(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
                  short *out_real, short *out_imag);
 ```
 
-【Parameters】
+**Parameters**
 
 Same as [drv_fft_run](#drv_fft_run).
 
@@ -257,7 +271,7 @@ Same as [drv_fft_run](#drv_fft_run).
 
 **Description**
 
-FFT HAL handle type, opaque structure, used only through pointers.
+FFT HAL handle type, an opaque structure used only through pointers.
 
 ### drv_fft_cfg_t
 
@@ -265,7 +279,7 @@ FFT HAL handle type, opaque structure, used only through pointers.
 
 FFT runtime configuration.
 
-**Definition**
+**Syntax**
 
 ```c
 typedef struct {
@@ -281,17 +295,17 @@ typedef struct {
 **Members**
 
 | Member Name | Description |
-| -------- | ---- |
-| point | FFT/IFFT point count, supports powers of 2 from `64 ~ 4096` |
-| mode | Runtime mode, see [k_fft_mode_e](#k_fft_mode_e) |
+| --- | --- |
+| point | FFT/IFFT number of points, supporting powers of 2 from `64 ~ 4096` |
+| mode | Operating mode, see [k_fft_mode_e](#k_fft_mode_e) |
 | input_mode | Input format, see [k_fft_input_mode_e](#k_fft_input_mode_e) |
 | output_mode | Output format, see [k_fft_out_mode_e](#k_fft_out_mode_e) |
-| shift | Scaling control bits per stage |
-| timeout_ms | Timeout configuration, `0` means timeout reporting is disabled |
+| shift | Scaling control bits for each stage |
+| timeout_ms | Timeout configuration; `0` disables timeout reporting |
 
 ### k_fft_mode_e
 
-**Definition**
+**Syntax**
 
 ```c
 typedef enum {
@@ -302,7 +316,7 @@ typedef enum {
 
 ### k_fft_input_mode_e
 
-**Definition**
+**Syntax**
 
 ```c
 typedef enum {
@@ -312,15 +326,17 @@ typedef enum {
 } k_fft_input_mode_e;
 ```
 
-**Description**
+**Members**
 
-- `RIRI`: Input arranged as `real0, imag0, real1, imag1...`
-- `RRRR`: Pure real input, only `in_real` is used
-- `RR_II`: All real parts first, then all imaginary parts
+| Member Name | Description |
+| --- | --- |
+| `RIRI` | Input is arranged as `real0, imag0, real1, imag1...` |
+| `RRRR` | Real-only input, using only `in_real` |
+| `RR_II` | All real components first, followed by all imaginary components |
 
 ### k_fft_out_mode_e
 
-**Definition**
+**Syntax**
 
 ```c
 typedef enum {
@@ -329,10 +345,12 @@ typedef enum {
 } k_fft_out_mode_e;
 ```
 
-**Description**
+**Members**
 
-- `RIRI_OUT`: Output returned in interleaved format
-- `RR_II_OUT`: Output split into `out_real[]` and `out_imag[]`
+| Member Name | Description |
+| --- | --- |
+| `RIRI_OUT` | Output is returned in interleaved format |
+| `RR_II_OUT` | Output is split into `out_real[]` and `out_imag[]` |
 
 ## Usage Example
 
@@ -375,7 +393,7 @@ int main(void)
 }
 ```
 
-## Examples and Related Documentation
+## Related Documentation
 
 - FFT HAL regression example: `src/rtsmart/examples/peripheral/fft/test_fft.c`
 - Audio spectrum display example: `src/rtsmart/examples/mpp/sample_fft_display/main.c`
@@ -384,6 +402,6 @@ int main(void)
 
 ## Buffer Size Recommendations
 
-- By default, `drv_fft_open()` has pre-allocated buffers for the maximum 4096-point scenario, so manual adjustment is usually not required.
-- If the subsequent HAL needs to run a fixed-point FFT in a scenario with smaller memory footprint, you can use `drv_fft_set_input_alloc_size()` / `drv_fft_set_output_alloc_size()` to reduce the internal buffers.
-- If the buffer has been manually reduced, running an FFT with a larger point count or a larger input layout will cause `drv_fft_run()` to return `-ENOMEM`.
+- By default, `drv_fft_open()` has already preallocated buffers for the maximum 4096-point scenario, so manual adjustment is usually unnecessary.
+- If the HAL subsequently needs to run fixed-point FFTs in scenarios with lower memory usage, the internal buffers can be reduced via `drv_fft_set_input_alloc_size()` / `drv_fft_set_output_alloc_size()`.
+- If the buffers have been manually reduced, subsequently running an FFT with a larger number of points or a larger input layout will cause `drv_fft_run()` to return `-ENOMEM`.

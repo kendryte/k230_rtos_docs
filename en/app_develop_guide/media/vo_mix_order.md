@@ -1,4 +1,4 @@
-# VO Mix Sorting Demo
+# Display Layer Compositing Order Example
 
 ## Introduction
 

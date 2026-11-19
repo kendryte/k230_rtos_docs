@@ -1,4 +1,4 @@
-# SPI W25QXX Example
+# W25QXX SPI Flash Storage Example
 
 ## Introduction
 
@@ -22,7 +22,7 @@ The current version of the sample has the following capabilities:
 The W25QXX Flash chip is connected to the K230 via the SPI interface:
 
 | W25QXX Pin | K230 Pin | Function Description |
-|-------------|-----------|----------|
+| --- | --- | --- |
 | VCC | 3.3V | Power supply positive |
 | GND | GND | Power supply ground |
 | CLK | SPI SCLK pin | SPI clock line |
@@ -44,7 +44,7 @@ Note: The current sample supports selecting the SPI controller via parameters, t
 ### Common Instructions Covered by the Sample
 
 | Instruction | Description |
-|------|------|
+| --- | --- |
 | 0x05 | Read Status Register |
 | 0x06 | Write Enable |
 | 0x20 | Sector Erase (4KB) |
@@ -110,7 +110,7 @@ cd /sdcard/app/examples/peripheral
 This example supports the following command line parameters:
 
 | Parameter | Abbreviation | Type | Default Value | Description |
-|------|------|------|--------|------|
+| --- | --- | --- | --- | --- |
 | `--help` | `-h` | None | - | Display help information |
 | `--spi-id` | `-i` | Integer | 2 | SPI controller ID (0: OSPI, 1: QSPI0, 2: QSPI1) |
 | `--cs-pin` | `-c` | Integer | 11 | CS chip select GPIO pin number |
@@ -131,7 +131,7 @@ This example supports the following command line parameters:
 #### SPI Controller ID Description
 
 | ID | Controller | Description |
-|----|--------|------|
+| --- | --- | --- |
 | 0 | OSPI | Ok Spi general controller |
 | 1 | QSPI0 | Quick SPI controller 0 |
 | 2 | QSPI1 | Quick SPI controller 1 (default) |
@@ -151,19 +151,19 @@ This example supports the following command line parameters:
 ### Usage Examples
 
 ```shell
-# Run all tests with default parameters
+# 默认参数运行全部测试
 ./spi_w25qxx.elf
 
-# Specify QSPI0, CS14, 5MHz, run all tests
+# 指定 QSPI0、CS14、5MHz，运行所有测试
 ./spi_w25qxx.elf -i 1 -c 14 -b 5
 
-# Run only performance test, address 0x100000, size 64KB
+# 仅跑性能测试，地址 0x100000，大小 64KB
 ./spi_w25qxx.elf -t perf -a 0x100000 -s 64
 
-# Run device info test, specify OSPI controller
+# 运行设备信息测试，指定 OSPI 控制器
 ./spi_w25qxx.elf -i 0 -t info
 
-# Run basic function test, use QSPI0, baud rate 20MHz
+# 运行基础功能测试，使用 QSPI0，波特率 20MHz
 ./spi_w25qxx.elf -i 1 -t basic -b 20
 ```
 
@@ -179,6 +179,6 @@ The program will execute the corresponding tests according to the parameters and
 
 Finally, it will output `ALL TESTS PASSED` or failure information.
 
-```{admonition} Tip
+```{admonition} Message
 Before using SPI, you need to complete the FPIOA pin multiplexing configuration first. Before writing, ensure that the target area has been erased (usually 0xFF), and note that devices with different capacities may involve 4-byte address mode switching.
 ```

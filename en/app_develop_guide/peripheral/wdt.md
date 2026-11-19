@@ -1,4 +1,4 @@
-# WDT Example
+# Watchdog (WDT) Example
 
 ## Introduction
 

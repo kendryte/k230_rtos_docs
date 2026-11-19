@@ -1,4 +1,4 @@
-# PMU HAL 接口文档
+# 电源管理（PMU）API 参考
 
 ## 概述
 
@@ -20,9 +20,7 @@ PMU HAL 当前主要覆盖五类能力：
 
 接口按功能分组：`key_*` 只处理电源键长按事件，`rtc_*` 只处理 RTC 定时 power cycle，`drv_pmu_shutdown_now()` 是应用主动立即关机接口。
 
----
-
-## 内核配置
+### 内核配置
 
 PMU 驱动和关机后唤醒源需要在 RT-Smart 内核配置中打开。配置入口：
 
@@ -100,9 +98,7 @@ PAD64 启用为通用唤醒后，其配置符号同样遵循上表规则：`RT_P
 
 配置完成后重新编译并烧录内核。下次系统执行 PMU 关机流程时，驱动会在关机前根据每个已启用 PAD 的配置写入 PMU 中断检测和唤醒路由。
 
----
-
-## 按键关机模型
+### 按键关机模型
 
 短按、长按计时和按键松开均由内核驱动处理，用户态不接收这些底层事件。
 
@@ -115,223 +111,325 @@ PAD64 启用为通用唤醒后，其配置符号同样遵循上表规则：`RT_P
 
 如果用户态不发送确认，系统会保持当前运行状态，不会自动关机。
 
----
+## API 参考
 
-## 数据结构说明
+### drv_pmu_inst_create
 
-### `drv_pmu_inst_t`
+**描述**
 
-**描述**：PMU HAL 实例句柄，内部封装了 `/dev/pmu_pwrkey` 设备节点、信号等待集和通知注册状态。该类型对用户透明。
+创建 PMU HAL 实例并打开 `/dev/pmu_pwrkey`。
 
----
+**语法**
 
-## 函数接口说明
+```c
+int drv_pmu_inst_create(drv_pmu_inst_t **inst);
+```
 
-### `int drv_pmu_inst_create(drv_pmu_inst_t **inst);`
+**参数**
 
-**功能**：创建 PMU HAL 实例并打开 `/dev/pmu_pwrkey`。
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | 返回创建好的 PMU 实例 | 输出 |
 
-**参数**：
+**返回值**
 
-- `inst`：返回创建好的 PMU 实例
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
 
-**返回值**：
+### drv_pmu_inst_destroy
 
-- `0`：成功
-- `-1`：失败
+**描述**
 
----
+销毁 PMU HAL 实例，自动注销通知并关闭设备。
 
-### `void drv_pmu_inst_destroy(drv_pmu_inst_t **inst);`
+**语法**
 
-**功能**：销毁 PMU HAL 实例，自动注销通知并关闭设备。
+```c
+void drv_pmu_inst_destroy(drv_pmu_inst_t **inst);
+```
 
-**参数**：
+**参数**
 
-- `inst`：PMU 实例指针的指针
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | PMU 实例指针的指针 | 输入/输出 |
 
----
+**返回值**
 
-### `int drv_pmu_key_register_notify(drv_pmu_inst_t *inst, int signo);`
+无。
 
-**功能**：注册 PMU 事件通知。
+### drv_pmu_key_register_notify
+
+**描述**
+
+注册 PMU 事件通知。
 
 注册成功后，驱动会向当前进程发送指定信号，用户态可通过 `drv_pmu_key_wait_shutdown()` 等待关机请求。
-
-**参数**：
-
-- `inst`：PMU 实例
-- `signo`：通知信号编号；小于等于 `0` 时默认使用 `SIGUSR1`
-
-**返回值**：
-
-- `0`：成功
-- `-1`：失败
-
-**说明**：
 
 - HAL 内部会自动阻塞该信号，并在销毁或注销时恢复
 - 重复调用会先注销旧通知，再重新注册
 
----
+**语法**
 
-### `int drv_pmu_key_unregister_notify(drv_pmu_inst_t *inst);`
+```c
+int drv_pmu_key_register_notify(drv_pmu_inst_t *inst, int signo);
+```
 
-**功能**：注销 PMU 事件通知。
+**参数**
 
-**参数**：
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | PMU 实例 | 输入 |
+| `signo` | 通知信号编号；小于等于 `0` 时默认使用 `SIGUSR1` | 输入 |
 
-- `inst`：PMU 实例
+**返回值**
 
-**返回值**：
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
 
-- `0`：成功
-- `-1`：失败
+### drv_pmu_key_unregister_notify
 
----
+**描述**
 
-### `int drv_pmu_key_wait_shutdown(drv_pmu_inst_t *inst, int timeout_ms);`
+注销 PMU 事件通知。
 
-**功能**：等待内核确认过的长按关机请求。
+**语法**
 
-**参数**：
+```c
+int drv_pmu_key_unregister_notify(drv_pmu_inst_t *inst);
+```
 
-- `inst`：PMU 实例
-- `timeout_ms`：等待超时，单位 ms；小于 `0` 表示永久等待
+**参数**
 
-**返回值**：
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | PMU 实例 | 输入 |
 
-- `0`：收到关机请求
-- `1`：超时，或等待被信号中断
-- `-1`：失败
+**返回值**
 
-**说明**：
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
+
+### drv_pmu_key_wait_shutdown
+
+**描述**
+
+等待内核确认过的长按关机请求。
 
 - 调用前必须已经执行 `drv_pmu_key_register_notify()`
 - 短按不会返回关机请求
 
----
+**语法**
 
-### `int drv_pmu_key_confirm_shutdown(drv_pmu_inst_t *inst);`
+```c
+int drv_pmu_key_wait_shutdown(drv_pmu_inst_t *inst, int timeout_ms);
+```
 
-**功能**：确认电源键长按关机流程中的用户态清理已经完成。
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | PMU 实例 | 输入 |
+| `timeout_ms` | 等待超时，单位 ms；小于 `0` 表示永久等待 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 收到关机请求 |
+| `1` | 超时，或等待被信号中断 |
+| `-1` | 失败 |
+
+### drv_pmu_key_confirm_shutdown
+
+**描述**
+
+确认电源键长按关机流程中的用户态清理已经完成。
 
 收到 `drv_pmu_key_wait_shutdown()` 返回成功后，完成用户态清理即可调用。调用后驱动会继续等待用户释放电源键，用户态不需要等待或判断松开事件。
 
-**参数**：
+**语法**
 
-- `inst`：PMU 实例
+```c
+int drv_pmu_key_confirm_shutdown(drv_pmu_inst_t *inst);
+```
 
-**返回值**：
+**参数**
 
-- `0`：成功
-- `-1`：失败
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | PMU 实例 | 输入 |
 
----
+**返回值**
 
-### `int drv_pmu_shutdown_now(drv_pmu_inst_t *inst);`
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
 
-**功能**：立即执行 PMU 关机。
+### drv_pmu_shutdown_now
+
+**描述**
+
+立即执行 PMU 关机。
 
 该接口不依赖电源键长按事件，也不会等待 `KEY_RELEASE`，因此会绕过“必须长按才能关机”的按键策略。应用调用前应自行完成必要的清理动作。正常产品的电源键关机流程不应调用此接口。
 
----
+**语法**
 
-### `int drv_pmu_wakeup_pad_get_level(drv_pmu_inst_t *inst, uint32_t pad, int *level);`
+```c
+int drv_pmu_shutdown_now(drv_pmu_inst_t *inst);
+```
 
-**功能**：读取指定的、已启用的关机唤醒 PAD 的当前 IO 电平。
+**参数**
 
-**参数**：
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | 驱动实例句柄。 | 输入 |
 
-- `inst`：PMU 实例
-- `pad`：PAD 编号，支持 PAD64（需启用 `RT_PMU_SHUTDOWN_WAKEUP_PAD64`）、PAD65 ~ PAD69；只有内核配置中已启用的 PAD 才能读取
-- `level`：输出当前电平，`0` 表示低电平，`1` 表示高电平
+### drv_pmu_wakeup_pad_get_level
 
-**返回值**：
+**描述**
 
-- `0`：成功
-- `-1`：失败；未启用关机唤醒 PAD 配置时也会失败
-
-**说明**：
+读取指定的、已启用的关机唤醒 PAD 的当前 IO 电平。
 
 - 系统初始化后会将所有已启用的唤醒 PAD 配置为 GPIO 输入，接口可以直接读取当前电平，不会在每次调用时切换复用功能
 - 进入关机流程时，驱动会将所有已启用的 PAD 切回 PMU 输入功能，再配置各自的唤醒检测
 - 读取的是当前运行态电平，不是 PMU 唤醒触发条件的逻辑判断结果
 
----
+**语法**
 
-### `int drv_pmu_wakeup_source_get(drv_pmu_inst_t *inst, char *name, size_t name_size);`
+```c
+int drv_pmu_wakeup_pad_get_level(drv_pmu_inst_t *inst, uint32_t pad, int *level);
+```
 
-**功能**：读取系统本次启动时捕获的唤醒源名称。
+**参数**
 
-**参数**：
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | PMU 实例 | 输入 |
+| `pad` | PAD 编号，支持 PAD64（需启用 `RT_PMU_SHUTDOWN_WAKEUP_PAD64`）、PAD65 ~ PAD69；只有内核配置中已启用的 PAD 才能读取 | 输入 |
+| `level` | 输出当前电平，`0` 表示低电平，`1` 表示高电平 | 输出 |
 
-- `inst`：PMU 实例
-- `name`：输出唤醒源名称的缓冲区
-- `name_size`：`name` 缓冲区大小，单位为字节
+**返回值**
 
-**返回值**：
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败；未启用关机唤醒 PAD 配置时也会失败 |
 
-- `0`：成功
-- `-1`：失败
+### drv_pmu_wakeup_source_get
 
-**可能的唤醒源名称**：
+**描述**
 
-- PAD 唤醒：返回对应 PAD 的 Kconfig `wakeup source name`，例如 `PIR_WAKEUP`；PAD64 启用为通用唤醒时返回其源名（默认 `PAD64_WAKEUP`）
-- PAD64 长按开机（未启用 `RT_PMU_SHUTDOWN_WAKEUP_PAD64` 时）：`long press key wake up`
-- RTC 唤醒：`RTC`
-
-**说明**：
+读取系统本次启动时捕获的唤醒源名称。
 
 - 该接口读取的是 PMU 初始化时保存的启动唤醒状态，不是运行过程中实时产生的事件
 - 正常冷启动或没有识别到唤醒源时，接口返回失败
 - 如果 PMU 同时报告多个唤醒源，接口返回失败，应用不应把返回的单个名称当作唯一来源
 - 该接口不需要传入 PAD 编号；PAD 与名称的对应关系由内核配置和本次启动时的 PMU 状态共同决定
 
----
+**语法**
 
-### `int drv_pmu_rtc_schedule_power_cycle(drv_pmu_inst_t *inst, uint32_t shutdown_after_s, uint32_t poweron_after_s);`
+```c
+int drv_pmu_wakeup_source_get(drv_pmu_inst_t *inst, char *name, size_t name_size);
+```
 
-**功能**：配置一次 RTC 定时关机/开机流程。
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | PMU 实例 | 输入 |
+| `name` | 输出唤醒源名称的缓冲区 | 输出 |
+| `name_size` | `name` 缓冲区大小，单位为字节 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
+
+**可能的唤醒源名称**
+
+- PAD 唤醒：返回对应 PAD 的 Kconfig `wakeup source name`，例如 `PIR_WAKEUP`；PAD64 启用为通用唤醒时返回其源名（默认 `PAD64_WAKEUP`）
+- PAD64 长按开机（未启用 `RT_PMU_SHUTDOWN_WAKEUP_PAD64` 时）：`long press key wake up`
+- RTC 唤醒：`RTC`
+
+### drv_pmu_rtc_schedule_power_cycle
+
+**描述**
+
+配置一次 RTC 定时关机/开机流程。
 
 系统会在 `shutdown_after_s` 秒后关机，并在关机后再等待 `poweron_after_s` 秒自动开机。
-
-**参数**：
-
-- `inst`：PMU 实例
-- `shutdown_after_s`：距离关机的延迟时间，单位秒
-- `poweron_after_s`：距离重新开机的延迟时间，单位秒
-
-**返回值**：
-
-- `0`：成功
-- `-1`：失败
-
-**说明**：
 
 - `shutdown_after_s` 和 `poweron_after_s` 都必须不小于 `DRV_PMU_POWER_CYCLE_MIN_DELAY_S`，当前值为 `2` 秒
 - `poweron_after_s` 是从关机时刻开始计时，不是从调用接口时刻开始计时
 - 该接口只配置一次 power cycle；如需取消尚未开始执行的任务，调用 `drv_pmu_rtc_cancel_power_cycle()`
 - 如果 RTC 关机流程已经进入实际关机阶段，再调用取消接口不能保证阻止关机
 
----
+**语法**
 
-### `int drv_pmu_rtc_cancel_power_cycle(drv_pmu_inst_t *inst);`
+```c
+int drv_pmu_rtc_schedule_power_cycle(drv_pmu_inst_t *inst, uint32_t shutdown_after_s, uint32_t poweron_after_s);
+```
 
-**功能**：取消当前已配置的 RTC 定时关机/开机流程。
+**参数**
 
-**参数**：
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | PMU 实例 | 输入 |
+| `shutdown_after_s` | 距离关机的延迟时间，单位秒 | 输入 |
+| `poweron_after_s` | 距离重新开机的延迟时间，单位秒 | 输入 |
 
-- `inst`：PMU 实例
+**返回值**
 
-**返回值**：
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
 
-- `0`：成功
-- `-1`：失败
+### drv_pmu_rtc_cancel_power_cycle
 
----
+**描述**
 
-## 推荐使用流程
+取消当前已配置的 RTC 定时关机/开机流程。
+
+**语法**
+
+```c
+int drv_pmu_rtc_cancel_power_cycle(drv_pmu_inst_t *inst);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | PMU 实例 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
+
+## 数据类型
+
+### drv_pmu_inst_t
+
+**描述**
+
+PMU HAL 实例句柄，内部封装了 `/dev/pmu_pwrkey` 设备节点、信号等待集和通知注册状态。该类型对用户透明。
+
+## 使用流程
 
 ### 应用主动立即关机
 
@@ -357,9 +455,7 @@ PAD64 启用为通用唤醒后，其配置符号同样遵循上表规则：`RT_P
 1. 如需取消，调用 `drv_pmu_rtc_cancel_power_cycle()`
 1. 结束后调用 `drv_pmu_inst_destroy()` 释放资源
 
----
-
-## 最小示例
+## 使用示例
 
 ### 长按关机监听示例
 
@@ -426,8 +522,6 @@ out:
 }
 ```
 
----
-
 ## 注意事项
 
 1. 使用前需要确保系统已启用 `RT_USING_RTC_PMU`，并且存在设备节点 `/dev/pmu_pwrkey`。
@@ -440,9 +534,7 @@ out:
 1. `RT_PMU_LONG_PRESS_POWERON_CONFIG` 打开后，驱动会按 `RT_PMU_LONG_PRESS_POWERON_SECONDS` 写入 PAD64 的 PMU 硬件长按开机阈值；关闭时不修改该寄存器。
 1. 修改 Kconfig 后必须重新生成内核配置、编译并烧录内核；用户态 HAL 和 `pmu.elf` 也要使用与内核 ABI 一致的新版本。
 
----
-
-## 使用示例
+### 参考示例
 
 请参考 `src/rtsmart/examples/peripheral/pmu/test_pmu.c`。示例程序通过 ELF 命令参数调用，不是 msh 内置的 `pmu` 命令：
 

@@ -1,13 +1,13 @@
-# OpenCV Examples
+# OpenCV Usage Example
 
 ## Introduction to OpenCV
 
 `OpenCV (Open Source Computer Vision Library)` is a cross-platform computer vision library initiated and developed by Intel Corporation. It is released under the `BSD` license and can be used free of charge in commercial and research fields. `OpenCV` can be used to develop real-time image processing, computer vision, and pattern recognition programs. The `K230 RTOS SDK` provides an upgraded `OpenCV` acceleration library optimized for `K230`. Compared with the original version of `OpenCV`, it can significantly reduce the inference time of `OpenCV` operators. For example:
 
-| Operator Name |K230+Original OpenCV | K230+Upgraded OpenCV |
-| ---    |  ---      | ---             |
-| Integral Image Calculation (inter) |   34.5ms | 7.7ms |
-| Affine Transformation (warpaffine) |  391.1ms |34.7ms  |
+| Operator Name | K230+Original OpenCV | K230+Upgraded OpenCV |
+| --- | --- | --- |
+| Integral Image Calculation (inter) | 34.5ms | 7.7ms |
+| Affine Transformation (warpaffine) | 391.1ms | 34.7ms |
 
 Note:
 >The above operator inference times are all tested under the conditions of K230 big core + 1.6GHZ.
@@ -24,13 +24,13 @@ This section describes how to use the `OpenCV` static library compiled in the `K
 
 The directory structure under this path is described as follows:
 
-``` shell
+```shell
 |-- opencv_calculate_hist               # Calculate image histogram
-|   |-- CMakeLists.txt 
+|   |-- CMakeLists.txt
 |   `-- opencv_calculate_hist.cpp
 |-- opencv_detect_features2d            # Feature point detection
 |   |-- CMakeLists.txt
-|   `-- opencv_detect_feature.cpp 
+|   `-- opencv_detect_feature.cpp
 |-- opencv_find_contours                # Contour detection
 |   |-- CMakeLists.txt
 |   `-- opencv_find_contours.cpp

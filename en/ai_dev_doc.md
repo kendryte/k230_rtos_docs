@@ -1,4 +1,4 @@
-# AI Development Documentation
+# AI Application Development Guide
 
 ## Basic Principles of KPU Hardware
 
@@ -33,93 +33,93 @@ It usually exists as an independent IP core in SoC (System on Chip), working col
 
 The application examples of the RT-Smart SDK are located in the `src/rtsmart/examples/ai` directory. Here we will introduce each type of example one by one to facilitate quick start.
 
-| Application Directory           | Description                                                                                           | Applicable Scenario                                 |
-| :------------------------ | :------------------------------------------------------------------------------------------- | :----------------------------------- |
-| **usage_ai2d**            | Demonstrates the **5 preprocessing methods** supported by AI2D hardware: read image → create Tensor → AI2D preprocessing → save result.                               | Learn **how to use AI2D for preprocessing**                   |
-| **usage_kpu**             | Taking YOLOv8 as an example, demonstrates the full-process code from input settings, preprocessing, inference, to output post-processing. Supports image and video inference, developed based on low-level API, without scenario encapsulation.                         | An essential example for learning the **KPU inference full process**               |
-| **face_detection**        | Face detection example, providing complete reference code for **single-model tasks**.                                                                 | Suitable for developing your own **single-model AI applications**                |
-| **face_recognition**      | Face recognition example, demonstrating the implementation of **dual-model tasks**, can be directly used in practical scenarios.                                                         | A good reference for **multi-model AI applications**                |
-| **triple_camera_ai**      | Triple-camera + AI inference application example, with camera, display, format conversion and other modules encapsulated, allowing you to focus directly on development logic.                                                 | Reference for developing **triple-camera + AI inference applications**              |
-| **uvc_face_detection**    | Face detection example based on UVC camera, with camera, display, format conversion and other modules encapsulated, allowing you to focus directly on inference logic.                                              | Reference for developing **UVC camera AI applications**             |
-| **yolo**                  | Packaged YOLO deployment tool, supports **YOLOv5 / YOLOv8 / YOLO11**, covers four types of tasks: classification, detection, segmentation, and rotation detection, supports image/video deployment modes, one compilation for multiple running methods. | **Quickly test YOLO series models**                   |
-| **ai_demo**               | Includes **50+ AI application examples**, comprehensively demonstrating the powerful performance and diverse scenario support of the K230 chip. The examples uniformly encapsulate camera, display, multimedia, etc., allowing you to focus on model inference.               | Key attention for those who want to experience various AI applications at once                 |
-| **multi_object_tracking** | Multi-object tracking example, with camera, display, format conversion and other modules encapsulated, provides multiple tracking algorithms.                                                          | Enriches the reference for **multi-object tracking applications**                   |
-| **cloudplat_deploy_code** | Deployment code for online training platform and AICube. Users need to use the `deploy_config.json` and kmodel obtained from the platform after compilation.                   | Facilitates users to deploy and use the kmodel trained by the online cloud training platform and AICube |
+| Application Directory | Description | Applicable Scenario |
+| :-- | :-- | :-- |
+| **usage_ai2d** | Demonstrates the **5 preprocessing methods** supported by AI2D hardware: read image → create Tensor → AI2D preprocessing → save result. | Learn **how to use AI2D for preprocessing** |
+| **usage_kpu** | Taking YOLOv8 as an example, demonstrates the full-process code from input settings, preprocessing, inference, to output post-processing. Supports image and video inference, developed based on low-level API, without scenario encapsulation. | An essential example for learning the **KPU inference full process** |
+| **face_detection** | Face detection example, providing complete reference code for **single-model tasks**. | Suitable for developing your own **single-model AI applications** |
+| **face_recognition** | Face recognition example, demonstrating the implementation of **dual-model tasks**, can be directly used in practical scenarios. | A good reference for **multi-model AI applications** |
+| **triple_camera_ai** | Triple-camera + AI inference application example, with camera, display, format conversion and other modules encapsulated, allowing you to focus directly on development logic. | Reference for developing **triple-camera + AI inference applications** |
+| **uvc_face_detection** | Face detection example based on UVC camera, with camera, display, format conversion and other modules encapsulated, allowing you to focus directly on inference logic. | Reference for developing **UVC camera AI applications** |
+| **yolo** | Packaged YOLO deployment tool, supports **YOLOv5 / YOLOv8 / YOLO11**, covers four types of tasks: classification, detection, segmentation, and rotation detection, supports image/video deployment modes, one compilation for multiple running methods. | **Quickly test YOLO series models** |
+| **ai_demo** | Includes **50+ AI application examples**, comprehensively demonstrating the powerful performance and diverse scenario support of the K230 chip. The examples uniformly encapsulate camera, display, multimedia, etc., allowing you to focus on model inference. | Key attention for those who want to experience various AI applications at once |
+| **multi_object_tracking** | Multi-object tracking example, with camera, display, format conversion and other modules encapsulated, provides multiple tracking algorithms. | Enriches the reference for **multi-object tracking applications** |
+| **cloudplat_deploy_code** | Deployment code for online training platform and AICube. Users need to use the `deploy_config.json` and kmodel obtained from the platform after compilation. | Facilitates users to deploy and use the kmodel trained by the online cloud training platform and AICube |
 
 ### AI Demo Introduction
 
-To help developers quickly get started and intuitively experience the powerful edge AI capabilities of K230, the CanMV K230 image comes with a rich variety of AI example programs (AI Demo).
+To help developers quickly get started and intuitively experience K230's powerful edge AI capabilities, the CanMV K230 image comes with a rich variety of AI example programs (AI Demos).
 
-These out-of-the-box Demos cover two major categories: single-model applications (such as face detection) and multi-model applications (such as hand keypoints). Users can experience mainstream AI functions through zero-configuration, one-click running without building an environment from scratch, including but not limited to:
+These ready-to-use demos cover two major categories: single-model applications (such as face detection) and multi-model applications (such as palm keypoints). Without building an environment from scratch, users can experience mainstream AI features in a zero-configuration, one-click manner, including but not limited to:
 
-- Visual Applications: object recognition, face detection, gesture recognition, human recognition, license plate recognition, OCR text recognition.
-- Audio Applications: keyword recognition (KWS), Chinese speech synthesis (TTS), etc.
+- Visual applications: object recognition, face detection, gesture recognition, person recognition, license plate recognition, and OCR text recognition.
+- Audio applications: keyword spotting (KWS), Chinese text-to-speech (TTS), etc.
 
-Through these Demos, developers can quickly verify model performance, become familiar with the AI inference capabilities of K230, and lay a solid foundation for subsequent customized development.
+Through these demos, developers can quickly validate model performance, become familiar with K230's AI inference capabilities, and lay a solid foundation for subsequent customized development.
 
-**Running Method:**
+**How to Run:**
 
-All Demo source code is open, structurally clear, and uniformly stored in the `src/rtsmart/examples/ai/ai_demo` directory. Users can build their own compilation environment, and complete the compilation, running, debugging, and in-depth research of aidemo, understanding the API calls, data processing flow, and model integration methods, greatly accelerating their own application development process. For details, please refer to the documentation: [AI Demo Application Guide](./app_develop_guide/ai/aidemo.md).
+The source code of all demos is open source and clearly structured, and is uniformly stored in the `src/rtsmart/examples/ai/ai_demo` directory. Users can set up their own build environment and complete the compilation, execution, debugging, and in-depth study of the aidemo code, thereby understanding API calls, data processing flows, and model integration methods, and greatly accelerating their own application development process. For details, please refer to the document: [AI Demo Application Guide](./app_develop_guide/ai/aidemo.md).
 
 **Notes:**
 
-- Some Demos may not run properly on the K230D chip due to high memory usage.
+- Some demos may not run properly on the K230D chip due to high memory usage.
 
 - For the differences between K230 and K230D, please refer to: **[Product Center](https://www.kendryte.com/zh/products)**
 
-| Demo Subdirectory           | Scenario                     |      Description                  |Link|
-| :-------------------- | ------------------------ |--------------------------- |---|
-| anomaly_det           | Anomaly Detection                 | The model provided in the anomaly detection example is trained using the patchcore anomaly detection method, which can identify whether there is an anomaly at the glass bottle mouth from the input image. Anomaly detection is usually applied in industrial image inspection, medical image analysis, security monitoring and other fields.                            |[anomaly_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/anomaly_det)|
-| bytetrack             | Multi-Object Tracking               | The ByteTrack multi-object tracking example uses YOLOv5 as the object detection algorithm, applies the Kalman filter algorithm for bounding box prediction, and applies the Hungarian algorithm for matching between targets and trajectories.  |[bytetrack](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/bytetrack)|
-| crosswalk_detect      | Crosswalk Detection              | Crosswalk detection uses the YOLOV5 network. This application detects crosswalks in images or videos, and can be used in scenarios such as assisted driving.                        |[crosswalk_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/crosswalk_detect)|
-| distraction_reminder  | Non-Forward-Gaze Detection                  | The non-forward-gaze detection example mainly uses face pose estimation as the basis, and realizes reminders for drivers not paying attention to the front through logical judgment. Face detection uses the retina-face model, and face orientation estimation fits 98 2D keypoints.                        | [distraction_reminder](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/distraction_reminder)|
-| dms_system            | Driver Monitoring System             | The dms example is based on palm detection and face detection, and realizes reminders for violations (smoking, phone calls, drinking) by drivers of moving vehicles through logical judgment. Face detection uses the retina-face network structure, with backbone selected as 0.25-mobilenet. Palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2. | [dms_system](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/dms_system)|
-| dynamic_gesture       | Visual Dynamic Gesture Recognition            | Visual dynamic gesture recognition can recognize five actions: waving up, down, left, right, and five-finger pinch, used in air operation control scenarios. Palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2, palm keypoint detection uses the resnet50 network structure, and dynamic gesture recognition uses the tsm structure, with backbone selected as mobilenetV2.                            | [dynamic_gesture](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/dynamic_gesture)|
-| eye_gaze              | Gaze Estimation                 |   The gaze estimation example predicts where a person is looking based on the face. For video frames or images, face detection is performed first, then gaze estimation is performed on each face, the gaze vector is predicted, and displayed on the screen in the form of arrows. This application uses the retina-face network for face detection, and uses L2CS-Net for gaze estimation. Gaze estimation can be applied in the field of automotive safety.                          | [eye_gaze](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/eye_gaze)|
-| face_alignment        | Face Alignment                 | The face alignment example can obtain the depth map or normalized projection coordinate encoding map of each face in an image or video. Face detection uses the retina-face network structure, with backbone selected as 0.25-mobilenet. The face alignment network is implemented based on 3DDFA (3D Dense Face Alignment).            | [face_alignment](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_alignment)|
-| face_detection        | Face Detection                 |  The face detection example can obtain the face detection box of each face in an image or video, as well as the positions of the five keypoints of each face: left eye/right eye/nose tip/left mouth corner/right mouth corner. Face detection uses the retina-face network structure, with backbone selected as 0.25-mobilenet.                           | [face_detection](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_detection)|
-| face_emotion          | Facial Expression Recognition              | Facial expression recognition uses two models to realize the function of recognizing the expression of each person in an image/video. Recognizable expression categories include Neutral, Happiness, Sadness, Anger, Disgust, Fear, and Surprise. Face detection uses the retina-face network structure; expression classification uses mobilenet as the backbone for classification to obtain the person's expression.                            | [face_emotion](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_emotion)|
-| face_gender           | Gender Classification                 | The face gender classification example uses two models to realize the function of determining the gender of each person in an image/video. The gender of each person is represented by M or F, where M stands for Male and F stands for Female. Face detection uses the retina-face network structure; gender classification uses EfficientNetB3 as the backbone for classification to obtain the person's gender.                           | [face_gender](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_gender)|
-| face_glasses          | Glasses Wearing Classification         | The glasses wearing classification example uses two models to realize the function of determining whether each person in an image/video is wearing glasses. The face detection model uses the retina-face network structure; the face glasses classification model uses SqueezeNet-1.1 as the backbone to determine the glasses wearing situation for each face box.                           | [face_glasses](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_glasses)|
-| face_landmark         | Dense Face Keypoints            | The dense face keypoint detection application uses two models to detect 106 keypoints for each face in an image/video, and draws the contours of the face and facial features based on the 106 keypoints, with different contours represented in different colors. Face detection uses the retina-face network structure; dense keypoint detection uses 0.5-mobilenet as the backbone to detect 106 keypoints for each face, including the face's cheeks, mouth, eyes, nose, and eyebrow areas.                            | [face_landmark](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_landmark)|
-| face_mask             | Mask Wearing Classification          | The mask wearing classification application uses two models to realize the function of determining whether each person in an image/video is wearing a mask. In application scenarios where masks need to be worn, if someone is found not wearing a mask, relevant reminders can be made. The face detection model uses the retina-face network structure; the face mask classification model uses mobilenet-v2 as the backbone to determine the mask wearing situation for each face box.                            | [face_mask](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_mask)|
-| face_mesh             | 3D Face Mesh              |  The 3D face mesh can obtain the 3D mesh structure of each face in an image or video. Face detection uses the retina-face network structure, with backbone selected as 0.25-mobilenet. The face alignment network is implemented based on 3DDFA (3D Dense Face Alignment).| [face_mesh](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_mesh)|
-| face_parse            | Face Segmentation                  | The face segmentation example uses two models to realize the segmentation function for each face in an image/video. Face segmentation includes distinguishing the eyes, nose, mouth, and other parts of the face at the pixel level, with different regions represented in different colors. Face detection uses the retina-face network structure, and face part segmentation uses the DeepNetV3 network structure, with mobilenet-1.0 as the backbone.                           | [face_parse](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_parse)|
-| face_pose             | Face Pose Estimation             | Face pose estimation uses two models to realize the function of estimating the face orientation angle of each person in an image/video. Face orientation is generally expressed by Euler angles (roll/yaw/pitch), where roll represents the degree of head shaking left and right; yaw represents the degree of head rotation left and right; pitch represents the degree of head bowing and raising. Face detection uses the retina-face model, and face orientation estimation fits 98 2D keypoints.                            | [face_pose](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_pose)|
-| face_verification     | Face Identity Verification             | Face identity verification is an identity verification technology based on face biometrics, aimed at confirming whether an individual is the identity they claim to be. This technology verifies identity by analyzing and comparing the user's facial features, usually by comparing two images in a face verification system to determine whether the faces in the two images belong to the same person. Face detection uses the retina-face model, and face feature extraction uses ResNet50, outputting 512-dimensional features.                           | [face_verification](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_verification)|
-| falldown_detect       | Fall Detection                 |  Fall detection can detect the fall status of a person in an image or video. This example uses the yolov5n model.                           | [falldown_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/falldown_detect)|
-| finger_guessing       | Finger Guessing Game                 |  The finger guessing game example distinguishes rock-paper-scissors through hand gesture recognition, including two models: palm detection and hand 21-keypoint recognition. The gesture category is determined by the position constraints of 21 keypoints. The palm detection part uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2, and the palm keypoint detection part uses the resnet50 network structure.                          | [finger_guessing](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/finger_guessing)|
-| fitness               | Squat Action Counting             |  The squat action counting example implements the function of counting squat actions of a person in a video, suitable for scenarios such as fitness state detection. Implemented using the yolov8n-pose model.                           | [fitness](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/fitness)|
-| head_detection        | Head Detection and Counting             |  The head detection and counting example implements the function of obtaining the coordinates and number of heads appearing in an image or video. Implemented using the yolov8 model.                           | [head_detection](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/head_detection)|
-| helmet_detect         | Helmet Detection               | The helmet detection example implements the detection of whether a person appearing in an image or video is wearing a helmet, suitable for safety prevention scenarios in the construction and manufacturing industry. Implemented using the yolov5 model.                            | [helmet_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/helmet_detect)|
-| kws                   | Keyword Wake-Up               | Keyword wake-up detects whether the audio stream contains the keyword set during training through the audio recognition model, and gives a voice response if the corresponding keyword is detected. The model provided in this example is trained by WeNet. The positive and negative samples are respectively the "xiaonan" audio collected on the k230 development board and the open-source dataset speech_commands.                             | [kws](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/kws)|
-| licence_det           | License Plate Detection                 | License plate detection can detect license plates appearing in images or videos. License plate detection uses the retinanet network structure.                          | [licence_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/licence_det)|
-| licence_det_rec       | License Plate Recognition                 | License plate recognition can identify the position of the license plate and the license plate information appearing in an image or video. License plate detection uses the retinanet network structure, and license plate recognition uses the RLNet network structure with MobileNetV3 as the backbone.                            | [licence_det_rec](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/licence_det_rec)|
-| nanotracker           | Single Object Tracking               | Single object tracking is implemented by placing an object with distinct features in the registration box in the first few seconds to achieve tracking registration, and then visually tracking the object in real time. The tracking algorithm uses NanoTrack.                           | [nanotracker](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/nanotracker)|
-| object_detect_yolov8n | YOLOV8 Multi-Object Detection         | The YOLOv8 multi-object detection example implements 80-class detection of the COCO dataset. Uses the yolov8n model.                            | [object_detect_yolov8n](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/object_detect_yolov8n)|
-| ocr                   | OCR Detection+Recognition             | The OCR recognition example can detect the text position and corresponding text content in an image or video. The OCR recognition task uses the CRNN network structure, and the OCR detection task uses the DBnet network structure.                           | [ocr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/ocr)|
-| person_attr           | Person Attributes                 | Person attribute detection can identify the position coordinates of a person in an image or video, gender, age, whether wearing glasses, and whether holding objects. Person detection is implemented using the YOLOv5 model, and person attributes are implemented using the PULC person model.                            | [person_attr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_attr)|
-| person_detect         | Person Detection                 |  Person detection can detect the position coordinate information of a person in an image or video, and mark it with a detection box. This example is implemented using the yolov5 model.                           | [person_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_detect)|
-| person_distance       | Pedestrian Distance Measurement                 |  Pedestrian distance measurement first detects pedestrians through pedestrian detection, and then estimates the target distance through the size of the detection box in the image. Among them, pedestrian detection uses the yolov5n network structure. Using this application, the detection box and estimated distance of each pedestrian in an image or video can be obtained. This technology can be applied in vehicle assisted driving systems, intelligent transportation, and other fields. This application needs to adjust the calculation data according to the camera, and the existing example may not recognize accurately.                   | [person_distance](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_distance)|
-| pose_detect           | Person Keypoint Detection           |  The output of the person keypoint detection model is a set of keypoints (17) representing the human body object in the image or video, and the confidence score of each point, and uses lines of different colors to connect the keypoints into the shape of the human body. This example is implemented using the yolov8n-pose model.                           | [pose_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/pose_detect)|
-| pphumanseg            | Portrait Segmentation                 | Portrait segmentation refers to identifying the human body contour range in an image or video, separating it from the background, and returning the segmented binary map, grayscale map, foreground portrait map, etc., to achieve replacement and synthesis of background images. It can be applied in scenarios such as portrait matting, photo synthesis, portrait special effects, and background special effects, greatly improving the efficiency of image and video tools. This example is implemented using the pphumanseg model.                            | [pphumanseg](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/pphumanseg)|
-| puzzle_game           | Puzzle Game                 | The puzzle game can obtain the positions of 21 skeletal keypoints of each palm in an image or video. It can also realize the function of a puzzle game: spread the thumb and middle finger, place the midpoint next to a non-empty space, and fit the two fingers. The current non-empty space will move into the empty space. In the example, palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2, and palm keypoint detection uses the resnet50 network structure.                           | [puzzle_game](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/puzzle_game)|
-| segment_yolov8n       | YOLOV8 Multi-Object Segmentation         | The YOLOv8 multi-object segmentation detection example implements 80-class segmentation masks of the COCO dataset. Uses the yolov8n-seg model.                            | [segment_yolov8n](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/segment_yolov8n)|
-| self_learning         | Self-Learning (Metric Learning Classification)    | Self-learning registers the features of an object within the registration box, and then recognizes the object within the box without retraining. After the program starts, input i to interrupt the running, input n to create a new feature, input d to delete the feature. After the feature registration is completed, it will continue to start recognizing the similarity between the object in the detection box and the registered object, and complete the classification. Press the esc key to exit the program. The feature extraction model uses the ppshitu_lite model.                           | [self_learning](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/self_learning)|
-| smoke_detect          | Smoking Detection                 |  Smoking detection performs real-time monitoring and recognition of smoking behaviors in images or videos. This example is implemented using the yolov5 model.                           | [smoke_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/smoke_detect)|
-| space_resize          | Gesture Air Zoom             | The gesture air zoom can obtain the positions of 21 skeletal keypoints of each palm in an image or video, and we use the thumb and middle finger to achieve air zoom of the image. Palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2, and palm keypoint detection uses the resnet50 network structure.                            | [space_resize](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/space_resize)|
-| sq_hand_det           | Palm Detection                 |  Palm detection can obtain the detection box of each palm in an image or video. Palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2.                           | [sq_hand_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_hand_det)|
-| sq_handkp_class       | Palm Keypoint Gesture Classification       |   The palm keypoint gesture classification can obtain the positions of 21 skeletal keypoints of each palm in an image or video, and obtain static gestures based on the 2D constraints of the keypoint positions. It supports a total of 9 gestures: fist, five-finger open, one gesture, yeah gesture, three gesture, eight gesture, six gesture, thumbs up, and thumb+index+pinky open. In this example, palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2, and palm keypoint detection uses the resnet50 network structure.                          | [sq_handkp_class](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_class)|
-| sq_handkp_det         | Palm Keypoint Detection           | The palm keypoint detection example can obtain the positions of 21 skeletal keypoints of each palm in an image or video. Palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2, and palm keypoint detection uses the resnet50 network structure.                           | [sq_handkp_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_det)|
-| sq_handkp_flower      | Fingertip Area Flower Classification         | The fingertip area flower recognition can obtain the flower category within the index fingertip surrounding area of two palms in an image or video. It can support recognition of 102 kinds of flowers. In this example, palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2, and palm keypoint detection uses the resnet50 network structure. The flower classification backbone is selected as 1.0-mobilenetV2.                            | [sq_handkp_flower](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_flower)|
-| sq_handkp_ocr         | Finger Area OCR Recognition          | The finger area OCR recognition can recognize text within the upper-left area of the index finger of each palm in an image or video. Palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2, and palm keypoint detection uses the resnet50 network structure. Text detection uses the retinanet network structure, and text recognition uses the RLnet network structure with MobileNetV3 as the backbone.                            | [sq_handkp_ocr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_ocr)|
-| sq_handreco           | Hand Gesture Recognition                 | Hand gesture recognition can obtain the category of each gesture in an image or video. Only three gestures are supported: five-finger open, eight gesture, and yeah gesture. In this example, palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2, and the gesture recognition backbone is selected as 1.0-mobilenetV2.                        | [sq_handreco](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handreco)|
-| traffic_light_detect  | Traffic Light Detection           | Can detect red, green, and yellow traffic lights in images or videos. This example is implemented using the yolov5 model.                            | [traffic_light_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/traffic_light_detect)|
-| translate_en_ch       | English-to-Chinese Translation               | English-to-Chinese translation can implement simple English-to-Chinese translation tasks, with general effect. The machine translation model applies the transformer structure.                       | [translate_en_ch](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/translate_en_ch)|
-| tts_zh                | Chinese Text-to-Speech               | Chinese text to speech (tts_zh) uses three models. The user inputs three texts by default, and generates wav files corresponding to the texts. This example splits the FastSpeech2 model into two models: Encoder+Variance Adaptor is fastspeech1, Decoder is fastspeech2, and the vocoder selects hifigan. The duration feature is added after fastspeech1.                       | [tts_zh](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/tts_zh)|
-| vehicle_attr          | Vehicle Attribute Recognition             | Vehicle attribute recognition can identify each vehicle in an image or video, and return the position coordinates, model, and body color of the vehicle. This example uses the yolov5 network structure to implement vehicle detection, and the vehicle attribute detection uses the PULC model.                         | [vehicle_attr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/vehicle_attr)|
-| virtual_keyboard      | Air Virtual Keyboard             | The air virtual keyboard can use the virtual keyboard on the screen to output characters. The pinch of the thumb and index finger is the input action. In this example, palm detection uses the yolov5 network structure, with backbone selected as 1.0-mobilenetV2, and palm keypoint detection uses the resnet50 network structure.                          | [virtual_keyboard](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/virtual_keyboard)|
-| yolop_lane_seg        | Road Lane Line Segmentation           | Road lane line segmentation can implement road surface segmentation in images or videos, that is, detect lane lines and drivable areas, and distinguish them with colors. This example uses the yolop model.         | [yolop_lane_seg](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/yolop_lane_seg)|
+| Demo Subdirectory | Scenario | Description | Link |
+| :-- | --- | --- | --- |
+| anomaly_det | Anomaly Detection | The model provided by the anomaly detection example is trained using the PatchCore anomaly detection method and can identify whether an abnormality exists at the mouth of a glass bottle in an input image. Anomaly detection is commonly used in areas such as industrial image inspection, medical image analysis, and security monitoring. | [anomaly_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/anomaly_det) |
+| bytetrack | Multi-Object Tracking | The ByteTrack multi-object tracking example uses YOLOv5 as its object detection algorithm, the Kalman filter algorithm for bounding box prediction, and the Hungarian algorithm to match objects with trajectories. | [bytetrack](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/bytetrack) |
+| crosswalk_detect | Crosswalk Detection | Crosswalk detection uses the YOLOV5 network to detect crosswalks in images or videos, and can be used in scenarios such as driver assistance. | [crosswalk_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/crosswalk_detect) |
+| distraction_reminder | Off-Face Detection | The off-face detection example primarily uses facial pose estimation as its basis and uses logical judgments to remind drivers when their attention is not focused on the road ahead. Face detection uses the retina-face model, and face orientation estimation fits 98 2D keypoints. | [distraction_reminder](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/distraction_reminder) |
+| dms_system | Driver Monitoring System | The dms example is based on palm detection and face detection and uses logical judgments to remind drivers of improper behavior while driving (smoking, making phone calls, and drinking). Face detection uses the retina-face network structure with 0.25-mobilenet selected as the backbone. Palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone. | [dms_system](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/dms_system) |
+| dynamic_gesture | Visual Dynamic Gesture Recognition | Visual dynamic gesture recognition can recognize five actions: waving up, down, left, and right, and pinching all five fingers. It is used in contactless operation and control scenarios. Palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone, palm keypoint detection uses the resnet50 network structure, and dynamic gesture recognition uses the tsm structure with mobilenetV2 selected as the backbone. | [dynamic_gesture](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/dynamic_gesture) |
+| eye_gaze | Gaze Estimation | The gaze estimation example predicts where a person is looking based on their face. For a video frame or image, it first performs face detection, then performs gaze estimation for each face, predicts a gaze vector, and displays it on the screen as an arrow. This application uses the retina-face network for face detection and L2CS-Net for gaze estimation. Gaze estimation can be applied in the field of automotive safety. | [eye_gaze](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/eye_gaze) |
+| face_alignment | Face Alignment | The face alignment example can obtain a depth map (depth) or normalized projected coordinate encoding map for each face in an image or video. Face detection uses the retina-face network structure with 0.25-mobilenet selected as the backbone, and the face alignment network is implemented based on 3DDFA (3D Dense Face Alignment). | [face_alignment](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_alignment) |
+| face_detection | Face Detection | The face detection example can obtain the detection box for each face in an image or video, as well as the positions of five keypoints on each face: left eye, right eye, nose tip, left mouth corner, and right mouth corner. Face detection uses the retina-face network structure with 0.25-mobilenet selected as the backbone. | [face_detection](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_detection) |
+| face_emotion | Facial Expression Recognition | Facial expression recognition uses two models to recognize the expression of each person in an image or video. Recognizable expression categories include Neutral, Happiness, Sadness, Anger, Disgust, Fear, and Surprise. Face detection uses the retina-face network structure, and expression classification uses mobilenet as the backbone to classify and obtain the person's expression. | [face_emotion](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_emotion) |
+| face_gender | Gender Classification | The face gender classification example uses two models to determine the gender of each person in an image or video. Each person's gender is represented by M or F, where M indicates Male and F indicates Female. Face detection uses the retina-face network structure, and gender classification uses EfficientNetB3 as the backbone to classify and obtain the person's gender. | [face_gender](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_gender) |
+| face_glasses | Glasses-Wearing Classification | The glasses-wearing classification example uses two models to determine whether each person in an image or video is wearing glasses. The face detection model uses the retina-face network structure, and the face glasses classification model uses SqueezeNet-1.1 as the backbone to determine whether glasses are worn for each face box. | [face_glasses](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_glasses) |
+| face_landmark | Dense Facial Keypoints | The dense facial keypoint detection application uses two models to detect 106 keypoints on each face in an image or video and draws outlines of faces, facial features, and other parts based on the 106 keypoints, with different outlines represented in different colors. Face detection uses the retina-face network structure, and dense keypoint detection uses 0.5-mobilenet as the backbone to detect 106 keypoints for each face. The 106 keypoints cover the cheeks, mouth, eyes, nose, and eyebrow regions of the face. | [face_landmark](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_landmark) |
+| face_mask | Mask-Wearing Classification | The mask-wearing classification application uses two models to determine whether each person in an image or video is wearing a mask. In application scenarios where masks are required, a reminder can be issued when a person is found not to be wearing one. The face detection model uses the retina-face network structure, and the face mask classification model uses mobilenet-v2 as the backbone to determine mask-wearing status for each face box. | [face_mask](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_mask) |
+| face_mesh | 3D Face Mesh | The 3D face mesh can obtain the 3D mesh structure of each face in an image or video. Face detection uses the retina-face network structure with 0.25-mobilenet selected as the backbone, and the face alignment network is implemented based on 3DDFA (3D Dense Face Alignment). | [face_mesh](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_mesh) |
+| face_parse | Face Segmentation | The face segmentation example uses two models to segment each face in an image or video. Face segmentation distinguishes areas such as the eyes, nose, and mouth of a face at the pixel level, with different regions represented by different colors. Face detection uses the retina-face network structure, and facial part segmentation uses the DeepNetV3 network structure with mobilenet-1.0 as the backbone. | [face_parse](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_parse) |
+| face_pose | Face Pose Estimation | The face pose estimation uses two models to estimate the angle of each person's face orientation in an image or video. Face orientation is generally represented by Euler angles (roll/yaw/pitch), where roll represents the degree to which the face shakes from side to side, yaw represents the degree to which the face rotates from side to side, and pitch represents the degree to which the face moves up and down. Face detection uses the retina-face model, and face orientation estimation fits 98 2D keypoints. | [face_pose](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_pose) |
+| face_verification | Face Verification | Face verification is an identity verification technology based on facial biometric features, designed to confirm whether an individual is the identity they claim. This technology verifies identity by analyzing and comparing the user's facial features, typically by comparing two images in a face verification system to determine whether the faces in the two images belong to the same person. Face detection uses the retina-face model, and facial feature extraction uses ResNet50 to output 512-dimensional features. | [face_verification](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_verification) |
+| falldown_detect | Fall Detection | Fall detection can detect whether a person in an image or video has fallen. This example is implemented using the yolov5n model. | [falldown_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/falldown_detect) |
+| finger_guessing | Rock-Paper-Scissors Game | The rock-paper-scissors game example distinguishes rock, paper, and scissors through hand gesture recognition. It includes two models: palm detection and 21-keypoint hand recognition, and determines the gesture category through positional constraints on the 21 keypoints. Palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone, and palm keypoint detection uses the resnet50 network structure. | [finger_guessing](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/finger_guessing) |
+| fitness | Squat Exercise Counting | The squat exercise counting example counts squatting movements performed by people in videos and is suitable for scenarios such as fitness status detection. It is implemented using the yolov8n-pose model. | [fitness](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/fitness) |
+| head_detection | Head Detection and Counting | The head detection and counting example obtains the coordinates and number of heads appearing in an image or video. It is implemented using the yolov8 model. | [head_detection](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/head_detection) |
+| helmet_detect | Helmet Detection | The helmet detection example detects whether people appearing in images or videos are wearing helmets and is suitable for safety prevention scenarios in the construction and manufacturing industries. It is implemented using the yolov5 model. | [helmet_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/helmet_detect) |
+| kws | Keyword Wake-Up | Keyword wake-up uses an audio recognition model to detect whether an audio stream contains a keyword configured during training, and provides a voice response if the corresponding keyword is detected. The model provided by this example was trained using WeNet. The positive and negative samples use the “xiaonan” audio collected on the k230 development board and the open-source speech_commands dataset, respectively. | [kws](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/kws) |
+| licence_det | License Plate Detection | License plate detection can detect license plates appearing in images or videos. License plate detection uses the retinanet network structure. | [licence_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/licence_det) |
+| licence_det_rec | License Plate Recognition | License plate recognition can identify the positions of license plates appearing in images or videos, as well as the license plate information. License plate detection uses the retinanet network structure, and license plate recognition uses the RLNet network structure with MobileNetV3 as the backbone. | [licence_det_rec](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/licence_det_rec) |
+| nanotracker | Single-Object Tracking | Single-object tracking first performs track registration for an object with distinct features within the registration box during the first few seconds, and then visually tracks the object in real time. The tracking algorithm uses NanoTrack. | [nanotracker](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/nanotracker) |
+| object_detect_yolov8n | YOLOV8 Multi-Object Detection | The YOLOv8 multi-object detection example implements detection of the 80 categories in the COCO dataset. It uses the yolov8n model. | [object_detect_yolov8n](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/object_detect_yolov8n) |
+| ocr | OCR Detection and Recognition | The OCR recognition example can detect the positions of text in images or videos, as well as the corresponding text content. The OCR recognition task uses the CRNN network structure, and the OCR detection task uses the DBnet network structure. | [ocr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/ocr) |
+| person_attr | Person Attributes | Person attribute detection can identify the position coordinates of people in images or videos, as well as gender, age, whether glasses are worn, and whether an object is being held. Person detection is implemented using the YOLOv5 model, and person attributes are implemented using the PULC model. | [person_attr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_attr) |
+| person_detect | Person Detection | Person detection can detect the position coordinate information of people in images or videos and mark them with detection boxes. This example is implemented using the yolov5 model. | [person_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_detect) |
+| person_distance | Pedestrian Distance Measurement | Pedestrian distance measurement first detects pedestrians and then estimates the target distance based on the size of the detection box in the image. Pedestrian detection uses the yolov5n network structure. With this application, the detection box and estimated distance of each pedestrian in an image or video can be obtained. This technology can be applied in areas such as vehicle driver assistance systems and intelligent transportation. This application requires calculation data to be adjusted according to the camera, and the existing example may be inaccurate in its recognition. | [person_distance](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_distance) |
+| pose_detect | Person Keypoint Detection | The output of the person keypoint detection model is a set of keypoints (17) representing a person object in an image or video, along with the confidence score for each point. The keypoints are connected into the shape of a person using lines of different colors. This example is implemented using the yolov8n-pose model. | [pose_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/pose_detect) |
+| pphumanseg | Portrait Segmentation | Portrait segmentation identifies the outline range of a person in an image or video, separates it from the background, and returns a segmented binary image, grayscale image, foreground portrait image, etc., enabling background image replacement and compositing. It can be applied to portrait cutouts, photo compositing, portrait effects, background effects, and other scenarios, greatly improving the efficiency of image and video tools. This example is implemented using the pphumanseg model. | [pphumanseg](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/pphumanseg) |
+| puzzle_game | Puzzle Game | The puzzle game can obtain the positions of the 21 skeletal keypoints of each palm in an image or video. It can also implement the puzzle game: spread the thumb and middle finger, place the midpoint next to an empty space that is not empty, fit the two fingers, and move the current non-empty space into the empty space. In the example, palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone, and palm keypoint detection uses the resnet50 network structure. | [puzzle_game](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/puzzle_game) |
+| segment_yolov8n | YOLOV8 Multi-Object Segmentation | The YOLOv8 multi-object segmentation example implements segmentation masks for the 80 categories in the COCO dataset. It uses the yolov8n-seg model. | [segment_yolov8n](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/segment_yolov8n) |
+| self_learning | Self-Learning (Metric Learning Classification) | Self-learning registers an object's features within the registration box and then recognizes the object within the box without retraining. After the program starts, enter i to interrupt execution, enter n to create a new feature, and enter d to delete a feature. After feature registration is completed, it resumes recognizing the similarity between objects in the detection box and registered objects, performs classification, and exits the program when the esc key is pressed. The feature extraction model uses the ppshitu_lite model. | [self_learning](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/self_learning) |
+| smoke_detect | Smoking Detection | Smoking detection monitors and identifies smoking behavior in images or videos in real time. This example is implemented using the yolov5 model. | [smoke_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/smoke_detect) |
+| space_resize | Contactless Gesture-Based Zooming | Contactless gesture-based zooming can obtain the positions of the 21 skeletal keypoints of each palm in an image or video, and the thumb and middle finger are used to zoom the image contactless. Palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone, and palm keypoint detection uses the resnet50 network structure. | [space_resize](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/space_resize) |
+| sq_hand_det | Palm Detection | Palm detection can obtain the detection box for each palm in an image or video. Palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone. | [sq_hand_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_hand_det) |
+| sq_handkp_class | Palm Keypoint Gesture Classification | Palm keypoint gesture classification can obtain the positions of the 21 skeletal keypoints of each palm in an image or video and obtain static gestures based on two-dimensional constraints on the keypoint positions. A total of nine gestures are supported: fist, five fingers spread, one-finger gesture, yeah gesture, three-finger gesture, eight-finger gesture, six-finger gesture, thumbs-up, and thumb, index finger, and little finger spread. In this example, palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone, and palm keypoint detection uses the resnet50 network structure. | [sq_handkp_class](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_class) |
+| sq_handkp_det | Palm Keypoint Detection | The palm keypoint detection example can obtain the positions of the 21 skeletal keypoints of each palm in an image or video. Palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone, and palm keypoint detection uses the resnet50 network structure. | [sq_handkp_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_det) |
+| sq_handkp_flower | Fingertip Region Flower Classification | Fingertip region flower recognition can obtain the flower category within the region enclosed by the index fingertips of two palms in an image or video. It supports recognition of 102 flower species. In this example, palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone, and palm keypoint detection uses the resnet50 network structure. The flower classification backbone is 1.0-mobilenetV2. | [sq_handkp_flower](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_flower) |
+| sq_handkp_ocr | Finger Region OCR Recognition | Finger region OCR recognition can obtain the text recognized within the upper-left area of the index finger of each palm in an image or video. Palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone, and palm keypoint detection uses the resnet50 network structure. Text detection uses the retinanet network structure, and text recognition uses the RLnet network structure with MobileNetV3 as the backbone. | [sq_handkp_ocr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_ocr) |
+| sq_handreco | Gesture Recognition | Gesture recognition can obtain the category of each gesture in an image or video. Only five fingers spread, eight-finger gesture, and yeah gesture are supported. In this example, palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone, and the gesture recognition backbone is 1.0-mobilenetV2. | [sq_handreco](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handreco) |
+| traffic_light_detect | Traffic Light Detection | It can detect red, green, and yellow traffic lights in images or videos. This example is implemented using the yolov5 model. | [traffic_light_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/traffic_light_detect) |
+| translate_en_ch | English-to-Chinese Translation | English-to-Chinese translation can perform simple English-to-Chinese translation tasks, with average results. The machine translation model applies the transformer structure. | [translate_en_ch](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/translate_en_ch) |
+| tts_zh | Chinese Text-to-Speech | Chinese text-to-speech (text to chinese speech, tts_zh) is implemented using three models. By default, the user enters text three times and generates a wav file corresponding to the text. This example splits the FastSpeech2 model into two models: Encoder+Variance Adaptor as fastspeech1 and Decoder as fastspeech2, with hifigan selected as the vocoder. Duration features are added after fastspeech1. | [tts_zh](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/tts_zh) |
+| vehicle_attr | Vehicle Attribute Recognition | Vehicle attribute recognition can identify each vehicle in an image or video and return the vehicle's position coordinates, model, and body color. This example uses the yolov5 network structure for vehicle detection and the PULC model for vehicle attribute detection. | [vehicle_attr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/vehicle_attr) |
+| virtual_keyboard | Contactless Virtual Keyboard | The contactless virtual keyboard can output characters using an on-screen virtual keyboard. Pinching the thumb and index finger is the input action. In this example, palm detection uses the yolov5 network structure with 1.0-mobilenetV2 selected as the backbone, and palm keypoint detection uses the resnet50 network structure. | [virtual_keyboard](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/virtual_keyboard) |
+| yolop_lane_seg | Road Lane Segmentation | Road lane segmentation can segment roads in images or videos, that is, detect lane lines and drivable areas and distinguish them by color. This example is implemented using the yolop model. | [yolop_lane_seg](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/yolop_lane_seg) |
 
 ## Basic Process of AI Model Inference
 
@@ -249,7 +249,7 @@ In some specific AI deployment scenarios, if conditions permit, you can directly
 - **Use Appropriate Tools**: Use the K230 development board with a camera module to write scripts for automatic collection.
 - **Synchronous Annotation Information**: Try to synchronously record label information during the collection process to facilitate later annotation.
 - **Preliminary Quality Check**: Eliminate invalid samples such as blur, overexposure, and severe occlusion.
-  
+
 ### Data Annotation
 
 ```{note}
@@ -264,7 +264,7 @@ Data annotation is one of the key steps in training a model. It involves annotat
 - **Annotation Strategy**: According to task requirements and data characteristics, choose a suitable annotation strategy, such as bounding box annotation, key point annotation, etc.
 
 For common vision tasks, it is recommended to use X-AnyLabeling for annotation. Download link: [X-AnyLabeling-release](https://github.com/CVHub520/X-AnyLabeling/releases).
-  
+
 ### Model Training
 
 ```{note}
@@ -285,7 +285,7 @@ The trained model needs to be converted into an onnx model or tflite model, prep
 
 After training, we obtain an ONNX model file. However, this model cannot be run directly on K230 using the KPU, because the KPU only supports the Kmodel format.
 
-So next, we need to use a compiler called `nncase` to "translate" the ONNX model into Kmodel, so that the KPU can understand and run it.
+So we're going to use a compiler called ncase to "transform" the ONNX model to Kmodel so KPU can understand and run it.
 
 Let's briefly get to know this key tool — nncase!
 
@@ -308,8 +308,8 @@ Let's briefly get to know this key tool — nncase!
 
 nncase supports the following model formats exported from mainstream deep learning frameworks:
 
-- **TFLite (TensorFlow Lite)**
-- **ONNX (Open Neural Network Exchange)**
+- **TFLite（TensorFlow Lite）**
+- **ONNX（Open Neural Network Exchange）**
 
 You can use training frameworks such as PyTorch and TensorFlow to export models to the above formats, and then use nncase to convert them into KModel for deployment on devices such as K230.
 
@@ -359,11 +359,11 @@ pip install nncase nncase-kpu
 - **Setting up nncase in a Windows environment**
 
 First, install [.NET SDK 7.0](https://learn.microsoft.com/zh-cn/dotnet/core/install/windows). Please follow the official Microsoft documentation to complete the installation process.
-Install the `nncase` library. You can install the main program `nncase` online via pip, and download the corresponding version of `nncase_kpu` from the [GitHub Releases page](https://github.com/kendryte/nncase/releases), then install it offline using pip.
+Install the `nncase` library. Main program `nncase` can be installed via pip online and from [GitHub Releases Page](https://github.com/kendryte/nncase/releases) Download the corresponding version of `nncase_kpu` and install it using pip offline.
 
 ```bash
 pip install nncase
-# Please replace `2.x.x` with the actual downloaded version number.
+# 请将 `2.x.x` 替换为实际下载版本号。
 pip install nncase_kpu-2.x.x-py2.py3-none-win_amd64.whl
 ```
 
@@ -410,11 +410,11 @@ The process of compiling kmodel mainly includes the following key steps, each wi
 Let's take the **four-class printed digit recognition** scenario as an example to convert the ONNX model obtained above into a Kmodel. Here is the compilation example script:
 
 ```python
-# Import required libraries
+# Import the required libraries
 import os
 import argparse
 import numpy as np
-from PIL import Image  # For image reading and processing
+from PIL import Image  # Used for image reading and processing
 import onnxsim         # ONNX model simplification tool
 import onnx            # ONNX model processing tool
 import nncase          # nncase compiler SDK
@@ -422,48 +422,48 @@ import shutil
 import math
 
 def parse_model_input_output(model_file, input_shape):
-    # Load ONNX model
+    # Load the ONNX model
     onnx_model = onnx.load(model_file)
-    
-    # Get all input node names in the model
+
+    # Get the names of all input nodes in the model
     input_all = [node.name for node in onnx_model.graph.input]
-    
-    # Get parameters that have been initialized in the model (such as weights, etc.), which are not input data
+
+    # Get the parameters that have already been initialized in the model (such as weights), which are not input data
     input_initializer = [node.name for node in onnx_model.graph.initializer]
-    
-    # Real inputs = all inputs - initializers
+
+    # Actual inputs = all inputs - initializers
     input_names = list(set(input_all) - set(input_initializer))
-    
-    # Extract real input tensors from the graph
+
+    # Extract the actual input tensors from the graph
     input_tensors = [node for node in onnx_model.graph.input if node.name in input_names]
 
-    # Extract input tensor name, data type, shape, and other information
+    # Extract the names, data types, shapes, and other information of the input tensors
     inputs = []
     for _, e in enumerate(input_tensors):
         onnx_type = e.type.tensor_type
         input_dict = {}
         input_dict['name'] = e.name
-        # Convert to NumPy data type
+        # Convert to a NumPy data type
         input_dict['dtype'] = onnx.mapping.TENSOR_TYPE_TO_NP_TYPE[onnx_type.elem_type]
-        # If a certain dimension is 0, it means the ONNX model has not fixed the shape, use the passed-in input_shape instead
+        # If a dimension is 0, the ONNX model does not have a fixed shape, so use the passed-in input_shape instead
         input_dict['shape'] = [(i.dim_value if i.dim_value != 0 else d) for i, d in zip(onnx_type.shape.dim, input_shape)]
         inputs.append(input_dict)
 
     return onnx_model, inputs
 
 def onnx_simplify(model_file, dump_dir, input_shape):
-    # Get model and input shape information
+    # Get the model and input shape information
     onnx_model, inputs = parse_model_input_output(model_file, input_shape)
 
     # Automatically infer missing shape information
     onnx_model = onnx.shape_inference.infer_shapes(onnx_model)
 
-    # Construct input shape mapping for onnxsim
+    # Construct an input shape mapping for onnxsim
     input_shapes = {input['name']: input['shape'] for input in inputs}
 
     # Simplify the model
     onnx_model, check = onnxsim.simplify(onnx_model, input_shapes=input_shapes)
-    assert check, "Model simplification verification failed"
+    assert check, "Model simplification validation failed"
 
     # Save the simplified model
     model_file = os.path.join(dump_dir, 'simplified.onnx')
@@ -476,48 +476,48 @@ def read_model_file(model_file):
     return model_content
 
 def generate_data(shape, batch, calib_dir):
-    # Get all image paths in the dataset
+    # Get the paths of all images in the dataset
     img_paths = [os.path.join(calib_dir, p) for p in os.listdir(calib_dir)]
     data = []
 
     for i in range(batch):
         assert i < len(img_paths), "Insufficient calibration images"
 
-        # Load image and convert to RGB format
+        # Load the image and convert it to RGB format
         img_data = Image.open(img_paths[i]).convert('RGB')
 
-        # Resize according to model input dimensions
+        # Resize according to the model input dimensions
         img_data = img_data.resize((shape[3], shape[2]), Image.BILINEAR)
 
-        # Convert to NumPy array
+        # Convert to a NumPy array
         img_data = np.asarray(img_data, dtype=np.uint8)
 
         # Convert to NCHW format
         img_data = np.transpose(img_data, (2, 0, 1))
 
-        # Add batch dimension
+        # Add the batch dimension
         data.append([img_data[np.newaxis, ...]])
 
     return np.array(data)
 
 def main():
-    # Command line argument definitions
+    # Command-line argument definitions
     parser = argparse.ArgumentParser(prog="nncase")
     parser.add_argument("--target", default="k230", type=str, help='Compilation target, e.g., k230 or cpu')
-    parser.add_argument("--model", type=str, help='Input ONNX model path')
-    parser.add_argument("--dataset_path", type=str, help='PTQ calibration dataset path')
+    parser.add_argument("--model", type=str, help='Path to the input ONNX model')
+    parser.add_argument("--dataset_path", type=str, help='Path to the PTQ calibration dataset')
     parser.add_argument("--input_width", type=int, default=320, help='Model input width')
     parser.add_argument("--input_height", type=int, default=320, help='Model input height')
     parser.add_argument("--ptq_option", type=int, default=0, help='PTQ option: 0-5')
 
     args = parser.parse_args()
 
-    # Align input dimensions upward to multiples of 32, meeting hardware requirements
+    # Round the input dimensions up to multiples of 32 to meet the hardware requirements
     input_width = int(math.ceil(args.input_width / 32.0)) * 32
     input_height = int(math.ceil(args.input_height / 32.0)) * 32
     input_shape = [1, 3, input_height, input_width]  # NCHW format
 
-    # Create temporary directory to save intermediate models
+    # Create a temporary directory to store intermediate models
     dump_dir = 'tmp'
     if not os.path.exists(dump_dir):
         os.makedirs(dump_dir)
@@ -525,31 +525,31 @@ def main():
     # Simplify the model
     model_file = onnx_simplify(args.model, dump_dir, input_shape)
 
-    # Compilation options settings
+    # Compilation option settings
     compile_options = nncase.CompileOptions()
-    compile_options.target = args.target                  # Specify target platform
+    compile_options.target = args.target                  # Specify the target platform
     compile_options.preprocess = True                     # Enable preprocessing
-    compile_options.swapRB = False                        # Do not swap RB channels
-    compile_options.input_shape = input_shape             # Set input shape
+    compile_options.swapRB = False                        # Do not swap the RB channels
+    compile_options.input_shape = input_shape             # Set the input shape
     compile_options.input_type = 'uint8'                  # Input image data type
     compile_options.input_range = [0, 1]                  # Input image dequantization range
     compile_options.mean = [0, 0, 0]                      # Preprocessing mean
-    compile_options.std = [1, 1, 1]                       # Standard deviation set to 1, no normalization
+    compile_options.std = [1, 1, 1]                       # Set the standard deviation to 1 and do not normalize
     compile_options.input_layout = "NCHW"                 # Input data format
 
-    # Initialize compiler
+    # Initialize the compiler
     compiler = nncase.Compiler(compile_options)
 
-    # Import ONNX model as IR
+    # Import the ONNX model as IR
     model_content = read_model_file(model_file)
     import_options = nncase.ImportOptions()
     compiler.import_onnx(model_content, import_options)
 
-    # PTQ option settings (Post-Training Quantization)
+    # PTQ option settings (post-training quantization)
     ptq_options = nncase.PTQTensorOptions()
     ptq_options.samples_count = 10  # Number of calibration samples
 
-    # Support 6 quantization schemes (choose based on accuracy vs. performance trade-off)
+    # Support six quantization schemes (choose based on the trade-off between accuracy and performance)
     if args.ptq_option == 0:
         ptq_options.calibrate_method = 'NoClip'
         ptq_options.quant_type = 'uint8'
@@ -575,22 +575,22 @@ def main():
         ptq_options.quant_type = 'int16'
         ptq_options.w_quant_type = 'uint8'
 
-    # Set PTQ calibration data
+    # Set the PTQ calibration data
     ptq_options.set_tensor_data(generate_data(input_shape, ptq_options.samples_count, args.dataset_path))
 
     # Apply PTQ
     compiler.use_ptq(ptq_options)
 
-    # Compile model
+    # Compile the model
     compiler.compile()
 
-    # Export KModel file
+    # Export the KModel file
     base, ext = os.path.splitext(args.model)
     kmodel_name = base + ".kmodel"
     with open(kmodel_name, 'wb') as f:
         f.write(compiler.gencode_tobytes())
 
-# Python program main entry
+# Python program entry point
 if __name__ == '__main__':
     main()
 ```
@@ -598,7 +598,7 @@ if __name__ == '__main__':
 Save the above code as the `to_kmodel.py` script, and use the following conversion command to complete the compilation:
 
 ```shell
-# You need to replace the onnx model with your trained model
+# You need to replace the ONNX model with the model you have trained
 python to_kmodel.py --target k230 --model best.onnx --dataset_path test --input_width 320 --input_height 320 --ptq_option 0
 ```
 
@@ -616,27 +616,27 @@ Using `nncase compiler` to convert `tflite/onnx` models to `kmodel`, the key to 
 
 The `CompileOptions` class is used to configure `nncase` compilation options. The properties are described as follows:
 
-| Property Name               |         Type          | Required | Description                                                                                                                                       |
-| :-------------------------- | :-------------------: | :------: | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| target                      |        string         |    Yes   | Specify the compilation target, such as 'cpu', 'k230'                                                                                             |
-| dump_ir                     |         bool          |    No    | Specify whether to dump IR, default is False                                                                                                      |
-| dump_asm                    |         bool          |    No    | Specify whether to dump asm assembly file, default is False                                                                                       |
-| dump_dir                    |        string         |    No    | After enabling switches like dump_ir above, specify the dump directory here, default is ""                                                        |
-| input_file                  |        string         |    No    | When the ONNX model exceeds 2GB, used to specify the parameter file path, default is ""                                                            |
-| preprocess                  |         bool          |    No    | Whether to enable preprocessing, default is False. The following parameters only take effect when `preprocess=True`                               |
-| input_type                  |        string         |    No    | Specify the input data type when preprocessing is enabled, default is "float". When `preprocess` is `True`, must be specified as "uint8" or "float32" |
-| input_shape                 |       list[int]       |    No    | Specify the input data shape when preprocessing is enabled, default is []. When `preprocess` is `True`, must be specified                       |
-| input_range                 |      list[float]      |    No    | Specify the floating-point range of input data after dequantization when preprocessing is enabled, default is [ ]. When `preprocess` is `True` and `input_type` is `uint8`, must be specified |
-| input_layout                |        string         |    No    | Specify the layout of input data, default is ""                                                                                                  |
-| swapRB                      |         bool          |    No    | Whether to reverse data in the `channel` dimension, default is False                                                                              |
-| mean                        |      list[float]      |    No    | Mean of preprocessing normalization parameters, default is [0,0,0]                                                                               |
-| std                         |      list[float]      |    No    | Variance of preprocessing normalization parameters, default is [1,1,1]                                                                           |
-| letterbox_value             |         float         |    No    | Specify the padding value for preprocessing letterbox, default is 0                                                                               |
-| output_layout               |        string         |    No    | Specify the layout of output data, default is ""                                                                                                 |
-| shape_bucket_enable         |         bool          |    Yes   | Whether to enable ShapeBucket function, default is False. Takes effect when `dump_ir=True`                                                        |
-| shape_bucket_range_info     | Dict[str, [int, int]] |    Yes   | The range of variables in each input shape dimension information, the minimum value must be greater than or equal to 1                          |
-| shape_bucket_segments_count |          int          |    Yes   | How many segments the input variable range is divided into                                                                                       |
-| shape_bucket_fix_var_map    |    Dict[str, int]     |    No    | Fix the variables in shape dimension information to specific values                                                                               |
+| Property Name | Type | Required | Description |
+| :-- | :-: | :-: | --- |
+| target | string | Yes | Specify the compilation target, such as 'cpu', 'k230' |
+| dump_ir | bool | No | Specify whether to dump IR, default is False |
+| dump_asm | bool | No | Specify whether to dump asm assembly file, default is False |
+| dump_dir | string | No | After enabling switches like dump_ir above, specify the dump directory here, default is "" |
+| input_file | string | No | When the ONNX model exceeds 2GB, used to specify the parameter file path, default is "" |
+| preprocess | bool | No | Whether to enable preprocessing, default is False. The following parameters only take effect when `preprocess=True` |
+| input_type | string | No | Specify the input data type when preprocessing is enabled, default is "float". When `preprocess` is `True`, must be specified as "uint8" or "float32" |
+| input_shape | list[int] | No | Specify the input data shape when preprocessing is enabled, default is []. When `preprocess` is `True`, must be specified |
+| input_range | list[float] | No | Specify the floating-point range of input data after dequantization when preprocessing is enabled, default is [ ]. When `preprocess` is `True` and `input_type` is `uint8`, must be specified |
+| input_layout | string | No | Specify the layout of input data, default is "" |
+| swapRB | bool | No | Whether to reverse data in the `channel` dimension, default is False |
+| mean | list[float] | No | Mean of preprocessing normalization parameters, default is [0,0,0] |
+| std | list[float] | No | Variance of preprocessing normalization parameters, default is [1,1,1] |
+| letterbox_value | float | No | Specify the padding value for preprocessing letterbox, default is 0 |
+| output_layout | string | No | Specify the layout of output data, default is "" |
+| shape_bucket_enable | bool | Yes | Whether to enable ShapeBucket function, default is False. Takes effect when `dump_ir=True` |
+| shape_bucket_range_info | Dict[str, [int, int]] | Yes | The range of variables in each input shape dimension information, the minimum value must be greater than or equal to 1 |
+| shape_bucket_segments_count | int | Yes | How many segments the input variable range is divided into |
+| shape_bucket_fix_var_map | Dict[str, int] | No | Fix the variables in shape dimension information to specific values |
 
 For instructions on configuring preprocessing, please refer to the API documentation: [nncase Model Compilation API Manual Preprocessing Flow](./api_reference/nncase/nncase_compile.md#preprocess). Encapsulating some preprocessing operations inside the model can improve preprocessing efficiency during board inference. Supported preprocessing includes: `swapRB`(RGB->BGR or BGR->RGB), `Transpose`(NHWC->NCHW or NCHW->NHWC), `Normalization`(subtract mean divide variance), `Dequantize`, etc. For example: if the onnx model requires `RGB` input, but we read images using `opencv` as `BGR`, normally during preprocessing for onnx model inference we need to first convert `BGR` to `RGB` for the onnx model. When converting to kmodel, we can set `swapRB` to `True`, so that the kmodel itself contains the preprocessing step of swapping `RB` channels. During preprocessing for kmodel inference, we can ignore the step of swapping `RB` channels and place this step inside the kmodel.
 
@@ -645,11 +645,11 @@ For instructions on configuring preprocessing, please refer to the API documenta
 The ImportOptions class is used to configure nncase import options, configuring the model to be converted by the compiler. It can configure `tflite/onnx`. Usage examples are as follows:
 
 ```python
-# Read and import tflite model
+# Read and import the tflite model
 model_content = read_model_file(model)
 compiler.import_tflite(model_content, import_options)
 
-# Read and import onnx model
+# Read and import the onnx model
 model_content = read_model_file(model)
 compiler.import_onnx(model_content, import_options)
 ```
@@ -658,17 +658,17 @@ compiler.import_onnx(model_content, import_options)
 
 The `PTQTensorOptions` class is used to configure `nncase PTQ` options:
 
-| Name                        | Type   | Required | Description                                                                                                              |
-| --------------------------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------ |
-| samples_count               | int    |    No    | Specify the number of calibration samples used for quantization                                                         |
-| calibrate_method            | string |    No    | Specify the quantization method, optional 'NoClip', 'Kld', default is 'Kld'                                              |
-| finetune_weights_method     | string |    No    | Specify whether to fine-tune weights, optional 'NoFineTuneWeights', 'UseSquant', default is 'NoFineTuneWeights'          |
-| quant_type                  | string |    No    | Specify the data quantization type, optional 'uint8', 'int8', 'int16', `quant_type` and `w_quant_type` cannot both be 'int16' simultaneously |
-| w_quant_type                | string |    No    | Specify the weight quantization type, optional 'uint8', 'int8', 'int16', `quant_type` and `w_quant_type` cannot both be 'int16' simultaneously |
-| quant_scheme                | string |    No    | Path to import the quantization parameter configuration file                                                            |
-| quant_scheme_strict_mode    | bool   |    No    | Whether to strictly perform quantization according to quant_scheme                                                       |
-| export_quant_scheme         | bool   |    No    | Whether to export the quantization parameter configuration file                                                         |
-| export_weight_range_by_channel | bool |    No    | Whether to export weights quantization parameters in `bychannel` form, it is recommended to set this parameter to `True` |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| samples_count | int | No | Specify the number of calibration samples used for quantization |
+| calibrate_method | string | No | Specify the quantization method, optional 'NoClip', 'Kld', default is 'Kld' |
+| finetune_weights_method | string | No | Specify whether to fine-tune weights, optional 'NoFineTuneWeights', 'UseSquant', default is 'NoFineTuneWeights' |
+| quant_type | string | No | Specify the data quantization type, optional 'uint8', 'int8', 'int16', `quant_type` and `w_quant_type` cannot both be 'int16' simultaneously |
+| w_quant_type | string | No | Specify the weight quantization type, optional 'uint8', 'int8', 'int16', `quant_type` and `w_quant_type` cannot both be 'int16' simultaneously |
+| quant_scheme | string | No | Path to import the quantization parameter configuration file |
+| quant_scheme_strict_mode | bool | No | Whether to strictly perform quantization according to quant_scheme |
+| export_quant_scheme | bool | No | Whether to export the quantization parameter configuration file |
+| export_weight_range_by_channel | bool | No | Whether to export weights quantization parameters in `bychannel` form, it is recommended to set this parameter to `True` |
 
 For the specific usage flow of mixed quantization, see [MixQuant Description](https://github.com/kendryte/nncase/blob/release/2.0/docs/MixQuant.md).
 
@@ -676,9 +676,9 @@ For instructions on configuring quantization, please refer to the table above. I
 
 - **Quantization Calibration Set Settings**
 
-| Name | Type                    | Description                  |
-| ---- | ----------------------- | ---------------------------- |
-| data | List[List[np.ndarray]]  | Read calibration data        |
+| Name | Type | Description |
+| --- | --- | --- |
+| data | List[List[np.ndarray]] | Read calibration data |
 
 The calibration data used during the quantization process is set through the `set_tensor_data` method, with the interface parameter type being `List[List[np.ndarray]]`. For example: if the model has one input and the calibration data count is set to 10, the input calibration data dimensions would be `[10,1,3,320,320]`; if the model has two inputs and the calibration data count is set to 10, the input calibration data dimensions would be `[[10,1,3,224,224],[10,1,3,320,320]]`.
 
@@ -702,18 +702,18 @@ pip install onnxsim
 
 To execute the simulator inference script, you need to add the nncase plugin environment variable:
 
-- **linux**:
+- **linux**：
 
 ```shell
-# The paths in the commands below are the paths of the Python environment where nncase is installed. Please adapt them according to your environment.
+# 下述命令中的路径为安装 nncase 的 Python 环境的路径，请按照您的环境适配修改
 export NNCASE_PLUGIN_PATH=$NNCASE_PLUGIN_PATH:/usr/local/lib/python3.9/site-packages/
 export PATH=$PATH:/usr/local/lib/python3.9/site-packages/
 source /etc/profile
 ```
 
-- **windows**:
+- **windows**：
 
-Add the `Lib/site-packages` path under the `Python` environment where `nncase` is installed to the system environment variable `Path`.
+Adds the `Lib/site-packages` path to the system variable `Path` in the `Python` environment for the installation of `nncase`.
 
 Here is example code for verifying output similarity in the **4-class printed digit recognition** scenario:
 
@@ -726,85 +726,85 @@ import nncase
 import math
 
 def get_onnx_input(img_path,mean,std,model_input_size):
-    # Read the image; image data is generally RGB three-channel, with color range [0, 255.0]
+    # 读取图片，图片数据一般是RGB三通道，颜色范围为[0, 255.0]
     image_fp32=cv2.imread(img_path)
-    # If the model input requires RGB, convert to RGB format; if BGR is required, no conversion is needed
+    # 如果模型输入要求是RGB的，则转换为RGB格式，如果要求是BGR的，则不需要转换
     image_fp32=cv2.cvtColor(image_fp32, cv2.COLOR_BGR2RGB)
-    # Resize to the model input size
+    # 缩放成模型输入大小
     image_fp32 = cv2.resize(image_fp32, (model_input_size[0], model_input_size[1]))
-    # Data type is float32
+    # 数据类型为float32,
     image_fp32 = np.asarray(image_fp32, dtype=np.float32)
-    # Data normalization: first normalize to [0,1], then subtract mean and divide by std
+    # 数据标准化,先归一化到[0,1]范围内，然后减均值除方差
     image_fp32/=255.0
     for i in range(3):
         image_fp32[:, :, i] -= mean[i]
         image_fp32[:, :, i] /= std[i]
-    # Arrange as NCHW or NHWC according to the model input requirements
+    # 按照模型输入要求处理成NCHW排布或者NHWC排布
     image_fp32 = np.transpose(image_fp32, (2, 0, 1))
     return image_fp32.copy()
 
 def get_kmodel_input(img_path,mean,std,model_input_size):
-    # Read the image; image data is generally RGB three-channel, with color range [0, 255.0]
+    # 读取图片，图片数据一般是RGB三通道，颜色范围为[0, 255.0]
     image_uint8=cv2.imread(img_path)
-    # If the model input requires RGB, convert to RGB format; if BGR is required, no conversion is needed
+    # 如果模型输入要求是RGB的，则转换为RGB格式，如果要求是BGR的，则不需要转换
     image_uint8=cv2.cvtColor(image_uint8, cv2.COLOR_BGR2RGB)
-    # Resize to the model input size
+    # 缩放成模型输入大小
     image_uint8 = cv2.resize(image_uint8, (model_input_size[0], model_input_size[1]))
-    # Data type is uint8. Since preprocessing is enabled when converting to kmodel and normalization parameters are set, normalization does not need to be applied here
+    # 数据类型为uint8,因为转换kmodel的时候开启了预处理，并且设定了标准化参数，因此这里的输入就不需要实现标准化了
     image_uint8 = np.asarray(image_uint8, dtype=np.uint8)
-    # Arrange as NCHW or NHWC according to the model input requirements
+    # 按照模型输入要求处理成NCHW排布或者NHWC排布
     image_uint8 = np.transpose(image_uint8, (2, 0, 1))
     return image_uint8.copy()
 
 def onnx_inference(onnx_path,onnx_input_data):
-    # Create an ONNX inference session (load model)
+    # 创建 ONNX 推理会话（加载模型）
     ort_session = ort.InferenceSession(onnx_path)
-    # Get the list of model output names for subsequent inference calls
+    # 获取模型输出名称列表，用于后续调用推理
     output_names = []
     model_outputs = ort_session.get_outputs()
     for i in range(len(model_outputs)):
         output_names.append(model_outputs[i].name)
 
-    # Get the model's input information
-    model_input = ort_session.get_inputs()[0]             # The first input (usually there is only one)
-    model_input_name = model_input.name                   # The input name (key)
-    model_input_type = np.float32                         # Input data type, assumed to be float32 here
-    model_input_shape = model_input.shape                 # Input tensor shape (dimensions)
+    # 获取模型的输入信息
+    model_input = ort_session.get_inputs()[0]             # 第一个输入（通常只有一个）
+    model_input_name = model_input.name                   # 输入的名称（键）
+    model_input_type = np.float32                         # 输入数据类型，这里假设是 float32
+    model_input_shape = model_input.shape                 # 输入张量的形状（维度）
 
-    # Process the input data; ensure it matches the model's input shape
+    # 处理输入数据,需确保和模型输入形状一致
     model_input_data = onnx_input_data.astype(model_input_type).reshape(model_input_shape)
 
-    # Execute inference, passing in the input name and data, returns all output results
+    # 执行推理，传入输入名称和数据，返回所有输出结果
     onnx_results = ort_session.run(output_names, { model_input_name : model_input_data })
     return onnx_results
 
 def kmodel_inference(kmodel_path,kmodel_input_data,model_input_size):
-    # Initialize the nncase simulator
+    # 初始化nncase 模拟器
     sim = nncase.Simulator()
-    # Read the kmodel
+    # 读取kmodel
     with open(kmodel_path, 'rb') as f:
         kmodel = f.read()
-    # Load the kmodel
+    # 加载kmodel
     sim.load_model(kmodel)
-    # Read the input data
+    # 读取输入数据
     input_shape = [1, 3, model_input_size[1], model_input_size[0]]
     dtype = sim.get_input_desc(0).dtype
-    # Process the input data; ensure it matches the model's input shape
+    # 处理输入数据,需确保和模型输入形状一致
     kmodel_input = kmodel_input_data.astype(dtype).reshape(input_shape)
-    # Set the simulator input tensor; this is a single input
+    # 设置模拟器输入tensor,此处为单输入
     sim.set_input_tensor(0, nncase.RuntimeTensor.from_numpy(kmodel_input))
-    # Run inference on the kmodel using the simulator
+    # 模拟器推理kmodel模型
     sim.run()
-    # Get the inference outputs
+    # 获取推理输出
     kmodel_results = []
     for i in range(sim.outputs_size):
-        kmodel_result = sim.get_output_tensor(i).to_numpy()  # Convert to numpy array
-        kmodel_results.append(kmodel_result)  # Save to the list
+        kmodel_result = sim.get_output_tensor(i).to_numpy()  # 转换为numpy数组
+        kmodel_results.append(kmodel_result)  # 保存到列表中
     return kmodel_results
 
 def cosine_similarity(onnx_results,kmodel_results):
     output_size=len(kmodel_results)
-    # Flatten each output to one dimension, then compute the cosine similarity
+    # 将每个输出展成一维，然后计算余弦相似度
     for i in range(output_size):
         onnx_i=np.reshape(onnx_results[i], (-1))
         kmodel_i=np.reshape(kmodel_results[i], (-1))
@@ -817,19 +817,19 @@ if __name__ == '__main__':
     mean=[0,0,0]
     std=[1,1,1]
     model_input_size=[320,320]
-    # ONNX model file
+    # ONNX 模型文件
     onnx_model = "best.onnx"
-    # kmodel file
+    # kmodel 模型文件
     kmodel_path="best.kmodel"
-    # Generate ONNX model input data
+    # 生成onnx模型输入数据
     onnx_input_data = get_onnx_input(img_path,mean,std,model_input_size)
-    # Generate kmodel input data
+    # 生成kmodel模型输入数据
     kmodel_input_data = get_kmodel_input(img_path,mean,std,model_input_size)
-    # ONNX model inference
+    # onnx模型推理
     onnx_results = onnx_inference(onnx_model,onnx_input_data)
-    # kmodel inference
+    # kmodel模型推理
     nncase_results = kmodel_inference(kmodel_path,kmodel_input_data,model_input_size)
-    # Compute output similarity
+    # 计算输出相似度
     cosine_similarity(onnx_results,nncase_results)
 ```
 
@@ -867,33 +867,33 @@ The following is example code for data preprocessing:
 
 ```python
 def get_onnx_input(img_path,mean,std,model_input_size):
-    # Read the image; image data is generally RGB three-channel, with color range [0, 255.0]
+    # 读取图片，图片数据一般是RGB三通道，颜色范围为[0, 255.0]
     image_fp32=cv2.imread(img_path)
-    # If the model input requires RGB, convert to RGB format; if BGR is required, no conversion is needed
+    # 如果模型输入要求是RGB的，则转换为RGB格式，如果要求是BGR的，则不需要转换
     image_fp32=cv2.cvtColor(image_fp32, cv2.COLOR_BGR2RGB)
-    # Resize to the model input size
+    # 缩放成模型输入大小
     image_fp32 = cv2.resize(image_fp32, (model_input_size[0], model_input_size[1]))
-    # Data type is float32
+    # 数据类型为float32,
     image_fp32 = np.asarray(image_fp32, dtype=np.float32)
-    # Data normalization: first normalize to [0,1], then subtract mean and divide by std
+    # 数据标准化,先归一化到[0,1]范围内，然后减均值除方差
     image_fp32/=255.0
     for i in range(3):
         image_fp32[:, :, i] -= mean[i]
         image_fp32[:, :, i] /= std[i]
-    # Arrange as NCHW or NHWC according to the model input requirements
+    # 按照模型输入要求处理成NCHW排布或者NHWC排布
     image_fp32 = np.transpose(image_fp32, (2, 0, 1))
     return image_fp32.copy()
 
 def get_kmodel_input(img_path,mean,std,model_input_size):
-    # Read the image; image data is generally RGB three-channel, with color range [0, 255.0]
+    # 读取图片，图片数据一般是RGB三通道，颜色范围为[0, 255.0]
     image_uint8=cv2.imread(img_path)
-    # If the model input requires RGB, convert to RGB format; if BGR is required, no conversion is needed
+    # 如果模型输入要求是RGB的，则转换为RGB格式，如果要求是BGR的，则不需要转换
     image_uint8=cv2.cvtColor(image_uint8, cv2.COLOR_BGR2RGB)
-    # Resize to the model input size
+    # 缩放成模型输入大小
     image_uint8 = cv2.resize(image_uint8, (model_input_size[0], model_input_size[1]))
-    # Data type is uint8. Since preprocessing is enabled when converting to kmodel and normalization parameters are set, normalization does not need to be applied here
+    # 数据类型为uint8,因为转换kmodel的时候开启了预处理，并且设定了标准化参数，因此这里的输入就不需要实现标准化了
     image_uint8 = np.asarray(image_uint8, dtype=np.uint8)
-    # Arrange as NCHW or NHWC according to the model input requirements
+    # 按照模型输入要求处理成NCHW排布或者NHWC排布
     image_uint8 = np.transpose(image_uint8, (2, 0, 1))
     return image_uint8.copy()
 ```
@@ -918,24 +918,24 @@ First, use the ONNX model to perform inference and obtain the inference results 
 
 ```python
 def onnx_inference(onnx_path,onnx_input_data):
-    # Create an ONNX inference session (load model)
+    # 创建 ONNX 推理会话（加载模型）
     ort_session = ort.InferenceSession(onnx_path)
-    # Get the list of model output names for subsequent inference calls
+    # 获取模型输出名称列表，用于后续调用推理
     output_names = []
     model_outputs = ort_session.get_outputs()
     for i in range(len(model_outputs)):
         output_names.append(model_outputs[i].name)
 
-    # Get the model's input information
-    model_input = ort_session.get_inputs()[0]             # The first input (usually there is only one)
-    model_input_name = model_input.name                   # The input name (key)
-    model_input_type = np.float32                         # Input data type, assumed to be float32 here
-    model_input_shape = model_input.shape                 # Input tensor shape (dimensions)
+    # 获取模型的输入信息
+    model_input = ort_session.get_inputs()[0]             # 第一个输入（通常只有一个）
+    model_input_name = model_input.name                   # 输入的名称（键）
+    model_input_type = np.float32                         # 输入数据类型，这里假设是 float32
+    model_input_shape = model_input.shape                 # 输入张量的形状（维度）
 
-    # Process the input data; ensure it matches the model's input shape
+    # 处理输入数据,需确保和模型输入形状一致
     model_input_data = onnx_input_data.astype(model_input_type).reshape(model_input_shape)
 
-    # Execute inference, passing in the input name and data, returns all output results
+    # 执行推理，传入输入名称和数据，返回所有输出结果
     onnx_results = ort_session.run(output_names, { model_input_name : model_input_data })
     return onnx_results
 ```
@@ -946,27 +946,27 @@ Then use the successfully converted kmodel to perform inference and obtain the i
 
 ```python
 def kmodel_inference(kmodel_path,kmodel_input_data,model_input_size):
-    # Initialize the nncase simulator
+    # 初始化nncase 模拟器
     sim = nncase.Simulator()
-    # Read the kmodel
+    # 读取kmodel
     with open(kmodel_path, 'rb') as f:
         kmodel = f.read()
-    # Load the kmodel
+    # 加载kmodel
     sim.load_model(kmodel)
-    # Read the input data
+    # 读取输入数据
     input_shape = [1, 3, model_input_size[1], model_input_size[0]]
     dtype = sim.get_input_desc(0).dtype
-    # Process the input data; ensure it matches the model's input shape
+    # 处理输入数据,需确保和模型输入形状一致
     kmodel_input = kmodel_input_data.astype(dtype).reshape(input_shape)
-    # Set the simulator input tensor; this is a single input
+    # 设置模拟器输入tensor,此处为单输入
     sim.set_input_tensor(0, nncase.RuntimeTensor.from_numpy(kmodel_input))
-    # Run inference on the kmodel using the simulator
+    # 模拟器推理kmodel模型
     sim.run()
-    # Get the inference outputs
+    # 获取推理输出
     kmodel_results = []
     for i in range(sim.outputs_size):
-        kmodel_result = sim.get_output_tensor(i).to_numpy()  # Convert to numpy array
-        kmodel_results.append(kmodel_result)  # Save to the list
+        kmodel_result = sim.get_output_tensor(i).to_numpy()  # 转换为numpy数组
+        kmodel_results.append(kmodel_result)  # 保存到列表中
     return kmodel_results
 ```
 
@@ -977,7 +977,7 @@ After obtaining the inference results of both the ONNX model and the kmodel, cal
 ```python
 def cosine_similarity(onnx_results,kmodel_results):
     output_size=len(kmodel_results)
-    # Flatten each output to one dimension, then compute the cosine similarity
+    # 将每个输出展成一维，然后计算余弦相似度
     for i in range(output_size):
         onnx_i=np.reshape(onnx_results[i], (-1))
         kmodel_i=np.reshape(kmodel_results[i], (-1))
@@ -1053,7 +1053,7 @@ Each pixel takes up **3 bytes** (8-bit R + 8-bit G + 8-bit B = 24 bits).
 
 Each component's memory block size is `width × height` bytes.
 
-Therefore, how to create the input `tensor` depends on the `input_layout` of `nncase.CompileOptions` when converting the model, or you can use `netron` to view the input layout of the `onnx` model.
+So how to create input `tensor`, using the conversion model `nncase.CompileOptions` It's... `input_layout` OK, or use `netron` View `onnx` model.
 ```
 
 After getting the image, we can't directly send it to the model. We use the API provided by the `nncase::runtime` module to convert this array into a **runtime_tensor**. At this point, the data is "packaged" and can be safely sent into the model for inference!
@@ -1071,10 +1071,10 @@ Common input data sources include:
 - UVC camera
 
 This section provides detailed introductions to these three input data sources.
-  
+
 #### Image File Input
 
-Read an image from the development board, create a `cv::Mat` instance, and create a `runtime tensor` instance from the `data pointer of the cv::Mat instance`. The example code is shown below. `opencv` reads an image, and the default `cv::Mat` instance is in `BGR HWC format`. First convert it to `RGB CHW` format, then create an empty tensor, map out a writable memory area on the Host side, copy the data into the tensor, and then sync it to the device:
+Read a picture data from development board to create an example of `cv::Mat` and from `cv: data pointer for the case of Mat` Creates an example of `runtime tensor`. Example code is as follows: `opencv` reads a diagram, `cv::Mat` default example `BGR HWC format`, First convert it to `RGB CHW` format, then create an empty tensor and map the write memory area of the Hostend, copy the data into a plate, and sync it to the device:
 
 ```cpp
 #include <opencv2/core.hpp>
@@ -1089,20 +1089,20 @@ using namespace std;
 using namespace nncase::runtime;
 
 /**
- * @brief Single image/frame size
+ * @brief Size of a single/frame image
  */
 typedef struct FrameCHWSize
 {
     int channel;
-    int height; // High
-    int width;  // Wide
+    int height; // Height
+    int width;  // Width
 } FrameCHWSize;
 
 std::string image_path = "/sdcard/test.jpg";
 // Read image
 cv::Mat ori_img = cv::imread(image_path);
 FrameCHWSize image_size={ori_img.channels(),ori_img.rows,ori_img.cols};
-// Create an empty vector for storing chw image data, convert the read hwc data to chw data
+// Create an empty vector to store CHW image data, and convert the read HWC data into CHW data
 std::vector<uint8_t> chw_vec;
 std::vector<cv::Mat> bgrChannels(3);
 cv::split(ori_img, bgrChannels);
@@ -1118,22 +1118,22 @@ auto input_buf = input_tensor.impl()->to_host().unwrap()->buffer().as_host().unw
 memcpy(reinterpret_cast<char *>(input_buf.data()), chw_vec.data(), chw_vec.size());
 hrt::sync(input_tensor, sync_op_t::sync_write_back, true).expect("write back input failed");
 ```
-  
+
 #### MIPI Video Stream Input
 
-The k230 vicap module is responsible for image acquisition and data processing and supports MIPI-interface cameras. MIPI cameras can acquire image data through the vicap module. The vicap module supports multi-channel image acquisition and can convert the acquired image data into the `runtime_tensor` type for inference with kmodel models. For vicap module configuration and usage, refer to the [VICAP API Documentation](./api_reference/mpp/vicap.md).
+The K230 VICAP module is responsible for image acquisition and data processing and supports MIPI-interface cameras. MIPI cameras can acquire image data through the VICAP module. The VICAP module supports multi-channel image acquisition and can convert the acquired image data into the `runtime_tensor` type for inference with Kmodel models. For VICAP module configuration and usage, see the [VICAP API Documentation](./api_reference/mpp/vicap.md).
 
 🏷️ **Single-Channel Image Acquisition**
 
 Each MIPI camera can output up to 3 image channels, and each channel can have a different resolution or format.
-Here, one channel output is used as an example. The data processing flow is shown in the figure below:
+Here, we use one output channel as an example. The data processing flow is shown below:
 
 ![1_chn_process](https://www.kendryte.com/api/post/attachment?id=613)
 
-The input data during model inference can also come from the MIPI camera video stream. To ensure that the output data is arranged in CHW order, we generally specify the camera output data format as `PIXEL_FORMAT_RGB_888_PLANAR`. The code for configuring the VICAP device output is as follows. The following code is pseudocode and cannot actually be run:
+The input data during model inference can also come from the MIPI camera's video stream. To ensure that the output data is arranged in CHW order, we generally specify the camera output data format as `PIXEL_FORMAT_RGB_888_PLANAR`. The code for configuring the VICAP device to output images is shown below. This code is pseudocode and cannot actually be run:
 
 ```cpp
-// 定义ISP出图分辨率和单通道的出图分辨率
+// Define the ISP output resolution and single-channel output resolution
 #define ISP_WIDTH 1920
 #define ISP_HEIGHT 1080
 #define AI_FRAME_WIDTH 640
@@ -1144,16 +1144,16 @@ k_s32 ret = 0;
 k_u32 pool_id;
 k_vb_pool_config pool_config;
 
-//---------------------------- 配置video buffer------------------------------------------------
+//---------------------------- Configure video buffer------------------------------------------------
 memset(&config, 0, sizeof(k_vb_config));
 config.max_pool_cnt = 64;
-// 设置vb配置
+// Set the vb configuration
 ret = kd_mpi_vb_set_config(&config);
 if (ret) {
     printf("vb_set_config failed ret:%d\n", ret);
     return ret;
 }
-// 设置vb附加配置，如DCF信息/ISP统计信息/ISP实时参数等
+// Set additional vb configurations, such as DCF information/ISP statistics/ISP real-time parameters, etc.
 k_vb_supplement_config supplement_config;
 memset(&supplement_config, 0, sizeof(supplement_config));
 supplement_config.supplement_config |= VB_SUPPLEMENT_JPEG_MASK;
@@ -1162,7 +1162,7 @@ if (ret) {
     printf("vb_set_supplement_config failed ret:%d\n", ret);
     return ret;
 }
-// vb初始化
+// Initialize vb
 ret = kd_mpi_vb_init();
 if (ret) {
     printf("vb_init failed ret:%d\n", ret);
@@ -1170,8 +1170,8 @@ if (ret) {
 }
 //------------------------------------------------------------------------------------------------
 
-//------------------------------- 配置Sensor & vicap-----------------------------------------------------
-//sensor类型自动探测，获取sensor类型
+//------------------------------- Configure Sensor & vicap-----------------------------------------------------
+//Automatically detect the sensor type and obtain the sensor type
 k_vicap_sensor_type sensor_type;
 
 k_vicap_probe_config probe_cfg = {0};
@@ -1192,11 +1192,11 @@ if (ret) {
     return ret;
 }
 
-//设置vicap设备ID和通道ID
+//Set the VICAP device ID and channel ID
 k_vicap_dev vicap_dev=VICAP_DEV_ID_0;
 k_vicap_chn vicap_chn_to_ai=VICAP_CHN_ID_1;
 
-//初始化vicap的设备，配置设备属性
+//Initialize the VICAP device and configure device attributes
 k_vicap_dev_attr dev_attr;
 memset(&dev_attr, 0, sizeof(k_vicap_dev_attr));
 dev_attr.acq_win.h_start = 0;
@@ -1216,7 +1216,7 @@ if (ret) {
     return ret;
 }
 
-// VICAP 通道 1：输出给 AI 使用（RGB Planar）
+// VICAP channel 1: output for AI use (RGB Planar)
 k_vicap_chn_attr chn1_attr;
 memset(&chn1_attr, 0, sizeof(k_vicap_chn_attr));
 chn1_attr.out_win.width  = AI_FRAME_WIDTH;
@@ -1226,7 +1226,7 @@ chn1_attr.scale_win      = chn1_attr.out_win;
 chn1_attr.crop_enable    = K_FALSE;
 chn1_attr.scale_enable   = K_FALSE;
 chn1_attr.chn_enable     = K_TRUE;
-chn1_attr.pix_format     = PIXEL_FORMAT_RGB_888_PLANAR; // AI 常用输入格式
+chn1_attr.pix_format     = PIXEL_FORMAT_RGB_888_PLANAR; // Common AI input format
 chn1_attr.buffer_num     = VICAP_MAX_FRAME_COUNT;
 chn1_attr.buffer_size    = VICAP_ALIGN_UP((AI_FRAME_WIDTH * AI_FRAME_HEIGHT * 3 ), VICAP_ALIGN_1K);
 chn1_attr.buffer_pool_id = VB_INVALID_POOLID;
@@ -1237,25 +1237,25 @@ if (ret) {
     printf("kd_mpi_vicap_set_chn_attr failed.\n");
     return ret;
 }
-// 设置不同vicap设备加载ISP参数的方式，默认为0
+// Set the method for different VICAP devices to load ISP parameters. The default is 0
 ret = kd_mpi_vicap_set_database_parse_mode(vicap_dev, VICAP_DATABASE_PARSE_XML_JSON);
 if (ret) {
     printf("kd_mpi_vicap_set_database_parse_mode failed.\n");
     return ret;
 }
-// vicap设备初始化
+// Initialize the VICAP device
 ret = kd_mpi_vicap_init(vicap_dev);
 if (ret) {
     printf("kd_mpi_vicap_init failed.\n");
 }
 printf("kd_mpi_vicap_start_stream\n");
-// 启动vicap设备输出数据流
+// Start the VICAP device output stream
 ret = kd_mpi_vicap_start_stream(vicap_dev);
 if (ret) {
     printf("kd_mpi_vicap_init failed.\n");
 }
 //----------------------------------------------------------------------------------------------------------
-// 初始化一帧数据，然后使用kd_mpi_vicap_dump_frame获取一帧数据
+// Initialize one frame of data, then use kd_mpi_vicap_dump_frame to obtain one frame of data
 k_video_frame_info dump_info;
 memset(&dump_info, 0, sizeof(k_video_frame_info));
 ret = kd_mpi_vicap_dump_frame(vicap_dev, VICAP_CHN_ID_1, VICAP_DUMP_YUV, &dump_info, 1000);
@@ -1263,16 +1263,16 @@ if (ret)
 {
     printf("kd_mpi_vicap_dump_frame failed.\n");
 }
-// 映射到虚拟地址
+// Map to a virtual address
 auto vbvaddr = kd_mpi_sys_mmap(dump_info.v_frame.phys_addr[0], AI_FRAME_CHANNEL*AI_FRAME_HEIGHT*AI_FRAME_WIDTH);
 uintptr_t virt_addr=reinterpret_cast<uintptr_t>(vbvaddr);
 uintptr_t phy_addr=reinterpret_cast<uintptr_t>(dump_info.v_frame.phys_addr[0]);
 
-// 在虚拟地址基础上创建tensor
+// Create a tensor based on the virtual address
 input_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, in_shape, { (gsl::byte *)virt_addr, compute_size(in_shape) },false, hrt::pool_shared, phy_addr).expect("cannot create input tensor");
 hrt::sync(input_tensor, sync_op_t::sync_write_back, true).expect("sync write_back failed");
 
-//释放当前帧
+//Release the current frame
 ret = kd_mpi_vicap_dump_release(vicap_dev, VICAP_CHN_ID_1, &dump_info);
 if (ret)
 {
@@ -1282,30 +1282,30 @@ if (ret)
 
 🏷️ **Dual-Channel Image Acquisition**
 
-When running AI model inference on an edge device, the model requires a large amount of computation, so **the inference process usually takes a considerable amount of time**, ranging from a few milliseconds to several hundred milliseconds. If a single-channel processing flow is used:
+When running AI model inference on an edge device, the model generally requires substantial computational resources, so **the inference process usually takes considerable time**, ranging from a few milliseconds to hundreds of milliseconds. If a single-channel processing flow is used:
 
 ```text
 Image acquisition → Format conversion → Data preprocessing → Model inference → Result post-processing → Original image drawing → Image display
 ```
 
-This serial execution method results in high image display latency, especially when the model is large or system resources are limited. Screen updates become noticeably slower, affecting the user experience.
+This serial execution method can result in significant image display latency, especially when the model is large or system resources are limited. The screen refresh becomes noticeably slower, affecting the user experience.
 
-To address this issue, **a dual-channel processing architecture is recommended**, using an asynchronous processing strategy in which **one channel is used for real-time display and the other channel is used for model inference**. This architecture processes image acquisition and model inference in parallel, effectively reducing display latency and improving frame continuity. The dual-channel processing mechanism is as follows:
+To address this issue, **a dual-channel processing architecture is recommended**, using an asynchronous processing strategy in which "**one channel is used for real-time display, while the other is used for model inference**". This architecture processes image acquisition and model inference in parallel, effectively reducing display latency and improving frame continuity. The dual-channel processing mechanism is as follows:
 
-- **Display channel**: Directly acquires images and pushes them to the screen to achieve low-latency real-time image display. Data from this channel can be implemented using binding.
+- **Display channel**: Directly acquires images and pushes them to the screen to achieve low-latency real-time image display. This data stream can be implemented using binding.
 - **Inference channel**: Independently acquires images and executes the complete AI inference process, including format conversion, preprocessing, model inference, and post-processing.
-- **OSD layer composition**: Draws model inference results, such as detection boxes and keypoints, as an OSD layer, and then combines them with the original image through hardware overlay before outputting them for display.
+- **OSD layer composition**: Draws model inference results, such as detection boxes and keypoints, as an OSD layer, and then composites them with the original image through hardware overlay before output for display.
 
-Although the inference results will have a certain visual delay, that is, the detection boxes from the previous frame are displayed on the current frame, overall frame continuity is better and the user experience is smoother.
+Although the inference results will have a certain visual delay, that is, the detection boxes from the previous frame are displayed on the current frame, the overall frame continuity is better and the user experience is smoother.
 
 ![2_chn_process](https://www.kendryte.com/api/post/attachment?id=614)
 
-The pseudocode for dual-channel color image mode is shown below. The following code cannot be run directly and is provided for illustration only:
+The pseudocode for the dual-channel color image mode is shown below. This code cannot be run directly and is provided for explanation only:
 
 ```cpp
 #define ISP_WIDTH 1920
 #define ISP_HEIGHT 1080
-#define DISPLAY_MODE 1   
+#define DISPLAY_MODE 1
 #define DISPLAY_WIDTH 800
 #define DISPLAY_HEIGHT 480
 #define DISPLAY_ROTATE 1
@@ -1321,17 +1321,17 @@ k_s32 ret = 0;
 k_u32 pool_id;
 k_vb_pool_config pool_config;
 
-//---------------------------- 配置video buffer------------------------------------------------
+//---------------------------- Configure video buffer------------------------------------------------
 memset(&config, 0, sizeof(k_vb_config));
 config.max_pool_cnt = 64;
 
-// 设置vb配置
+// Set the vb configuration
 ret = kd_mpi_vb_set_config(&config);
 if (ret) {
     printf("vb_set_config failed ret:%d\n", ret);
     return ret;
 }
-// 设置vb附加配置，如DCF信息/ISP统计信息/ISP实时参数等
+// Set additional vb configurations, such as DCF information/ISP statistics/ISP real-time parameters, etc.
 k_vb_supplement_config supplement_config;
 memset(&supplement_config, 0, sizeof(supplement_config));
 supplement_config.supplement_config |= VB_SUPPLEMENT_JPEG_MASK;
@@ -1340,46 +1340,46 @@ if (ret) {
     printf("vb_set_supplement_config failed ret:%d\n", ret);
     return ret;
 }
-// vb初始化
+// Initialize vb
 ret = kd_mpi_vb_init();
 if (ret) {
     printf("vb_init failed ret:%d\n", ret);
     return ret;
 }
 //------------------------------------------------------------------------------------------------
-// ---------------------------------配置屏幕-------------------------------------------------------
+// ---------------------------------Configure the screen-------------------------------------------------------
 k_connector_info connector_info;
 memset(&connector_info, 0, sizeof(k_connector_info));
 
-// 根据 connector 类型获取硬件参数
+// Obtain hardware parameters based on the connector type
 ret = kd_mpi_get_connector_info(connector_type, &connector_info);
 if (ret) {
     printf("the connector type not supported!\n");
     return ret;
 }
 
-// 打开 connector 设备
+// Open the connector device
 k_s32 connector_fd = kd_mpi_connector_open(connector_info.connector_name);
 if (connector_fd < 0) {
     printf("%s, connector open failed.\n", __func__);
     return K_ERR_VO_NOTREADY;
 }
 
-// 打开电源
+// Turn on the power
 ret = kd_mpi_connector_power_set(connector_fd, K_TRUE);
 if (ret) {
     printf("ERROR: kd_mpi_connector_power_set failed, ret=%d\n", ret);
     return ret;
 }
 
-// 初始化 connector（配置时序、分辨率等）
+// Initialize the connector (configure timing, resolution, etc.)
 ret = kd_mpi_connector_init(connector_fd, connector_info);
 if (ret) {
     printf("ERROR: kd_mpi_connector_init failed, ret=%d\n", ret);
     return ret;
 }
 
-// 关闭设备句柄（配置完成即可关闭）
+// Close the device handle (it can be closed once configuration is complete)
 ret = kd_mpi_connector_close(connector_fd);
 if (ret) {
     printf("ERROR: kd_mpi_connector_close failed, ret=%d\n", ret);
@@ -1388,15 +1388,15 @@ if (ret) {
 
 //--------------------------------------------------------------------------------------------------
 
-//-----------------------------------配置vo-----------------------------------------------------------
+//-----------------------------------Configure vo-----------------------------------------------------------
 k_s32 vo_dev_id=K_VO_DISPLAY_DEV_ID;
 k_s32 vo_bind_chn_id=K_VO_DISPLAY_CHN_ID1;
-//初始化VO配置，包括分辨率、是否旋转、显示位置
-//Layer1设置
+//Initialize the VO configuration, including resolution, rotation settings, and display position
+//Layer1 settings
 k_vo_layer_id vo_chn_id = K_VO_LAYER_VIDEO1;
 k_vo_layer_attr vo_attr;
 
-kd_mpi_vo_disable_layer(vo_chn_id);  // 先关闭 layer，避免旧配置干扰
+kd_mpi_vo_disable_layer(vo_chn_id);  // Disable the layer first to prevent interference from old configurations
 
 memset(&vo_attr, 0, sizeof(k_vo_layer_attr));
 vi_vo_attr.layer_id        = vo_chn_id;
@@ -1405,10 +1405,10 @@ vi_vo_attr.position.y      = 0;
 vi_vo_attr.img_size.width  = DISPLAY_WIDTH;
 vi_vo_attr.img_size.height = DISPLAY_HEIGHT;
 vi_vo_attr.pixel_format    = PIXEL_FORMAT_YUV_SEMIPLANAR_420; // NV12
-vi_vo_attr.global_alpha   = 0xFF;                            // 不透明
-// 根据 DISPLAY_MODE 是否需要旋转
+vi_vo_attr.global_alpha   = 0xFF;                            // Opaque
+// Determine whether rotation is needed based on DISPLAY_MODE
 vi_vo_attr.func            = DISPLAY_MODE? GDMA_ROTATE_DEGREE_90 : GDMA_ROTATE_DEGREE_0;
-// 若旋转，需要额外的 DMA buffer
+// Additional DMA buffers are required for rotation
 vi_vo_attr.rot_buf_nr      = DISPLAY_MODE? 2 : 0;
 vi_vo_attr.rot_buf_bpp     = 0;
 
@@ -1429,9 +1429,9 @@ printf("VICAP to VO: layer=%d configured for %ux%u NV12, rotate90=%d\n",
 
 //---------------------------------------------------------------------------------------------------
 
-//------------------------------- 配置Sensor & vicap-----------------------------------------------------
-//sensor类型自动探测
-//设置vicap设备ID和通道ID，0通道出YUV420SP的图像直接给到vo显示，1通道出RGB888P图像在此数据上创建tensor给AI模型推理
+//------------------------------- Configure Sensor & vicap-----------------------------------------------------
+//Automatically detect the sensor type
+//Set the VICAP device ID and channel ID. Channel 0 outputs YUV420SP images directly to the VO for display, and channel 1 outputs RGB888P images on which tensors are created for AI model inference
 k_vicap_dev vicap_dev=VICAP_DEV_ID_0;
 k_vicap_chn vicap_chn_to_vo=VICAP_CHN_ID_0;
 k_vicap_chn vicap_chn_to_ai=VICAP_CHN_ID_1;
@@ -1454,7 +1454,7 @@ if (ret) {
     return ret;
 }
 
-//初始化vicap的设备，配置设备属性
+//Initialize the VICAP device and configure device attributes
 k_vicap_dev_attr dev_attr;
 memset(&dev_attr, 0, sizeof(k_vicap_dev_attr));
 dev_attr.acq_win.h_start = 0;
@@ -1474,7 +1474,7 @@ if (ret) {
     return ret;
 }
 
-// 配置vicap的通道0，设置出图格式为PIXEL_FORMAT_YUV_SEMIPLANAR_420，该通道会绑定到vo的layer1，用于直接显示当前图像
+// Configure VICAP channel 0 and set the output format to PIXEL_FORMAT_YUV_SEMIPLANAR_420. This channel is bound to layer1 of the VO to directly display the current image
 k_vicap_chn_attr chn0_attr;
 memset(&chn0_attr, 0, sizeof(k_vicap_chn_attr));
 chn0_attr.out_win.width  = DISPLAY_WIDTH;
@@ -1495,7 +1495,7 @@ if (ret) {
     return ret;
 }
 
-//初始化绑定信息，绑定vicap的通道0到vo的通道1
+//Initialize the binding information and bind VICAP channel 0 to VO channel 1
 k_mpp_chn vicap_mpp_chn;
 k_mpp_chn vo_mpp_chn;
 vicap_mpp_chn.mod_id = K_ID_VI;
@@ -1509,7 +1509,7 @@ if (ret) {
     printf("kd_mpi_sys_bind failed:0x%x\n", ret);
 }
 
-//配置通道1，设置出图格式为PIXEL_FORMAT_RGB_888_PLANAR
+//Configure channel 1 and set the output format to PIXEL_FORMAT_RGB_888_PLANAR
 k_vicap_chn_attr chn1_attr;
 memset(&chn1_attr, 0, sizeof(k_vicap_chn_attr));
 chn1_attr.out_win.width  = AI_FRAME_WIDTH;
@@ -1519,7 +1519,7 @@ chn1_attr.scale_win      = chn1_attr.out_win;
 chn1_attr.crop_enable    = K_FALSE;
 chn1_attr.scale_enable   = K_FALSE;
 chn1_attr.chn_enable     = K_TRUE;
-chn1_attr.pix_format     = PIXEL_FORMAT_RGB_888_PLANAR; // AI 常用输入格式
+chn1_attr.pix_format     = PIXEL_FORMAT_RGB_888_PLANAR; // Common AI input format
 chn1_attr.buffer_num     = VICAP_MAX_FRAME_COUNT;
 chn1_attr.buffer_size    = VICAP_ALIGN_UP((AI_FRAME_WIDTH * AI_FRAME_HEIGHT * 3 ), VICAP_ALIGN_1K);
 chn1_attr.buffer_pool_id = VB_INVALID_POOLID;
@@ -1529,25 +1529,25 @@ if (ret) {
     printf("kd_mpi_vicap_set_chn_attr failed.\n");
     return ret;
 }
-// 设置不同vicap设备加载ISP参数的方式，默认为0
+// Set the method for different VICAP devices to load ISP parameters. The default is 0
 ret = kd_mpi_vicap_set_database_parse_mode(vicap_dev, VICAP_DATABASE_PARSE_XML_JSON);
 if (ret) {
     printf("kd_mpi_vicap_set_database_parse_mode failed.\n");
     return ret;
 }
-// vicap设备初始化
+// Initialize the VICAP device
 ret = kd_mpi_vicap_init(vicap_dev);
 if (ret) {
     printf("kd_mpi_vicap_init failed.\n");
 }
 printf("kd_mpi_vicap_start_stream\n");
-// 启动vicap设备输出数据流
+// Start the VICAP device output stream
 ret = kd_mpi_vicap_start_stream(vicap_dev);
 if (ret) {
     printf("kd_mpi_vicap_init failed.\n");
 }
 //----------------------------------------------------------------------------------------------------------
-// 初始化一帧数据，然后使用kd_mpi_vicap_dump_frame获取一帧数据
+// Initialize one frame of data, then use kd_mpi_vicap_dump_frame to obtain one frame of data
 k_video_frame_info dump_info;
 memset(&dump_info, 0, sizeof(k_video_frame_info));
 ret = kd_mpi_vicap_dump_frame(vicap_dev, VICAP_CHN_ID_1, VICAP_DUMP_YUV, &dump_info, 1000);
@@ -1555,23 +1555,23 @@ if (ret)
 {
     printf("kd_mpi_vicap_dump_frame failed.\n");
 }
-// 映射到虚拟地址
+// Map to a virtual address
 auto vbvaddr = kd_mpi_sys_mmap(dump_info.v_frame.phys_addr[0], AI_FRAME_CHANNEL*AI_FRAME_HEIGHT*AI_FRAME_WIDTH);
 uintptr_t virt_addr=reinterpret_cast<uintptr_t>(vbvaddr);
 uintptr_t phy_addr=reinterpret_cast<uintptr_t>(dump_info.v_frame.phys_addr[0]);
 
-// 在虚拟地址基础上创建tensor
+// Create a tensor based on the virtual address
 input_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, in_shape, { (gsl::byte *)virt_addr, compute_size(in_shape) },false, hrt::pool_shared, phy_addr).expect("cannot create input tensor");
 hrt::sync(input_tensor, sync_op_t::sync_write_back, true).expect("sync write_back failed");
 
-//释放当前帧
+//Release the current frame
 ret = kd_mpi_vicap_dump_release(vicap_dev, VICAP_CHN_ID_1, &dump_info);
 if (ret)
 {
     printf("kd_mpi_vicap_dump_release failed.\n");
 }
 ```
-  
+
 #### UVC Video Stream Input
 
 The latest code for k230 RT-Smart supports USB cameras. The UVC module provides camera detection, configuration, and image acquisition functions, supporting single-camera operation. The captured video stream images can also be used as input for kmodel inference. For UVC module documentation, see: [RTOS UVC Introduction](./app_develop_guide/media/uvc.md).
@@ -1585,7 +1585,7 @@ Here is the pseudocode for creating a `runtime_tensor`. This code is for illustr
 ```cpp
 #define UVC_WIDTH 640
 #define UVC_HEIGHT 480
-#define DISPLAY_MODE 1   
+#define DISPLAY_MODE 1
 #define DISPLAY_WIDTH 640
 #define DISPLAY_HEIGHT 480
 #define DISPLAY_ROTATE 1
@@ -1593,36 +1593,36 @@ Here is the pseudocode for creating a `runtime_tensor`. This code is for illustr
 #define AI_FRAME_HEIGHT 480
 #define AI_FRAME_CHANNEL 3
 
-// Decoder device ID and channel ID (usually default 0)
+// Decoder device ID and channel ID (usually 0 by default)
 k_vdec_chn_attr vdec_attr;
 k_s32 vdec_dev_id = 0;
 k_s32 vdec_bind_chn_id = 0;
 k_s32 vdec_pool_id;
-k_video_frame_info vdec_frame_info; ///< Decoder output video frame info
-k_vdec_supplement_info supplement_info; ///< Decoder supplementary info
+k_video_frame_info vdec_frame_info; ///< Video frame information output by the decoder
+k_vdec_supplement_info supplement_info; ///< Decoder supplementary information
 
 // nonai 2D related
 k_u32 nonai2d_dev_id = 0;               ///< nonai 2D device ID
-// YUV420SP to RGB888 channel
+// YUV420SP-to-RGB888 channel
 k_u32 nonai2d_rgb888_chn_id = 0;        ///< nonai 2D RGB888 channel ID
-k_nonai_2d_chn_attr attr_2d_rgb888;     ///< nonai 2D RGB888 channel attribute
-k_video_frame_info rgb888_frame_info;   ///< nonai 2D RGB888 video frame info
+k_nonai_2d_chn_attr attr_2d_rgb888;     ///< nonai 2D RGB888 channel attributes
+k_video_frame_info rgb888_frame_info;   ///< nonai 2D RGB888 video frame information
 k_s32 nonai2d_rgb888_pool_id;
-// RGB888 to YUV420SP channel
+// RGB888-to-YUV420SP channel
 k_u32 nonai2d_yuv420sp_chn_id = 1;      ///< nonai 2D YUV420SP channel ID
-k_nonai_2d_chn_attr attr_2d_yuv420sp;   ///< nonai 2D YUV420SP channel attribute
-k_video_frame_info yuv420sp_frame_info; ///< nonai 2D YUV420SP video frame info
+k_nonai_2d_chn_attr attr_2d_yuv420sp;   ///< nonai 2D YUV420SP channel attributes
+k_video_frame_info yuv420sp_frame_info; ///< nonai 2D YUV420SP video frame information
 k_s32 nonai2d_yuv420sp_pool_id;
 
-// Set to JPEG decode mode (1 means JPEG format)
+// Set to JPEG decoding mode (1 indicates the JPEG format)
 unsigned char is_jpeg = 1;
-// Initialize UVC format structure
+// Initialize the UVC format structure
 uvc_format init_format = { UVC_WIDTH, UVC_HEIGHT, is_jpeg, 0 };
 uvc_frame cur_frame;
 
-k_s32 ret = 0; 
+k_s32 ret = 0;
 
-// Decoder create vb method
+// Method for creating a VB pool for the decoder
 static k_s32 vdec_vb_create_pool(int width, int height)
 {
     k_vb_pool_config pool_config;
@@ -1635,7 +1635,7 @@ static k_s32 vdec_vb_create_pool(int width, int height)
     return kd_mpi_vb_create_pool(&pool_config);
 }
 
-// nonai_2d create vb method
+// Method for creating a VB pool for nonai_2d
 static k_s32 nonai_2d_vb_create_pool()
 {
     k_vb_pool_config pool_config;
@@ -1648,19 +1648,19 @@ static k_s32 nonai_2d_vb_create_pool()
     return kd_mpi_vb_create_pool(&pool_config);
 }
 
-// ---------------------------- Configure video buffer -----------------------------------
+// ---------------------------- Configure the video buffer (Video Buffer) -----------------------------------
 k_vb_config config;
 memset(&config, 0, sizeof(k_vb_config));
 config.max_pool_cnt = 64;
 
-// Set VB configuration
+// Set the VB configuration
 ret = kd_mpi_vb_set_config(&config);
 if (ret) {
     printf("vb_set_config failed ret:%d\n", ret);
     return ret;
 }
 
-// Set VB supplementary configuration
+// Set the supplementary VB configuration
 k_vb_supplement_config supplement_config;
 memset(&supplement_config, 0, sizeof(supplement_config));
 supplement_config.supplement_config |= VB_SUPPLEMENT_JPEG_MASK;
@@ -1670,7 +1670,7 @@ if (ret) {
     return ret;
 }
 
-// Initialize VB system
+// Initialize the VB system
 ret = kd_mpi_vb_init();
 if (ret) {
     printf("vb_init failed ret:%d\n", ret);
@@ -1678,7 +1678,7 @@ if (ret) {
 }
 // -----------------------------------------------------------------------------------------------
 
-// ---------------------------- Configure JPEG decoder (VDEC) ----------------------------------------
+// ---------------------------- Configure the JPEG decoder (VDEC) ----------------------------------------
 vdec_pool_id = vdec_vb_create_pool(UVC_WIDTH, UVC_HEIGHT);
 if (vdec_pool_id == VB_INVALID_POOLID) {
     printf("fail to create vdec pool\n");
@@ -1697,24 +1697,24 @@ vdec_attr.pic_height = UVC_HEIGHT;
 vdec_attr.frame_buf_cnt = 6;
 vdec_attr.stream_buf_size = ALIGN_UP(UVC_WIDTH * UVC_HEIGHT, 0x1000);  // Input buffer size
 vdec_attr.frame_buf_size = vdec_attr.stream_buf_size * 2;              // Decoded frame buffer size
-vdec_attr.type = K_PT_JPEG;                                            // Decode type: JPEG
+vdec_attr.type = K_PT_JPEG;                                            // Decoding type: JPEG
 vdec_attr.frame_buf_pool_id = vdec_pool_id;                            // Memory pool ID used
 
-// Create decode channel
+// Create the decoding channel
 ret = kd_mpi_vdec_create_chn(vdec_bind_chn_id, &vdec_attr);
 if (ret) {
     printf("kd_mpi_vdec_create_chn fail, ret = %d\n", ret);
     return -1;
 }
 
-// Start decode channel
+// Start the decoding channel
 ret = kd_mpi_vdec_start_chn(vdec_bind_chn_id);
 if (ret) {
     printf("kd_mpi_vdec_start_chn fail, ret = %d\n", ret);
     return -1;
 }
 
-// Decode frame initialization, supplementary info parameter configuration
+// Decoded frame initialization and supplementary information parameter configuration
 memset(&vdec_frame_info, 0, sizeof(k_video_frame_info));
 memset(&supplement_info, 0, sizeof(k_vdec_supplement_info));
 supplement_info.type=K_PT_JPEG;
@@ -1735,7 +1735,7 @@ if (ret){
     return -1;
 }
 
-// Configure nonai2d_rgb888_chn_id channel, implement YUV420->RGB888, for AI model use
+// Configure the nonai2d_rgb888_chn_id channel to implement YUV420->RGB888 for use by the AI model
 attr_2d_rgb888.mode = K_NONAI_2D_CALC_MODE_CSC;
 attr_2d_rgb888.dst_fmt = PIXEL_FORMAT_RGB_888;
 ret = kd_mpi_nonai_2d_create_chn(nonai2d_rgb888_chn_id, &attr_2d_rgb888);
@@ -1750,7 +1750,7 @@ if (ret) {
 }
 memset(&rgb888_frame_info, 0, sizeof(k_video_frame_info));
 
-// Configure nonai2d_yuv420sp_chn_id channel, implement RGB888->YUV420SP, this channel is bound to VO display
+// Configure the nonai2d_yuv420sp_chn_id channel to implement RGB888->YUV420SP; this nonai2d channel is bound to VO display
 nonai2d_yuv420sp_pool_id = nonai_2d_vb_create_pool();
 if (nonai2d_yuv420sp_pool_id == VB_INVALID_POOLID) {
     printf("fail to create nonai2d pool\n");
@@ -1762,7 +1762,7 @@ if (ret){
     printf("kd_mpi_nonai_2d_attach_vb_pool fail, ret = %d\n", ret);
     return -1;
 }
-// Configure nonai2d_yuv420sp_chn_id channel, implement RGB888->YUV420SP, this channel is bound to VO display
+// Configure the nonai2d_yuv420sp_chn_id channel to implement RGB888->YUV420SP; this nonai2d channel is bound to VO display
 attr_2d_yuv420sp.mode = K_NONAI_2D_CALC_MODE_CSC;
 attr_2d_yuv420sp.dst_fmt = PIXEL_FORMAT_YUV_SEMIPLANAR_420;
 ret = kd_mpi_nonai_2d_create_chn(nonai2d_yuv420sp_chn_id, &attr_2d_yuv420sp);
@@ -1797,33 +1797,33 @@ int ret = 0;
 memset(&vdec_frame_info, 0, sizeof(k_video_frame_info));
 memset(&rgb888_frame_info, 0, sizeof(k_video_frame_info));
 memset(&yuv420sp_frame_info, 0, sizeof(k_video_frame_info));
-// Get one UVC video frame (with 5000ms timeout)
+// Obtain one UVC video frame (with a timeout of 5000ms)
 ret = uvc_get_frame(&cur_frame, 5000);
 if (ret) {
     printf("uvc_get_frame fail\n");
 }
 
-// Send frame data to JPEG decoder
+// Send the frame data to the JPEG decoder
 ret = kd_mpi_vdec_send_stream(vdec_bind_chn_id, &cur_frame.v_stream, 1000);
 if (ret) {
     printf("kd_mpi_vdec_send_stream fail\n");
 }
-// Get decoded data frame
+// Obtain the decoded data frame
 ret=kd_mpi_vdec_get_frame(vdec_bind_chn_id,&vdec_frame_info,&supplement_info,1000);
 if (ret) {
     printf("kd_mpi_vdec_get_frame failed. %d\n", ret);
 }
-// Send decoded data frame to nonai2d_rgb888_chn_id channel
+// Send the decoded data frame to the nonai2d_rgb888_chn_id channel
 ret = kd_mpi_nonai_2d_send_frame(nonai2d_rgb888_chn_id, &vdec_frame_info, 1000);
 if (ret) {
     printf("kd_mpi_nonai_2d_send_frame failed. %d\n", ret);
 }
-// Get processed RGB888 data frame from nonai2d_rgb888_chn_id channel
+// Obtain the processed RGB888 data frame from the nonai2d_rgb888_chn_id channel
 ret = kd_mpi_nonai_2d_get_frame(nonai2d_rgb888_chn_id, &rgb888_frame_info, 1000);
 if (ret) {
     printf("kd_mpi_nonai_2d_get_frame failed. %d\n", ret);
 }
-// Map RGB888 data frame physical address to virtual address
+// Map the physical address of the RGB888 data frame to a virtual address
 auto vbvaddr = kd_mpi_sys_mmap(rgb888_frame_info.v_frame.phys_addr[0], AI_FRAME_CHANNEL*AI_FRAME_HEIGHT*AI_FRAME_WIDTH);
 uintptr_t virt_addr=reinterpret_cast<uintptr_t>(vbvaddr);
 uintptr_t phy_addr=reinterpret_cast<uintptr_t>(rgb888_frame_info.v_frame.phys_addr[0]);
@@ -1837,7 +1837,7 @@ cv::Mat ori_img = cv::Mat(image_size.height, image_size.width, CV_8UC3, vaddr);
 std::vector<uint8_t> chw_vec;
 std::vector<cv::Mat> rgbChannels(3);
 cv::split(ori_img, rgbChannels);
-// Convert RGB888 data layout to RGB888P data
+// Convert the RGB888 data layout to RGB888P data
 for (auto i = 0; i < 3; i++)
 {
     std::vector<uint8_t> data = std::vector<uint8_t>(rgbChannels[i].reshape(1, 1));
@@ -1846,23 +1846,23 @@ for (auto i = 0; i < 3; i++)
 memcpy(reinterpret_cast<char *>(input_buf.data()), chw_vec.data(), chw_vec.size());
 hrt::sync(input_tensor, sync_op_t::sync_write_back, true).expect("write back input failed");
 
-// Get processed YUV420SP data frame from nonai2d_yuv420sp_chn_id channel
+// Obtain the processed YUV420SP data frame from the nonai2d_yuv420sp_chn_id channel
 ret = kd_mpi_nonai_2d_release_frame(nonai2d_rgb888_chn_id, &rgb888_frame_info);
 if (ret) {
     printf("kd_mpi_nonai_2d_release_frame failed. %d\n", ret);
 }
-// Release VDEC frame resources
+// Release the VDEC frame resources
 ret = kd_mpi_vdec_release_frame(vdec_bind_chn_id, &vdec_frame_info);
 if (ret) {
     printf("kd_mpi_vdec_release_frame failed. %d\n", ret);
 }
-// Release UVC frame resources
+// Release the UVC frame resources
 ret = uvc_put_frame(&cur_frame);
 if (ret) {
     printf("uvc_put_frame fail\n");
 }
 ```
-  
+
 ### Image Tensor Preprocessing
 
 We have successfully converted the image data into a tensor before, but the problem arises—this tensor may not match the model's "taste". For example, the size is wrong, or the color channels are not correct. At this point, we need to step in and process the tensor so that it becomes a format acceptable to the model. This entire processing is called "preprocessing," and the one that does this work is today's protagonist—the **ai2d** module!
@@ -1900,7 +1900,7 @@ Which specific preprocessing methods to use should be configured to match the **
 
 #### Introduction to the ai2d Module
 
-In the RT-Smart solution, common image preprocessing operations are usually implemented through the `ai2d_builder` module of `nncase` with hardware acceleration. This module supports five main preprocessing methods, including:
+In RT-Smart programs, common image pre-processing operations usually pass `Nncese. ai2d_builder` The module is accelerated by hardware. It supports five major pre-treatment methods, including:
 
 - **Resize**
 - **Crop**
@@ -1926,12 +1926,12 @@ int input_w=1280;
 int input_h=720;
 int output_w=320;
 int output_h=320;
-// -------These two tensors need to be created by yourself------
+// -------Create these two tensors yourself------
 runtime_tensor input_tensor;
 runtime_tensor output_tensor;
 // -------------------------------
 
-// Calculate padding parameters. Here, single-side padding is chosen, with padding only on the right and bottom sides. First, calculate the scaling ratio based on the short side, then calculate the padding pixel width on both sides
+// Calculate the padding parameters. Here, one-sided padding is selected, with padding only on the right and bottom. First calculate the scaling ratio based on the shorter side, then calculate the padding pixel widths on both sides
 float ratiow = (float)output_w / input_w;
 float ratioh = (float)output_h / input_h;
 float ratio = ratiow < ratioh ? ratiow : ratioh;
@@ -1942,29 +1942,29 @@ int bottom = output_h - new_h;
 int left = 0;
 int right = output_w - new_w;
 
-// Set the parameters of ai2d, including input format, output format, input data type, output data type, crop parameters, shift parameters, pad parameters, resize parameters, affine parameters. Set the method you want to use to true, and configure the operation parameters. The resize+pad method is used here
+// Set the ai2d parameters, including input and output formats, input and output data types, crop parameters, shift parameters, padding parameters, scaling parameters, and affine parameters. Set the method to be used to true, and configure the operation parameters. Here, the resize+pad method is used
 ai2d_datatype_t ai2d_dtype{ai2d_format::NCHW_FMT, ai2d_format::NCHW_FMT, typecode_t::dt_uint8, typecode_t::dt_uint8};
 ai2d_crop_param_t crop_param{false, 0, 0, 0, 0};
 ai2d_shift_param_t shift_param{false, 0};
 ai2d_pad_param_t pad_param{true, {{0, 0}, {0, 0}, {top, bottom}, {left, right}}, ai2d_pad_mode::constant, {padding[0], padding[1], padding[2]}};
 ai2d_resize_param_t resize_param{true, ai2d_interp_method::tf_bilinear, ai2d_interp_mode::half_pixel};
 ai2d_affine_param_t affine_param{false, ai2d_interp_method::cv2_bilinear, 0, 0, 127, 1, {0.5, 0.1, 0.0, 0.1, 0.5, 0.0}};
-// Set input and output dimensions
+// Set the input and output dimensions
 dims_t in_shape = {1,3,input_h,input_w};
 dims_t out_shape = {1,3,output_h,output_w};
 // Initialize the ai2d_builder instance
 std::unique_ptr<ai2d_builder> ai2d_builder_; // ai2d builder
-//Set parameters
+// Set the parameters
 ai2d_builder_.reset(new ai2d_builder(in_shape, out_shape, ai2d_dtype, crop_param, shift_param, pad_param, resize_param, affine_param));
 ai2d_builder_->build_schedule();
 // Execute preprocessing
 ai2d_builder_->invoke(input_tensor,output_tensor_).expect("error occurred in ai2d running");
 
-//Finally, the processed data can be obtained from output_tensor
+// Finally, the processed data can be obtained from output_tensor
 ```
 
 Regarding the five preprocessing methods of `ai2d`, examples are provided in the source code `src/rtsmart/examples/ai/usage_ai2d`. Executing `build_app.sh` in the directory can compile the executable file, and the build product is in the `k230_bin` directory, which can be copied to the development board for execution and viewing the results.
-  
+
 ### KPU Inference
 
 We've already preprocessed the image and prepared the input tensor—now it's finally time for the **star of the show** to appear, and that's our "neural network acceleration unit"—**KPU**!
@@ -1985,27 +1985,27 @@ KPU is an acceleration engine specifically designed for deep learning, which acc
 Here is the core code for using the `kpu` module to perform KPU inference (this code is for illustration only and cannot be run directly):
 
 ```cpp
-//Assume this model has one input and one output
+// Assume this model has one input and one output
 runtime_tensor input_tensor;
 runtime_tensor output_tensor;
 const char* kmodel_path="./test.kmodel";
 
-// Load model
-interpreter interp;     
+// Load the model
+interpreter interp;
 std::ifstream ifs(kmodel_path, std::ios::binary);
 interp.load_model(ifs).expect("Invalid kmodel");
-//Set input tensor, only one is set here, if there are multiple, you can set them by index
+// Set the input tensor; only one is set here. If there are multiple inputs, they can be set by index
 interp.input_tensor(0, input_tensor).expect("cannot set input tensor");
 //interp.input_tensor(1, input_tensor_1).expect("cannot set input tensor");
 
-//Set output tensor, only one is set here, if there are multiple, you can set them by index
+// Set the output tensor; only one is set here. If there are multiple outputs, they can be set by index
 interp.output_tensor(0, output_tensor).expect("cannot set input tensor");
 //interp.output_tensor(1, output_tensor_1).expect("cannot set input tensor");
 
-// Execute kpu inference
+// Execute the KPU inference process
 interp.run().expect("error occurred in running model");
 
-// Get the pointer to the model output data, from which you can extract data for post-processing
+// Get a pointer to the model output data; the data can be fetched from this pointer for post-processing
 auto buf = output_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_read).unwrap().buffer();
 float *p_out = reinterpret_cast<float *>(buf.data());
 ```
@@ -2048,16 +2048,16 @@ typedef struct Bbox{
 float get_iou_value(cv::Rect rect1, cv::Rect rect2)
 {
     int xx1, yy1, xx2, yy2;
- 
+
     xx1 = std::max(rect1.x, rect2.x);
     yy1 = std::max(rect1.y, rect2.y);
     xx2 = std::min(rect1.x + rect1.width - 1, rect2.x + rect2.width - 1);
     yy2 = std::min(rect1.y + rect1.height - 1, rect2.y + rect2.height - 1);
- 
+
     int insection_width, insection_height;
     insection_width = std::max(0, xx2 - xx1 + 1);
     insection_height = std::max(0, yy2 - yy1 + 1);
- 
+
     float insection_area, union_area, iou;
     insection_area = float(insection_width) * insection_height;
     union_area = float(rect1.width*rect1.height + rect2.width*rect2.height - insection_area);
@@ -2066,7 +2066,7 @@ float get_iou_value(cv::Rect rect1, cv::Rect rect2)
     return iou;
 }
 
-//NMS non-maximum suppression, bboxes is the list of Bbox instances to be processed, indices is the index of remaining bboxes after NMS
+//NMS Non-Maximum Suppression; bboxes is the list of Bbox instances to be processed, and indices is the list of remaining bboxes indices after NMS
 void nms(std::vector<Bbox> &bboxes,  float confThreshold, float nmsThreshold, std::vector<int> &indices)
 {
     sort(bboxes.begin(), bboxes.end(), [](Bbox a, Bbox b) { return a.confidence > b.confidence; });
@@ -2086,14 +2086,14 @@ void nms(std::vector<Bbox> &bboxes,  float confThreshold, float nmsThreshold, st
             }
             else
             {
-                j++;    
+                j++;
             }
         }
     }
 }
 
-// Post-processing after model inference is complete
-//Output pointer obtained from previous step
+// Perform post-processing after model inference is complete
+//Output pointer obtained in the previous step
 float *p_out;
 // Label names
 std::vector<std::string> classes{"0","1","2","3"};
@@ -2108,11 +2108,11 @@ int class_num=classes.size();
 float *output0 = p_out;
 // Feature length of each box, ckass_num scores + 4 coordinates
 int f_len=class_num+4;
-// Calculate total output box count based on the model's input resolution
+// Calculate the total number of output boxes based on the model's input resolution
 int num_box=((input_shapes[0][2]/8)*(input_shapes[0][3]/8)+(input_shapes[0][2]/16)*(input_shapes[0][3]/16)+(input_shapes[0][2]/32)*(input_shapes[0][3]/32));
-// Allocate box data memory
+// Allocate memory for box data
 float *output_det = new float[num_box * f_len];
-// Adjust output data layout from [num_class+4,(w/8)*(h/8)+(w/16)*(h/16)+(w/32)*(h/32)] to [(w/8)*(h/8)+(w/16)*(h/16)+(w/32)*(h/32),num_class+4] for easier subsequent processing
+// Adjust the output data layout from [num_class+4,(w/8)*(h/8)+(w/16)*(h/16)+(w/32)*(h/32)] to [(w/8)*(h/8)+(w/16)*(h/16)+(w/32)*(h/32),num_class+4] to facilitate subsequent processing
 for(int r = 0; r < num_box; r++)
 {
     for(int c = 0; c < f_len; c++)
@@ -2121,7 +2121,7 @@ for(int r = 0; r < num_box; r++)
     }
 }
 
-// Parse each box's information, class_num+4 represents one box, the first four data are coordinate values, followed by class_num scores, select the one with the highest score as the recognized class, because padding+resize was done at the beginning, the model's inference coordinates are based on the preprocessed image result, the box coordinates need to be mapped back to the original image using ratio first
+// Parse the information for each box. class_num+4 represents one box, the first four values are coordinates, and the following class_num values are scores. Select the class with the highest score as the recognized class. Because padding+resize was performed at the beginning, the coordinates from model inference are based on the processed image, so the box coordinates must first be mapped back to the original image using ratio
 std::vector<Bbox> bboxes;
 for(int i=0;i<num_box;i++){
     float* vec=output_det+i*f_len;
@@ -2129,10 +2129,10 @@ for(int i=0;i<num_box;i++){
     float* class_scores=vec+4;
     float* max_class_score_ptr=std::max_element(class_scores,class_scores+class_num);
     float score=*max_class_score_ptr;
-    int max_class_index = max_class_score_ptr - class_scores; // Calculate index
+    int max_class_index = max_class_score_ptr - class_scores; // Calculate the index
     if(score>conf_thresh){
         Bbox bbox;
-        // Restore to original image ratio
+        // Restore to the original image scale
         float x_=box[0]/ratio*1.0;
         float y_=box[1]/ratio*1.0;
         float w_=box[2]/ratio*1.0;
@@ -2156,7 +2156,7 @@ nms(bboxes, conf_thresh, nms_thresh, nms_result);
 ```
 
 The above code shows the post-processing steps for the YOLOv8 four-class printed digit recognition model.
-  
+
 ### Result Drawing
 
 Now we have the recognition results! We know the "identity" and "position" of each digit, and the next step is to make these results **"visible"**—that is, draw the detection boxes and label the digits on the image, telling everyone: "Look! There's a 1 here!" "That's a 3 over there!"
@@ -2171,12 +2171,12 @@ The following diagram shows the process of drawing results:
 
 ![draw_result](https://www.kendryte.com/api/post/attachment?id=656)
 
-Taking the detection boxes of **four-class printed digit recognition** as an example, the detection box coordinates we calculated are based on the input original image resolution. If we want to display them on the screen, we need to convert the coordinates proportionally to the coordinates under the screen resolution, then draw the effect on the initialized transparent `cv::Mat`, and then call the `kd_mpi_vo_chn_insert_frame` method of the `vo` module to achieve overlay display. Taking LT9611 as an example, the core code is given below (this code is for illustration only and cannot be run directly):
+By **Print numeric recognition in four categories**, the coordinates we calculated were based on input resolution, and if we were to be shown on the screen, we would need to convert the scales, for example, into coordinates under the resolution of the coordinates on the screen, and then draw the effects in initial and transparent form. `cv::Mat` Go on, then call. `vo` Modules `kd_mpi_vo_chn_insert_frame` method to achieve the display. Here, for example, LT9611 gives the core code (which is only illustrative and cannot run directly) as follows:
 
 ```cpp
 #define ISP_WIDTH 1920
 #define ISP_HEIGHT 1080
-#define DISPLAY_MODE 0   
+#define DISPLAY_MODE 0
 #define DISPLAY_WIDTH 1920
 #define DISPLAY_HEIGHT 1080
 #define DISPLAY_ROTATE 0
@@ -2188,9 +2188,9 @@ Taking the detection boxes of **four-class printed digit recognition** as an exa
 #define OSD_HEIGHT 1080
 #define OSD_CHANNEL 4
 
-// vb related
+// VB-related
 k_vb_config config;
-// Screen related
+// Display-related
 k_connector_type connector_type=LT9611_MIPI_4LAN_1920X1080_30FPS;
 
 k_vo_layer_id vi_vo_id=K_VO_LAYER_VIDEO1;     // VO layer ID for displaying camera video
@@ -2198,31 +2198,31 @@ k_vo_layer_attr vi_vo_attr;// VO layer attributes (resolution, pixel format, rot
 k_s32 vo_dev_id;            // VO device ID
 
 // ============================
-// OSD (overlay display layer) related
+// OSD (overlay display layer)-related
 // ============================
-k_vo_layer_id osd_vo_id=K_VO_LAYER_OSD0;        // OSD layer ID (overlay on video)
+k_vo_layer_id osd_vo_id=K_VO_LAYER_OSD0;        // OSD layer ID (overlaid on top of the video)
 k_vo_layer_attr osd_vo_attr;   // OSD layer attributes (ARGB, resolution, etc.)
-k_u32 osd_pool_id=VB_INVALID_POOLID;             // VB memory pool ID used by OSD
-k_vb_blk_handle handle;        // Memory block handle requested from VB pool
-k_video_frame_info osd_frame_info; // OSD frame information (describing physical address, format, etc.)
-void *insert_osd_vaddr;        // Virtual address of OSD memory block (CPU writes drawing results)
+k_u32 osd_pool_id=VB_INVALID_POOLID;             // VB memory pool ID used by the OSD
+k_vb_blk_handle handle;        // Memory block handle allocated from the VB pool
+k_video_frame_info osd_frame_info; // OSD frame information (describes physical address, format, etc.)
+void *insert_osd_vaddr;        // Virtual address of the OSD memory block (the CPU writes the drawing results here)
 
 k_s32 ret = 0;
 
 // =============================================================================================
-// 1. Configure Video Buffer (VB) system
+// 1. Configure the Video Buffer (VB) system
 // =============================================================================================
 memset(&config, 0, sizeof(k_vb_config));
-config.max_pool_cnt = 64;  // Support up to 64 memory pools
+config.max_pool_cnt = 64;  // Supports up to 64 memory pools
 
-// Set VB global configuration
+// Set the global VB configuration
 ret = kd_mpi_vb_set_config(&config);
 if (ret) {
     printf("vb_set_config failed ret:%d\n", ret);
     return ret;
 }
 
-// Set VB supplement configuration (JPEG, ISP statistics, etc.)
+// Set the supplementary VB configuration (JPEG, ISP statistics, etc.)
 k_vb_supplement_config supplement_config;
 memset(&supplement_config, 0, sizeof(supplement_config));
 supplement_config.supplement_config |= VB_SUPPLEMENT_JPEG_MASK;
@@ -2232,7 +2232,7 @@ if (ret) {
     return ret;
 }
 
-// Initialize VB subsystem
+// Initialize the VB subsystem
 ret = kd_mpi_vb_init();
 if (ret) {
     printf("vb_init failed ret:%d\n", ret);
@@ -2240,9 +2240,9 @@ if (ret) {
 }
 
 // =============================================================================================
-// 2. Create OSD dedicated VB memory pool (used for ARGB8888 overlay layer)
+// 2. Create a dedicated VB memory pool for the OSD (used for the ARGB8888 overlay layer)
 // =============================================================================================
-// Used to store one frame of OSD data (such as AI result drawing)
+// Used to store one frame of OSD data (such as AI result rendering)
 if(USE_OSD == 1){
     k_vb_pool_config pool_config;
     memset(&pool_config, 0, sizeof(pool_config));
@@ -2253,19 +2253,19 @@ if(USE_OSD == 1){
 }
 
 // =============================================================================================
-// 3. Screen (Connector) configuration
+// 3. Display (Connector) configuration
 // =============================================================================================
 k_connector_info connector_info;
 memset(&connector_info, 0, sizeof(k_connector_info));
 
-// Get hardware parameters based on connector type
+// Obtain hardware parameters based on the connector type
 ret = kd_mpi_get_connector_info(connector_type, &connector_info);
 if (ret) {
     printf("the connector type not supported!\n");
     return ret;
 }
 
-// Open connector device
+// Open the connector device
 k_s32 connector_fd = kd_mpi_connector_open(connector_info.connector_name);
 if (connector_fd < 0) {
     printf("%s, connector open failed.\n", __func__);
@@ -2279,14 +2279,14 @@ if (ret) {
     return ret;
 }
 
-// Initialize connector (configure timing, resolution, etc.)
+// Initialize the connector (configure timing, resolution, etc.)
 ret = kd_mpi_connector_init(connector_fd, connector_info);
 if (ret) {
     printf("ERROR: kd_mpi_connector_init failed, ret=%d\n", ret);
     return ret;
 }
 
-// Close device handle (can be closed after configuration is complete)
+// Close the device handle (it can be closed once configuration is complete)
 ret = kd_mpi_connector_close(connector_fd);
 if (ret) {
     printf("ERROR: kd_mpi_connector_close failed, ret=%d\n", ret);
@@ -2294,9 +2294,9 @@ if (ret) {
 }
 
 // =============================================================================================
-// 4. Configure VO (video output layer: used to display camera image)
+// 4. Configure VO (video output layer: used to display the camera image)
 // =============================================================================================
-kd_mpi_vo_disable_layer(vi_vo_id);  // Disable layer first to avoid interference from old configuration
+kd_mpi_vo_disable_layer(vi_vo_id);  // Disable the layer first to prevent the old configuration from interfering
 
 memset(&vi_vo_attr, 0, sizeof(vi_vo_attr));
 vi_vo_attr.layer_id        = vi_vo_id;
@@ -2306,9 +2306,9 @@ vi_vo_attr.img_size.width  = DISPLAY_WIDTH;
 vi_vo_attr.img_size.height = DISPLAY_HEIGHT;
 vi_vo_attr.pixel_format    = PIXEL_FORMAT_YUV_SEMIPLANAR_420; // NV12
 vi_vo_attr.global_alpha   = 0xFF;                            // Opaque
-// Whether rotation is needed based on DISPLAY_MODE
+// Rotate based on whether DISPLAY_MODE is enabled
 vi_vo_attr.func            = DISPLAY_MODE? GDMA_ROTATE_DEGREE_90 : GDMA_ROTATE_DEGREE_0;
-// If rotated, additional DMA buffer is needed
+// Rotation requires an additional DMA buffer
 vi_vo_attr.rot_buf_nr      = DISPLAY_MODE? 2 : 0;
 vi_vo_attr.rot_buf_bpp     = 0;
 
@@ -2328,7 +2328,7 @@ printf("VICAP to VO: layer=%d configured for %ux%u NV12, rotate90=%d\n",
         vi_vo_id, DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_MODE ? 1 : 0);
 
 // =============================================================================================
-// 5. Configure OSD layer (ARGB8888 overlay layer)
+// 5. Configure the OSD layer (ARGB8888 overlay layer)
 // =============================================================================================
 if(USE_OSD == 1){
     kd_mpi_vo_disable_layer(osd_vo_id);
@@ -2339,7 +2339,7 @@ if(USE_OSD == 1){
     osd_vo_attr.position.y      = 0;
     osd_vo_attr.img_size.width  = OSD_WIDTH;
     osd_vo_attr.img_size.height = OSD_HEIGHT;
-    osd_vo_attr.pixel_format    = PIXEL_FORMAT_ARGB_8888;  // OSD commonly uses BGRA/ARGB
+    osd_vo_attr.pixel_format    = PIXEL_FORMAT_ARGB_8888;  // BGRA/ARGB is commonly used for OSD
     osd_vo_attr.global_alpha    = 0xFF;
     osd_vo_attr.func            = DISPLAY_MODE? GDMA_ROTATE_DEGREE_90 : GDMA_ROTATE_DEGREE_0;
     osd_vo_attr.rot_buf_nr      = DISPLAY_MODE? 2 : 0;
@@ -2360,10 +2360,10 @@ if(USE_OSD == 1){
     printf("OSD to VO: layer=%d configured for %ux%u BGRA8888, rotate90=%d\n",
             osd_vo_id, OSD_WIDTH, OSD_HEIGHT, DISPLAY_ROTATE ? 1 : 0);
 
-    // --------------------- Get a buffer from OSD VB pool for writing overlay data ---------------------
+    // --------------------- Obtain a buffer block from the OSD VB pool for writing overlay data ---------------------
     k_s32 size = VICAP_ALIGN_UP(OSD_HEIGHT * OSD_WIDTH * OSD_CHANNEL, VICAP_ALIGN_1K);
 
-    // Request a buffer from the specified memory pool
+    // Allocate a buffer block from the specified memory pool
     handle = kd_mpi_vb_get_block(osd_pool_id, size, NULL);
     if (handle == VB_INVALID_HANDLE)
     {
@@ -2371,7 +2371,7 @@ if(USE_OSD == 1){
         return -1;
     }
 
-    // Get the physical address of this buffer block
+    // Obtain the physical address of this buffer block
     k_u64 phys_addr = kd_mpi_vb_handle_to_phyaddr(handle);
     if (phys_addr == 0)
     {
@@ -2379,7 +2379,7 @@ if(USE_OSD == 1){
         return -1;
     }
 
-    // Map to user-space virtual address (non-cache)
+    // Map it as a user-space virtual address (non-cache)
     k_u32* virt_addr = (k_u32 *)kd_mpi_sys_mmap(phys_addr, size);
     if (virt_addr == NULL)
     {
@@ -2387,7 +2387,7 @@ if(USE_OSD == 1){
         return -1;
     }
 
-    // Initialize OSD frame descriptor structure
+    // Initialize the OSD frame descriptor structure
     memset(&osd_frame_info, 0, sizeof(osd_frame_info));
     osd_frame_info.v_frame.width        = OSD_WIDTH;
     osd_frame_info.v_frame.height       = OSD_HEIGHT;
@@ -2397,12 +2397,12 @@ if(USE_OSD == 1){
     osd_frame_info.pool_id              = osd_pool_id;
     osd_frame_info.v_frame.phys_addr[0] = phys_addr;
 
-    // Save virtual address for subsequent memcpy to write OSD data
+    // Save the virtual address for writing OSD data with memcpy later
     insert_osd_vaddr = virt_addr;
     printf("phys_addr is %lx g_pool_id is %d \n", phys_addr, osd_pool_id);
 }
 
-// sensor vicap initialization is omitted here, channel 0 is bound to VIDEO_LAYER1 of vo
+// Sensor VICAP initialization is omitted here; channel 0 is bound to VIDEO_LAYER1 of vo
 
 // Bind VICAP → VO (direct video display)
 vicap_mpp_chn.mod_id = K_ID_VI;
@@ -2416,26 +2416,26 @@ if (ret) {
     printf("kd_mpi_sys_bind failed:0x%x\n", ret);
 }
 
-//Suppose here is a BGRA transparent image
+// Suppose there is a transparent BGRA image here
 cv::Mat osd_data;
 
-// Copy image data to vb buffer block
+// Copy the image data to the VB buffer block
 memcpy(insert_osd_vaddr, osd_data, OSD_WIDTH * OSD_HEIGHT * OSD_CHANNEL);
-//Call vo module's kd_mpi_vo_chn_insert_frame interface to insert drawing result into OSD layer
+// Call the kd_mpi_vo_chn_insert_frame interface of the vo module to insert the rendering result into the OSD layer
 ret=kd_mpi_vo_chn_insert_frame(osd_chn_id + 3, &osd_frame_info);
 if (ret)
 {
     printf("kd_mpi_vo_chn_insert_frame failed.\n");
 }
 
-// The above and another channel overlay gives the final display result
+// Overlaying the above with another channel produces the final display result
 ```
 
 Through the above steps, we have basically completed the complete steps of developing an application using RT-Smart. Users start from model conversion and need to have a good understanding of the entire model inference process.
-  
+
 ### Display Device Introduction
 
-For display output, the k230 provides two display devices. You can choose to use either `HDMI/LCD screen`. For the API documentation of the corresponding module, see the link: [Video Output Module API Documentation](./api_reference/mpp/display.md#kd_mpi_vo_chn_insert_frame). The two methods are described below:
+For display output, K230 provides two display devices that you can choose to use `HDMI/LCD Screen` either approach. The API document for the corresponding module is linked to:[Video Output Module API Document](./api_reference/mpp/display.md#kd_mpi_vo_insert_frame). The two approaches are described below:
 
 🏷️ **HDMI**: The device type is `LT9611`. You can refer to the API documentation to view the supported resolution, frame rate, and number of OSDs during initialization. For dual-channel AI inference, generally another layer is created, and an OSD transparent image the same size as the screen display resolution is pasted on top to display the inference results. OSD only supports display in the four layers `K_VO_OSD0`/`K_VO_OSD1`/`K_VO_OSD2`/`K_VO_OSD3`. The example code is as follows:
 
@@ -2459,7 +2459,7 @@ if (connector_fd < 0) {
     return K_ERR_VO_NOTREADY;
 }
 
-// Power on
+// Turn on power
 ret = kd_mpi_connector_power_set(connector_fd, K_TRUE);
 if (ret) {
     printf("ERROR: kd_mpi_connector_power_set failed, ret=%d\n", ret);
@@ -2504,7 +2504,7 @@ if (connector_fd < 0) {
     return K_ERR_VO_NOTREADY;
 }
 
-// Power on
+// Turn on power
 ret = kd_mpi_connector_power_set(connector_fd, K_TRUE);
 if (ret) {
     printf("ERROR: kd_mpi_connector_power_set failed, ret=%d\n", ret);
@@ -2543,7 +2543,7 @@ Navigate to the `src/rtsmart/examples/ai/yolo` directory and execute `build_app.
 
 #### Model File Copy
 
-After the development board is flashed with the firmware and powered on, you can find the virtual USB drive `CanMV` at the disk location. The disk is divided into two partitions: `/sdcard` and `/data`. Copy the converted `kmodel` and the compiled executable `elf file`, as well as test images and label files (txt format, one class per line), to a directory on the development board.
+Virtual U-disk can be found on disks after burning the fire. `CanMV`, Disk is divided `/sdcard` and `/data` Two subsectors. They'll be converted. `kmodel` and compilation and translation `elf file` and test pictures, tag files (txt formatting, with each line indicating a class) to be copied to a directory on development board.
 
 #### Image Recognition Command
 
@@ -2607,15 +2607,15 @@ python classify/train.py --model yolov5n-cls.pt --data cat_dog --epochs 100 --ba
 
 Model conversion requires the following libraries to be installed in the training environment:
 
-```Shell
-# linux platform: nncase and nncase-kpu can be installed online, nncase-2.x requires dotnet-7 to be installed
+```shell
+# linux platform: nncase and nncase-kpu can be installed online, nncase-2.x requires installing dotnet-7
 sudo apt-get install -y dotnet-sdk-7.0
 pip install --upgrade pip
 pip install nncase==2.11.0
 pip install nncase-kpu==2.11.0
 
-# windows platform: please install dotnet-7 yourself and add environment variables. nncase can be installed online using pip, but the nncase-kpu library needs to be installed offline. Download nncase_kpu-2.*-py2.py3-none-win_amd64.whl from https://github.com/kendryte/nncase/releases
-# Enter the corresponding python environment, and use pip to install in the directory where nncase_kpu-2.*-py2.py3-none-win_amd64.whl is downloaded
+# windows platform: Please install dotnet-7 yourself and add environment variables. pip can be used to install nncase online, but the nncase-kpu library needs to be installed offline. Download nncase_kpu-2.*-py2.py3-none-win_amd64.whl from https://github.com/kendryte/nncase/releases
+# Enter the corresponding python environment, and use pip to install it in the download directory of nncase_kpu-2.*-py2.py3-none-win_amd64.whl
 pip install nncase_kpu-2.*-py2.py3-none-win_amd64.whl
 
 # In addition to nncase and nncase-kpu, other libraries used by the script include:
@@ -2631,27 +2631,27 @@ wget https://download.kendryte.com/developer/k230/yolo_files/test_yolov5.zip
 unzip test_yolov5.zip
 ```
 
-Follow the commands below to first export the `pt` model under `runs/train-cls/exp/weights` to an `onnx` model, and then convert it to a `kmodel` model:
+As ordered, yes. `runs/train-cls/exp/weights` Down `pt` Model Export First As `onnx` Model, convert to `kmodel` Models:
 
 ```shell
 # Export onnx, please choose the pt model path yourself
 python export.py --weight runs/train-cls/exp/weights/best.pt --imgsz 224 --batch 1 --include onnx
 cd test_yolov5/classify
-# Replace the images in the test directory with part of your own training data, convert kmodel, please choose the onnx model path yourself, the generated kmodel is in the same directory level as the onnx model
+# Replace the images in the test directory with some of your own training data, choose the conversion kmodel and onnx model paths yourself, and the generated kmodel will be in the same directory as the onnx model
 python to_kmodel.py --target k230 --model ../../runs/train-cls/exp/weights/best.onnx --dataset ../test --input_width 224 --input_height 224 --ptq_option 0
 cd ../../
 ```
 
 💡 **Model Conversion Script (to_kmodel.py) Parameter Description**:
 
-| Parameter Name | Description | Notes                                                                                                                                                                                                                                                                                                                                  | Type      |
-| -------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| target         | Target Platform | Options are k230/cpu, corresponding to k230 kpu and cpu;                                                                                                                                                                                                                                                                          | str       |
-| model          | Model Path | Path of the ONNX model to be converted;                                                                                                                                                                                                                                                                                              | str       |
-| dataset        | Calibration Image Set | Image data used during model conversion, used in the quantization stage, can be taken from part of the training data                                                                                                                                                                                                                | str       |
-| input_width    | Input Width | Width of the model input                                                                                                                                                                                                                                                                                                              | int       |
-| input_height   | Input Height | Height of the model input                                                                                                                                                                                                                                                                                                             | int       |
-| ptq_option     | Quantization Method | Quantization strategies are `Kld` and `NoClip`, combined with data and weights quantization accuracy, 0 is `NoClip`+[uint8,uint8], 1 is `NoClip`+[uint8,int16], 2 is `NoClip`+[int16,uint8], 3 is `Kld`+[uint8,uint8], 4 is `Kld`+[uint8,int16], 5 is `Kld`+[int16,uint8]                                                                | 0/1/2/3/4/5 |
+| Parameter Name | Description | Notes | Type |
+| --- | --- | --- | --- |
+| target | Target Platform | Options are k230/cpu, corresponding to k230 kpu and cpu; | str |
+| model | Model Path | Path of the ONNX model to be converted; | str |
+| dataset | Calibration Image Set | Image data used during model conversion, used in the quantization stage, can be taken from part of the training data | str |
+| input_width | Input Width | Width of the model input | int |
+| input_height | Input Height | Height of the model input | int |
+| ptq_option | Quantization Method | Quantization strategies are `Kld` and `NoClip`, combined with data and weights quantization accuracy, 0 is `NoClip`+[uint8,uint8], 1 is `NoClip`+[uint8,int16], 2 is `NoClip`+[int16,uint8], 3 is `Kld`+[uint8,uint8], 4 is `Kld`+[uint8,int16], 5 is `Kld`+[int16,uint8] | 0/1/2/3/4/5 |
 
 #### Deploying the Model on k230 Using RT-Smart
 
@@ -2665,36 +2665,36 @@ Enter the `src/rtsmart/examples/ai/yolo` directory, execute `build_app.sh`, and 
 
 ##### Model File Copy
 
-After the development board is flashed with the firmware and powered on, you can find a virtual U disk `CanMV` at the disk location. The disk is divided into two partitions: `/sdcard` and `/data`. Copy the converted `kmodel`, the compiled executable `elf file`, test images, and label files (in txt format, with each line representing a class) to a directory on the development board.
+Virtual U-disk can be found on disks after burning the fire. `CanMV`, Disk is divided `/sdcard` and `/data` Two subsectors. They'll be converted. `kmodel` and compilation and translation `elf file` and test pictures, tag files (txt formatting, with each line indicating a class) to be copied to a directory on development board.
 
 ##### YOLO Module
 
-The `YOLO` module is deployment code developed based on the `YOLO series models`, implementing the deployment process of such models. The supported situations are as follows:
+`YOLO` module based on `YOLO系列模型` The deployment code developed and the deployment of such models was achieved, supported by the following:
 
-- Integrates four models: `YOLOv5, YOLOv8, YOLO11, YOLO26`;
-- Supports four types of tasks, among which `YOLOv5` supports three: classification (classify), detection (detect), and segmentation (segment); `YOLOv8, YOLO11, YOLO26` support five tasks: classification (classify), detection (detect), segmentation (segment), rotated object detection (obb), and keypoint detection;
+- Four models have been incorporated into `YOLOv5、YOLOv8、YOLO11、YOLO26`;
+- Support four categories of tasks, of which `YOLOv5` The three categories are supported by categories (classify), detection, division, and so on. `YOLOv8、YOLO11、YOLO26` Support classification (classify), detection, partition, rotation target detection (obb), critical point detection of five tasks;
 - Supports two inference modes, including image and video stream;
-- Supports three display modes, including `LT9611 (hdmi,1920×1080)`, `ST7701 (lcd screen,800×480)`, `HX8377 (lcd screen,1920×1080)`;
+- Supports three display modes, including `LT9611 (hdmi,1920×1080)`,`ST7701 (lcd屏幕,800×480)`,`HX8377 (lcd屏幕,1920×1080)`；
 
 - **Parameter Description**
 
-| Parameter Name           | Default Value    | Description                                                                                                                          |
-|--------------------------|------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `-ai_frame_width`        | 640              | Sets the width of the AI frame, with a default value of 640. You can choose the value to use yourself.                                    |
-| `-ai_frame_height`       | 360              | Sets the height of the AI frame, with a default value of 360. You can choose the value to use yourself.                                   |
-| `-display_mode`          | 0                | Sets the display mode, with a default value of 0:<br> - Mode 0: LT9611 <br> - Mode 1: ST7701 <br> - Mode 2: HX8377                   |
-| `-model_type`            | yolov8           | Sets the model type, with a default value of yolov8. Optional values: yolov5/yolov8/yolo11/yolo26.                                   |
-| `-task_type`             | detect           | Sets the task type, with a default value of detect. Optional values: classify/detect/segment/obb/pose.                                |
-| `-task_mode`             | video            | Sets the task mode, with a default value of video. Optional values: image/video                                                      |
-| `-image_path`            | test.jpg         | Sets the image path, with a default value of test.jpg.                                                                               |
-| `-kmodel_path`           | yolov8n.kmodel   | Sets the kmodel path, with a default value of yolov8n.kmodel.                                                                        |
-| `-labels_txt_filepath`   | coco_labels.txt  | Sets the label text file path, with a default value of coco_labels.txt. Each label occupies one line.                                |
-| `-conf_thres`            | 0.35             | Sets the confidence threshold, with a default value of 0.35.                                                                          |
-| `-nms_thres`             | 0.65             | Sets the non-maximum suppression threshold, with a default value of 0.65.                                                             |
-| `-mask_thres`            | 0.5              | Sets the mask threshold, with a default value of 0.5. Task-specific parameter for segmentation.                                       |
-| `-kp_num`                | 17               | Sets the number of keypoints, with a default value of 17 (human skeleton keypoint scenario).                                         |
-| `-kp_dim`                | 3                | Sets the model keypoint dimension, only 2/3 are supported, with a default value of 3 (human skeleton keypoint scenario).              |
-| `-debug_mode`            | 0                | Sets the debug mode, with a default value of 0. Optional values: 0/1, 0 means no debugging, 1 means debug printing.                  |
+| Parameter Name | Default Value | Description |
+| --- | --- | --- |
+| `-ai_frame_width` | 640 | Set the width of the AI frame, the default value is 640, you can choose the value to use by yourself. |
+| `-ai_frame_height` | 360 | Set the height of the AI frame, the default value is 360, you can choose the value to use by yourself. |
+| `-display_mode` | 0 | Sets the display mode, with a default value of 0:<br> - Mode 0: LT9611 <br> - Mode 1: ST7701 <br> - Mode 2: HX8377 |
+| `-model_type` | yolov8 | Sets the model type, with a default value of yolov8. Optional values: yolov5/yolov8/yolo11/yolo26. |
+| `-task_type` | detect | Sets the task type, with a default value of detect. Optional values: classify/detect/segment/obb/pose. |
+| `-task_mode` | video | Sets the task mode, with a default value of video. Optional values: image/video |
+| `-image_path` | test.jpg | Sets the image path, with a default value of test.jpg. |
+| `-kmodel_path` | yolov8n.kmodel | Sets the kmodel path, with a default value of yolov8n.kmodel. |
+| `-labels_txt_filepath` | coco_labels.txt | Sets the label text file path, with a default value of coco_labels.txt. Each label occupies one line. |
+| `-conf_thres` | 0.35 | Sets the confidence threshold with a default value of 0.35. |
+| `-nms_thres` | 0.65 | Sets a non-extension inhibitor threshold with a default value of 0.65. |
+| `-mask_thres` | 0.5 | Set the mask threshold, the default value is 0.5, a parameter specific to the segmentation task. |
+| `-kp_num` | 17 | Sets the number of keypoints, with a default value of 17 (human skeleton keypoint scenario). |
+| `-kp_dim` | 3 | Sets the model keypoint dimension, only 2/3 are supported, with a default value of 3 (human skeleton keypoint scenario). |
+| `-debug_mode` | 0 | Set the debug mode, the default value is 0, optional values: 0/1, 0 is no debugging, 1 is debugging print. |
 
 ##### Deploying the Model to Implement Image Inference
 
@@ -2761,15 +2761,15 @@ yolo detect train data=fall_det.yaml model=yolov8n.pt epochs=300 imgsz=320
 
 Model conversion requires installing the following libraries in the training environment:
 
-```Shell
-# linux platform: nncase and nncase-kpu can be installed online, nncase-2.x requires dotnet-7 installation
+```shell
+# Linux platform: nncase and nncase-kpu can be installed online, while nncase-2.x requires installing dotnet-7
 sudo apt-get install -y dotnet-sdk-7.0
 pip install --upgrade pip
 pip install nncase==2.11.0
 pip install nncase-kpu==2.11.0
 
-# windows platform: please install dotnet-7 yourself and add environment variables. pip online installation of nncase is supported, but the nncase-kpu library needs to be installed offline. Download nncase_kpu-2.*-py2.py3-none-win_amd64.whl from https://github.com/kendryte/nncase/releases
-# Enter the corresponding python environment, and use pip to install in the directory where nncase_kpu-2.*-py2.py3-none-win_amd64.whl is downloaded
+# Windows platform: Please install dotnet-7 yourself and add environment variables. pip can be used to install nncase online, but the nncase-kpu library needs to be installed offline. Download nncase_kpu-2.*-py2.py3-none-win_amd64.whl from https://github.com/kendryte/nncase/releases
+# Enter the corresponding Python environment, and use pip to install it in the download directory of nncase_kpu-2.*-py2.py3-none-win_amd64.whl
 pip install nncase_kpu-2.*-py2.py3-none-win_amd64.whl
 
 # In addition to nncase and nncase-kpu, other libraries used by the script include:
@@ -2785,27 +2785,27 @@ wget https://download.kendryte.com/developer/k230/yolo_files/test_yolov8.zip
 unzip test_yolov8.zip
 ```
 
-Follow the commands below to first export the `pt` model under `runs/detect/train/weights` to an `onnx` model, and then convert it to a `kmodel` model:
+As ordered, yes. `runs/detect/train/weights` Down `pt` Model Export First As `onnx` Model, convert to `kmodel` Models:
 
 ```shell
-# Export onnx, please choose the pt model path yourself
+# Export onnx. Please choose the pt model path yourself
 yolo export model=runs/detect/train/weights/best.pt format=onnx imgsz=320
 cd test_yolov8/detect
-# Replace the images in the test directory with part of your own training data, convert kmodel, please choose the onnx model path yourself, the generated kmodel will be in the same level directory as the onnx model
+# Replace the images in the test directory with part of your own training data. Please choose the kmodel and onnx model paths yourself. The generated kmodel is in the same directory as the onnx model
 python to_kmodel.py --target k230 --model ../../runs/detect/train/weights/best.onnx --dataset ../test --input_width 320 --input_height 320 --ptq_option 1
 cd ../../
 ```
 
 💡 **Model conversion script (to_kmodel.py) parameter description**:
 
-| Parameter Name | Description | Explanation                                                                                                                                                                                                                                                                                            | Type     |
-|----------------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
-| target         | Target Platform | Options are k230/cpu, corresponding to k230 kpu and cpu;                                                                                                                                                                                                                                              | str      |
-| model          | Model Path  | The path of the ONNX model to be converted;                                                                                                                                                                                                                                                            | str      |
-| dataset        | Calibration Image Set | Image data used for model conversion, used in the quantization stage. You can replace part of the images from the training set.                                                                                                                                                                       | str      |
-| input_width    | Input Width | The width of the model input                                                                                                                                                                                                                                                                            | int      |
-| input_height   | Input Height | The height of the model input                                                                                                                                                                                                                                                                          | int      |
-| ptq_option     | Quantization Method | The quantization strategies are `Kld` and `NoClip`, combined with data and weights quantization precision. 0 is `NoClip`+[uint8,uint8], 1 is `NoClip`+[uint8,int16], 2 is `NoClip`+[int16,uint8], 3 is `Kld`+[uint8,uint8], 4 is `Kld`+[uint8,int16], 5 is `Kld`+[int16,uint8]                                  | 0/1/2/3/4/5 |
+| Parameter Name | Description | Explanation | Type |
+| --- | --- | --- | --- |
+| target | Target Platform | Options are k230/cpu, corresponding to k230 kpu and cpu; | str |
+| model | Model Path | The path of the ONNX model to be converted; | str |
+| dataset | Calibration Image Set | Image data used for model conversion, used in the quantization stage. You can replace part of the images from the training set. | str |
+| input_width | Input Width | The width of the model input | int |
+| input_height | Input Height | The height of the model input | int |
+| ptq_option | Quantization Method | The quantization strategies are `Kld` and `NoClip`, combined with data and weights quantization precision. 0 is `NoClip`+[uint8,uint8], 1 is `NoClip`+[uint8,int16], 2 is `NoClip`+[int16,uint8], 3 is `Kld`+[uint8,uint8], 4 is `Kld`+[uint8,int16], 5 is `Kld`+[int16,uint8] | 0/1/2/3/4/5 |
 
 #### Deploying the Model on k230 Using RT-Smart
 
@@ -2819,36 +2819,36 @@ Go to the `src/rtsmart/examples/ai/yolo` directory and execute `build_app.sh`. T
 
 ##### Model File Copy
 
-After the firmware is flashed on the development board and powered on, you can find the virtual U disk `CanMV` on the disk. The disk is divided into two partitions: `/sdcard` and `/data`. Copy the converted `kmodel`, the compiled executable `elf file`, as well as test images and label files (txt format, each line represents one class) to a directory on the development board.
+Virtual U-disk can be found on disks after burning the fire. `CanMV`, Disk is divided `/sdcard` and `/data` Two subsectors. They'll be converted. `kmodel` and compilation and translation `elf file` and test pictures, tag files (txt formatting, with each line indicating a class) to be copied to a directory on development board.
 
 ##### YOLO Module
 
-The `YOLO` module is a deployment code developed based on the `YOLO series models`, which implements the deployment process of such models. Its supported situations are as follows:
+`YOLO` module based on `YOLO series model` The deployment code developed and the deployment of such models was achieved, supported by the following:
 
-- Integrates four models: `YOLOv5, YOLOv8, YOLO11, YOLO26`;
-- Supports four types of tasks. Among them, `YOLOv5` supports three types: classify, detect, and segment. `YOLOv8, YOLO11, YOLO26` support five types of tasks: classify, detect, segment, oriented object detection (obb), and keypoint detection;
+- Four models have been incorporated into `YOLOv5、YOLOv8、YOLO11、YOLO26`;
+- Support four categories of tasks, of which `YOLOv5` The three categories are supported by categories (classify), detection, division, and so on. `YOLOv8、YOLO11、YOLO26` Support classification (classify), detection, partition, rotation target detection (obb), critical point detection of five tasks;
 - Supports two inference modes, including image and video stream;
-- Supports three display modes, including `LT9611 (hdmi,1920×1080)`, `ST7701 (lcd screen,800×480)`, `HX8377 (lcd screen,1920×1080)`;
+- Supports three display modes, including `LT9611 (hdmi,1920×1080)`,`ST7701 (lcd screen, 800x480)`,`HX8377 (lcd screen, 1920x1080)`；
 
 - **Parameter Description**
 
-| Parameter Name         | Default Value   | Description                                                                                              |
-|------------------------|-----------------|----------------------------------------------------------------------------------------------------------|
-| `-ai_frame_width`      | 640             | Set the AI frame width, the default value is 640, you can choose the value you use.                       |
-| `-ai_frame_height`     | 360             | Set the AI frame height, the default value is 360, you can choose the value you use.                      |
-| `-display_mode`        | 0               | Set the display mode, the default value is 0:<br> - Mode 0: LT9611 <br> - Mode 1: ST7701 <br> - Mode 2: HX8377 |
-| `-model_type`          | yolov8          | Set the model type, the default value is yolov8, optional values: yolov5/yolov8/yolo11/yolo26.            |
-| `-task_type`           | detect          | Set the task type, the default value is detect, optional values: classify/detect/segment/obb/pose.         |
-| `-task_mode`           | video           | Set the task mode, the default value is video, optional values: image/video                               |
-| `-image_path`          | test.jpg        | Set the image path, the default value is test.jpg.                                                        |
-| `-kmodel_path`         | yolov8n.kmodel  | Set the kmodel path, the default value is yolov8n.kmodel.                                                 |
-| `-labels_txt_filepath` | coco_labels.txt | Set the label text file path, the default value is coco_labels.txt, each label occupies one line.          |
-| `-conf_thres`          | 0.35            | Set the confidence threshold, the default value is 0.35.                                                  |
-| `-nms_thres`           | 0.65            | Set the non-maximum suppression threshold, the default value is 0.65.                                     |
-| `-mask_thres`          | 0.5             | Set the mask threshold, the default value is 0.5, a specific parameter for the segmentation task.         |
-| `-kp_num`              | 17              | Set the number of keypoints, the default value is 17 (human skeleton keypoint scenario).                  |
-| `-kp_dim`              | 3               | Set the keypoint dimension of the model, only 2/3 is supported, the default value is 3 (human skeleton keypoint scenario). |
-| `-debug_mode`          | 0               | Set the debug mode, the default value is 0, optional values: 0/1, 0 is no debugging, 1 is debugging print. |
+| Parameter Name | Default Value | Description |
+| --- | --- | --- |
+| `-ai_frame_width` | 640 | Set the AI frame width, the default value is 640, you can choose the value you use. |
+| `-ai_frame_height` | 360 | Set the AI frame height, the default value is 360, you can choose the value you use. |
+| `-display_mode` | 0 | Set the display mode, the default value is 0:<br> - Mode 0: LT9611 <br> - Mode 1: ST7701 <br> - Mode 2: HX8377 |
+| `-model_type` | yolov8 | Set the model type, the default value is yolov8, optional values: yolov5/yolov8/yolo11/yolo26. |
+| `-task_type` | detect | Set the task type, the default value is detect, optional values: classify/detect/segment/obb/pose. |
+| `-task_mode` | video | Set the task mode, the default value is video, optional values: image/video |
+| `-image_path` | test.jpg | Set the image path, the default value is test.jpg. |
+| `-kmodel_path` | yolov8n.kmodel | Set the kmodel path, the default value is yolov8n.kmodel. |
+| `-labels_txt_filepath` | coco_labels.txt | Set the label text file path, the default value is coco_labels.txt, each label occupies one line. |
+| `-conf_thres` | 0.35 | Sets the confidence threshold with a default value of 0.35. |
+| `-nms_thres` | 0.65 | Sets a non-extension inhibitor threshold with a default value of 0.65. |
+| `-mask_thres` | 0.5 | Set the mask threshold, the default value is 0.5, a specific parameter for the segmentation task. |
+| `-kp_num` | 17 | Set the number of keypoints, the default value is 17 (human skeleton keypoint scenario). |
+| `-kp_dim` | 3 | Set the keypoint dimension of the model, only 2/3 is supported, the default value is 3 (human skeleton keypoint scenario). |
+| `-debug_mode` | 0 | Set the debug mode, the default value is 0, optional values: 0/1, 0 is no debugging, 1 is debugging print. |
 
 ##### Deploying the Model to Implement Image Inference
 
@@ -2911,18 +2911,18 @@ yolo segment train data=fruits_seg.yaml model=yolo11n-seg.pt epochs=100 imgsz=32
 
 Model conversion requires the following libraries to be installed in the training environment:
 
-```Shell
-# linux platform: nncase and nncase-kpu can be installed online, nncase-2.x requires installing dotnet-7
+```shell
+# On Linux, nncase and nncase-kpu can be installed online, while nncase-2.x requires installing dotnet-7
 sudo apt-get install -y dotnet-sdk-7.0
 pip install --upgrade pip
 pip install nncase==2.11.0
 pip install nncase-kpu==2.11.0
 
-# windows platform: please install dotnet-7 by yourself and add environment variables. nncase can be installed online using pip, but the nncase-kpu library needs to be installed offline. Download nncase_kpu-2.*-py2.py3-none-win_amd64.whl from https://github.com/kendryte/nncase/releases
-# Enter the corresponding python environment, and use pip to install in the directory where nncase_kpu-2.*-py2.py3-none-win_amd64.whl is downloaded
+# On Windows, please install dotnet-7 and add environment variables yourself. pip can be used to install nncase online, but the nncase-kpu library must be installed offline. Download nncase_kpu-2.*-py2.py3-none-win_amd64.whl from https://github.com/kendryte/nncase/releases
+# Enter the corresponding python environment and use pip to install it in the directory where nncase_kpu-2.*-py2.py3-none-win_amd64.whl was downloaded
 pip install nncase_kpu-2.*-py2.py3-none-win_amd64.whl
 
-# In addition to nncase and nncase-kpu, other libraries used by the script include:
+# In addition to nncase and nncase-kpu, the other libraries used by the script include:
 pip install onnx==1.15.0
 pip install onnxruntime==1.19.0
 pip install onnxsim==0.4.36
@@ -2935,13 +2935,13 @@ wget https://download.kendryte.com/developer/k230/yolo_files/test_yolo11.zip
 unzip test_yolo11.zip
 ```
 
-Follow the commands below to first export the `pt` model under `runs/segment/train/weights` to an `onnx` model, and then convert it to a `kmodel` model:
+As ordered, yes. `runs/segment/train/weights` Down `pt` Model Export First As `onnx` Model, convert to `kmodel` Models:
 
 ```shell
-# Export onnx, please choose the pt model path by yourself
+# Export onnx. Please choose the pt model path yourself
 yolo export model=runs/segment/train/weights/best.pt format=onnx imgsz=320
 cd test_yolo11/segment
-# The images in test can be selected from the training set and replaced. Convert kmodel, please choose the onnx model path by yourself. The generated kmodel is in the same directory as the onnx model
+# The images in test can be selected from the training set and replaced. Please choose the kmodel and onnx model paths yourself. The generated kmodel is in the same directory as the onnx model
 python to_kmodel.py --target k230 --model ../../runs/segment/train/weights/best.onnx --dataset ../test --input_width 320 --input_height 320 --ptq_option 1
 cd ../../
 ```
@@ -2949,13 +2949,13 @@ cd ../../
 💡 **Model conversion script (to_kmodel.py) parameter description**:
 
 | Parameter Name | Description | Explanation | Type |
-| ------------ | -------- | ------------------------------------------------------------| ----- |
-| target       | Target Platform | The options are k230/cpu, corresponding to k230 kpu and cpu;                              | str   |
-| model        | Model Path | The path of the ONNX model to be converted;                                        | str   |
-| dataset      | Calibration Image Set  | The image data used during model conversion, used in the quantization stage, can be taken from the training set and replaced                    | str   |
-| input_width  | Input Width | The width of the model input                                             | int   |
-| input_height | Input Height | The height of the model input                                             | int   |
-| ptq_option   | Quantization Method | The quantization strategies are `Kld` and `NoClip`, combined with data and weights quantization accuracy, 0 is `NoClip`+[uint8,uint8], 1 is `NoClip`+[uint8,int16], 2 is `NoClip`+[int16,uint8], 3 is `Kld`+[uint8,uint8], 4 is `Kld`+[uint8,int16], 5 is `Kld`+[int16,uint8] | 0/1/2/3/4/5 |
+| --- | --- | --- | --- |
+| target | Target Platform | The options are k230/cpu, corresponding to k230 kpu and cpu; | str |
+| model | Model Path | The path of the ONNX model to be converted; | str |
+| dataset | Calibration Image Set | The image data used during model conversion, used in the quantization stage, can be taken from the training set and replaced | str |
+| input_width | Input Width | The width of the model input | int |
+| input_height | Input Height | The height of the model input | int |
+| ptq_option | Quantization Method | The quantization strategies are `Kld` and `NoClip`, combined with data and weights quantization accuracy, 0 is `NoClip`+[uint8,uint8], 1 is `NoClip`+[uint8,int16], 2 is `NoClip`+[int16,uint8], 3 is `Kld`+[uint8,uint8], 4 is `Kld`+[uint8,int16], 5 is `Kld`+[int16,uint8] | 0/1/2/3/4/5 |
 
 #### Deploying the Model on k230 Using RT-Smart
 
@@ -2969,36 +2969,36 @@ Enter the `src/rtsmart/examples/ai/yolo` directory and execute `build_app.sh`. T
 
 ##### Copying Model Files
 
-After the development board is flashed with firmware and powered on, you can find the virtual U disk `CanMV` at the disk location. The disk is divided into two partitions: `/sdcard` and `/data`. Copy the converted `kmodel`, the compiled executable `elf file`, test images, and label file (txt format, with each line representing one class) to a certain directory on the development board.
+Virtual U-disk can be found on disks after burning the fire. `CanMV`, Disk is divided `/sdcard` and `/data` Two subsectors. They'll be converted. `kmodel` and compilation and translation `elf file` and test pictures, tag files (txt formatting, with each line indicating a class) to be copied to a directory on development board.
 
 ##### YOLO Module
 
-The `YOLO` module is a deployment code developed based on the `YOLO series models`, implementing the deployment process of such models. The supported situations are as follows:
+`YOLO` module based on `YOLO series model` The deployment code developed and the deployment of such models was achieved, supported by the following:
 
-- Integrates four types of models: `YOLOv5, YOLOv8, YOLO11, YOLO26`;
-- Supports four types of tasks, among which `YOLOv5` supports three types: classify, detect, and segment; `YOLOv8, YOLO11, YOLO26` support five types of tasks: classify, detect, segment, oriented object detection (obb), and keypoint detection;
+- Four models have been incorporated into `YOLOv5、YOLOv8、YOLO11、YOLO26`;
+- Support four categories of tasks, of which `YOLOv5` The three categories are supported by categories (classify), detection, division, and so on. `YOLOv8、YOLO11、YOLO26` Support classification (classify), detection, partition, rotation target detection (obb), critical point detection of five tasks;
 - Supports two inference modes, including image and video stream (video);
-- Supports three display modes, including `LT9611 (hdmi,1920×1080)`, `ST7701 (lcd screen,800×480)`, `HX8377 (lcd screen,1920×1080)`;
+- Supports three display modes, including `LT9611 (hdmi,1920×1080)`,`ST7701 (lcd screen, 800x480)`,`HX8377 (lcd screen, 1920x1080)`；
 
 - **Parameter Description**
 
-| Parameter Name               | Default Value          | Description                                                                 |
-|------------------------|----------------|----------------------------------------------------------------------|
-| `-ai_frame_width`      | 640            | Set the width of the AI frame, the default value is 640, you can choose the value to use by yourself.                                      |
-| `-ai_frame_height`     | 360            | Set the height of the AI frame, the default value is 360, you can choose the value to use by yourself.                                      |
-| `-display_mode`        | 0              | Set the display mode, the default value is 0:<br> - Mode 0: LT9611 <br> - Mode 1: ST7701 <br> - Mode 2: HX8377 |
-| `-model_type`          | yolov8         | Set the model type, the default value is yolov8, optional values: yolov5/yolov8/yolo11/yolo26.          |
-| `-task_type`           | detect         | Set the task type, the default value is detect, optional values: classify/detect/segment/obb/pose.       |
-| `-task_mode`           | video          | Set the task mode, the default value is video, optional values: image/video |
-| `-image_path`          | test.jpg       | Set the image path, the default value is test.jpg.                                      |
-| `-kmodel_path`         | yolov8n.kmodel | Set the kmodel path, the default value is yolov8n.kmodel.                            |
-| `-labels_txt_filepath` | coco_labels.txt| Set the label text file path, the default value is coco_labels.txt, each label occupies a separate line.                        |
-| `-conf_thres`          | 0.35           | Set the confidence threshold, the default value is 0.35.                                        |
-| `-nms_thres`           | 0.65           | Set the non-maximum suppression threshold, the default value is 0.65.                                  |
-| `-mask_thres`          | 0.5            | Set the mask threshold, the default value is 0.5, a parameter specific to the segmentation task.                          |
-| `-kp_num`              | 17             | Set the number of keypoints, the default value is 17 (human body skeleton keypoint scenario).                       |
-| `-kp_dim`              | 3               | Set the model keypoint dimension, only 2/3 is supported, the default value is 3 (human body skeleton keypoint scenario).       |
-| `-debug_mode`          | 0              | Set the debug mode, the default value is 0, optional values: 0/1, 0 means no debugging, 1 means debug printing.             |
+| Parameter Name | Default Value | Description |
+| --- | --- | --- |
+| `-ai_frame_width` | 640 | Set the width of the AI frame, the default value is 640, you can choose the value to use by yourself. |
+| `-ai_frame_height` | 360 | Set the height of the AI frame, the default value is 360, you can choose the value to use by yourself. |
+| `-display_mode` | 0 | Set the display mode, the default value is 0:<br> - Mode 0: LT9611 <br> - Mode 1: ST7701 <br> - Mode 2: HX8377 |
+| `-model_type` | yolov8 | Set the model type, the default value is yolov8, optional values: yolov5/yolov8/yolo11/yolo26. |
+| `-task_type` | detect | Set the task type, the default value is detect, optional values: classify/detect/segment/obb/pose. |
+| `-task_mode` | video | Set the task mode, the default value is video, optional values: image/video |
+| `-image_path` | test.jpg | Set the image path, the default value is test.jpg. |
+| `-kmodel_path` | yolov8n.kmodel | Set the kmodel path, the default value is yolov8n.kmodel. |
+| `-labels_txt_filepath` | coco_labels.txt | Set the label text file path, the default value is coco_labels.txt, each label occupies a separate line. |
+| `-conf_thres` | 0.35 | Sets the confidence threshold with a default value of 0.35. |
+| `-nms_thres` | 0.65 | Sets a non-extension inhibitor threshold with a default value of 0.65. |
+| `-mask_thres` | 0.5 | Set the mask threshold, the default value is 0.5, a parameter specific to the segmentation task. |
+| `-kp_num` | 17 | Set the number of keypoints, the default value is 17 (human body skeleton keypoint scenario). |
+| `-kp_dim` | 3 | Set the model keypoint dimension, only 2/3 is supported, the default value is 3 (human body skeleton keypoint scenario). |
+| `-debug_mode` | 0 | Set the debug mode, the default value is 0, optional values: 0/1, 0 means no debugging, 1 means debug printing. |
 
 ##### Deploying the Model for Image Inference
 
@@ -3061,18 +3061,18 @@ yolo obb train data=pen_obb.yaml model=yolo11n-obb.pt epochs=100 imgsz=320
 
 Model conversion requires installing the following libraries in the training environment:
 
-```Shell
-# linux platform: nncase and nncase-kpu can be installed online, nncase-2.x requires dotnet-7 installation
+```shell
+# Linux platform: nncase and nncase-kpu can be installed online, nncase-2.x requires installing dotnet-7
 sudo apt-get install -y dotnet-sdk-7.0
 pip install --upgrade pip
 pip install nncase==2.11.0
 pip install nncase-kpu==2.11.0
 
-# windows platform: please install dotnet-7 by yourself and add environment variables. pip online installation of nncase is supported, but the nncase-kpu library needs to be installed offline. Download nncase_kpu-2.*-py2.py3-none-win_amd64.whl at https://github.com/kendryte/nncase/releases
-# Enter the corresponding python environment, and use pip to install in the directory where nncase_kpu-2.*-py2.py3-none-win_amd64.whl is downloaded
+# Windows platform: Please install dotnet-7 yourself and add environment variables. Online installation of nncase via pip is supported, but the nncase-kpu library must be installed offline. Download nncase_kpu-2.*-py2.py3-none-win_amd64.whl from https://github.com/kendryte/nncase/releases
+# Enter the corresponding python environment, and use pip to install it in the download directory of nncase_kpu-2.*-py2.py3-none-win_amd64.whl
 pip install nncase_kpu-2.*-py2.py3-none-win_amd64.whl
 
-# In addition to nncase and nncase-kpu, other libraries used by the script include:
+# In addition to nncase and nncase-kpu, the other libraries used by the script include:
 pip install onnx==1.15.0
 pip install onnxruntime==1.19.0
 pip install onnxsim==0.4.36
@@ -3085,27 +3085,27 @@ wget https://download.kendryte.com/developer/k230/yolo_files/test_yolo11.zip
 unzip test_yolo11.zip
 ```
 
-Follow the commands below to first export the `pt` model under `runs/obb/train/weights` to an `onnx` model, and then convert it to a `kmodel` model:
+As ordered, yes. `runs/obb/train/weights` Down `pt` Model Export First As `onnx` Model, convert to `kmodel` Models:
 
 ```shell
-# Export onnx, please choose the pt model path by yourself
+# Export onnx, please choose the pt model path yourself
 yolo export model=runs/obb/train/weights/best.pt format=onnx imgsz=320
 cd test_yolo11/obb
-# The images under test can be selected from the training set to replace. To convert kmodel, please choose the onnx model path by yourself. The generated kmodel is in the same directory as the onnx model
+# You can select some images from the training set to replace the images under test. Please choose the kmodel and onnx model paths yourself. The generated kmodel will be in the same directory as the onnx model
 python to_kmodel.py --target k230 --model ../../runs/obb/train/weights/best.onnx --dataset ../test_obb --input_width 320 --input_height 320 --ptq_option 0
 cd ../../
 ```
 
 💡 **Model conversion script (to_kmodel.py) parameter description**:
 
-| Parameter Name | Description | Explanation                                                                                                                                                                                                                                                                                                              | Type      |
-| -------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
-| target         | Target Platform | Options are k230/cpu, corresponding to k230 kpu and cpu;                                                                                                                                                                                                                                                          | str       |
-| model          | Model Path | Path of the ONNX model to be converted;                                                                                                                                                                                                                                                                              | str       |
-| dataset        | Calibration Image Set | Image data used during model conversion, used in the quantization stage, can be replaced by selecting part of the training set                                                                                                                                                                                | str       |
-| input_width    | Input Width | Width of the model input                                                                                                                                                                                                                                                                                            | int       |
-| input_height   | Input Height | Height of the model input                                                                                                                                                                                                                                                                                           | int       |
-| ptq_option     | Quantization Method | Quantization strategies are `Kld` and `NoClip`, combining data and weights quantization accuracy. 0 is `NoClip`+[uint8,uint8], 1 is `NoClip`+[uint8,int16], 2 is `NoClip`+[int16,uint8], 3 is `Kld`+[uint8,uint8], 4 is `Kld`+[uint8,int16], 5 is `Kld`+[int16,uint8] | 0/1/2/3/4/5 |
+| Parameter Name | Description | Explanation | Type |
+| --- | --- | --- | --- |
+| target | Target Platform | Options are k230/cpu, corresponding to k230 kpu and cpu; | str |
+| model | Model Path | Path of the ONNX model to be converted; | str |
+| dataset | Calibration Image Set | Image data used during model conversion, used in the quantization stage, can be replaced by selecting part of the training set | str |
+| input_width | Input Width | Width of the model input | int |
+| input_height | Input Height | Height of the model input | int |
+| ptq_option | Quantization Method | Quantization strategies are `Kld` and `NoClip`, combining data and weights quantization accuracy. 0 is `NoClip`+[uint8,uint8], 1 is `NoClip`+[uint8,int16], 2 is `NoClip`+[int16,uint8], 3 is `Kld`+[uint8,uint8], 4 is `Kld`+[uint8,int16], 5 is `Kld`+[int16,uint8] | 0/1/2/3/4/5 |
 
 #### Deploying the Model on k230 using RT-Smart
 
@@ -3119,36 +3119,36 @@ Enter the `src/rtsmart/examples/ai/yolo` directory and execute `build_app.sh`. T
 
 ##### Model File Copy
 
-After the development board is flashed with the firmware and powered on, you can find the virtual U-disk `CanMV` in the disk. The disk is divided into two partitions: `/sdcard` and `/data`. Copy the converted `kmodel`, the compiled executable `elf file`, test images, and label file (txt format, each line represents one class) to a directory on the development board.
+Virtual U-disk can be found on disks after burning the fire. `CanMV`, Disk is divided `/sdcard` and `/data` Two subsectors. They'll be converted. `kmodel` and compilation and translation `elf file` and test pictures, tag files (txt formatting, with each line indicating a class) to be copied to a directory on development board.
 
 ##### YOLO Module
 
-The `YOLO` module is the deployment code developed based on the `YOLO series models`, implementing the deployment process of such models. Its supported scenarios are as follows:
+`YOLO` module based on `YOLO series model` The deployment code developed and the deployment of such models was achieved, supported by the following:
 
-- Integrates four types of models: `YOLOv5, YOLOv8, YOLO11, YOLO26`;
-- Supports four types of tasks, among which `YOLOv5` supports classification (classify), detection (detect), and segmentation (segment); `YOLOv8, YOLO11, YOLO26` support five types of tasks: classification (classify), detection (detect), segmentation (segment), rotated object detection (obb), and keypoint detection;
+- Four models have been incorporated into `YOLOv5、YOLOv8、YOLO11、YOLO26`;
+- Support four categories of tasks, of which `YOLOv5` The three categories are supported by categories (classify), detection, division, and so on. `YOLOv8、YOLO11、YOLO26` Support classification (classify), detection, partition, rotation target detection (obb), critical point detection of five tasks;
 - Supports two inference modes, including image (image) and video stream (video);
-- Supports three display modes, including `LT9611 (hdmi, 1920×1080)`, `ST7701 (lcd screen, 800×480)`, `HX8377 (lcd screen, 1920×1080)`;
+- Supports three display modes, including `LT9611 (hdmi,1920×1080)`,`ST7701 (lcd screen, 800x480)`,`HX8377 (lcd screen, 1920x1080)`；
 
 - **Parameter Description**
 
-| Parameter Name         | Default Value    | Description                                                                                                                                  |
-|------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| `-ai_frame_width`      | 640              | Set the width of the AI frame, the default value is 640, you can choose the value to use by yourself.                                         |
-| `-ai_frame_height`     | 360              | Set the height of the AI frame, the default value is 360, you can choose the value to use by yourself.                                        |
-| `-display_mode`        | 0                | Set the display mode, the default value is 0:<br> - Mode 0: LT9611 <br> - Mode 1: ST7701 <br> - Mode 2: HX8377                            |
-| `-model_type`          | yolov8           | Set the model type, the default value is yolov8, optional values: yolov5/yolov8/yolo11/yolo26.                                              |
-| `-task_type`           | detect           | Set the task type, the default value is detect, optional values: classify/detect/segment/obb/pose.                                           |
-| `-task_mode`           | video            | Set the task mode, the default value is video, optional values: image/video                                                                 |
-| `-image_path`          | test.jpg         | Set the image path, the default value is test.jpg.                                                                                          |
-| `-kmodel_path`         | yolov8n.kmodel   | Set the kmodel path, the default value is yolov8n.kmodel.                                                                                   |
-| `-labels_txt_filepath` | coco_labels.txt  | Set the label text file path, the default value is coco_labels.txt, each label occupies one line.                                            |
-| `-conf_thres`          | 0.35             | Set the confidence threshold, the default value is 0.35.                                                                                    |
-| `-nms_thres`           | 0.65             | Set the non-maximum suppression threshold, the default value is 0.65.                                                                        |
-| `-mask_thres`          | 0.5              | Set the mask threshold, the default value is 0.5, a parameter specific to the segmentation task.                                            |
-| `-kp_num`              | 17               | Set the number of keypoints, the default value is 17 (for human skeletal keypoint scenarios).                                               |
-| `-kp_dim`              | 3                | Set the model keypoint dimension, only 2/3 is supported, the default value is 3 (for human skeletal keypoint scenarios).                   |
-| `-debug_mode`          | 0                | Set the debug mode, the default value is 0, optional values: 0/1, 0 is no debugging, 1 is debugging print.                                 |
+| Parameter Name | Default Value | Description |
+| --- | --- | --- |
+| `-ai_frame_width` | 640 | Set the width of the AI frame, the default value is 640, you can choose the value to use by yourself. |
+| `-ai_frame_height` | 360 | Set the height of the AI frame, the default value is 360, you can choose the value to use by yourself. |
+| `-display_mode` | 0 | Set the display mode, the default value is 0:<br> - Mode 0: LT9611 <br> - Mode 1: ST7701 <br> - Mode 2: HX8377 |
+| `-model_type` | yolov8 | Set the model type, the default value is yolov8, optional values: yolov5/yolov8/yolo11/yolo26. |
+| `-task_type` | detect | Set the task type, the default value is detect, optional values: classify/detect/segment/obb/pose. |
+| `-task_mode` | video | Set the task mode, the default value is video, optional values: image/video |
+| `-image_path` | test.jpg | Set the image path, the default value is test.jpg. |
+| `-kmodel_path` | yolov8n.kmodel | Set the kmodel path, the default value is yolov8n.kmodel. |
+| `-labels_txt_filepath` | coco_labels.txt | Set the label text file path, the default value is coco_labels.txt, each label occupies one line. |
+| `-conf_thres` | 0.35 | Sets the confidence threshold with a default value of 0.35. |
+| `-nms_thres` | 0.65 | Sets a non-extension inhibitor threshold with a default value of 0.65. |
+| `-mask_thres` | 0.5 | Set the mask threshold, the default value is 0.5, a parameter specific to the segmentation task. |
+| `-kp_num` | 17 | Set the number of keypoints, the default value is 17 (for human skeletal keypoint scenarios). |
+| `-kp_dim` | 3 | Set the model keypoint dimension, only 2/3 is supported, the default value is 3 (for human skeletal keypoint scenarios). |
+| `-debug_mode` | 0 | Set the debug mode, the default value is 0, optional values: 0/1, 0 is no debugging, 1 is debugging print. |
 
 ##### Deploying the Model for Image Inference
 
@@ -3193,7 +3193,7 @@ The cloud training platform supports 7 visual tasks for the K230 series chips. T
 💡 **Task Introduction**:
 
 | Task Name | Task Description |
-| ----- | --------------------------------------------------------------------------------------------------------------------- |
+| --- | --- |
 | Image Classification | Classify images, obtain the category result and score of the image. |
 | Image Detection | Detect target objects in images, and provide the location information, category information, and score of the objects. |
 | Semantic Segmentation | Segment the target regions in the image, cut out different label regions in the image, which is a pixel-level task. |
@@ -3240,35 +3240,35 @@ Among them, `mp_deployment_source` is the code package deployed on the K230 imag
 
 **Parameter Configuration**:
 
-You can configure parameters in `setting.h` in `common_files`. The analysis of parameter configuration is as follows, mainly used to configure screen display:
+You can be there. `common_files` Medium `setting.h` Configure parameters, the following is the explanation for the parameter configuration, which is mainly used to configure the screen display:
 
-|Macro Definition Parameter|Description|
-|:-:|:-:|
-|`ISP_WIDTH`|ISP output width|
-|`ISP_HEIGHT`|ISP output height|
-|`DISPLAY_MODE`|Display mode, 0 is 1920×1080 LT9611, 1 is 800×480 ST7701|
-|`DISPLAY_WIDTH`|Display screen width|
-|`DISPLAY_HEIGHT`|Display screen height|
-|`AI_FRAME_WIDTH`|AI inference frame width|
-|`AI_FRAME_HEIGHT`|AI inference frame height|
-|`AI_FRAME_CHANNEL`|Number of AI inference frame channels|
-|`USE_OSD`|Whether to use OSD, 0 is not used, 1 is used|
-|`OSD_WIDTH`|OSD layer width, used to display AI inference results|
-|`OSD_HEIGHT`|OSD layer height, used to display AI inference results|
-|`OSD_CHANNEL`|Number of OSD layer channels|
+| Macro Definition Parameter | Description |
+| :-: | :-: |
+| `ISP_WIDTH` | ISP output width |
+| `ISP_HEIGHT` | ISP output height |
+| `DISPLAY_MODE` | Display mode, 0 is 1920×1080 LT9611, 1 is 800×480 ST7701 |
+| `DISPLAY_WIDTH` | Display screen width |
+| `DISPLAY_HEIGHT` | Display screen height |
+| `AI_FRAME_WIDTH` | AI inference frame width |
+| `AI_FRAME_HEIGHT` | AI inference frame height |
+| `AI_FRAME_CHANNEL` | Number of AI inference frame channels |
+| `USE_OSD` | Whether to use OSD, 0 is not used, 1 is used |
+| `OSD_WIDTH` | OSD layer width, used to display AI inference results |
+| `OSD_HEIGHT` | OSD layer height, used to display AI inference results |
+| `OSD_CHANNEL` | Number of OSD layer channels |
 
 **Source Code Compilation**:
 
 Enter the `src/rtsmart/examples/ai/cloudplat_deploy_code` directory
 
 ```shell
-# Enter directory
+# Enter the directory
 cd cloudplat_deploy_code
 
-# Compile file, all task compiled elf files will be obtained in the k230_bin directory
+# Compile the file; all task-compiled elf files will be generated in the k230_bin directory
 ./build_app.sh
 
-# If you only want to compile the deployment file of a certain task, you can use ./build.sh <task name>
+# If you only want to compile the deployment file for a certain task, you can use ./build.sh <task name>
 ./build_app.sh classification
 ./build_app.sh detection
 ...
@@ -3278,52 +3278,52 @@ The compilation product is in the `k230_bin` directory.
 
 **On-board Deployment**:
 
-Copy the obtained `elf files`, font files, and the `kmodel`, `deploy_config.json` obtained from the Canaan training platform, and test images to a certain directory on the development board, and run the command:
+You'll get it.`elf file`,  Font files and mapping training platform received `kmodel`, `deploy_config.json` and a copy of the test picture to a directory on the development board, run the command:
 
 ```shell
-# Classification - Video inference, enter `q` and press Enter to exit video inference
+# Classification-video inference; press `q` and Enter to exit video inference
 ./classification.elf deploy_config.json None 0
 
-# Classification - Image inference
+# Classification-image inference
 ./classification.elf deploy_config.json test.jpg 0
 
-# Detection - Video inference, enter `q` and press Enter to exit video inference
+# Detection-video inference; press `q` and Enter to exit video inference
 ./detection.elf deploy_config.json None 0
 
-# Detection - Image inference
+# Detection-image inference
 ./detection.elf deploy_config.json test.jpg 0
 
-# Semantic Segmentation - Video inference, enter `q` and press Enter to exit video inference
+# Semantic segmentation-video inference; press `q` and Enter to exit video inference
 ./segmentation.elf deploy_config.json None 0
 
-# Semantic Segmentation - Image inference
+# Semantic segmentation-image inference
 ./segmentation.elf deploy_config.json test.jpg 0
 
-# OCR Detection - Video inference, enter `q` and press Enter to exit video inference
+# OCR detection-video inference; press `q` and Enter to exit video inference
 ./ocr_detection.elf deploy_config.json None 0
 
-# OCR Detection - Image inference
+# OCR detection-image inference
 ./ocr_detection.elf deploy_config.json test.jpg 0
 
-# OCR Recognition - Image inference, this task only supports image inference
+# OCR recognition-image inference; this task only supports image inference
 ./ocr_recognition.elf deploy_config.json test.jpg 0
 
-# OCR - Video inference, enter `q` and press Enter to exit video inference
+# OCR-video inference; press `q` and Enter to exit video inference
 ./ocr.elf ocrdet_deploy_config.json ocrrec_deploy_config.json None 0
 
-# OCR - Image inference
+# OCR-image inference
 ./ocr.elf ocrdet_deploy_config.json ocrrec_deploy_config.json test.jpg 0
 
-# Metric Learning - Video inference, enter `q` and press Enter to exit video inference
+# Metric learning-video inference; press `q` and Enter to exit video inference
 ./metric_learning.elf deploy_config.json None 0
 
-# Metric Learning - Image inference
+# Metric learning-image inference
 ./metric_learning.elf deploy_config.json test.jpg 0
 
-# Multi-label Classification - Video inference, enter `q` and press Enter to exit video inference
+# Multilabel classification-video inference; press `q` and Enter to exit video inference
 ./multilabel_classification.elf deploy_config.json None 0
 
-# Multi-label Classification - Image inference
+# Multilabel classification-image inference
 ./multilabel_classification.elf deploy_config.json test.jpg 0
 ```
 
@@ -3364,7 +3364,7 @@ AICube supports 8 visual tasks for the K230 series chips. The task descriptions 
 💡 **Task Introduction**:
 
 | Task Name | Task Description |
-| ----- | --------------------------------------------------------------------------------------------------------------------- |
+| --- | --- |
 | Image Classification | Classify images to obtain the category result and score of the image. |
 | Object Detection | Detect target objects in the image, and provide the position information, category information, and score of the objects. |
 | Semantic Segmentation | Segment the target regions in the image, cutting out different labeled regions in the image. This is a pixel-level task. |
@@ -3402,81 +3402,81 @@ AI Cube contains 5 function pages. The "Project" page mainly implements project 
 
 ##### Creating a Dataset
 
-Organize the dataset according to the dataset format of different tasks. The corresponding dataset format can be viewed by clicking "New Project" on the `Project Page`. At the same time, we provide example datasets for different tasks in the `example_dataset` directory; and example projects created using these example datasets are located in the `example_projects` directory.
+Organises the data set according to the different data set formats of the task.`Project Page` Click on the new item to view, and we provide examples of data sets for different tasks under the `example_dataset` directory; and use these examples to create examples under the `example_projects` directory.
 
 The corresponding relationships between the example datasets of different tasks and the example tasks are as follows:
 
-| Dataset Name    | Example Task  | Description                          |
-| --------------- | ------------- | ------------------------------------ |
-| vegetable_cls   | Image Classification | Vegetable classification scenario     |
-| insect          | Object Detection      | Insect detection scenario             |
-| Ocular_lesions  | Semantic Segmentation | Eye lesion region segmentation scenario |
-| dataset_td100   | OCR Detection         | OCR text detection scenario           |
-| ProductionDate  | OCR Recognition       | Production date recognition scenario  |
-| drink           | Metric Learning       | Beverage bottle classification scenario |
-| multilabel2000  | Multi-label Classification | Natural scenery multi-label classification scenario |
-| bottle          | Anomaly Detection     | Bottle mouth anomaly detection scenario |
+| Dataset Name | Example Task | Description |
+| --- | --- | --- |
+| vegetable_cls | Image Classification | Vegetable classification scenario |
+| insect | Object Detection | Insect detection scenario |
+| Ocular_lesions | Semantic Segmentation | Eye lesion region segmentation scenario |
+| dataset_td100 | OCR Detection | OCR text detection scenario |
+| ProductionDate | OCR Recognition | Production date recognition scenario |
+| drink | Metric Learning | Beverage bottle classification scenario |
+| multilabel2000 | Multi-label Classification | Natural scenery multi-label classification scenario |
+| bottle | Anomaly Detection | Bottle mouth anomaly detection scenario |
 
-You can use the example datasets we provide, or organize your own datasets according to the corresponding task format in the `New Project Interface`. Most of the problems encountered in AICube are data issues. We only check the directory structure of the dataset, and do not check the annotation information inside the data. Please handle the data carefully.
+You can use the sample data set we're providing, or you can use it yourself.`New Project Interface` The corresponding task format organises your datasets. Most of the problems encountered by AICube are data problems. We have only checked the catalogue structure of the datasets, not the label information inside the data. Please process the data carefully.
 
 ##### Creating a Project
 
-Go to `Project Page` ---> Click the `New Project` button ---> Select the task type ---> Import the dataset ---> Select the project storage path ---> Add the project name ---> Create the project.
+Enter `Project Page` And...------- click.`New Item` buttons - - >Select Task Type - >Import Datasets - >Set Items' Storage Path - >Name of Add Items - > Created Item.
 
 The new project interface is shown in the figure below:
 
 ![New Project](https://www.kendryte.com/api/post/attachment?id=621)
 
-After the project is created, it will automatically jump to the `Images Page`, where you can view the details of your dataset. Go to the `Split Page`, where you can split the dataset according to a custom ratio and view the statistical information of the split set.
+Once the new project is finished, it will jump to `Image Page`, You can see the details of your dataset.`Split Pages`, You can split the data sets according to a custom scale and see the statistical information about the splits.
 
 ##### Starting Training
 
-Go to the `Training Page` and configure **model, data augmentation, and training parameters** on the left side.
+Enter `Training Page`, Configure on Left **Models, data enhancements and training parameters**。
 
 Analysis of common parameters:
 
 | Platform Parameter Name | Common Parameter Definition | Parameter Meaning Analysis |
-| ---------------- | ----------------------- | ------------------------------------------------------------ |
-| Model            | model                   | Network models of different structures used to implement different tasks;                     |
-| Backbone         | model backbone          | The feature extraction part of the network structure in the model, such as the model for detection and segmentation tasks;     |
-| Pretrained       | pretrain                | Whether to load the pre-trained model provided by AICube;                             |
-| Pretrained Model Language | pretrain language       | **OCR Recognition** specific task parameter, select the sample language for training the pre-trained model; ignore for other tasks;        |
-| Model Size       | model size              | n, s, m, l, x, variants of the same model, the difference is the model size, used to balance accuracy and speed; |
-| Model Width      | model width             | The larger the width, the larger the number of parameters;                                        |
-| Image Size       | model input size        | Model input resolution, a single value indicates the input is [x,x], double values indicate the input is [x,y];    |
-| ASPP Dilation Rate | ASPP dilation rate      | **Semantic Segmentation** specific task parameter, the scale of different dilated convolutions and pooling operations. Different dilation rates for dilated convolutions can expand the receptive field and obtain broader contextual information; |
-| Embedding Length | embedding length        | **Metric Learning** specific task parameter, the vector length of the vectorized sample;             |
-| Auto Augmentation | TrivialAugment          | Parameter-free single-image random automatic data augmentation;                                  |
-| Other Data Augmentation Methods | —                       | Brightness, contrast, saturation, hue, sharpness enhancement, flip, rotation, random scaling, random cropping, perspective transform, Gaussian blur, histogram equalization, gray world algorithm, CutOut, Random Erasing, Mask; |
-| Learning Rate    | learning rate           | Parameter of the optimization algorithm, the adjustment step size for each iteration;                         |
-| Epoch            | epoch                   | An epoch is the process of training a neural network using all training samples once;          |
-| Batch Size       | batchsize               | The number of samples used in each forward and backward propagation;                           |
-| Optimizer        | optimizer               | The optimization function used when optimizing the network, such as SGD, Adam, etc.;              |
-| AutoAnchor       | autoanchor              | Anchor box adaptation in object detection tasks;                                 |
-| NMS Option       | nms option              | Non-maximum suppression option in object detection tasks to distinguish intra-class and inter-class;             |
-| Confidence Threshold | confidience threshold   | Used to filter prediction box categories. Prediction boxes with a score below this threshold will be deleted;         |
-| IOU Threshold    | IOU threshold           | Perform maximum value screening on multiple overlapping boxes, calculate the scores of all detection boxes, compare them with the highest-scoring detection box in turn, and detection boxes greater than this threshold are deleted; the Box threshold in OCR detection is similar; |
-| Automatic Mixed Precision | AMP                     | Use different data precision for different layers to save video memory and improve computing speed;     |
-| Exponential Moving Average | EMA                     | Smoothing method to prevent the influence of outliers, weights decay exponentially over time;             |
-| Early Stopping   | Early Stopping          | A method to increase model generalization and prevent overfitting;                           |
-| Warmup Strategy  | WarmUp                  | Operate the learning rate in the initial stage of training to make the model converge faster;          |
-| Multi-Scale Training | MST                     | Train input images of different scales to improve the detection generalization of the detection model for objects of different sizes; |
-| Loss Function    | loss function           | Used to evaluate the degree of difference between the model prediction value and the true value. The smaller the loss, the better the model performance; |
+| --- | --- | --- |
+| Model | model | Network models of different structures used to implement different tasks; |
+| Backbone | model backbone | The feature extraction part of the network structure in the model, such as the model for detection and segmentation tasks; |
+| Pretrained | pretrain | Whether to load the pre-trained model provided by AICube; |
+| Pretrained Model Language | pretrain language | **OCR Recognition** specific task parameter, select the sample language for training the pre-trained model; ignore for other tasks; |
+| Model Size | model size | n, s, m, l, x, variants of the same model, the difference is the model size, used to balance accuracy and speed; |
+| Model Width | model width | The larger the width, the larger the number of parameters; |
+| Image Size | model input size | Model input resolution, a single value indicates the input is [x,x], double values indicate the input is [x,y]; |
+| ASPP Dilation Rate | ASPP dilation rate | **Semantic Segmentation** specific task parameter, the scale of different dilated convolutions and pooling operations. Different dilation rates for dilated convolutions can expand the receptive field and obtain broader contextual information; |
+| Embedding Length | embedding length | **Metric Learning** specific task parameter, the vector length of the vectorized sample; |
+| Auto Augmentation | TrivialAugment | Parameter-free single-image random automatic data augmentation; |
+| Other Data Augmentation Methods | — | Brightness, contrast, saturation, hue, sharpness enhancement, flip, rotation, random scaling, random cropping, perspective transform, Gaussian blur, histogram equalization, gray world algorithm, CutOut, Random Erasing, Mask; |
+| Learning Rate | learning rate | Parameter of the optimization algorithm, the adjustment step size for each iteration; |
+| Epoch | epoch | An epoch is the process of training a neural network using all training samples once; |
+| Batch Size | batchsize | The number of samples used in each forward and backward propagation; |
+| Optimizer | optimizer | The optimization function used when optimizing the network, such as SGD, Adam, etc.; |
+| AutoAnchor | autoanchor | Anchor box adaptation in object detection tasks; |
+| NMS Option | nms option | Non-maximum suppression option in object detection tasks to distinguish intra-class and inter-class; |
+| Confidence Threshold | confidience threshold | Used to filter prediction box categories. Prediction boxes with a score below this threshold will be deleted; |
+| IOU Threshold | IOU threshold | Perform maximum value screening on multiple overlapping boxes, calculate the scores of all detection boxes, compare them with the highest-scoring detection box in turn, and detection boxes greater than this threshold are deleted; the Box threshold in OCR detection is similar; |
+| Automatic Mixed Precision | AMP | Use different data precision for different layers to save video memory and improve computing speed; |
+| Exponential Moving Average | EMA | Smoothing method to prevent the influence of outliers, weights decay exponentially over time; |
+| Early Stopping | Early Stopping | A method to increase model generalization and prevent overfitting; |
+| Warmup Strategy | WarmUp | Operate the learning rate in the initial stage of training to make the model converge faster; |
+| Multi-Scale Training | MST | Train input images of different scales to improve the detection generalization of the detection model for objects of different sizes; |
+| Loss Function | loss function | Used to evaluate the degree of difference between the model prediction value and the true value. The smaller the loss, the better the model performance; |
 | Learning Rate Scheduler | learning rate scheduler | Learning rate adjustment strategy, dynamically adjust the learning rate during the training process to adapt to the gradient descent process, including StepLR, CosineAnnealingLR, LinearLR, MultiStepLR, etc.; |
-| Loss Refresh Step | loss refresh step       | Interface Loss curve drawing frequency, in units of batch;                        |
-| GPU Index        | gpu index               | GPU index;                                                 |
+| Loss Refresh Step | loss refresh step | Interface Loss curve drawing frequency, in units of batch; |
+| GPU Index | gpu index | GPU index; |
 
-After configuring the corresponding parameters for different tasks, you can click the `Augmented Sample Button` to view some example samples after data augmentation; click `Learning Rate Curve` to view the learning rate changes caused by different learning rate strategies; click the `Start Training Button`, the training information will be displayed in the upper right panel, the loss curve and metric curve will be drawn in the middle; the prediction results of the example samples will be iteratively displayed in the lower right panel for each epoch. The interface during training is shown in the figure below:
+When the parameters are configured according to different tasks, you can click `Increase Sample Buttons` View selected sample examples with enhanced data; click `Learning Rate Curve` You can see changes in learning rates as a result of different learning rate strategies; click `Start training button`, The information on the training will be shown on the top right side of the board, and the loss curves and the indicator curves will be drawn at the middle position; the predictions for the sample will show the changes for each epoch at the bottom right. The interface will be as follows:
 
 ![Training Process](https://www.kendryte.com/api/post/attachment?id=619)
 
 ##### Model Testing
 
-Go to the `Evaluation Page`, select the trained model, and then select the test method. The test methods are as follows:
+Enter `Evaluation Page`, Select the trained model and then the test method. The test method is as follows:
 
-| Test Method       | Description                                                         |
-| ------------ | ------------------------------------------------------------ |
-| Test Set Test | Test and evaluate the test set obtained from the split, and output the test metric data;           |
+| Test Method | Description |
+| --- | --- |
+| Test Set Test | Test and evaluate the test set obtained from the split, and output the test metric data; |
 | Additional Data Test | Use labeled data in the same format as the training dataset for testing, and output test metric data; |
 | Image Directory Test | Only use the trained model and parameters to infer all unlabeled samples in the image directory, without test metrics; |
 
@@ -3484,7 +3484,7 @@ Click the "Start Test" button to start the test. After the test is completed, ch
 
 ##### Model Deployment
 
-If the model performance meets your needs, you can configure deployment parameters in the chip adaptation panel, mainly the model input resolution and some basic parameters, and click the `Deploy Button` to generate a deployment package.
+If the model's performance meets your needs, you can configure the deployment parameters in the chip fit panel, mainly the model's input resolution and some basic parameters, click `Deployment Button` Generates deployment packages.
 
 ![Deployment Package Generation](https://www.kendryte.com/api/post/attachment?id=622)
 
@@ -3519,22 +3519,22 @@ After training ends, the deployment artifacts for the corresponding training tas
 
 **Parameter Configuration**:
 
-You can configure parameters in `setting.h` under `common_files`. The explanation of parameter configuration is as follows, mainly used for configuring screen display:
+You can be there. `common_files` Medium `setting.h` Configure parameters, the following is the explanation for the parameter configuration, which is mainly used to configure the screen display:
 
-|Macro Definition Parameter|Description|
-|:-:|:-:|
-|`ISP_WIDTH`|ISP output width|
-|`ISP_HEIGHT`|ISP output height|
-|`DISPLAY_MODE`|Display mode, 0 for 1920×1080 LT9611, 1 for 800×480 ST7701|
-|`DISPLAY_WIDTH`|Display screen width|
-|`DISPLAY_HEIGHT`|Display screen height|
-|`AI_FRAME_WIDTH`|AI inference frame width|
-|`AI_FRAME_HEIGHT`|AI inference frame height|
-|`AI_FRAME_CHANNEL`|Number of AI inference frame channels|
-|`USE_OSD`|Whether to use OSD, 0 for not using, 1 for using|
-|`OSD_WIDTH`|OSD layer width, used to display AI inference results|
-|`OSD_HEIGHT`|OSD layer height, used to display AI inference results|
-|`OSD_CHANNEL`|Number of OSD layer channels|
+| Macro Definition Parameter | Description |
+| :-: | :-: |
+| `ISP_WIDTH` | ISP output width |
+| `ISP_HEIGHT` | ISP output height |
+| `DISPLAY_MODE` | Display mode, 0 for 1920×1080 LT9611, 1 for 800×480 ST7701 |
+| `DISPLAY_WIDTH` | Display screen width |
+| `DISPLAY_HEIGHT` | Display screen height |
+| `AI_FRAME_WIDTH` | AI inference frame width |
+| `AI_FRAME_HEIGHT` | AI inference frame height |
+| `AI_FRAME_CHANNEL` | Number of AI inference frame channels |
+| `USE_OSD` | Whether to use OSD, 0 for not using, 1 for using |
+| `OSD_WIDTH` | OSD layer width, used to display AI inference results |
+| `OSD_HEIGHT` | OSD layer height, used to display AI inference results |
+| `OSD_CHANNEL` | Number of OSD layer channels |
 
 **Source Code Compilation**:
 
@@ -3544,10 +3544,10 @@ Enter the `src/rtsmart/examples/ai/cloudplat_deploy_code` directory
 # Enter directory
 cd cloudplat_deploy_code
 
-# Compile files, all task-compiled elf files will be obtained in the k230_bin directory
+# Compile files; all task ELF files will be generated in the k230_bin directory
 ./build.sh
 
-# If you only want to compile the deployment file for a specific task, you can use ./build.sh <task name>
+# If you only want to compile the deployment files for a specific task, you can use ./build.sh <task name>
 ./build.sh classification
 ./build.sh detection
 ...
@@ -3557,52 +3557,52 @@ The compiled artifacts are in the `k230_bin` directory.
 
 **On-board Deployment**:
 
-Copy the obtained `elf files`, font files, and `kmodel`, `deploy_config.json` obtained from the AICube training project, and test images to a directory on the development board, then run the commands:
+You'll get it.`elf file`,  Font files and AICube training projects `kmodel`, `deploy_config.json` and a copy of the test picture to a directory on the development board, run the command:
 
 ```shell
-# Classification - video inference, type `q` and press Enter to exit video inference
+# Classification - video inference; press `q` and Enter to exit video inference
 ./classification.elf deploy_config.json None 0
 
 # Classification - image inference
 ./classification.elf deploy_config.json test.jpg 0
 
-# Detection - video inference, type `q` and press Enter to exit video inference
+# Detection - video inference; press `q` and Enter to exit video inference
 ./detection.elf deploy_config.json None 0
 
 # Detection - image inference
 ./detection.elf deploy_config.json test.jpg 0
 
-# Semantic Segmentation - video inference, type `q` and press Enter to exit video inference
+# Semantic segmentation - video inference; press `q` and Enter to exit video inference
 ./segmentation.elf deploy_config.json None 0
 
-# Semantic Segmentation - image inference
+# Semantic segmentation - image inference
 ./segmentation.elf deploy_config.json test.jpg 0
 
-# OCR Detection - video inference, type `q` and press Enter to exit video inference
+# OCR detection - video inference; press `q` and Enter to exit video inference
 ./ocr_detection.elf deploy_config.json None 0
 
-# OCR Detection - image inference
+# OCR detection - image inference
 ./ocr_detection.elf deploy_config.json test.jpg 0
 
-# OCR Recognition - image inference, this task only supports image inference
+# OCR recognition - image inference; this task only supports image inference
 ./ocr_recognition.elf deploy_config.json test.jpg 0
 
-# OCR - video inference, type `q` and press Enter to exit video inference
+# OCR - video inference; press `q` and Enter to exit video inference
 ./ocr.elf ocrdet_deploy_config.json ocrrec_deploy_config.json None 0
 
 # OCR - image inference
 ./ocr.elf ocrdet_deploy_config.json ocrrec_deploy_config.json test.jpg 0
 
-# Metric Learning - video inference, type `q` and press Enter to exit video inference
+# Metric learning - video inference; press `q` and Enter to exit video inference
 ./metric_learning.elf deploy_config.json None 0
 
-# Metric Learning - image inference
+# Metric learning - image inference
 ./metric_learning.elf deploy_config.json test.jpg 0
 
-# Multi-label Classification - video inference, type `q` and press Enter to exit video inference
+# Multi-label classification - video inference; press `q` and Enter to exit video inference
 ./multilabel_classification.elf deploy_config.json None 0
 
-# Multi-label Classification - image inference
+# Multi-label classification - image inference
 ./multilabel_classification.elf deploy_config.json test.jpg 0
 ```
 
@@ -3615,7 +3615,7 @@ Copy the obtained `elf files`, font files, and `kmodel`, `deploy_config.json` ob
 - 📢 AICube has a large number of training parameters. Users with deep learning knowledge can adjust the training parameters according to possible optimization directions, and adjust the model training parameters to retrain and convert!
 
 ## FAQ
-  
+
 ### How to find the problem during development?
 
 📝 First, take different approaches based on different stages and errors:
@@ -3635,7 +3635,7 @@ Copy the obtained `elf files`, font files, and `kmodel`, `deploy_config.json` ob
 
 ### Error "RuntimeError: Failed to initialize hostfxr" when converting model
 
-📝 Please install dotnet-sdk-7.0. Please do not install dotnet-sdk in an Anaconda virtual environment.
+Please install dotnet-sdk-7.0, and no more dotnet-sdk in the Anaconda virtual environment.
 
 Linux:
 
@@ -3668,4 +3668,4 @@ For the K230 RT-Smart API documentation, see the link: [API Documentation](https
 
 ### KTS
 
-`K230_training_scripts (KTS)` is an end-to-end training process implementation, but the project's code is developed based on dual-system C++. You can use this tool to obtain kmodel. Project address: [K230_training_scripts](https://github.com/kendryte/K230_training_scripts).
+`K230_training_scripts（KTS）` is an end-to-end training process, but the code for this project is based on a dual system C++, which you can use to get kmodel. Project address:[K230_training_scripts](https://github.com/kendryte/K230_training_scripts)。

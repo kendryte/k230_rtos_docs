@@ -22,7 +22,7 @@ YOLO 代码位于 `src/rtsmart/examples/ai/yolo` 目录下，代码对AI推理�
 
 下面是已有代码结构：
 
-``` shell
+```shell
 |YOLO
 ├── cmake
 ├── src
@@ -53,24 +53,24 @@ YOLO 代码位于 `src/rtsmart/examples/ai/yolo` 目录下，代码对AI推理�
 
 下面对代码文件进行说明：
 
-| 文件名称                    |         作用     |
-|--------------------------- | -----------------|
-|ai_base.h|提供模型推理过程中使用的接口|
-|ai_bash.cc|提供ai_bash.h中定义的模型推理方法的接口实现|
-|scoped_timing.hpp|提供计时工具，帮助开发调试|
-|pipeline.h|针对视频流推理过程使用的media部分进行类封装，针对屏幕、视频输出、摄像头、视频采集、OSD 初始化等初始化部分封装成统一接口，还提供了获取一帧、释放当前帧、插入帧和销毁 PipeLine 实例的接口|
-|pipeline.cc|针对pipeline.h中封装的接口实现 |
-|utils.h|提供二进制数据读取，图片保存, 预处理配置等共用工具函数接口|
-|utils.cc|提供utils.h中定义的工具函数实现|
-|yolo11.h|提供yolo11模型的初始化、前处理、推理、后处理、结果绘制接口|
-|yolo11.cc|提供yolo11模型的接口实现|
-|yolov5.h|提供yolov5模型的初始化、前处理、推理、后处理、结果绘制接口|
-|yolov5.cc|提供yolov5模型的接口实现|
-|yolov8.h|提供yolov8模型的初始化、前处理、推理、后处理、结果绘制接口|
-|yolov8.cc|提供yolov8模型的接口实现|
-|yolo26.h|提供yolo26模型的初始化、前处理、推理、后处理、结果绘制接口|
-|yolo26.cc|提供yolo26模型的接口实现|
-|main.cc|主函数实现，基于face_detection.h提供的接口实现具体的AI应用场景|
+| 文件名称 | 作用 |
+| --- | --- |
+| ai_base.h | 提供模型推理过程中使用的接口 |
+| ai_bash.cc | 提供ai_bash.h中定义的模型推理方法的接口实现 |
+| scoped_timing.hpp | 提供计时工具，帮助开发调试 |
+| pipeline.h | 针对视频流推理过程使用的media部分进行类封装，针对屏幕、视频输出、摄像头、视频采集、OSD 初始化等初始化部分封装成统一接口，还提供了获取一帧、释放当前帧、插入帧和销毁 PipeLine 实例的接口 |
+| pipeline.cc | 针对pipeline.h中封装的接口实现 |
+| utils.h | 提供二进制数据读取，图片保存, 预处理配置等共用工具函数接口 |
+| utils.cc | 提供utils.h中定义的工具函数实现 |
+| yolo11.h | 提供yolo11模型的初始化、前处理、推理、后处理、结果绘制接口 |
+| yolo11.cc | 提供yolo11模型的接口实现 |
+| yolov5.h | 提供yolov5模型的初始化、前处理、推理、后处理、结果绘制接口 |
+| yolov5.cc | 提供yolov5模型的接口实现 |
+| yolov8.h | 提供yolov8模型的初始化、前处理、推理、后处理、结果绘制接口 |
+| yolov8.cc | 提供yolov8模型的接口实现 |
+| yolo26.h | 提供yolo26模型的初始化、前处理、推理、后处理、结果绘制接口 |
+| yolo26.cc | 提供yolo26模型的接口实现 |
+| main.cc | 主函数实现，基于face_detection.h提供的接口实现具体的AI应用场景 |
 
 其中，`utils` 目录下是上板部署使用的示例模型和图片，`build_app.sh` 是编译脚本。
 
@@ -130,23 +130,23 @@ make -j
 
 下面对上板运行时的参数进行说明：
 
-| 参数名称               | 默认值          | 说明                                                                 |
-|------------------------|----------------|----------------------------------------------------------------------|
-| `-ai_frame_width`      | 640            | 设置 AI 帧的宽度，默认值为 640，您可以自己选择使用的值。                                      |
-| `-ai_frame_height`     | 360            | 设置 AI 帧的高度，默认值为 360，您可以自己选择使用的值。                                      |
-| `-display_mode`        | 0              | 设置显示模式，默认值为 0：<br> - 模式 0: LT9611 <br> - 模式 1: ST7701 <br> - 模式 2: HX8377 |
-| `-model_type`          | yolov8         | 设置模型类型，默认值为 yolov8，可选值：yolov5/yolov8/yolo11/yolo26。          |
-| `-task_type`           | detect         | 设置任务类型，默认值为 detect，可选值：classify/detect/segment/obb/pose。       |
-| `-task_mode`           | video          | 设置任务模式，默认值为 video，可选值：image/video |
-| `-image_path`          | test.jpg       | 设置图像路径，默认值为 test.jpg。                                      |
-| `-kmodel_path`         | yolov8n.kmodel | 设置 kmodel 路径，默认值为 yolov8n.kmodel。                            |
-| `-labels_txt_filepath` | coco_labels.txt| 设置标签文本文件路径，默认值为 coco_labels.txt，每个标签独占一行。                        |
-| `-conf_thres`          | 0.35           | 设置置信度阈值，默认值为 0.35。                                        |
-| `-nms_thres`           | 0.65           | 设置非极大值抑制阈值，默认值为 0.65。                                  |
-| `-mask_thres`          | 0.5            | 设置掩码阈值，默认值为 0.5，分割任务特定参数。                          |
-| `-kp_num`              | 17             | 设置关键点个数，默认值为17（人体骨骼关键点场景）。                       |
-| `-kp_dim`              | 3               | 设置模型关键点维度，仅支持2/3，默认值为 3（人体骨骼关关键点场景）。       |
-| `-debug_mode`          | 0              | 设置调试模式，默认值为 0，可选值：0/1，0为不调试，1为调试打印。             |
+| 参数名称 | 默认值 | 说明 |
+| --- | --- | --- |
+| `-ai_frame_width` | 640 | 设置 AI 帧的宽度，默认值为 640，您可以自己选择使用的值。 |
+| `-ai_frame_height` | 360 | 设置 AI 帧的高度，默认值为 360，您可以自己选择使用的值。 |
+| `-display_mode` | 0 | 设置显示模式，默认值为 0：<br> - 模式 0: LT9611 <br> - 模式 1: ST7701 <br> - 模式 2: HX8377 |
+| `-model_type` | yolov8 | 设置模型类型，默认值为 yolov8，可选值：yolov5/yolov8/yolo11/yolo26。 |
+| `-task_type` | detect | 设置任务类型，默认值为 detect，可选值：classify/detect/segment/obb/pose。 |
+| `-task_mode` | video | 设置任务模式，默认值为 video，可选值：image/video |
+| `-image_path` | test.jpg | 设置图像路径，默认值为 test.jpg。 |
+| `-kmodel_path` | yolov8n.kmodel | 设置 kmodel 路径，默认值为 yolov8n.kmodel。 |
+| `-labels_txt_filepath` | coco_labels.txt | 设置标签文本文件路径，默认值为 coco_labels.txt，每个标签独占一行。 |
+| `-conf_thres` | 0.35 | 设置置信度阈值，默认值为 0.35。 |
+| `-nms_thres` | 0.65 | 设置非极大值抑制阈值，默认值为 0.65。 |
+| `-mask_thres` | 0.5 | 设置掩码阈值，默认值为 0.5，分割任务特定参数。 |
+| `-kp_num` | 17 | 设置关键点个数，默认值为17（人体骨骼关键点场景）。 |
+| `-kp_dim` | 3 | 设置模型关键点维度，仅支持2/3，默认值为 3（人体骨骼关关键点场景）。 |
+| `-debug_mode` | 0 | 设置调试模式，默认值为 0，可选值：0/1，0为不调试，1为调试打印。 |
 
 ### 运行示例
 

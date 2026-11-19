@@ -1,4 +1,4 @@
-# Video Demo
+# Video Encoding and Decoding Examples
 
 ## Introduction
 
@@ -44,7 +44,7 @@ In the `K230 RTOS SDK` root directory, use `make menuconfig` to configure compil
 ### Parameter Description
 
 | Parameter Name | Description | Default Value |
-|--------|------|--------|
+| --- | --- | --- |
 | Encoding Type | h264/h265 | h265 |
 | Width | Image width | 1920 |
 | Height | Image height | 1080 |
@@ -90,6 +90,6 @@ Bitrate: 4000Kbps (actual)
 Press Ctrl+C to stop.
 ```
 
-```{admonition} Tip
+```{admonition} Message
 Video encoding and decoding is a core function of multimedia processing, and appropriate encoding parameters need to be selected based on actual application scenarios. For the specific interface of the video encoding and decoding module, please refer to [Video Encoding and Decoding API Documentation](../../api_reference/mpp/video.md).
 ```

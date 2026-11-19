@@ -1,4 +1,4 @@
-# `nncase` API Manual
+# Model Compilation and Inference (nncase)
 
 This section compiles NNCase compilation, simulation, and runtime interface documentation to help complete the full workflow from offline to on-board model deployment.
 
@@ -7,7 +7,6 @@ This section compiles NNCase compilation, simulation, and runtime interface docu
 
 nncase_compile.md
 nncase_simulator.md
-kpu_runtime.md
 ai2d_runtime.md
-
+kpu_runtime.md
 ```

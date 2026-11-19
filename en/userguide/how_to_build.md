@@ -1,4 +1,4 @@
-# How to Build Firmware
+# Firmware Compilation Guide
 
 ## Overview
 
@@ -18,11 +18,11 @@ Use the pre-configured [k230-builder](https://github.com/huangzhenming/k230-buil
   Please refer to the [Docker official documentation](https://docs.docker.com/engine/install/) to install Docker suitable for your operating system.
 
   - For **Windows** users, it is recommended to use WSL (Windows Subsystem for Linux) and install Docker in WSL, or use Docker Desktop with the WSL 2 backend enabled.
-  - After installation, **be sure** to execute the following command to add the current user to the `docker` user group to avoid needing `sudo` for every `docker` command (otherwise subsequent builds may fail due to permission issues):
+  - After installation,**Make sure.** Execute the following command to add the current user to the `docker` user group to avoid using `sudo` for each `docker` command (otherwise, subsequent compilation may be wrong due to permission problems):
 
     ```bash
     sudo usermod -aG docker $USER
-    newgrp docker   # or simply re-login to the terminal
+    newgrp docker   # 或直接重新登录终端
     ```
 
 - **Configure Gitee SSH Key** (required for code download)
@@ -47,44 +47,44 @@ After installation, run `k230 pull` to pull the Docker image (the first time dep
 ### Quick Start
 
 ```bash
-# 1) Create a working directory
+# 1) 创建工作目录
 mkdir -p ~/rtos_k230 && cd ~/rtos_k230
 
-# 2) Pull the docker image
+# 2) 拉取 docker 镜像
 k230 pull
 
-# 3) Download the toolchain (only need to run this once for the first time)
+# 3) 下载工具链（仅需首次执行一次）
 k230 download-toolchains TC1 TC3
 
-# 4) Download the code (repo is built into the container, and host SSH keys are automatically mounted)
+# 4) 下载代码（容器内置 repo，自动挂载宿主 SSH 密钥）
 k230 repo init -u git@gitee.com:canmv-k230/manifest.git --repo-url=git@gitee.com:canmv-k230/git-repo.git
 
-# Download from GitHub (international)
+# 从 GitHub 下载（国际）
 # k230 repo init -u https://github.com/canmv-k230/manifest --repo-url=https://github.com/canmv-k230/git-repo.git
 
 k230 repo sync -j$(nproc)
 
-# 5) Select the board configuration you need, here k230_rtos_01studio_defconfig as an example
-k230 make list-def             # View all board configurations
+# 5) 选择您所需要的板级配置, 此处以 k230_rtos_01studio_defconfig 举例
+k230 make list-def             # 查看所有板级配置
 k230 make k230_rtos_01studio_defconfig
 
-# 6) Build
+# 6) 编译
 k230 make
 
-# 7) View the output image
+# 7) 查看输出镜像
 ls -lh output/k230_rtos_01studio_defconfig/images/
 ```
 
 ### Common Commands
 
 ```bash
-k230 list-toolchains                  # View the list of available toolchains
-k230 make                             # Build (incremental build)
-k230 make list-def                    # View all board configurations
-k230 make menuconfig                  # Interactive configuration
-k230 bash                             # Enter the container terminal
-k230 repo sync -j$(nproc)            # Update the code
-k230 pull                             # Update the k230-builder image
+k230 list-toolchains                  # 查看可用工具链列表
+k230 make                             # 编译（增量构建）
+k230 make list-def                    # 查看所有板级配置
+k230 make menuconfig                  # 交互式配置
+k230 bash                             # 进入容器终端
+k230 repo sync -j$(nproc)            # 更新代码
+k230 pull                             # 更新 k230-builder 镜像
 ```
 
 ### Git and SSH
@@ -148,18 +148,18 @@ source ~/.bashrc
 ```bash
 mkdir -p ~/rtos_k230 && cd ~/rtos_k230
 
-# Download from Gitee (Domestic, requires SSH key)
+# 从 Gitee 下载（国内，需 SSH 密钥）
 repo init -u git@gitee.com:canmv-k230/manifest.git --repo-url=git@gitee.com:canmv-k230/git-repo.git
 
-# Download from GitHub (International)
+# 从 GitHub 下载（国际）
 # repo init -u https://github.com/canmv-k230/manifest --repo-url=https://github.com/canmv-k230/git-repo.git
 
 repo sync -j $(nproc)
 
-# Download toolchain (first time only)
+# 下载工具链（首次一次）
 make dl_toolchain
 
-# Select board configuration and compile
+# 选择板级配置并编译
 make k230_rtos_01studio_defconfig
 time make
 ```
@@ -191,7 +191,7 @@ To save as a new defconfig:
 
 ```bash
 make savedefconfig
-# Save the generated configuration to configs/ for team reuse
+# 将生成的配置保存到 configs/，便于团队复用
 ```
 
 ---
@@ -209,22 +209,22 @@ The generated firmware images are located in `output/<defconfig>/images/`, commo
 
 ```text
 rtos_k230/
-├── boards/          # Board Support Package (BSP), power, pins, DDR, etc. configuration
-├── configs/         # defconfig configuration entry
-├── output/          # Build output (organized by defconfig directory)
+├── boards/          # 板级支持包（BSP），电源、引脚、DDR 等配置
+├── configs/         # defconfig 配置入口
+├── output/          # 编译输出（按 defconfig 分目录）
 ├── src/
-│   ├── applications # User-defined applications
-│   ├── opensbi/     # OpenSBI (secondary boot)
-│   ├── rtsmart/     # RT-Smart kernel, drivers, MPP, examples
+│   ├── applications # 用户自定义应用
+│   ├── opensbi/     # OpenSBI（二级引导）
+│   ├── rtsmart/     # RT-Smart 内核、驱动、MPP、示例
 │   ├── uboot/       # U-Boot
-│   └── canmv/       # CanMV components
-└── tools/           # Build scripts, kconfig, toolchain management
+│   └── canmv/       # CanMV 组件
+└── tools/           # 构建脚本、kconfig、工具链管理
 ```
 
 ### Key Directories
 
 | Directory | Description |
-|------|------|
+| --- | --- |
 | `output/<defconfig>/images/` | Final flashable images |
 | `configs/` | Default configuration templates (all options seen by `make list-def`) |
 | `src/rtsmart/examples/` | Official example source code |
@@ -250,8 +250,8 @@ Run `source ~/.bashrc` or re-login to the terminal. Verify that `~/.local/bin` i
 The toolchains are stored in the Docker Volume `k230_toolchains`. The initial download is large, and you can download in batches when the network is unstable:
 
 ```bash
-k230 download-toolchains TC1     # Download TC1 first
-k230 download-toolchains TC3     # Then download TC3
+k230 download-toolchains TC1     # 先下 TC1
+k230 download-toolchains TC3     # 再下 TC3
 ```
 
 ### Docker permission denied
@@ -261,7 +261,9 @@ sudo usermod -aG docker $USER
 newgrp docker
 ```
 
-## Next Steps
+---
+
+## Next
 
 - [Flash Firmware to Development Board](./how_to_flash.md)
 - [Run Sample Programs](./how_to_run_samples.md)

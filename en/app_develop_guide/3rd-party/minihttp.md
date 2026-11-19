@@ -1,4 +1,4 @@
-# MiniHTTP Example
+# MiniHTTP Usage Example
 
 ## Introduction
 
@@ -20,7 +20,7 @@ This example showcases the main features of the MiniHTTP library:
 
 This example includes two sub-examples:
 
-#### 1. minihttp_basic - Basic Example
+#### minihttp_basic - Basic Example
 
 The simplest file download API usage example:
 
@@ -28,7 +28,7 @@ The simplest file download API usage example:
 - **Automatic Handling**: Automatically handles HTTP connections and data reception
 - **Memory Management**: Automatically allocates and frees memory
 
-#### 2. minihttp_advanced - Advanced Example
+#### minihttp_advanced - Advanced Example
 
 An event-based HTTP client example:
 
@@ -43,21 +43,21 @@ An event-based HTTP client example:
 #### Basic API
 
 ```cpp
-// Simple file download
+// 简单的文件下载
 char* minihttp::Download(const char* url);
 ```
 
 #### Advanced API
 
 ```cpp
-// Initialize network
+// 初始化网络
 void minihttp::InitNetwork();
 void minihttp::StopNetwork();
 
-// Check SSL support
+// 检查SSL支持
 bool minihttp::HasSSL();
 
-// HTTP Socket class
+// HTTP Socket类
 class HttpSocket {
 public:
     virtual bool Download(const char* url);
@@ -132,7 +132,7 @@ Copy the compiled executable to the development board, navigate to the storage d
 **Parameter Description:**
 
 | Parameter Name | Description |
-|--------|------|
+| --- | --- |
 | url | URL to download (supports HTTP and HTTPS) |
 
 **Usage Example:**
@@ -169,10 +169,10 @@ When using HTTPS, pay attention to the following:
 1. **Certificate Verification**: SSL certificates are verified by default; errors may be caused by certificate issues
 1. **Error Code**: If the SSL error code is 0x1, the system time is usually incorrect
 
-```{admonition} Tip
+```{admonition} Message
 MiniHTTP library supports HTTP Keep-Alive functionality, which can be configured via `SetKeepAlive()` to set the Keep-Alive count to improve performance. For detailed MiniHTTP API information, please refer to the relevant API documentation.
 ```
 
-```{admonition} Tip
+```{admonition} Message
 When using HTTPS, please ensure the system has the correct time configured, otherwise SSL certificate verification will fail. You can use the `date` command to set the system time.
 ```

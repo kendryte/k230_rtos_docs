@@ -1,4 +1,4 @@
-# K230 UVC Device 使用指南
+# UVC Device 使用指南
 
 ## UVC Device 功能说明
 

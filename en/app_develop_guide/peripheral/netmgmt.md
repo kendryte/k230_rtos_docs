@@ -1,4 +1,4 @@
-# NetMgmt Example
+# Network Management (NetMgmt) Examples
 
 ## Introduction
 

@@ -1,4 +1,4 @@
-# IR-Cut
+# IR-Cut 日夜切换示例
 
 ## 简介
 
@@ -13,7 +13,7 @@ IR-Cut 是镜头前的红外截止滤光片。彩色模式下滤光片挡在传�
 软件分成三层：
 
 | 层 | 做什么 | 不做什么 |
-|----|--------|----------|
+| --- | --- | --- |
 | `ircut_ctrl` | 按模组接法输出 GPIO 波形，并记住当前模式 | 不写 sensor 寄存器，不判断昼夜，不加载 JSON，不控制红外灯 |
 | VICAP | `kd_mpi_vicap_init` 时拨滤光片；只有红外模式才给 ISP 数据库名加 `-ir` | 不轮询亮度，不在 `deinit` 时再拨一次 |
 | ISP | 读当前曝光和颜色比例，给出一次切换建议 | 不停流，不重新初始化，不拨 GPIO |
@@ -25,7 +25,7 @@ IR-Cut 是镜头前的红外截止滤光片。彩色模式下滤光片挡在传�
 滤光片有两种电路，应用都调用 `kd_mpi_vicap_set_ircut`，不自己选波形。接法写在这块板子对应 CSI 口的配置里。一个口只选一种。默认 `None`，表示这个口没有滤光片。
 
 | | 电平保持 `K_IRCUT_CTRL_LEVEL` | 脉冲 `K_IRCUT_CTRL_PULSE` |
-|---|---|---|
+| --- | --- | --- |
 | 用几根脚 | 一根，`level.gpio` | 两根，`pulse.open_gpio` 和 `pulse.close_gpio` |
 | 彩色 | 这根脚写成 `level.color_level`，并一直保持 | 打开脚为高、关闭脚为低，保持 `pulse.pulse_ms` 后两根都回到 `pulse.idle_level` |
 | 红外 | 这根脚写成相反电平，并一直保持 | 打开脚为低、关闭脚为高，同样打完后松开 |
@@ -75,7 +75,7 @@ bg = sum(B) / mean(Gr, Gb)
 网格还没有第一帧数据时，这两个值为 0，表示尚未读到。0 不参与窗口比较，也不会因此建议切回彩色。
 
 | 当前模式 | 建议 | 条件 |
-|----------|------|------|
+| --- | --- | --- |
 | 彩色 | 切到红外 | `index > day2night` |
 | 红外 | 切回彩色 | `index < night2day`，并且 R/G 跑出 `[rg_min, rg_max]` 或 B/G 跑出 `[bg_min, bg_max]` |
 | 任意 | 不切换 | 其余情况。相等也不算越过阈值 |
@@ -148,7 +148,7 @@ typedef enum {
 **成员**
 
 | 成员 | 取值 | 说明 |
-|------|------|------|
+| --- | --- | --- |
 | `K_IRCUT_MODE_COLOR` | 0 | 彩色。滤光片挡住红外，ISP 使用不带 `-ir` 的数据库 |
 | `K_IRCUT_MODE_IR` | 1 | 红外。滤光片移开，ISP 数据库名追加 `-ir` |
 
@@ -171,7 +171,7 @@ typedef enum {
 **成员**
 
 | 成员 | 取值 | 说明 |
-|------|------|------|
+| --- | --- | --- |
 | `K_IRCUT_CTRL_NONE` | 0 | 没有滤光片。此时 `isSupport` 为 0，其余接法字段忽略 |
 | `K_IRCUT_CTRL_LEVEL` | 1 | 一根 GPIO，电平保持。使用 `level.gpio`、`level.color_level` |
 | `K_IRCUT_CTRL_PULSE` | 2 | 两根 GPIO，脉冲后松开。使用 `pulse.open_gpio`、`pulse.close_gpio`、`pulse.pulse_ms`、`pulse.idle_level` |
@@ -204,7 +204,7 @@ typedef struct {
 **成员**
 
 | 成员 | 取值 | 说明 |
-|------|------|------|
+| --- | --- | --- |
 | `isSupport` | 0 或不为 0 | 不为 0 表示这块模组有滤光片。为 0 时 `set` / `get` 失败，`get_ircut_caps` 仍成功 |
 | `type` | 见 `k_ircut_ctrl_type` | 决定读 `level` 还是 `pulse`。两种接法共用这一块内存，另一组字段无效 |
 | `level.gpio` | 板级 GPIO 号，须 `>= 0` | 电平保持型的唯一滤光片脚。当前 IMX415 为 10 |
@@ -236,7 +236,7 @@ typedef struct {
 **成员**
 
 | 成员 | 取值 | 说明 |
-|------|------|------|
+| --- | --- | --- |
 | `exposure_index` | `0..1` | 当前曝光相对本模式 AE 上限的比例。越暗越接近 1。等于阈值不算越过 |
 | `integration_time_s` | 秒，大于 0 | 当前积分时间。接口原始值是微秒，这里已经换成秒 |
 | `again` | 大于 0 | 当前模拟增益 |
@@ -263,7 +263,7 @@ typedef enum {
 **成员**
 
 | 成员 | 取值 | 说明 |
-|------|------|------|
+| --- | --- | --- |
 | `K_ISP_IR_SWITCH_NONE` | 0 | 保持当前模式 |
 | `K_ISP_IR_SWITCH_TO_IR` | 1 | 建议从彩色切到红外 |
 | `K_ISP_IR_SWITCH_TO_COLOR` | 2 | 建议从红外切回彩色 |
@@ -291,7 +291,7 @@ typedef struct {
 **成员**
 
 | 成员 | 取值 | 说明 |
-|------|------|------|
+| --- | --- | --- |
 | `enable` | `K_TRUE` 或 `K_FALSE` | `K_FALSE` 时不读曝光，直接把 `suggest` 写成 `NONE` |
 | `day2night` | `(0, 1]`，并且大于 `night2day` | 彩色进入红外的曝光比例。demo 使用 `0.75` |
 | `night2day` | `(0, 1]`，并且小于 `day2night` | 红外回到彩色的曝光比例。demo 使用 `0.20` |
@@ -317,14 +317,14 @@ k_s32 kd_mpi_sensor_ircut_set(k_s32 fd, k_ircut_mode mode);
 **参数**
 
 | 参数 | 类型 | 说明 | 输入/输出 |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `fd` | `k_s32` | `kd_mpi_sensor_open` 返回的传感器描述符，须 `>= 0` | 输入 |
 | `mode` | `k_ircut_mode` | `0` 彩色，`1` 红外。其他值不拨脚并返回错误 | 输入 |
 
 **返回值**
 
 | 返回值 | 说明 |
-|--------|------|
+| --- | --- |
 | `0` | 成功，滤光片已按 `mode` 动作 |
 | 非 `0` | 描述符无效、模组不支持，或 `mode` 非法 |
 
@@ -346,14 +346,14 @@ k_s32 kd_mpi_sensor_ircut_get(k_s32 fd, k_ircut_mode *mode);
 **参数**
 
 | 参数 | 类型 | 说明 | 输入/输出 |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `fd` | `k_s32` | 传感器描述符，须 `>= 0` | 输入 |
 | `mode` | `k_ircut_mode *` | 输出 `0` 或 `1`。指针不能为空 | 输出 |
 
 **返回值**
 
 | 返回值 | 说明 |
-|--------|------|
+| --- | --- |
 | `0` | 成功，`*mode` 已写入 |
 | `K_ERR_VICAP_NULL_PTR` | `mode` 为空 |
 | 非 `0` | 模组不支持滤光片，或描述符无效。此时不写 `*mode` |
@@ -371,14 +371,14 @@ k_s32 kd_mpi_sensor_get_ircut_caps(k_s32 fd, k_sensor_ircut_caps *caps);
 **参数**
 
 | 参数 | 类型 | 说明 | 输入/输出 |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `fd` | `k_s32` | 传感器描述符，须 `>= 0` | 输入 |
 | `caps` | `k_sensor_ircut_caps *` | 输出能力。没有滤光片时 `isSupport` 为 0，其余字段为 0。指针不能为空 | 输出 |
 
 **返回值**
 
 | 返回值 | 说明 |
-|--------|------|
+| --- | --- |
 | `0` | 成功。没有滤光片也返回 0 |
 | `K_ERR_VICAP_NULL_PTR` | `caps` 为空 |
 | 非 `0` | 描述符无效 |
@@ -396,14 +396,14 @@ k_s32 kd_mpi_vicap_set_ircut(k_vicap_dev dev_num, k_ircut_mode mode);
 **参数**
 
 | 参数 | 类型 | 说明 | 输入/输出 |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `dev_num` | `k_vicap_dev` | VICAP 设备号。取值 `0`、`1`、`2`，对应 `VICAP_DEV_ID_0` 到 `VICAP_DEV_ID_2` | 输入 |
 | `mode` | `k_ircut_mode` | `0` 彩色，初始化时不改数据库名。`1` 红外，初始化时给 `database_name` 追加 `-ir` | 输入 |
 
 **返回值**
 
 | 返回值 | 说明 |
-|--------|------|
+| --- | --- |
 | `0` | 成功，请求已记下 |
 | `K_ERR_VICAP_INVALID_DEVID` | `dev_num` 不在 `0..2` |
 | `K_ERR_VICAP_ILLEGAL_PARAM` | `mode` 不是 `0` 或 `1` |
@@ -434,14 +434,14 @@ k_s32 kd_mpi_isp_ir_query(k_isp_dev dev, k_isp_ir_meter *meter);
 **参数**
 
 | 参数 | 类型 | 说明 | 输入/输出 |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `dev` | `k_isp_dev` | 已经出流的 ISP 设备。取值 `0`、`1`、`2`，并且该设备已经 `enable`、持有 ISP 句柄。和当前 VICAP 设备相同 | 输入 |
 | `meter` | `k_isp_ir_meter *` | 输出本次采样。指针不能为空。失败时不修改调用者传入的内容 | 输出 |
 
 **返回值**
 
 | 返回值 | 说明 |
-|--------|------|
+| --- | --- |
 | `0` | 成功，`meter` 已写入 |
 | `K_ERR_VICAP_NULL_PTR` | `meter` 为空 |
 | `K_ERR_VICAP_INVALID_DEVID` | `dev` 不在 `0..2` |
@@ -466,14 +466,14 @@ k_s32 kd_mpi_isp_ir_auto_run_once(k_isp_dev dev, k_isp_ir_auto_attr *attr);
 **参数**
 
 | 参数 | 类型 | 说明 | 输入/输出 |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `dev` | `k_isp_dev` | 已经出流的 ISP 设备，取值 `0`、`1`、`2`。`enable` 为 `K_FALSE` 时不读这个设备 | 输入 |
 | `attr` | `k_isp_ir_auto_attr *` | 输入阈值、颜色窗口和当前模式，输出 `suggest`。指针不能为空。各字段取值见 `k_isp_ir_auto_attr` | 输入、输出 |
 
 **返回值**
 
 | 返回值 | 说明 |
-|--------|------|
+| --- | --- |
 | `0` | 成功，`attr->suggest` 已写入 |
 | `K_ERR_VICAP_NULL_PTR` | `attr` 为空 |
 | `K_ERR_VICAP_ILLEGAL_PARAM` | 阈值、颜色窗口或 `mode` 不在允许范围内。不写 `suggest` |
@@ -514,7 +514,7 @@ src/rtsmart/examples/mpp/sample_sensor_ircut/
 ## 支持的参数
 
 | 参数 | 说明 | 默认值 |
-|------|------|--------|
+| --- | --- | --- |
 | `-c` | Connector 类型，必填 | 无 |
 | `-s` | CSI 索引 0–2 | 0 |
 | `-stype` | `k_vicap_sensor_type`，必填。在板端 `msh` 执行 `list_sensor`，使用输出中的 type 编号 | 无 |
@@ -538,7 +538,7 @@ src/rtsmart/examples/mpp/sample_sensor_ircut/
 选 `Level hold, one GPIO` 后出现两项目：
 
 | 菜单项 | 填什么 |
-|--------|--------|
+| --- | --- |
 | `CSI0 IR-Cut GPIO` | 滤光片那一根脚。小于 0 视为不支持 |
 | `CSI0 IR-Cut color level` | 彩色电平，只能是 0 或 1。红外使用相反电平 |
 
@@ -553,7 +553,7 @@ CONFIG_MPP_CSI_DEV0_IRCUT_COLOR_LEVEL=1
 选 `Pulse, two GPIOs` 后，电平保持的两项隐藏，改为这四项。下面的脚号只是写法示例，要换成原理图上的编号：
 
 | 菜单项 | 填什么 |
-|--------|--------|
+| --- | --- |
 | `CSI0 IR-Cut open GPIO` | 彩色时拉高的那根 |
 | `CSI0 IR-Cut close GPIO` | 红外时拉高的那根。不能和打开脚相同 |
 | `CSI0 IR-Cut pulse ms` | 线圈通电时间，单位毫秒。填 0 时驱动使用 200 ms |

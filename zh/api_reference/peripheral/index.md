@@ -1,26 +1,25 @@
-# 外设接口 API 手册
+# 外设与系统服务
 
-本章节提供常用外设驱动接口参考，覆盖 GPIO、I2C、SPI、UART、PWM、定时器等基础能力。
+本章节提供 RT-Smart 外设驱动与系统服务接口参考，覆盖 GPIO、I2C、SPI、UART、PWM、定时器、USB 输入、网络管理和固件升级等功能。
 
 ```{toctree}
 :maxdepth: 1
 
-adc.md
-fft.md
 fpioa.md
 gpio.md
-i2c.md
-pmu.md
-pwm.md
+uart.md
 sbus.md
+i2c.md
 spi.md
 timer.md
-tsensor.md
+pwm.md
 wdt.md
-uart.md
-netmgmt.md
-ota.md
+adc.md
+tsensor.md
 touch.md
 usb_hid.md
-
+fft.md
+pmu.md
+netmgmt.md
+ota.md
 ```

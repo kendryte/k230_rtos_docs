@@ -1,4 +1,4 @@
-# Live555
+# live555 流媒体示例
 
 ## 简介
 
@@ -62,7 +62,7 @@ target_link_libraries(your_target
 
 ### RTSP服务器基本流程
 
-#### 1. 创建使用环境
+#### 创建使用环境
 
 ```cpp
 #include <BasicUsageEnvironment.hh>
@@ -72,7 +72,7 @@ TaskScheduler* scheduler = BasicTaskScheduler::createNew();
 UsageEnvironment* env = BasicUsageEnvironment::createNew(*scheduler);
 ```
 
-#### 2. 创建Server Media Session
+#### 创建Server Media Session
 
 ```cpp
 #include <OnDemandServerMediaSubsession.hh>
@@ -85,7 +85,7 @@ if (rtspServer == NULL) {
 }
 ```
 
-#### 3. 添加媒体子会话
+#### 添加媒体子会话
 
 ```cpp
 char const* fileName = "test.264";
@@ -94,7 +94,7 @@ sms->addSubsession(H264VideoFileServerMediaSubsession::createNew(*env, fileName,
 rtspServer->addServerMediaSession(sms);
 ```
 
-#### 4. 启动事件循环
+#### 启动事件循环
 
 ```cpp
 env->taskScheduler().doEventLoop();
@@ -102,14 +102,14 @@ env->taskScheduler().doEventLoop();
 
 ### RTSP客户端基本流程
 
-#### 1. 创建使用环境
+#### 创建使用环境
 
 ```cpp
 TaskScheduler* scheduler = BasicTaskScheduler::createNew();
 UsageEnvironment* env = BasicUsageEnvironment::createNew(*scheduler);
 ```
 
-#### 2. 创建RTSP客户端
+#### 创建RTSP客户端
 
 ```cpp
 #include <RTSPClient.hh>
@@ -121,7 +121,7 @@ if (rtspClient == NULL) {
 }
 ```
 
-#### 3. 发送DESCRIBE命令
+#### 发送DESCRIBE命令
 
 ```cpp
 MediaSession* session = MediaSession::createNew(*env, rtspClient->describeURL());
@@ -131,7 +131,7 @@ if (session == NULL) {
 }
 ```
 
-#### 4. 设置RTP接收
+#### 设置RTP接收
 
 ```cpp
 MediaSubsessionIterator* iter = session->setupSubsessionIterator();
@@ -147,7 +147,7 @@ while ((subsession = iter->next()) != NULL) {
 }
 ```
 
-#### 5. 启动事件循环
+#### 启动事件循环
 
 ```cpp
 env->taskScheduler().doEventLoop();

@@ -1,4 +1,4 @@
-# Multimedia Middleware API Manual
+# Multimedia Middleware
 
 This chapter focuses on multimedia middleware-related interfaces, covering the encapsulation layer capabilities and invocation methods in the media pipeline.
 

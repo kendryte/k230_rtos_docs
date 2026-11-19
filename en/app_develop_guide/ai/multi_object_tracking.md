@@ -78,7 +78,7 @@ Key features of ByteTrack include:
 
 ### OCSort
 
-OCSort is an improvement based on SORT/ByteTrack-style trackers, addressing the issue of inaccurate motion prediction by the Kalman filter during **剧烈运动 or camera movement**. OCSort introduces **Observation-Centric Motion Modeling**, placing greater emphasis on recent observations rather than long-term velocity estimates.
+OCSort has been modified by a tracker based on SORT/ByteTrack style, targeting Kalman filters **Inaccurate motion predictions when violent motion or camera moves** The problem was optimized.**Observation-Centric Movement Modeling**, Greater emphasis is placed on recent observations than on long-term velocity estimates.
 
 Key techniques include:
 
@@ -115,12 +115,12 @@ Data association strategy:
 
 ### Comparison and Application Scenarios
 
-| Algorithm        | Uses ReID | Motion Model Focus              | Complexity | Core Features                                                                                                                                                                          |
-| ------------- | ------- | ------------------ | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **DeepSORT**  | Yes       | Kalman filter + appearance features       | High   | Introduces deep appearance features (ReID), significantly improving identity consistency in occlusion and target re-identification (Re-identification) scenarios, with strong ID stability.                  |
-| **ByteTrack** | No       | Kalman filter + IoU        | Low   | Fast speed and simple structure. Maximizes tracking performance without using appearance features; not only uses high-confidence detections but also leverages effective motion information from low-confidence detections to recover potentially lost tracks.               |
-| **OCSort**    | No       | Observation-centric motion model        | Medium   | Introduces **Observation-Centric** motion modeling, estimating velocity based on recent observations rather than fully relying on Kalman predictions, making it more stable in cases of detection jitter and short-term loss.           |
-| **BoTSORT**   | Yes       | Kalman filter + IoU + ReID | High   | Introduces Camera Motion Compensation (CMC) and improved Kalman state modeling for more precise bounding box localization; fuses motion and appearance information through multi-stage matching and IoU + ReID distance fusion strategy, performing excellently in complex scenarios. |
+| Algorithm | Uses ReID | Motion Model Focus | Complexity | Core Features |
+| --- | --- | --- | --- | --- |
+| **DeepSORT** | Yes | Kalman filter + appearance features | High | Introduces deep appearance features (ReID), significantly improving identity consistency in occlusion and target re-identification (Re-identification) scenarios, with strong ID stability. |
+| **ByteTrack** | No | Kalman filter + IoU | Low | Fast speed and simple structure. Maximizes tracking performance without using appearance features; not only uses high-confidence detections but also leverages effective motion information from low-confidence detections to recover potentially lost tracks. |
+| **OCSort** | No | Observation-centric motion model | Medium | Introduces **Observation-Centric** motion modeling, estimating velocity based on recent observations rather than fully relying on Kalman predictions, making it more stable in cases of detection jitter and short-term loss. |
+| **BoTSORT** | Yes | Kalman filter + IoU + ReID | High | Introduces Camera Motion Compensation (CMC) and improved Kalman state modeling for more precise bounding box localization; fuses motion and appearance information through multi-stage matching and IoU + ReID distance fusion strategy, performing excellently in complex scenarios. |
 
 K230 integrates these algorithms into the same type of application, requiring no refactoring of underlying code. Simply switching the object detection model and adjusting tracking algorithm parameters allows rapid adaptation, accelerating development and deployment while greatly reducing development costs.
 
@@ -154,11 +154,11 @@ After the script execution is complete, the compilation intermediate products ar
 
 * **Compilation Method Two**
 
-Execute `make menuconfig` in the `RTOS SDK` root directory, select `RT-Smart UserSpace Examples Configuration`->`Enable build ai examples`->`Enable Build MOT(Multi-Object Tracking) Programs`->`Botsort tracking algorithm`, save and exit. As shown in the figure below:
+Yes. `RTOS SDK` Execute under Root Directory `make menuconfig`, Select `RT-Smart UserSpace Examples Configuration` -> `Enable build ai examples` -> `Enable Build MOT(Multi-Object Tracking) Programs` -> `Botsort tracking algorithm`, save and exit. The following figures are provided:
 
 ![rtos_facedet_menuconfig](https://www.kendryte.com/api/post/attachment?id=849)
 
-Since a `Makefile` is provided, directly execute
+Because it's attached.`Makefile file`, Direct execution
 
 ```bash
 make -j

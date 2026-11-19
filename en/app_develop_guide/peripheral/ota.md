@@ -1,4 +1,4 @@
-# OTA Example
+# OTA Usage Example
 
 ## Introduction
 

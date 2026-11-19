@@ -1,18 +1,18 @@
-# RT-Smart Deployment of Kanzhi Online Training Platform Model
+# Online Training Platform Model Deployment Guide
 
 ```{attention}
 The development logic of this example code is implemented using a single camera with dual channels. For image classification, object detection, semantic segmentation, OCR detection, OCR recognition, metric learning (image feature extraction), and multi-label classification development logic, please refer to the document: [Single Model Development Application Guide](./single_model_example.md). For the dual-model task OCR detection + recognition development logic, please refer to the document: [Dual Model Development Application Guide](./double_model_example.md).
 ```
 
-## 1. Overview
+## Overview
 
 `cloudplat_deploy_code` encapsulates the code for deploying models from the Kanzhi online training platform. Users need to compile executable files under `rtos_sdk` to deploy the models obtained from the training platform. For the compilation process, see: [How to Build Firmware](https://www.kendryte.com/k230_rtos/zh/main/userguide/how_to_build.html)
 
-## 2. Source Code Description
+## Source Code Description
 
 The `cloudplat_deploy_code` implements a total of 8 tasks supported by the training platform: image classification, object detection, semantic segmentation, OCR detection, OCR recognition, dual-model task OCR detection + recognition, metric learning (image feature extraction), and multi-label classification. The code encapsulates the common parts of model inference, preprocessing utility methods, configuration file parsing, and result rendering, which are placed in the `common_files` directory. Other directories respectively store the inference code for corresponding tasks.
 
-### 3. Code Structure
+### Code Structure
 
 Below is the description of the code files:
 
@@ -34,28 +34,28 @@ cloudplat_deploy_code_linux
 └── build.sh
 ```
 
-## 4. Compilation Instructions
+## Compilation Instructions
 
-### 4.1 Parameter Configuration
+### Parameter Configuration
 
 You can configure parameters in `setting.h` in `common_files`. The explanation of parameter configuration is as follows, mainly used for configuring the screen display:
 
-|Macro Definition Parameter|Description|
-|:-:|:-:|
-|`ISP_WIDTH`|ISP output width|
-|`ISP_HEIGHT`|ISP output height|
-|`DISPLAY_MODE`|Display mode, 0 is 1920×1080 LT9611, 1 is 800×480 ST7701|
-|`DISPLAY_WIDTH`|Display screen width|
-|`DISPLAY_HEIGHT`|Display screen height|
-|`AI_FRAME_WIDTH`|AI inference frame width|
-|`AI_FRAME_HEIGHT`|AI inference frame height|
-|`AI_FRAME_CHANNEL`|Number of AI inference frame channels|
-|`USE_OSD`|Whether to use OSD, 0 is not used, 1 is used|
-|`OSD_WIDTH`|OSD layer width, used to display AI inference results|
-|`OSD_HEIGHT`|OSD layer height, used to display AI inference results|
-|`OSD_CHANNEL`|Number of OSD layer channels|
+| Macro Definition Parameter | Description |
+| :-: | :-: |
+| `ISP_WIDTH` | ISP output width |
+| `ISP_HEIGHT` | ISP output height |
+| `DISPLAY_MODE` | Display mode, 0 is 1920×1080 LT9611, 1 is 800×480 ST7701 |
+| `DISPLAY_WIDTH` | Display screen width |
+| `DISPLAY_HEIGHT` | Display screen height |
+| `AI_FRAME_WIDTH` | AI inference frame width |
+| `AI_FRAME_HEIGHT` | AI inference frame height |
+| `AI_FRAME_CHANNEL` | Number of AI inference frame channels |
+| `USE_OSD` | Whether to use OSD, 0 is not used, 1 is used |
+| `OSD_WIDTH` | OSD layer width, used to display AI inference results |
+| `OSD_HEIGHT` | OSD layer height, used to display AI inference results |
+| `OSD_CHANNEL` | Number of OSD layer channels |
 
-### 4.2 Source Code Compilation
+### Source Code Compilation
 
 Enter the `src/rtsmart/examples/ai/cloudplat_deploy_code` directory
 
@@ -77,7 +77,7 @@ Or directly execute the `make -j` command in this directory, which will compile 
 
 The compiled output is in the `k230_bin` directory.
 
-### 4.3 On-board Deployment
+### On-board Deployment
 
 Copy the obtained `elf file`, font file, and the `kmodel`, `deploy_config.json` obtained from the Kanzhi training platform, and the test images to a directory on the development board, and run the command:
 

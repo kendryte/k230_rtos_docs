@@ -5,24 +5,18 @@
 RT-Smart provides stateful IPv4 NAPT based on lwIP, allowing clients on internal
 interfaces to access external networks through the uplink interface selected by
 the system. TCP, UDP, and ICMP Echo are currently supported. A typical scenario
-has a Wi-Fi STA connected to an upstream router while a Wi-Fi SoftAP provides
-DHCP and network sharing for terminals:
 
 ```text
-SoftAP client
+SoftAP 客户端
     |
-    | 192.168.169.0/24 (default)
+    | 192.168.169.0/24（默认）
     v
-K230 SoftAP (internal interface) -> IPv4 NAPT -> default uplink (WLAN STA or LAN)
+K230 SoftAP（内部接口） -> IPv4 NAPT -> 默认上行（WLAN STA 或 LAN）
 ```
 
 NAT uses the actual routing result to select the external interface and rewrites
 the source address to the IPv4 address of that external interface. Therefore,
 the uplink interface must have acquired a non-zero IP address, gateway, and
-default route. After the default route changes, new sessions may use the new
-uplink interface; existing sessions remain bound to the original external
-interface, and applications should be allowed to reconnect when switching
-networks.
 
 ## Build Configuration
 
@@ -46,15 +40,12 @@ CONFIG_DHCPD_USING_ROUTER=y
 CONFIG_LWIP_USING_NAT=y
 ```
 
-`LWIP_USING_NAT` depends on TCP and UDP; the ICMP option is used to support Echo
-translation and `ping` verification. When Wi-Fi and the DHCP server are enabled,
+`LWIP_USING_NAT` Depends on TCP and UDP; the ICMP option is used to support Echo conversion and `ping` validation.
 the NAT option is enabled by default, but it should still be confirmed in the
 final `.config` after upgrading an existing configuration. `DHCPD_USING_ROUTER`
-makes the DHCP server deliver the gateway address to SoftAP clients; the default
 server address is `192.168.169.1`, and the subnet mask is `255.255.255.0`.
 
-NAT can be used with lwIP 2.1.2 or 2.2.1. For information on selecting and
-verifying the network stack version, see the
+NAT works with lwIP 2.1.2 or 2.2.1. For help selecting and verifying the network stack version, see the
 [lwIP 2.2.1 User Guide](how_to_use_lwip.md).
 
 ### Capacity and Timeouts
@@ -62,7 +53,7 @@ verifying the network stack version, see the
 The parameters under `LWIP_USING_NAT` are determined at build time:
 
 | Kconfig Option | Default | Description |
-| --- | ---: | --- |
+| --- | --: | --- |
 | `LWIP_NAT_TABLE_SIZE` | 256 | Maximum number of NAT sessions |
 | `LWIP_NAT_MAX_INTERFACES` | 2 | Number of internal interfaces on which NAT can be enabled |
 | `LWIP_NAT_PORT_MIN` | 40000 | Starting value of the translated source port |
@@ -74,8 +65,7 @@ The parameters under `LWIP_USING_NAT` are determined at build time:
 
 The session table is statically allocated. When the table is full, the least
 recently active entry is reused; when there are many concurrent connections,
-the number of entries should be increased according to available memory while
-ensuring that the port range is sufficient.
+increase the number of table entries according to available memory, while ensuring that the port range is sufficient.
 
 ## SoftAP Automatic Start/Stop
 
@@ -94,7 +84,7 @@ nat
 ```
 
 When multiple Wi-Fi devices are present, use `wifi devices` to find the target management device, and then use
-`wifi -i <管理设备或 netdev> ...` to select the interface. The uplink and SoftAP can come from the same radio supporting
+`Wifi-i < Managed Device or Netdev>...` Select the interface. The top line and SoftAP can be supported by the same piece of support
 concurrent STA/AP operation, or from different network devices.
 
 The `nat` command only displays status and does not modify the configuration. Typical output is similar to:
@@ -104,8 +94,8 @@ internal interface: wlan0ap
 NAT: enabled, sessions: 3/256 (TCP 2, UDP 1, ICMP 0)
 ```
 
-NAT sessions belong to the forwarding state rather than local sockets, so they do not appear in the local TCP or
-UDP PCB lists in `netstat`.
+NT Sessions are retransmitt status, not host socket, so they will not appear in the local TCP, `netstat`
+List of UDP PCBs.
 
 ## Enabling NAT for Other Internal Interfaces
 
@@ -119,10 +109,10 @@ err_t result;
 
 result = ip_nat_set_enabled(internal_netif, 1);
 if (result != ERR_OK) {
-    /* Invalid argument or no internal interface slots remaining. */
+    /* 参数无效或内部接口槽位已满。 */
 }
 
-/* Disable NAT before the interface stops or is deregistered, and clean up related sessions. */
+/* 接口停止或注销前关闭 NAT，并清理相关会话。 */
 ip_nat_set_enabled(internal_netif, 0);
 ```
 
@@ -138,6 +128,7 @@ interface as well.
 - External inbound connections without a matching existing session are not accepted;
 - NAT is not an application-layer proxy and does not correct IP addresses or ports carried in protocol payloads;
 - NAT is not equivalent to a full firewall, and products still need to implement security policies in service listening, access control, and the uplink network side.
+  Strategy.
 
 ## Troubleshooting
 

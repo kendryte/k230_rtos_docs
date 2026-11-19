@@ -1,4 +1,4 @@
-# 显示屏幕支持列表
+# 显示屏支持列表
 
 当前 SDK 的显示相关配置位于 `MPP Configuration -> Display Configuration`。
 
@@ -16,7 +16,7 @@
 当前驱动已适配多种面板与桥接芯片，并提供不同分辨率配置选项。系统最大支持 1920×1080@60Hz 或同等级别带宽能力的显示输出。
 
 | 面板/桥接芯片 | 配置宏 |
-| :--- | :--- |
+| :-- | :-- |
 | HDMI 桥接：LT9611 | `MPP_DSI_ENABLE_HDMI_LT9611` |
 | LCD 面板：HX8399 | `MPP_DSI_ENABLE_LCD_HX8399` |
 | LCD 面板：ST7701 | `MPP_DSI_ENABLE_LCD_ST7701` |

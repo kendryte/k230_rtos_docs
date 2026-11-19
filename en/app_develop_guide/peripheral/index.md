@@ -1,28 +1,30 @@
-# Peripheral Example Development
+# Peripheral Application Examples
 
-This section compiles common peripheral and system interface examples, suitable for quickly verifying hardware connectivity and driver invocation methods.
+This section summarizes examples of common peripherals, encryption, power management, and network interfaces that are suitable for first verifying hardware connectivity and driver calls, then combining applications.
 
 ```{toctree}
 :maxdepth: 1
 
-adc.md
-fft.md
 fpioa.md
 gpio.md
+uart.md
+sbus.md
 i2c_ssd1306.md
+spi_w25qxx.md
+spi_st7789.md
+timer.md
+pwm.md
+wdt.md
+adc.md
+tsensor.md
+touch.md
+rotary_encoder.md
+usb_hid.md
+usb_hid_kbd.md
+fft.md
+../media/cipher.md
+../media/pm.md
 netmgmt.md
 wlan_offload.md
 ota.md
-pwm.md
-rotary_encoder.md
-sbus.md
-spi_st7789.md
-spi_w25qxx.md
-timer.md
-touch.md
-tsensor.md
-uart.md
-usb_hid.md
-usb_hid_kbd.md
-wdt.md
 ```

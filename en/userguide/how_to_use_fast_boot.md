@@ -1,4 +1,4 @@
-# How to Use Fast Boot and Configure RT-Smart Auto-Run
+# Quick Start and Application Autorun Guide
 
 ## Feature Description
 
@@ -191,7 +191,7 @@ This value is a timing measurement taken upon entering MicroPython; it does not 
 
 ## Complete Example: Fast Boot Startup of HelloWorld
 
-### 1. Enable the Application
+### Enable the Application
 
 Run `make menuconfig` and open:
 
@@ -205,7 +205,7 @@ The application will be generated on the host side at:
 ${SDK_BUILD_IMAGES_DIR}/sdcard/app/helloworld
 ```
 
-### 2. Configure Fast Boot
+### Configure Fast Boot
 
 Enter `Fast Boot Configuration` and set:
 
@@ -217,7 +217,7 @@ Fast boot file path = ${SDK_BUILD_IMAGES_DIR}/sdcard/app/helloworld
 
 While the deletion option remains enabled, `/sdcard/app/helloworld` will no longer be present in the final file system; the application will exist only in the `rtapp` partition.
 
-### 3. Configure Automatic Execution
+### Configure Automatic Execution
 
 Enter `RT-Smart Configuration` and set `Rtsmart auto execute command string` to:
 
@@ -241,7 +241,7 @@ CONFIG_FAST_BOOT_FILE_PATH="${SDK_BUILD_IMAGES_DIR}/sdcard/app/helloworld"
 CONFIG_FAST_BOOT_DELETE_ORIGIIN_FILE=y
 ```
 
-### 4. Compile and Flash
+### Compile and Flash
 
 ```bash
 make

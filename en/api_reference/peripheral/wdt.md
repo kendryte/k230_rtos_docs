@@ -1,71 +1,127 @@
-# Watchdog HAL Interface Documentation
+# Watchdog (WDT) API Reference
 
-## Hardware Introduction
+## Overview
 
 The K230 integrates an internal Watchdog Timer used to monitor system running status. When the system experiences an abnormality and fails to "feed the dog" in time, the watchdog will trigger a system reset to prevent system crashes. The watchdog timeout duration is configurable, supporting start, stop, and feed operations.
 
----
+## API Reference
 
-## Function Interface Description
+### wdt_set_timeout
 
-### `int wdt_set_timeout(uint32_t timeout_sec);`
+**Description**
 
-**Function**: Set the watchdog timeout duration.
+Set the guard dog timeout.
 
-**Parameters**:
+**Syntax**
 
-- `timeout_sec`: Timeout duration (seconds)
+```c
+int wdt_set_timeout(uint32_t timeout_sec);
+```
 
-**Return Value**:
+**Parameters**
 
-- `0`: Success
-- `-1`: Failure
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `timeout_sec` | Timeout (seconds) | Input |
 
----
+**Return Value**
 
-### `uint32_t wdt_get_timeout(void);`
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-**Function**: Get the current watchdog timeout setting.
+### wdt_get_timeout
 
-**Return Value**:
+**Description**
 
-- `>=0`: Current timeout duration (seconds)
-- `-1`: Failure
+Get the current guard dog timeout settings.
 
----
+**Syntax**
 
-### `int wdt_start();`
+```c
+uint32_t wdt_get_timeout(void);
+```
 
-**Function**: Start the watchdog. After starting, the dog must be fed periodically, otherwise the system will reset after timeout.
+**Parameters**
 
-**Return Value**:
+None.
 
-- `0`: Success
-- `-1`: Failure
+**Return Value**
 
----
+| Return Value | Description |
+| --- | --- |
+| `>=0` | Current timeout (seconds) |
+| `-1` | Failure |
 
-### `int wdt_stop();`
+### wdt_start
 
-**Function**: Stop the watchdog.
+**Description**
 
-**Return Value**:
+Starts the door dog. The dog needs to be fed regularly after the start, otherwise the system will be reset after the time.
 
-- `0`: Success
-- `-1`: Failure
+**Syntax**
 
----
+```c
+int wdt_start();
+```
 
-### `int wdt_feed();`
+**Parameters**
 
-**Function**: Feed the dog operation, refreshes the watchdog timer to prevent system reset.
+None
 
-**Return Value**:
+**Return Value**
 
-- `0`: Success
-- `-1`: Failure
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
----
+### wdt_stop
+
+**Description**
+
+Stop the watchdog.
+
+**Syntax**
+
+```c
+int wdt_stop();
+```
+
+**Parameters**
+
+None.
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+### wdt_feed
+
+**Description**
+
+Feeding dogs, refreshing door dog timers, preventing system resets.
+
+**Syntax**
+
+```c
+int wdt_feed();
+```
+
+**Parameters**
+
+None.
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
 ## Usage Example
 

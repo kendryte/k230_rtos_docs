@@ -1,4 +1,4 @@
-# PWM Example
+# PWM Usage Example
 
 ## Introduction
 

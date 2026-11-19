@@ -1,4 +1,4 @@
-# K230 FFT API参考
+# 快速傅里叶变换（FFT）API 参考
 
 ## 概述
 
@@ -15,12 +15,12 @@
 - 输入输出数据均为 `short`（`int16_t`）格式。
 - 支持 `RIRI`、`RRRR`、`RR_II` 三种输入格式，以及 `RIRI_OUT`、`RR_II_OUT` 两种输出格式。
 
-## 头文件与链接
+### 头文件与链接
 
 - 头文件：`drv_fft.h`
 - 示例工程中通常通过 `librtsmart_hal.mk` 引入 FFT HAL 库
 
-## API 列表
+### 接口索引
 
 - [drv_fft_open](#drv_fft_open)
 - [drv_fft_close](#drv_fft_close)
@@ -32,34 +32,34 @@
 - [drv_fft_fft](#drv_fft_fft)
 - [drv_fft_ifft](#drv_fft_ifft)
 
-## 函数说明
+## API 参考
 
 ### drv_fft_open
 
-【描述】
+**描述**
 
 打开 FFT 设备，创建 HAL 实例。
 
-【语法】
+**语法**
 
 ```c
 int drv_fft_open(drv_fft_inst_t **inst);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-| -------- | ---- | --------- |
+| --- | --- | --- |
 | inst | 返回 FFT 实例句柄 | 输出 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-| ------ | ---- |
+| --- | --- |
 | 0 | 成功 |
 | 负数 | 失败，返回负的 errno 风格错误码 |
 
-【注意】
+**注意事项**
 
 - 成功后必须配对调用 `drv_fft_close()` 释放。
 - 如果 `/dev/fft` 不存在或驱动未初始化，打开会失败。
@@ -67,23 +67,27 @@ int drv_fft_open(drv_fft_inst_t **inst);
 
 ### drv_fft_close
 
-【描述】
+**描述**
 
 关闭 FFT 设备并释放实例。
 
-【语法】
+**语法**
 
 ```c
 void drv_fft_close(drv_fft_inst_t **inst);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-| -------- | ---- | --------- |
+| --- | --- | --- |
 | inst | 要关闭的 FFT 实例句柄地址 | 输入/输出 |
 
-【注意】
+**返回值**
+
+无。
+
+**注意事项**
 
 - 传入 `NULL` 或 `*inst == NULL` 时函数直接返回。
 - 调用成功后，`*inst` 会被置为 `NULL`。
@@ -91,97 +95,107 @@ void drv_fft_close(drv_fft_inst_t **inst);
 
 ### drv_fft_set_input_alloc_size
 
-【描述】
+**描述**
 
 调整 FFT HAL 内部输入 MMZ 缓冲区大小。
 
-【语法】
+**语法**
 
 ```c
 int drv_fft_set_input_alloc_size(drv_fft_inst_t *inst, uint32_t size);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-| -------- | ---- | --------- |
+| --- | --- | --- |
 | inst | FFT 实例句柄 | 输入 |
 | size | 新的输入缓冲区字节数 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-| ------ | ---- |
+| --- | --- |
 | 0 | 成功 |
 | 负数 | 失败，返回负的 errno 风格错误码 |
 
-【注意】
+**注意事项**
 
 - 若当前大小已经等于 `size`，函数会直接返回成功。
 - 若调整成功，会释放旧 MMZ 缓冲区并替换为新缓冲区。
 
 ### drv_fft_set_output_alloc_size
 
-【描述】
+**描述**
 
 调整 FFT HAL 内部输出 MMZ 缓冲区大小。
 
-【语法】
+**语法**
 
 ```c
 int drv_fft_set_output_alloc_size(drv_fft_inst_t *inst, uint32_t size);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-| -------- | ---- | --------- |
+| --- | --- | --- |
 | inst | FFT 实例句柄 | 输入 |
 | size | 新的输出缓冲区字节数 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-| ------ | ---- |
+| --- | --- |
 | 0 | 成功 |
 | 负数 | 失败，返回负的 errno 风格错误码 |
 
 ### drv_fft_get_input_alloc_size
 
-【描述】
+**描述**
 
 获取当前输入 MMZ 缓冲区大小。
 
-【语法】
+**语法**
 
 ```c
 uint32_t drv_fft_get_input_alloc_size(const drv_fft_inst_t *inst);
 ```
 
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | 驱动实例句柄。 | 输入 |
+
 ### drv_fft_get_output_alloc_size
 
-【描述】
+**描述**
 
 获取当前输出 MMZ 缓冲区大小。
 
-【语法】
+- 当 `inst == NULL` 时，上述查询接口返回 `0`。
+- 默认打开后，输入和输出缓冲区都已经预分配。
+
+**语法**
 
 ```c
 uint32_t drv_fft_get_output_alloc_size(const drv_fft_inst_t *inst);
 ```
 
-【说明】
+**参数**
 
-- 当 `inst == NULL` 时，上述查询接口返回 `0`。
-- 默认打开后，输入和输出缓冲区都已经预分配。
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | 驱动实例句柄。 | 输入 |
 
 ### drv_fft_run
 
-【描述】
+**描述**
 
 按 `drv_fft_cfg_t` 中指定的模式直接执行一次 FFT 或 IFFT。
 
-【语法】
+**语法**
 
 ```c
 int drv_fft_run(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
@@ -189,10 +203,10 @@ int drv_fft_run(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
                 short *out_real, short *out_imag);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-| -------- | ---- | --------- |
+| --- | --- | --- |
 | inst | FFT 实例句柄 | 输入 |
 | cfg | FFT 配置结构，见 [drv_fft_cfg_t](#drv_fft_cfg_t) | 输入 |
 | in_real | 输入实部数组，长度为 `cfg->point` | 输入 |
@@ -200,14 +214,14 @@ int drv_fft_run(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
 | out_real | 输出实部数组，长度为 `cfg->point` | 输出 |
 | out_imag | 输出虚部数组，长度为 `cfg->point` | 输出 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-| ------ | ---- |
+| --- | --- |
 | 0 | 成功 |
 | 负数 | 失败，返回负的 errno 风格错误码 |
 
-【注意】
+**注意事项**
 
 - `cfg->point` 仅支持 `64/128/256/512/1024/2048/4096`。
 - `cfg->mode` 决定执行 FFT 还是 IFFT。
@@ -217,11 +231,11 @@ int drv_fft_run(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
 
 ### drv_fft_fft
 
-【描述】
+**描述**
 
 执行 FFT。该接口会忽略调用者传入的 `cfg->mode`，内部强制设置为 `FFT_MODE`。
 
-【语法】
+**语法**
 
 ```c
 int drv_fft_fft(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
@@ -229,17 +243,17 @@ int drv_fft_fft(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
                 short *out_real, short *out_imag);
 ```
 
-【参数】
+**参数**
 
 与 [drv_fft_run](#drv_fft_run) 相同。
 
 ### drv_fft_ifft
 
-【描述】
+**描述**
 
 执行 IFFT。该接口会忽略调用者传入的 `cfg->mode`，内部强制设置为 `IFFT_MODE`。
 
-【语法】
+**语法**
 
 ```c
 int drv_fft_ifft(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
@@ -247,7 +261,7 @@ int drv_fft_ifft(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
                  short *out_real, short *out_imag);
 ```
 
-【参数】
+**参数**
 
 与 [drv_fft_run](#drv_fft_run) 相同。
 
@@ -255,17 +269,17 @@ int drv_fft_ifft(drv_fft_inst_t *inst, const drv_fft_cfg_t *cfg,
 
 ### drv_fft_inst_t
 
-【说明】
+**描述**
 
 FFT HAL 句柄类型，不透明结构体，仅通过指针使用。
 
 ### drv_fft_cfg_t
 
-【说明】
+**描述**
 
 FFT 运行配置。
 
-【定义】
+**语法**
 
 ```c
 typedef struct {
@@ -278,10 +292,10 @@ typedef struct {
 } drv_fft_cfg_t;
 ```
 
-【成员】
+**成员**
 
 | 成员名称 | 描述 |
-| -------- | ---- |
+| --- | --- |
 | point | FFT/IFFT 点数，支持 `64 ~ 4096` 的 2 的幂 |
 | mode | 运行模式，见 [k_fft_mode_e](#k_fft_mode_e) |
 | input_mode | 输入格式，见 [k_fft_input_mode_e](#k_fft_input_mode_e) |
@@ -291,7 +305,7 @@ typedef struct {
 
 ### k_fft_mode_e
 
-【定义】
+**语法**
 
 ```c
 typedef enum {
@@ -302,7 +316,7 @@ typedef enum {
 
 ### k_fft_input_mode_e
 
-【定义】
+**语法**
 
 ```c
 typedef enum {
@@ -312,15 +326,17 @@ typedef enum {
 } k_fft_input_mode_e;
 ```
 
-【说明】
+**成员**
 
-- `RIRI`：输入按 `real0, imag0, real1, imag1...` 排列
-- `RRRR`：纯实数输入，仅使用 `in_real`
-- `RR_II`：先全部实部，再全部虚部
+| 成员名称 | 描述 |
+| --- | --- |
+| `RIRI` | 输入按 `real0, imag0, real1, imag1...` 排列 |
+| `RRRR` | 纯实数输入，仅使用 `in_real` |
+| `RR_II` | 先全部实部，再全部虚部 |
 
 ### k_fft_out_mode_e
 
-【定义】
+**语法**
 
 ```c
 typedef enum {
@@ -329,10 +345,12 @@ typedef enum {
 } k_fft_out_mode_e;
 ```
 
-【说明】
+**成员**
 
-- `RIRI_OUT`：输出按交错格式返回
-- `RR_II_OUT`：输出拆分到 `out_real[]` 与 `out_imag[]`
+| 成员名称 | 描述 |
+| --- | --- |
+| `RIRI_OUT` | 输出按交错格式返回 |
+| `RR_II_OUT` | 输出拆分到 `out_real[]` 与 `out_imag[]` |
 
 ## 使用示例
 
@@ -375,7 +393,7 @@ int main(void)
 }
 ```
 
-## 示例与相关文档
+## 相关文档
 
 - FFT HAL 回归示例：`src/rtsmart/examples/peripheral/fft/test_fft.c`
 - 音频频谱显示示例：`src/rtsmart/examples/mpp/sample_fft_display/main.c`

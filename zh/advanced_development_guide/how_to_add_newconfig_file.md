@@ -1,4 +1,4 @@
-# 如何添加新开发板
+# 开发板适配指南
 
 本文以 K230 CanMV 01Studio 为例，说明如何在 K230 RTOS SDK 中添加一块同时支持 U-Boot、RT-Smart 和 CanMV 的开发板。示例统一使用以下命名：
 

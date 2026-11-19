@@ -1,4 +1,4 @@
-# K230 FFT API Reference
+# FFT Interface Migration Notes
 
 The official API reference for FFT has been migrated to the peripheral section.
 

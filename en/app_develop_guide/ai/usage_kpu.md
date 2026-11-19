@@ -102,14 +102,14 @@ Copy the corresponding executable file to the development board to run it.
 
 ## Code Analysis
 
-The following will take the **image inference example** as an example to analyze the `main` function in the code step by step, explaining the complete implementation flow of model loading, preprocessing, inference, and post-processing.
+The following uses an **image inference example** to analyze the `main` function in the code step by step, explaining the complete implementation flow for model loading, preprocessing, inference, and postprocessing.
 
 The source code is as follows:
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
-    // Print program name and compilation time
+    // Print the program name and compilation time
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;
 
     // Parameter validation
@@ -123,19 +123,19 @@ int main(int argc, char *argv[])
     int debug_mode=atoi(argv[3]);
 
     // =========================
-    // 1. Initialize interpreter and load KModel
+    // 1. Initialize the interpreter and load the KModel model
     // =========================
     interpreter interp;     
     std::ifstream ifs(argv[1], std::ios::binary);
     interp.load_model(ifs).expect("Invalid kmodel");
 
-    // Initialize input/output shape containers and output pointer container
+    // Initialize the input/output shape containers and output pointer container
     vector<vector<int>> input_shapes;   
     vector<vector<int>> output_shapes;
     vector<float *> p_outputs;
 
     // =========================
-    // 2. Initialize input Tensor, get input Shape
+    // 2. Initialize the input Tensor and obtain the input Shape
     // =========================
     for (int i = 0; i < interp.inputs_size(); i++)
     {
@@ -158,7 +158,7 @@ int main(int argc, char *argv[])
     }
 
     // =========================
-    // 3. Initialize output Tensor, get output Shape
+    // 3. Initialize the output Tensor and obtain the output Shape
     // =========================
     for (size_t i = 0; i < interp.outputs_size(); i++)
     {
@@ -181,7 +181,7 @@ int main(int argc, char *argv[])
     }
 
     // =========================
-    // 4. Read image and convert to CHW + RGB; determine whether the input format is HWC or CHW based on the model input
+    // 4. Read the image and convert it to CHW + RGB, and determine which input format (HWC or CHW) to use based on the model input
     // =========================
     cv::Mat ori_img = cv::imread(argv[2]);
     int ori_w = ori_img.cols;
@@ -196,7 +196,7 @@ int main(int argc, char *argv[])
     }
 
     // =========================
-    // 5. Calculate Pad + Resize parameters, pad on the short side while maintaining the original aspect ratio
+    // 5. Calculate the Pad + Resize parameters, pad the short side, and maintain the original aspect ratio
     // =========================
     int width = input_shapes[0][3];
     int height = input_shapes[0][2];
@@ -213,7 +213,7 @@ int main(int argc, char *argv[])
     int right = (int)(roundf(dw * 2 - 0.1));
 
     // =========================
-    // 6. Construct AI2D input Tensor and write data
+    // 6. Construct the AI2D input Tensor and write the data
     // =========================
     dims_t ai2d_in_shape{1, 3, ori_h, ori_w};
     runtime_tensor ai2d_in_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, ai2d_in_shape, hrt::pool_shared).expect("cannot create input tensor");
@@ -222,13 +222,13 @@ int main(int argc, char *argv[])
     hrt::sync(ai2d_in_tensor, sync_op_t::sync_write_back, true).expect("write back input failed");
 
     // =========================
-    // 7. Directly use the model input Tensor as AI2D output
+    // 7. Directly use the model input Tensor as the AI2D output
     // =========================
     runtime_tensor ai2d_out_tensor = interp.input_tensor(0).expect("cannot get input tensor");
     dims_t out_shape = ai2d_out_tensor.shape();
 
     // =========================
-    // 8. Configure AI2D preprocessing parameters, using both pad and resize preprocessing methods
+    // 8. Configure the AI2D preprocessing parameters and use the two preprocessing methods, pad+resize
     // =========================
     ai2d_datatype_t ai2d_dtype{ai2d_format::NCHW_FMT, ai2d_format::NCHW_FMT, ai2d_in_tensor.datatype(), ai2d_out_tensor.datatype()};
     ai2d_crop_param_t crop_param{false, 0, 0, 0, 0};
@@ -250,7 +250,7 @@ int main(int argc, char *argv[])
     interp.run().expect("error occurred in running model");
 
     // =========================
-    // 11. Get model output
+    // 11. Obtain the model output
     // =========================
     p_outputs.clear();
     for (int i = 0; i < interp.outputs_size(); i++)
@@ -262,7 +262,7 @@ int main(int argc, char *argv[])
     }
 
     // =========================
-    // 12. Post-processing (decoding + NMS), decode detection boxes from model output and perform non-maximum suppression
+    // 12. Postprocessing (decoding + NMS), decode the detection boxes according to the model output and perform non-maximum suppression
     // =========================
     std::vector<std::string> classes{"apple","banana","orange"};
     float conf_thresh=0.25;
@@ -270,7 +270,7 @@ int main(int argc, char *argv[])
     int class_num=classes.size();
     std::vector<cv::Scalar> class_colors = getColorsForClasses(class_num);
 
-    // Transpose the output so that each detection box's features are in contiguous memory, facilitating processing
+    // Transpose the output so that the features of each detection box are contiguous in memory for convenient processing
     float *output0 = p_outputs[0];
     int f_len=class_num+4;
     int num_box=((input_shapes[0][2]/8)*(input_shapes[0][3]/8)+(input_shapes[0][2]/16)*(input_shapes[0][3]/16)+(input_shapes[0][2]/32)*(input_shapes[0][3]/32));
@@ -284,7 +284,7 @@ int main(int argc, char *argv[])
         }
     }
 
-    // Parse detection boxes and map back to original image coordinates
+    // Parse the detection boxes and map them back to the original image coordinates
     std::vector<Bbox> bboxes;
     for(int i=0;i<num_box;i++){
         float* vec=output_det+i*f_len;
@@ -312,12 +312,12 @@ int main(int argc, char *argv[])
 
     }
 
-    // Execute non-maximum suppression
+    // Perform non-maximum suppression
     std::vector<int> nms_result;
     nms(bboxes, conf_thresh, nms_thresh, nms_result);
 
     // =========================
-    // 13. Draw detection results and save
+    // 13. Draw the detection results and save them
     // =========================
     for (int i = 0; i < nms_result.size(); i++) {
         int res=nms_result[i];
@@ -334,23 +334,23 @@ int main(int argc, char *argv[])
 }
 ```
 
-The video stream inference code is similar, except that the inference frame data is no longer read from an image using OpenCV, but is obtained from the camera. The following will take **camera real-time video stream inference** as an example, and analyze the `camera_inference` function in the code step by step, explaining the complete implementation flow of model loading, preprocessing, inference, and post-processing.
+The video stream inference code is similar, except that the inference frame data is no longer read from an image using opencv, but is instead obtained from a camera. The following uses a **real-time camera video stream inference** example to analyze the `camera_inference` function in the code step by step, explaining the complete implementation flow for model loading, preprocessing, inference, and postprocessing.
 
 The code structure tree is as follows:
 
 ```shell
 yolov8_run_camera
-├── main.cc            # Inference core code, including the entire inference process
+├── main.cc            # Core inference code, including the entire inference process
 ├── scoped_timing.h    # Timing utility header file
-├── setting.h          # Basic configuration file, configuring screen, resolution, and other parameters
+├── setting.h          # Basic configuration file for parameters such as the screen and resolution
 ├── video_pipeline.cc  # Video processing pipeline implementation, including video display initialization, frame acquisition, display, etc.
-├── video_pipeline.h   # Video processing pipeline header file, defining functions such as video display initialization, frame acquisition, display, etc.
-└── CMakeLists.txt     # CMake build file, used to compile the project
+├── video_pipeline.h   # Video processing pipeline header file, declaring functions for video display initialization, frame acquisition, display, etc.
+└── CMakeLists.txt     # CMake build file used to compile the project
 ```
 
 The source code is as follows:
 
-```c++
+```cpp
 int camera_inference(char *argv[])
 {
     /************************************************************
@@ -370,7 +370,7 @@ int camera_inference(char *argv[])
     PipeLine pl(debug_mode);
     pl.Create();
 
-    // Stores one frame of data acquired by ISP (virtual address + physical address)
+    // Store the data of one frame obtained by the ISP (virtual address + physical address)
     DumpRes dump_res;
 
     /************************************************************
@@ -381,13 +381,13 @@ int camera_inference(char *argv[])
     interp.load_model(ifs).expect("Invalid kmodel");
 
     /************************************************************
-     * Phase 3: Input / Output Tensor initialization and Shape recording
+     * Phase 3: Input/output Tensor initialization and Shape recording
      ************************************************************/
     vector<vector<int>> input_shapes;
     vector<vector<int>> output_shapes;
     vector<float *> p_outputs;
 
-    // ---------- Initialize model input Tensor ----------
+    // ---------- Initialize the model input Tensor ----------
     for (int i = 0; i < interp.inputs_size(); i++)
     {
         auto desc = interp.input_desc(i);
@@ -416,7 +416,7 @@ int camera_inference(char *argv[])
         input_shapes.push_back(in_shape);
     }
 
-    // ---------- Initialize model output Tensor ----------
+    // ---------- Initialize the model output Tensor ----------
     for (size_t i = 0; i < interp.outputs_size(); i++)
     {
         auto desc = interp.output_desc(i);
@@ -473,7 +473,7 @@ int camera_inference(char *argv[])
 
     runtime_tensor ai2d_in_tensor;
 
-    // Directly reuse the model input Tensor as AI2D output, avoiding extra copies
+    // Directly reuse the model input Tensor as the AI2D output to avoid extra copies
     runtime_tensor ai2d_out_tensor =
         interp.input_tensor(0).expect("cannot get input tensor");
 
@@ -504,7 +504,7 @@ int camera_inference(char *argv[])
         0, 0, 127, 1,
         {0.5, 0.1, 0.0, 0.1, 0.5, 0.0}};
 
-    // Build AI2D scheduler
+    // Build the AI2D scheduler
     ai2d_builder builder(
         ai2d_in_shape,
         out_shape,
@@ -518,7 +518,7 @@ int camera_inference(char *argv[])
     builder.build_schedule();
 
     /************************************************************
-     * Phase 6: Initialization of post-processing and drawing related parameters
+     * Phase 6: Initialize postprocessing and drawing parameters
      ************************************************************/
     std::vector<std::string> classes{"apple", "banana", "orange"};
 
@@ -542,14 +542,14 @@ int camera_inference(char *argv[])
     std::vector<Bbox> bboxes;
 
     /************************************************************
-     * Phase 7: Main loop (capture → preprocess → inference → post-process → display)
+     * Phase 7: Main loop (acquisition → preprocessing → inference → postprocessing → display)
      ************************************************************/
     while (!isp_stop)
     {
-        // ---------- Get one frame of ISP image ----------
+        // ---------- Obtain one ISP image frame ----------
         pl.GetFrame(dump_res);
 
-        // ---------- Create AI2D input Tensor (zero-copy binding to ISP Buffer) ----------
+        // ---------- Create the AI2D input Tensor (zero-copy binding of the ISP Buffer) ----------
         ai2d_in_tensor = host_runtime_tensor::create(
             typecode_t::dt_uint8,
             ai2d_in_shape,
@@ -570,7 +570,7 @@ int camera_inference(char *argv[])
         // ---------- Execute model inference ----------
         interp.run().expect("error occurred in running model");
 
-        // ---------- Get model output ----------
+        // ---------- Obtain the model output ----------
         p_outputs.clear();
         for (int i = 0; i < interp.outputs_size(); i++)
         {
@@ -583,11 +583,11 @@ int camera_inference(char *argv[])
         }
 
         /********************************************************
-         * Phase 8: Post-processing (decoding + confidence filtering + NMS)
+         * Phase 8: Postprocessing (decoding + confidence filtering + NMS)
          ********************************************************/
         output0 = p_outputs[0];
 
-        // Transpose output layout (C x N → N x C)
+        // Transpose the output layout (C x N → N x C)
         for (int r = 0; r < num_box; r++)
         {
             for (int c = 0; c < f_len; c++)
@@ -672,7 +672,7 @@ int camera_inference(char *argv[])
                         0);
         }
 
-        // ---------- OSD composition and frame release ----------
+        // ---------- Composite the OSD and release the frame ----------
         pl.InsertFrame(draw_frame.data);
         pl.ReleaseFrame(dump_res);
     }
@@ -688,7 +688,7 @@ int camera_inference(char *argv[])
 
 ### Code Compilation and Running
 
-After the code is written, write a `CMakeLists.txt` or `Makefile` to compile the source code. For the above example, you can execute the `build_app.sh` script in the `src/rtsmart/examples/ai/usage_kpu/` directory to compile. The compiled artifacts are in the `k230_bin` directory. Copy them to the TF card with the flashed firmware, and execute the corresponding command to run the program.
+When code is finished, it's written. `CMakeLists.txt` or `Makefile` Compiling the source code. For the above example, you can `src/rtsmart/examples/ai/usage_kpu/` Implementation under Directory `build_app.sh` Scripts are compiled. Compiles the generator under the `k230_bin` directory and copys it to the TF card that burns the Fireware and executes the corresponding command running program.
 
 Infer with yolov8n static image:
 

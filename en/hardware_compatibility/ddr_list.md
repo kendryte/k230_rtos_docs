@@ -1,4 +1,4 @@
-# DDR Support List
+# Supported DDR Memory
 
 ## DDR Controller
 
@@ -11,7 +11,7 @@ The K230 DDR controller has the following features:
 ## Verified Models
 
 | Type | Model | Manufacturer | Capacity |
-| :--- | :--- | :--- | :--- |
+| :-- | :-- | :-- | :-- |
 | LPDDR3 | NT6CL128M32DM-H0 | Nanya | 4Gb |
 | LPDDR3 | RS128M32LD3D1LMZ-125BT | AP Memory | 4Gb |
 | LPDDR4 | W66AP6NBUAF/G/HI | Winbond | 4Gb |

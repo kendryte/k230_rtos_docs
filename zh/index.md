@@ -1,4 +1,4 @@
-# K230 RTOS Only SDK 文档
+# K230 RTOS SDK 文档
 
 ## K230 介绍
 

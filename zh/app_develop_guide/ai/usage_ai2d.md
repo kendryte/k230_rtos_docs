@@ -45,7 +45,7 @@ graph TD;
 
 这里给出使用 `AI2D` 实现 `Resize` 过程的示例代码，实现将读入的图片`resize`成`640*320`分辨率的图像。
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;
@@ -140,7 +140,7 @@ graph TD;
 
 这里给出使用 AI2D 实现 `Crop` 过程的示例代码，实现将读入的图片在`[10,10]`位置裁剪`[400,400]`分辨率的图像。
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;
@@ -236,7 +236,7 @@ graph TD;
 
 这里给出使用 AI2D 实现 `Pad` 过程的示例代码,实现将读入的图片在上下左右分别填充100、100、200、200像素的图像。
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;
@@ -336,7 +336,7 @@ graph TD;
 
 这里给出使用 AI2D 实现 `Affine` 过程的示例代码，实现将读入的图片缩放0.5倍，并分别在x,y方向平移200像素的图像。
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;
@@ -433,7 +433,7 @@ graph TD;
 
 这里给出使用 AI2D 实现 `Shift` 过程的示例代码，这里创建了一个全为240的数据，通过 `Shift` 右移一位，将所有的数据变成120。
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     std::cout << "case " << argv[0] << " build " << __DATE__ << " " << __TIME__ << std::endl;

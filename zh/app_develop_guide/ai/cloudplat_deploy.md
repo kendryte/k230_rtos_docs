@@ -1,18 +1,18 @@
-# RT-Smart 部署勘智在线训练平台模型
+# 在线训练平台模型部署指南
 
 ```{attention}
 本示例代码的开发逻辑均使用单摄双通道实现，其中图像分类、目标检测、语义分割、OCR检测、OCR识别、度量学习（图像特征化）、多标签分类开发逻辑参见文档: [单模型开发应用指南](./single_model_example.md), 双模型任务OCR检测+识别开发逻辑参见文档: [双模型开发应用指南](./double_model_example.md)。
 ```
 
-## 1. 概述
+## 概述
 
 `cloudplat_deploy_code` 封装了勘智在线训练平台模型部署的代码，用户需要在`rtos_sdk`下编译可执行文件部署训练平台得到的模型。编译流程见：[如何编译固件](https://www.kendryte.com/k230_rtos/zh/main/userguide/how_to_build.html)
 
-## 2. 源码说明
+## 源码说明
 
 `cloudplat_deploy_code` 代码实现了训练平台支持的图像分类、目标检测、语义分割、OCR检测、OCR识别、双模型任务OCR检测+识别、度量学习（图像特征化）、多标签分类共计8个任务。代码封装了模型推理、预处理工具方法、配置文件解析、结果绘制的公共部分，放在`common_files`目录下，其他目录分别存放对应任务的推理代码。
 
-### 3. 代码结构
+### 代码结构
 
 下面是代码文件的说明：
 
@@ -34,28 +34,28 @@ cloudplat_deploy_code_linux
 └── build.sh
 ```
 
-## 4. 编译说明
+## 编译说明
 
-### 4.1 参数配置
+### 参数配置
 
 您可以在`common_files`中的`setting.h`配置参数，关于参数配置的解析如下，主要用于配置屏幕显示：
 
-|宏定义参数|说明|
-|:-:|:-:|
-|`ISP_WIDTH`|ISP输出宽度|
-|`ISP_HEIGHT`|ISP输出高度|
-|`DISPLAY_MODE`|显示模式，0为1920×1080 LT9611，1为800×480 ST7701|
-|`DISPLAY_WIDTH`|显示屏幕宽度|
-|`DISPLAY_HEIGHT`|显示屏幕高度|
-|`AI_FRAME_WIDTH`|AI推理帧宽度|
-|`AI_FRAME_HEIGHT`|AI推理帧高度|
-|`AI_FRAME_CHANNEL`|AI推理帧通道数|
-|`USE_OSD`|是否使用OSD，0为不使用，1为使用|
-|`OSD_WIDTH`|OSD图层宽度,用于显示AI推理结果|
-|`OSD_HEIGHT`|OSD图层高度,用于显示AI推理结果|
-|`OSD_CHANNEL`|OSD图层通道数|
+| 宏定义参数 | 说明 |
+| :-: | :-: |
+| `ISP_WIDTH` | ISP输出宽度 |
+| `ISP_HEIGHT` | ISP输出高度 |
+| `DISPLAY_MODE` | 显示模式，0为1920×1080 LT9611，1为800×480 ST7701 |
+| `DISPLAY_WIDTH` | 显示屏幕宽度 |
+| `DISPLAY_HEIGHT` | 显示屏幕高度 |
+| `AI_FRAME_WIDTH` | AI推理帧宽度 |
+| `AI_FRAME_HEIGHT` | AI推理帧高度 |
+| `AI_FRAME_CHANNEL` | AI推理帧通道数 |
+| `USE_OSD` | 是否使用OSD，0为不使用，1为使用 |
+| `OSD_WIDTH` | OSD图层宽度,用于显示AI推理结果 |
+| `OSD_HEIGHT` | OSD图层高度,用于显示AI推理结果 |
+| `OSD_CHANNEL` | OSD图层通道数 |
 
-### 4.2 源码编译
+### 源码编译
 
 进入`src/rtsmart/examples/ai/cloudplat_deploy_code`目录
 
@@ -77,7 +77,7 @@ cd cloudplat_deploy_code
 
 编译产物在 `k230_bin` 目录下。
 
-### 4.3 上板部署
+### 上板部署
 
 将得到的`elf文件`、字体文件和勘智训练平台得到的`kmodel`、`deploy_config.json`以及测试图片拷贝到开发板上的某一目录中，运行命令：
 

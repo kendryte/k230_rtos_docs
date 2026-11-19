@@ -1,4 +1,4 @@
-# FFT 频谱显示 Demo
+# FFT 频谱显示示例
 
 ## 简介
 
@@ -50,7 +50,7 @@ Demo 源码位置：`src/rtsmart/examples/mpp/sample_fft_display/main.c`
 可通过 `./sample_fft_display.elf -h` 查看帮助。当前版本支持以下参数：
 
 | 参数名 | 说明 | 默认值 |
-| ------ | ---- | ------ |
+| --- | --- | --- |
 | `-c <type>` | 连接器类型，必填，可结合 `list_connector` 查看 | 无 |
 | `-w <width>` | OSD 宽度 | 根据旋转后的面板尺寸自动推导 |
 | `-h <height>` | OSD 高度 | 根据旋转后的面板尺寸自动推导 |

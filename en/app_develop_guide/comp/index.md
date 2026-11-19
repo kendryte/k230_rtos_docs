@@ -1,4 +1,4 @@
-# Comprehensive Example Development
+# Integrated Application Examples
 
 This chapter provides cross-module combination examples, showcasing the complete application project form of multi-subsystem collaboration.
 

@@ -1,4 +1,4 @@
-# RVV 应用
+# RVV 应用指南
 
 ## 简介
 
@@ -71,7 +71,7 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=rv64gcv -mabi=lp64d")
 
 ### RVV基本用法
 
-#### 1. 向量配置和加载
+#### 向量配置和加载
 
 ```c
 #include <riscv_vector.h>
@@ -92,7 +92,7 @@ void vector_add_example(float* a, float* b, float* c, int n) {
 }
 ```
 
-#### 2. 向量宽度设置
+#### 向量宽度设置
 
 RVV支持不同的向量宽度（LMUL）：
 
@@ -104,7 +104,7 @@ vfloat32m4_t v4 = ...; // 4倍向量长度
 vfloat32m8_t v8 = ...; // 8倍向量长度
 ```
 
-#### 3. 条件处理
+#### 条件处理
 
 使用掩码进行条件处理：
 
@@ -125,7 +125,7 @@ void vector_conditional_example(float* a, float* b, float* c, int n) {
 }
 ```
 
-#### 4. 归约操作
+#### 归约操作
 
 使用归约操作进行累加：
 

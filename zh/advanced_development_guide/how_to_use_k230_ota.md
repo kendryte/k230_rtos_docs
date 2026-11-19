@@ -1,4 +1,4 @@
-# K230 OTA 功能使用说明
+# OTA 使用指南
 
 本文档介绍 K230 平台上 OTA（Over-The-Air）升级功能的分区布局、整体设计以及应用层接口使用方法，帮助你在 RT-Smart 应用中集成和使用 OTA 能力。
 
@@ -119,7 +119,7 @@ K230 的 OTA 方案基于 **A/B 双槽位** 设计，结合启动介质上的 **
 
 ## `k230_ota.c` 接口说明
 
-头文件：`src/rtsmart/libs/rtsmart_hal/components/k230_ota/k230_ota.h`  
+头文件：`src/rtsmart/libs/rtsmart_hal/components/k230_ota/k230_ota.h`
 实现：`src/rtsmart/libs/rtsmart_hal/components/k230_ota/k230_ota.c`
 
 ### 类型定义

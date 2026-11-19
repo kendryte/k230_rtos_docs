@@ -1,4 +1,4 @@
-# VB Demo
+# Video Buffer (VB) Example
 
 ## Introduction
 

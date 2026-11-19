@@ -1,144 +1,236 @@
-# SBUS HAL Interface Documentation
+# SBUS Communication API Reference
 
-## Hardware Introduction
+## Overview
 
-K230 supports implementing the SBUS (Serial Bus) protocol through the UART interface. SBUS is a serial communication protocol commonly used in remote control receivers, using a 100kbps baud rate, 8 data bits, 2 stop bits, and even parity. It supports 16 channels (11-bit precision per channel), as well as frame lost and failsafe flag bits.
+K230 supports implementing the SBUS (Serial Bus) protocol through the UART interface. SBUS is a serial communication protocol commonly used for remote-control receivers, using a 100 kbps baud rate, 8 data bits, 2 stop bits, and even parity. It supports 16 channels (with 11-bit precision per channel), as well as frame-lost and failsafe flag bits.
 
 ```{warning}
-Before connecting an SBUS device, you must verify that the signal levels of the K230 UART I/O voltage domain match those of the external device; inputting 5 V signals is prohibited. For complete requirements, see [Serial Port Voltage Levels and Adapter Module Safety](../../app_develop_guide/peripheral/uart.md).
+Before connecting an SBUS device, the signal voltage levels of the K230 UART I/O domain and the external device must be verified. Inputting 5 V signals is prohibited. For complete requirements, see [Serial Port Levels and Adapter Module Safety](../../app_develop_guide/peripheral/uart.md).
 ```
 
----
+## API Reference
 
-## Data Structure Description
+### sbus_create
 
-### `sbus_flag_t`
+**Description**
 
-**Description**: SBUS flag bit structure.
+Creates an SBUS device instance and configures the UART parameters.
 
-- `ch17`: Digital channel 17 status
-- `ch18`: Digital channel 18 status
-- `frame_lost`: Frame lost flag
-- `failsafe`: Failsafe flag
+**Syntax**
 
-### `sbus_dev_t`
+```c
+sbus_dev_t sbus_create(int uart_id);
+```
 
-**Description**: SBUS device handle type.
+**Parameters**
 
----
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `uart` | UART device ID; supports 1 ~ 4, representing uart1 ~ uart4 | Input |
 
-## Function Interface Description
+**Return Value**
 
-### `sbus_dev_t sbus_create(int uart_id);`
+| Return Value | Description |
+| --- | --- |
+| Success | Returns the SBUS device handle |
+| Failure | Returns `NULL` |
 
-**Function**: Creates an SBUS device instance and configures UART parameters.
+### sbus_destroy
 
-**Parameters**:
+**Description**
 
-- `uart`: UART device ID, supports 1 ~ 4, representing uart1 ~ uart4
+Destroys the SBUS device instance and releases resources.
 
-**Return Value**:
+**Syntax**
 
-- Success: Returns the SBUS device handle
-- Failure: Returns `NULL`
+```c
+void sbus_destroy(sbus_dev_t dev);
+```
 
----
+**Parameters**
 
-### `void sbus_destroy(sbus_dev_t dev);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `dev` | SBUS device handle | Input |
 
-**Function**: Destroys the SBUS device instance and releases resources.
+**Return Value**
 
-**Parameters**:
+None.
 
-- `dev`: SBUS device handle
+### sbus_set_channel
 
----
+**Description**
 
-### `int sbus_set_channel(sbus_dev_t dev, uint8_t channel_index, uint16_t value);`
+Sets the value of the specified channel.
 
-**Function**: Sets the value of the specified channel.
+**Syntax**
 
-**Parameters**:
+```c
+int sbus_set_channel(sbus_dev_t dev, uint8_t channel_index, uint16_t value);
+```
 
-- `dev`: SBUS device handle
-- `channel_index`: Channel index, range `[0, 15]`
-- `value`: Channel value, 11-bit precision, typical range `[172, 1811]`, mid value 1024
+**Parameters**
 
-**Return Value**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `dev` | SBUS device handle | Input |
+| `channel_index` | Channel index, in the range `[0, 15]` | Input |
+| `value` | Channel value, with 11-bit precision, typically in the range `[172, 1811]`, with a center value of 1024 | Input |
 
-- `0`: Success
-- `-1`: Failure
+**Return Value**
 
----
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-### `int sbus_set_all_channels(sbus_dev_t dev, uint16_t *channels);`
+### sbus_set_all_channels
 
-**Function**: Sets the values of all 16 channels.
+**Description**
 
-**Parameters**:
+Sets the values of all 16 channels.
 
-- `dev`: SBUS device handle
-- `channels`: Array containing 16 channel values
+**Syntax**
 
-**Return Value**:
+```c
+int sbus_set_all_channels(sbus_dev_t dev, uint16_t *channels);
+```
 
-- `0`: Success
-- `-1`: Failure
+**Parameters**
 
----
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `dev` | SBUS device handle | Input |
+| `channels` | Array containing the values of 16 channels | Input |
 
-### `void sbus_set_flags(sbus_dev_t dev, const sbus_flag_t *flags);`
+**Return Value**
 
-**Function**: Sets the SBUS flag bits.
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-**Parameters**:
+### sbus_set_flags
 
-- `dev`: SBUS device handle
-- `flags`: Pointer to the flag bits structure
+**Description**
 
----
+Sets the SBUS flag bits.
 
-### `void sbus_get_flags(sbus_dev_t dev, sbus_flag_t *flags_out);`
+**Syntax**
 
-**Function**: Gets the current SBUS flag bits.
+```c
+void sbus_set_flags(sbus_dev_t dev, const sbus_flag_t *flags);
+```
 
-**Parameters**:
+**Parameters**
 
-- `dev`: SBUS device handle
-- `flags_out`: Pointer to the structure used to store the flag bits
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `dev` | SBUS device handle | Input |
+| `flags` | Pointer to the flag-bit structure | Input |
 
----
+**Return Value**
 
-### `int sbus_send_frame(sbus_dev_t dev);`
+None.
 
-**Function**: Sends an SBUS data frame. Encodes the currently set channel values and flag bits into a 25-byte SBUS frame and sends it via UART.
+### sbus_get_flags
 
-**Parameters**:
+**Description**
 
-- `dev`: SBUS device handle
+Gets the current SBUS flag bits.
 
-**Return Value**:
+**Syntax**
 
-- `0`: Success
-- `-1`: Failure
+```c
+void sbus_get_flags(sbus_dev_t dev, sbus_flag_t *flags_out);
+```
 
----
+**Parameters**
 
-### `void sbus_set_debug(sbus_dev_t dev, bool val);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `dev` | SBUS device handle | Input |
+| `flags_out` | Pointer to the structure used to store the flag bits | Output |
 
-**Function**: Sets the debug mode. In debug mode, the decoded channel values and flag bits will be printed when sending frames.
+**Return Value**
 
-**Parameters**:
+None.
 
-- `dev`: SBUS device handle
-- `val`: `true` to enable debugging, `false` to disable debugging
+### sbus_send_frame
 
----
+**Description**
+
+Sends an SBUS data frame. The currently configured channel values and flag bits are encoded into a 25-byte SBUS frame and sent through the UART.
+
+**Syntax**
+
+```c
+int sbus_send_frame(sbus_dev_t dev);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `dev` | SBUS device handle | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+### sbus_set_debug
+
+**Description**
+
+Sets the debug mode. In debug mode, the decoded channel values and flag bits are printed when a frame is sent.
+
+**Syntax**
+
+```c
+void sbus_set_debug(sbus_dev_t dev, bool val);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `dev` | SBUS device handle | Input |
+| `val` | `true` enables debugging, `false` disables debugging | Input |
+
+**Return Value**
+
+None.
+
+## Data Types
+
+### sbus_flag_t
+
+**Description**
+
+SBUS flag bit structure.
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `ch17` | Digital channel 17 status |
+| `ch18` | Digital channel 18 status |
+| `frame_lost` | Frame loss flag |
+| `failsafe` | Failsafe flag |
+
+### sbus_dev_t
+
+**Description**
+
+SBUS device handle type.
 
 ## Usage Example
 
 Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_sbus.c`
 
-**Notes**:
+**Notes**
 
-1. Before use, the corresponding UART TX pin needs to be configured through FPIOA.
+1. Before use, the corresponding UART TX pin must be configured via FPIOA.

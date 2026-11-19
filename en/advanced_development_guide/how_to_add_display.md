@@ -1,4 +1,4 @@
-# How to Add a New Screen Driver
+# Display Driver Adaptation Guide
 
 This document describes the recommended process for adding a new screen under the current display driver framework. The new framework has removed the old `DSI Debugger` debugging path. When adding a new screen, you should first complete the display driver, pin, and panel selection in `make menuconfig`, and then fill in the code according to the current connector/panel framework.
 
@@ -162,7 +162,7 @@ vbp=250
 vfp=250
 ```
 
-These values will correspond to the `timing` field in `panel_desc`, for example:
+These values should reach `timing` fields in `panel_desc`, such as:
 
 - `pclk_hz` / `pclk_khz`
 - `hactive`
@@ -220,9 +220,9 @@ Let's still give two conversion examples:
 ```shell
 {0xB0,16,{0x0F,0x1E,0x25,0x0D,0x11,0x06,0x12,0x08,0x08,0x2A,0x05,0x12,0x10,0x2B,0x32,0x1F}},
 
-# Remove the outer {}
-# 0xB0 is the command, followed by 16 bytes of parameters, so use 0x39
-# length = 1 command byte + 16 parameter bytes = 17
+# 去掉外层 {}
+# 0xB0 是命令，后面 16 个字节是参数，因此使用 0x39
+# 长度 = 1 个命令字节 + 16 个参数字节 = 17
 
 0x39,0,17,0xB0,0x0F,0x1E,0x25,0x0D,0x11,0x06,0x12,0x08,0x08,0x2A,0x05,0x12,0x10,0x2B,0x32,0x1F
 ```
@@ -231,8 +231,8 @@ Let's still give two conversion examples:
 {0x11,0,{0x00}},
 {REGFLAG_DELAY,120,{}},
 
-# This group can also be converted into the init_sequence array
-# If processed as "1 command + 1 parameter", it can be written as:
+# 这一组也可以转换到 init_sequence 数组中
+# 如果按“1 个命令 + 1 个参数”处理，可以写成：
 
 0x15,120,2,0x11,0x00
 ```
@@ -241,7 +241,7 @@ Let's still give two conversion examples:
 
 The current framework does not simply copy an old panel file and rename it. Instead, it is organized around `connector_type`, `panel_desc`, `panel_ops`, and `panel_drv`.
 
-### 1. First Define or Confirm `connector_type`
+### First Define or Confirm `connector_type`
 
 The screen type definition is located at:
 
@@ -256,7 +256,7 @@ The current project uses `K_CONN_TYPE(chip, bus, w, h, ver)` to generate `k_conn
 
 Even if you are only adding a new resolution variant for an existing chip, you should still follow the existing chip naming convention rather than inventing a separate type encoding.
 
-### 2. Complete the Initialization and Descriptor in the Panel Source File
+### Complete the Initialization and Descriptor in the Panel Source File
 
 The implementation of DSI panels is usually located at:
 
@@ -299,7 +299,7 @@ Taking a DSI panel as an example, `gpio` usually references the pins configured 
 
 This is also why the pins should be configured clearly in `Display Configuration` before adding a new screen.
 
-### 3. Hook the New Panel into the Current Driver Framework
+### Hook the New Panel into the Current Driver Framework
 
 The connector core will look up available panels from `connector_drv_list[]`. The related logic is located at:
 
@@ -311,9 +311,9 @@ The current lookup flow is:
 1. Iterate through the `panel_variants` of each driver
 1. Match the target panel by `connector_type`
 
-Therefore, when adding a new panel, you need to ensure that the new panel ultimately ends up in the `panel_variants` of some `panel_drv`, and that the driver itself is compiled into the image.
+So when adding a new panel, you need to make sure that the new panel is finally able to access a certain `panel_drv` It's... `panel_variants` And the drive itself will be compiled into the mirror.
 
-### 4. Wire the New Panel into Kconfig and Makefile
+### Wire the New Panel into Kconfig and Makefile
 
 After completing the panel source code, you also need to wire it into the build system.
 
@@ -330,13 +330,13 @@ MPP Configuration -> Display Configuration -> Display Panel Drivers Configuratio
 
 Makefile is responsible for deciding whether to compile the corresponding source file based on the Kconfig option. For example, the current DSI panel wiring is:
 
-```make
+```makefile
 src-$(CONFIG_MPP_DSI_ENABLE_LCD_ST7701) += src/panels/mipi_st7701.c
 ```
 
-When adding a new panel, you should add an entry in the same way, and add a corresponding `config` entry in `Kconfig`.
+When adding a new panel, a new item should be added in the same way and a corresponding `config` entry should be added to `Kconfig`.
 
-### 5. Add Mapping if CanMV Python Interface Support Is Required
+### Add Mapping if CanMV Python Interface Support Is Required
 
 If the panel is not only used in C samples but is also expected to be optional in the CanMV Python interface, you also need to modify:
 
@@ -365,7 +365,7 @@ Before submitting code, it is recommended to check at least the following items:
 
 ## Frequently Asked Questions
 
-### 1. A panel option is not visible in menuconfig
+### A panel option is not visible in menuconfig
 
 Priorities to check:
 
@@ -373,17 +373,17 @@ Priorities to check:
 1. Whether the Kconfig entry `depends on` an upper-level driver switch
 1. Whether the Kconfig configuration corresponding to the new panel has been connected
 
-### 2. Compilation succeeds, but the new panel is not visible in `list_connector`
+### Compilation succeeds, but the new panel is not visible in `list_connector`
 
 Priorities to check:
 
 1. Whether the `Makefile` compiles the corresponding panel source file
 1. Whether the driver list in `connector_dev.c` includes the `panel_drv` corresponding to the panel
-1. Whether the new `panel_desc` is actually registered in `panel_variants`
+1. Whether the new `panel_desc` is actually mounted in `panel_variants`
 
 > `list_connector` is only compiled in the RTOS SDK
 
-### 3. The screen is powered on but no image is displayed
+### The screen is powered on but no image is displayed
 
 Priorities to check:
 

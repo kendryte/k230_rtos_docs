@@ -1,4 +1,4 @@
-# VO OSD Demo
+# OSD 图像叠加示例
 
 ## 简介
 

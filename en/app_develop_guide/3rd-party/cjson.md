@@ -1,4 +1,4 @@
-# cJSON Example
+# cJSON Usage Example
 
 ## Introduction
 

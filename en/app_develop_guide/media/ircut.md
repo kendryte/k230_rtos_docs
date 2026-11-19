@@ -1,4 +1,4 @@
-# IR-Cut
+# IR-Cut Day/Night Switching Example
 
 ## Introduction
 
@@ -13,7 +13,7 @@ The filter and the ISP configuration are two separate things and must be switche
 The software is divided into three layers:
 
 | Layer | What It Does | What It Does Not Do |
-|----|--------|----------|
+| --- | --- | --- |
 | `ircut_ctrl` | Outputs GPIO waveforms according to the module wiring and remembers the current mode | Does not write sensor registers, determine day or night, load JSON, or control the infrared illuminator |
 | VICAP | Actuates the filter during `kd_mpi_vicap_init`; only in infrared mode does it add `-ir` to the ISP database name | Does not poll brightness or actuate the filter again during `deinit` |
 | ISP | Reads the current exposure and color ratios and provides one switching recommendation | Does not stop the stream, reinitialize, or actuate GPIO |
@@ -25,17 +25,17 @@ The module reset pin is not part of IR-Cut. For example, on the current IMX415 b
 There are two filter circuits, and both applications call `kd_mpi_vicap_set_ircut` without selecting the waveform themselves. The wiring method is specified in the configuration for the corresponding CSI port on the board. Each port supports only one method. The default is `None`, indicating that the port has no filter.
 
 | | Level Hold `K_IRCUT_CTRL_LEVEL` | Pulse `K_IRCUT_CTRL_PULSE` |
-|---|---|---|
+| --- | --- | --- |
 | Number of Pins Used | One: `level.gpio` | Two: `pulse.open_gpio` and `pulse.close_gpio` |
 | Color | This pin is set to `level.color_level` and held continuously | The open pin is high and the close pin is low; after holding for `pulse.pulse_ms`, both return to `pulse.idle_level` |
 | Infrared | This pin is set to the opposite level and held continuously | The open pin is low and the close pin is high; after the same pulse, both are released |
 | How the Filter Is Held in Position | The driver chip or coil holds the position by level | Mechanical self-locking. The coil must be released after pulsing; otherwise, it will continue to generate heat |
 | Whether the Mode Can Be Determined from the Pin Levels After Switching | The level remains on the pin. The read interface still returns the previously recorded mode | Both pins are already at the idle level, so only the previously recorded mode can be used |
-| Call Duration | One GPIO write | Blocks for `pulse.pulse_ms` in the ioctl. Uses 200 ms when set to 0. Do not call it from a frame interrupt |
-| Reversed Polarity | Swap `level.color_level` between 0 and 1. With reversed polarity, daytime images will appear pink | Swap the two pins |
+| How long will it take to call? | Write it once. | Block `pulse.pulse_ms` in octl. Use 200 ms when filling 0. Do not call in frame interrupt |
+| Polar Reverse | Put it on. `level.color_level` Intersect between 0 and 1. The image will pollute during the day. | Tighten your feet. |
 | Current IMX415 Board | Uses this method. GPIO10, with color level 1 and infrared level 0 | This board does not use this wiring method |
 
-`pulse.idle_level` is generally 0. The two pins must not have the same number.
+`pulse.idle_level` is usually `0`. The two pins must have different numbers.
 
 ### ISP Configuration
 
@@ -54,9 +54,9 @@ The infrared configuration requires an `-ir` bin, or both `-ir_manual.json` and 
 
 ### Automatic Switching Criteria
 
-The ISP provides only one recommendation at a time and does not actuate the filter. `sample_sensor_ircut -auto` obtains a recommendation approximately every 500 ms and stops the stream and reinitializes only after three consecutive recommendations in the same direction. When the direction changes, the count restarts at 1.
+The ISP returns one recommendation per call and does not move the filter. `sample_sensor_ircut -auto` polls approximately every 500 ms, and stops and reinitializes the stream only after 3 consecutive recommendations in the same direction. When the direction changes, the count restarts at 1.
 
-The day/night signal uses exposure ratios rather than image brightness. After AE converges, brightness remains near the target, and bright and dark scenes may look similar, making it difficult to distinguish day from night. The darker the scene, the closer the integration time or gain is to the upper limit for the current mode, and the closer `exposure_index` is to 1.
+Day/night detection uses the exposure ratio rather than image brightness. Once AE settles, brightness stays near the target, so bright and dark scenes can look alike. As the scene gets darker, the integration time or gain approaches the current mode's limit and `exposure_index` approaches 1.
 
 ```text
 exposure_index = (积分时间_秒 × again × dgain)
@@ -75,7 +75,7 @@ bg = sum(B) / mean(Gr, Gb)
 When the grid does not yet contain data from the first frame, these two values are 0, indicating that no data has been read. A value of 0 does not participate in window comparisons and does not trigger a recommendation to switch back to color.
 
 | Current Mode | Recommendation | Condition |
-|----------|------|------|
+| --- | --- | --- |
 | Color | Switch to infrared | `index > day2night` |
 | Infrared | Switch back to color | `index < night2day`, and either R/G falls outside `[rg_min, rg_max]` or B/G falls outside `[bg_min, bg_max]` |
 | Any | Do not switch | All other cases. Equality does not count as crossing the threshold |
@@ -122,7 +122,7 @@ In infrared mode, when `index` is below 0.20 and at least one of R/G or B/G fall
 [ir] switch ir (filter off) -> color (filter on)
 ```
 
-No switch occurs when `index` is exactly 0.75 or 0.20. No switch occurs when `index` remains between 0.20 and 0.75 in color mode. Within 2000 ms after a successful switch, the demo does not query again, preventing another count before AE has stabilized.
+`index` just equals 0.75 or 0.20 not to be changed. Nor does `index` in colour mode be switched between 0.20 and 0.75. No search is made in demo in 2000 ms after the switch has been successful, avoiding AE being counted again before it has been stabilized.
 
 ## API Description
 
@@ -148,7 +148,7 @@ typedef enum {
 **Members**
 
 | Member | Value | Description |
-|------|------|------|
+| --- | --- | --- |
 | `K_IRCUT_MODE_COLOR` | 0 | Color. The IR-cut filter blocks infrared light, and the ISP uses a database without `-ir` |
 | `K_IRCUT_MODE_IR` | 1 | Infrared. The IR-cut filter moves away, and the ISP database name is appended with `-ir` |
 
@@ -171,7 +171,7 @@ typedef enum {
 **Members**
 
 | Member | Value | Description |
-|------|------|------|
+| --- | --- | --- |
 | `K_IRCUT_CTRL_NONE` | 0 | No IR-cut filter. In this case, `isSupport` is 0, and the other wiring fields are ignored |
 | `K_IRCUT_CTRL_LEVEL` | 1 | One GPIO with a maintained level. Uses `level.gpio` and `level.color_level` |
 | `K_IRCUT_CTRL_PULSE` | 2 | Two GPIOs that are released after the pulse. Uses `pulse.open_gpio`, `pulse.close_gpio`, `pulse.pulse_ms`, and `pulse.idle_level` |
@@ -204,8 +204,8 @@ typedef struct {
 **Members**
 
 | Member | Value | Description |
-|------|------|------|
-| `isSupport` | 0 or non-zero | A non-zero value indicates that this module has an IR-cut filter. When it is 0, `set` / `get` fail, but `get_ircut_caps` still succeeds |
+| --- | --- | --- |
+| `isSupport` | 0 or not 0 | Not 0 for this module to have a filter. 0 hours `set` / `get` # Failure # `get_ircut_caps` Still successful. |
 | `type` | See `k_ircut_ctrl_type` | Determines whether to read `level` or `pulse`. Both wiring methods share the same memory region, and the fields for the other method are invalid |
 | `level.gpio` | Board-level GPIO number; must be `>= 0` | The only IR-cut filter pin for the level-maintained type. It is currently 10 for the IMX415 |
 | `level.color_level` | 0 or 1 | The level written to `level.gpio` in color mode; infrared mode writes the opposite level. It is currently 1 for the IMX415 |
@@ -236,8 +236,8 @@ typedef struct {
 **Members**
 
 | Member | Value | Description |
-|------|------|------|
-| `exposure_index` | `0..1` | The ratio of the current exposure to the AE upper limit for this mode. The darker the scene, the closer the value is to 1. Equality with the threshold does not count as exceeding it |
+| --- | --- | --- |
+| `exposure_index` | `0..1` | Current exposure relative to the AE limit for the current mode. It approaches 1 as the scene gets darker. Equality does not count as crossing the threshold. |
 | `integration_time_s` | Seconds, greater than 0 | The current integration time. The raw interface value is in microseconds, but it has already been converted to seconds here |
 | `again` | Greater than 0 | The current analog gain |
 | `dgain` | Greater than 0 | The current digital gain |
@@ -263,7 +263,7 @@ typedef enum {
 **Members**
 
 | Member | Value | Description |
-|------|------|------|
+| --- | --- | --- |
 | `K_ISP_IR_SWITCH_NONE` | 0 | Maintain the current mode |
 | `K_ISP_IR_SWITCH_TO_IR` | 1 | Suggests switching from color to infrared |
 | `K_ISP_IR_SWITCH_TO_COLOR` | 2 | Suggests switching from infrared back to color |
@@ -291,7 +291,7 @@ typedef struct {
 **Members**
 
 | Member | Value | Description |
-|------|------|------|
+| --- | --- | --- |
 | `enable` | `K_TRUE` or `K_FALSE` | When `K_FALSE`, exposure is not read, and `suggest` is directly set to `NONE` |
 | `day2night` | `(0, 1]`, and greater than `night2day` | The exposure ratio for switching from color to infrared. The demo uses `0.75` |
 | `night2day` | `(0, 1]`, and less than `day2night` | The exposure ratio for switching from infrared back to color. The demo uses `0.20` |
@@ -317,14 +317,14 @@ k_s32 kd_mpi_sensor_ircut_set(k_s32 fd, k_ircut_mode mode);
 **Parameters**
 
 | Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `fd` | `k_s32` | Sensor descriptor returned by `kd_mpi_sensor_open`; must be `>= 0` | Input |
 | `mode` | `k_ircut_mode` | `0` for color, `1` for infrared. Other values do not switch the pins and return an error | Input |
 
 **Return value**
 
 | Return value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success; the filter has been switched according to `mode` |
 | Non-`0` | Invalid descriptor, module does not support it, or `mode` is invalid |
 
@@ -346,14 +346,14 @@ k_s32 kd_mpi_sensor_ircut_get(k_s32 fd, k_ircut_mode *mode);
 **Parameters**
 
 | Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `fd` | `k_s32` | Sensor descriptor; must be `>= 0` | Input |
 | `mode` | `k_ircut_mode *` | Outputs `0` or `1`. The pointer must not be null | Output |
 
 **Return value**
 
 | Return value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success; `*mode` has been written |
 | `K_ERR_VICAP_NULL_PTR` | `mode` is null |
 | Non-`0` | The module does not support an IR-cut filter, or the descriptor is invalid. In this case, `*mode` is not written |
@@ -371,14 +371,14 @@ k_s32 kd_mpi_sensor_get_ircut_caps(k_s32 fd, k_sensor_ircut_caps *caps);
 **Parameters**
 
 | Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `fd` | `k_s32` | Sensor descriptor; must be `>= 0` | Input |
-| `caps` | `k_sensor_ircut_caps *` | Outputs the capabilities. When there is no IR-cut filter, `isSupport` is 0 and all other fields are 0. The pointer must not be null | Output |
+| `caps` | `k_sensor_ircut_caps *` | Output capability. `isSupport` is 0 without a filter and the remaining field is 0. The pointer cannot be empty. | Output |
 
 **Return value**
 
 | Return value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success. Returns 0 even when there is no IR-cut filter |
 | `K_ERR_VICAP_NULL_PTR` | `caps` is null |
 | Non-`0` | Invalid descriptor |
@@ -396,14 +396,14 @@ k_s32 kd_mpi_vicap_set_ircut(k_vicap_dev dev_num, k_ircut_mode mode);
 **Parameters**
 
 | Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `dev_num` | `k_vicap_dev` | VICAP device number. Values `0`, `1`, and `2` correspond to `VICAP_DEV_ID_0` through `VICAP_DEV_ID_2` | Input |
 | `mode` | `k_ircut_mode` | `0` for color; the database name is not changed during initialization. `1` for infrared; `-ir` is appended to `database_name` during initialization | Input |
 
 **Return value**
 
 | Return value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success; the request has been recorded |
 | `K_ERR_VICAP_INVALID_DEVID` | `dev_num` is not in `0..2` |
 | `K_ERR_VICAP_ILLEGAL_PARAM` | `mode` is neither `0` nor `1` |
@@ -434,14 +434,14 @@ k_s32 kd_mpi_isp_ir_query(k_isp_dev dev, k_isp_ir_meter *meter);
 **Parameters**
 
 | Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `dev` | `k_isp_dev` | ISP device that is already streaming. Values `0`, `1`, and `2`; the device must be `enable` and hold an ISP handle. It is the same as the current VICAP device | Input |
 | `meter` | `k_isp_ir_meter *` | Outputs this sample. The pointer must not be null. On failure, the caller-provided contents are not modified | Output |
 
 **Return value**
 
 | Return value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success; `meter` has been written |
 | `K_ERR_VICAP_NULL_PTR` | `meter` is null |
 | `K_ERR_VICAP_INVALID_DEVID` | `dev` is not in `0..2` |
@@ -450,7 +450,7 @@ k_s32 kd_mpi_isp_ir_query(k_isp_dev dev, k_isp_ir_meter *meter);
 **Notes**
 
 - Call it in the application thread; it does not need to be called every frame.
-- The function still succeeds when the grid is not ready, and `rg` and `bg` are 0.
+- The function still succeeds if the grid is not ready; `rg` and `bg` are both `0`.
 - The current exposure can also be read in manual AE mode. Automatic switching is meaningful only when AE is enabled in the preview; otherwise, `exposure_index` cannot reach the limit.
 
 ### kd_mpi_isp_ir_auto_run_once
@@ -466,14 +466,14 @@ k_s32 kd_mpi_isp_ir_auto_run_once(k_isp_dev dev, k_isp_ir_auto_attr *attr);
 **Parameters**
 
 | Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
+| --- | --- | --- | --- |
 | `dev` | `k_isp_dev` | ISP device that is already streaming, with values `0`, `1`, and `2`. When `enable` is `K_FALSE`, this device is not read | Input |
 | `attr` | `k_isp_ir_auto_attr *` | Inputs the thresholds, color window, and current mode, and outputs `suggest`. The pointer must not be null. See `k_isp_ir_auto_attr` for the valid values of each field | Input, Output |
 
 **Return value**
 
 | Return value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success; `attr->suggest` has been written |
 | `K_ERR_VICAP_NULL_PTR` | `attr` is null |
 | `K_ERR_VICAP_ILLEGAL_PARAM` | The thresholds, color window, or `mode` is outside the permitted range. `suggest` is not written |
@@ -484,7 +484,7 @@ k_s32 kd_mpi_isp_ir_auto_run_once(k_isp_dev dev, k_isp_ir_auto_attr *attr);
 
 - When `enable == K_FALSE`, `NONE` is written directly and 0 is returned without checking whether the device is streaming.
 - The absence of an IR-cut filter does not cause this function to fail. The pins are switched by the subsequent `kd_mpi_vicap_init`.
-- The function does not remember the previous recommendation. The demo calls it once every 500 ms and switches only after three consecutive recommendations in the same direction.
+- The function does not remember the previous recommendation. The example calls it every 500 ms and switches only after 3 consecutive recommendations in the same direction.
 
 **Example**
 
@@ -514,7 +514,7 @@ src/rtsmart/examples/mpp/sample_sensor_ircut/
 ## Supported Parameters
 
 | Parameter | Description | Default |
-|------|------|--------|
+| --- | --- | --- |
 | `-c` | Connector type, required | None |
 | `-s` | CSI index, 0–2 | 0 |
 | `-stype` | `k_vicap_sensor_type`, required. Run `list_sensor` in `msh` on the board and use the type number in the output | None |
@@ -523,9 +523,9 @@ src/rtsmart/examples/mpp/sample_sensor_ircut/
 | `-rg <min> <max>` | Infrared lamp R/G window | 0.74 1.09 |
 | `-bg <min> <max>` | Infrared lamp B/G window | 0.74 1.09 |
 
-Do not hard-code `-stype`. The number changes depending on the sensors enabled in the firmware. Use the `number -> name` printed by `list_sensor` on the current board as the authority. Use `list_connector` to query `-c`.
+`-stype` Do not write to death. The number changes the Sensor opened in the Fireware, using the current board. `list_sensor` Printed `Number -> Name` Subject to. `-c` Use `list_connector` Query.
 
-The criteria for `-auto` are `day2night = 0.75` and `night2day = 0.20`. It queries once every 500 ms and switches only after three consecutive readings in the same direction. After a successful switch, it waits idly for 2000 ms. Press `q` to exit.
+In `-auto` mode, the thresholds are `day2night = 0.75` and `night2day = 0.20`. The example polls every 500 ms and switches after 3 consecutive recommendations in the same direction. After a successful switch, it waits 2000 ms. Press `q` to exit.
 
 ## Usage Instructions
 
@@ -538,9 +538,9 @@ With `None`, this port has no filter. The sensor can still probe successfully. `
 After selecting `Level hold, one GPIO`, two entries appear:
 
 | Menu Entry | What to Enter |
-|--------|--------|
+| --- | --- |
 | `CSI0 IR-Cut GPIO` | The pin connected to the filter. A value less than 0 is treated as unsupported |
-| `CSI0 IR-Cut color level` | Color level, which can only be 0 or 1. Infrared uses the opposite level |
+| `CSI0 IR-Cut color level` | Colour level, 0 or 1 only. Infrared use opposite level |
 
 The current IMX415 board uses this configuration. It can be written directly into `configs/k230_rtos_01studio_defconfig`:
 
@@ -553,7 +553,7 @@ CONFIG_MPP_CSI_DEV0_IRCUT_COLOR_LEVEL=1
 After selecting `Pulse, two GPIOs`, the two level-hold entries are hidden and replaced with these four entries. The pin numbers below are only examples and must be replaced with the numbers from the schematic:
 
 | Menu Entry | What to Enter |
-|--------|--------|
+| --- | --- |
 | `CSI0 IR-Cut open GPIO` | The pin to be pulled high in color mode |
 | `CSI0 IR-Cut close GPIO` | The pin to be pulled high in infrared mode. It cannot be the same as the open pin |
 | `CSI0 IR-Cut pulse ms` | Coil energization duration in milliseconds. If 0 is entered, the driver uses 200 ms |
@@ -567,7 +567,7 @@ CONFIG_MPP_CSI_DEV0_IRCUT_PULSE_MS=200
 CONFIG_MPP_CSI_DEV0_IRCUT_IDLE_LEVEL=0
 ```
 
-For CSI1 and CSI2, replace the menu names and `DEV0` in `CONFIG_MPP_CSI_DEV0` with `DEV1` and `DEV2`. Do not configure these entries for ports without a filter.
+CSI1, CSI2 put menu names and `CONFIG_MPP_CSI_DEV0` Yeah. `DEV0` Change it to `DEV1`, `DEV2`. Don't write these items without a filter.
 
 Do not add the filter pin to the sensor driver or enter it in `CSI0 Reset GPIO`. The reset is used to power up the entire module and is not on the same line as the filter. Whichever sensor probes successfully on this port uses that port's wiring, so the same IMX415 driver can be used on boards with or without a filter.
 
@@ -577,7 +577,7 @@ After modifying the defconfig, regenerate and rebuild the firmware with this con
 
 ### Compilation
 
-Enable `RTSMART_MPP_ENABLE_SAMPLE_SENSOR_IRCUT` in `make menuconfig` in the SDK root directory, and then rebuild the firmware. The color and `-ir` JSON files must also be placed on the board.
+In SDK Root Directory `make menuconfig` Open `RTSMART_MPP_ENABLE_SAMPLE_SENSOR_IRCUT`, compile the first message. on-deveice and put the color on `-ir` JSON.
 
 ### Manually Specify the Startup Mode
 
@@ -586,7 +586,7 @@ Call it once before `kd_mpi_vicap_init`. The device and channel attributes must 
 ```c
 kd_mpi_vicap_set_dev_attr(dev, dev_attr);
 kd_mpi_vicap_set_chn_attr(dev, chn, chn_attr);
-kd_mpi_vicap_set_ircut(dev, K_IRCUT_MODE_COLOR);   /* or K_IRCUT_MODE_IR */
+kd_mpi_vicap_set_ircut(dev, K_IRCUT_MODE_COLOR);   /* 或 K_IRCUT_MODE_IR */
 kd_mpi_vicap_init(dev);
 kd_mpi_vicap_start_stream(dev);
 ```
@@ -611,7 +611,7 @@ If initialization fails, do not update the mode saved by the application. Repeat
 
 ### Automatic Switching
 
-The application saves the current mode. After the stream starts, call `kd_mpi_isp_ir_auto_run_once` approximately every 500 ms and enter the mode from the last successful initialization in `attr.mode`. It is recommended that the same non-`NONE` value appear three consecutive times before performing the runtime switching sequence above. Reset the counter whenever the direction changes.
+The application stores the current mode. Once streaming starts, call `kd_mpi_isp_ir_auto_run_once` approximately every 500 ms and set `attr.mode` to the mode that was last initialized successfully. Follow the runtime switching sequence above only after 3 consecutive identical recommendations other than `NONE`.
 
 ```c
 k_isp_ir_auto_attr attr = {
@@ -676,7 +676,7 @@ In infrared mode, if the exposure is already below `night2day` but both ratios r
 
 If initialization fails, `restore` will be printed, and an attempt will be made to restart the stream using the mode from before the switch. If restoration also fails, `pipeline is down` will be printed before exiting.
 
-```{admonition} Tip
+```{admonition} Message
 - First enable IR-Cut on the corresponding CSI port. With the default `None`, requesting infrared will not actuate the pins.
 - The infrared JSON must be placed in `/bin` together with the color JSON. Infrared initialization will fail if the `-ir` file is missing.
 - Keep AE enabled during automatic switching. The demo enables AE, AWB, and DNR3 by default.

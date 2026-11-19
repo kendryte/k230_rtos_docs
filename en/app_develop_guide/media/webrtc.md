@@ -1,4 +1,4 @@
-# WebRTC Demo
+# WebRTC Usage Examples
 
 ## Introduction
 

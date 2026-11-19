@@ -12,7 +12,7 @@ The triple-camera AI application refers to simultaneously using three cameras on
 
 1. **vicap (video input capture) module**: Configures camera (Sensor) device properties and each channel properties, including resolution, frame rate, data format, etc. It delivers camera data to the screen for display in a bound manner, and obtains camera frame data for AI inference.
 1. **vo (video output) module**: Configures display device (Display) and each display layer properties, including position, resolution, frame rate, data format, etc. It implements real-time display of camera or other module-sent display frames. It includes a video layer and an OSD layer, which are responsible for displaying video frames and overlaid text information, respectively. The video layer only supports yuv format, and the OSD layer only supports rgb format.
-1. **kpu module**: Responsible for loading `kmodel`, configuring the input and output `tensor` of `kmodel`, and completing model inference.
+1. **kpu module**: Loads `kmodel`, configures `kmodel` input output `tensor` and completes model reasoning.
 1. **ai2d module**: Responsible for preprocessing the model input image, supporting five defined preprocessing scaling methods. See the document [usage_ai2d](./usage_ai2d.md) for usage.
 
 - **Task flow**:
@@ -31,50 +31,50 @@ The example code is located in the `src/rtsmart/examples/ai/triple_camera_ai` di
 triple_camera_ai
 ├── cmake
 ├── src
-│    ├── ai_base.cc         # Model inference encapsulation implementation
-│    ├── ai_base.h          # Model inference header file
-│    ├── ai_utils.cc        # Model inference utility methods
-│    ├── ai_utils.h         # Model inference utility methods header file
-│    ├── anchors_320.cc     # Anchors used by the 320-input face detection model
-│    ├── face_detection.cc  # Face detection task scenario implementation, including preprocessing, inference, postprocessing, and result drawing adapted to this scenario model
-│    ├── hand_detection.cc  # Palm detection task scenario implementation, including preprocessing, inference, postprocessing, and result drawing adapted to this scenario model
-│    ├── hand_detection.h   # Palm detection task scenario header file
-│    ├── yolov8_detect.cc   # YOLO 80-class detection task scenario implementation, including preprocessing, inference, postprocessing, and result drawing adapted to this scenario model
-│    ├── yolov8_detect.h    # YOLO 80-class detection task scenario header file
-│    ├── main.cc            # Main function implementation, implementing specific AI application scenarios based on the interfaces provided by the three task header files
-│    ├── scoped_timing.h    # Provides timing utilities to help with development and debugging
-│    ├── setting.h          # Provides macro definitions for configuration parameters, implementing display device configuration and AI inference image resolution configuration
-│    ├── video_pipeline.cc  # Triple-camera configuration flow implementation, including camera initialization, display device initialization, dumping one frame of AI inference image, inserting one frame of display image, etc.
-│    ├── video_pipeline.h   # Triple-camera configuration flow header file
-│    └── CMakeLists.txt     # CMakeLists.txt for triple-camera configuration flow
-├── utils                   # kmodel and scripts that can be used directly
-├── CMakeLists.txt          # CMakeLists.txt, used to build the entire application (Method 1)
-├── build_app.sh            # Build script
-└── Makefile                # Makefile, used to build the entire application (Method 2)
+│    ├── ai_base.cc         # 模型推理封装实现
+│    ├── ai_base.h          # 模型推理头文件
+│    ├── ai_utils.cc        # 模型推理工具方法
+│    ├── ai_utils.h         # 模型推理工具方法头文件
+│    ├── anchors_320.cc     # 320输入人脸检测模型使用的anchor
+│    ├── face_detection.cc  # 人脸检测任务场景实现，包括适应该场景模型的前处理、推理、后处理、结果绘制等
+│    ├── hand_detection.cc  # 手掌检测任务场景实现，包括适应该场景模型的前处理、推理、后处理、结果绘制等
+│    ├── hand_detection.h   # 手掌检测任务场景头文件
+│    ├── yolov8_detect.cc   # YOLO 80类别检测任务场景实现，包括适应该场景模型的前处理、推理、后处理、结果绘制等
+│    ├── yolov8_detect.h    # YOLO 80类别检测任务场景头文件
+│    ├── main.cc            # 主函数实现，基于三个任务头文件提供的接口实现具体的AI应用场景
+│    ├── scoped_timing.h    # 提供计时工具，帮助开发调试
+│    ├── setting.h          # 提供配置参数的宏定义，实现显示设备配置和AI推理图像分辨率的配置
+│    ├── video_pipeline.cc  # 三路摄像头配置流程实现，包括摄像头初始化、显示设备初始化、dump一帧AI推理图像、插入一帧显示图像等
+│    ├── video_pipeline.h   # 三路摄像头配置流程头文件
+│    └── CMakeLists.txt     # 三路摄像头配置流程的CMakeLists.txt
+├── utils                   # 可以直接使用的kmodel和脚本
+├── CMakeLists.txt          # CMakeLists.txt，用于构建整个应用（方式一）
+├── build_app.sh            # 编译脚本
+└── Makefile                # Makefile，用于构建整个应用（方式二）
 ```
 
 ### Code Function Introduction
 
 The following describes the roles of different files in the existing code:
 
-| File Name                    |         Function     |
-|--------------------------- | -----------------|
-|ai_base.h|Provides interfaces used in the model inference process|
-|ai_bash.cc|Provides the implementation of the model inference methods defined in ai_bash.h|
-|ai_utils.h|Provides common utility function interfaces|
-|ai_utils.cc|Provides the implementation of the utility functions defined in ai_utils.h|
-|scoped_timing.h|Provides timing utilities to help with development and debugging|
-|setting.h|Provides configuration parameter interfaces, implementing display device parameter configuration and AI inference image resolution configuration|
-|video_pipeline.h|Provides interfaces for the triple-camera configuration flow, including camera initialization, display device initialization, dumping one frame of AI inference image, inserting one frame of display image, etc.|
-|video_pipeline.cc|Provides the implementation of the triple-camera configuration flow interfaces defined in video_pipeline.h|
-|face_detection.h|Provides interfaces for specific task scenarios (here face detection), including preprocessing, inference, postprocessing, and result drawing|
-|face_detection.cc|Provides the implementation of the task scenario interfaces defined in face_detection.h|
-|hand_detection.h|Provides interfaces for specific task scenarios (here palm detection), including preprocessing, inference, postprocessing, and result drawing|
-|hand_detection.cc|Provides the implementation of the task scenario interfaces defined in hand_detection.h|
-|yolov8_detect.h|Provides interfaces for specific task scenarios (here YOLO 80-class detection), including preprocessing, inference, postprocessing, and result drawing|
-|yolov8_detect.cc|Provides the implementation of the task scenario interfaces defined in yolov8_detect.h|
-|anchors_320.cc|Anchor data used by the face detection task|
-|main.cc|Main function implementation, implementing specific AI application scenarios based on the interfaces provided by face_detection.h, hand_detection.h, and yolov8_detect.h, using three task scenarios to perform face detection, palm detection, and YOLO 80-class detection on the images captured by the three cameras. The KPUs are exclusive between multiple threads, requiring the addition of thread synchronization locks|
+| File Name | Function |
+| --- | --- |
+| ai_base.h | Provides interfaces used in the model inference process |
+| ai_bash.cc | Provides the implementation of the model inference methods defined in ai_bash.h |
+| ai_utils.h | Provides common utility function interfaces |
+| ai_utils.cc | Provides the implementation of the utility functions defined in ai_utils.h |
+| scoped_timing.h | Provides timing utilities to help with development and debugging |
+| setting.h | Provides configuration parameter interfaces, implementing display device parameter configuration and AI inference image resolution configuration |
+| video_pipeline.h | Provides interfaces for the triple-camera configuration flow, including camera initialization, display device initialization, dumping one frame of AI inference image, inserting one frame of display image, etc. |
+| video_pipeline.cc | Provides the implementation of the triple-camera configuration flow interfaces defined in video_pipeline.h |
+| face_detection.h | Provides interfaces for specific task scenarios (here face detection), including preprocessing, inference, postprocessing, and result drawing |
+| face_detection.cc | Provides the implementation of the task scenario interfaces defined in face_detection.h |
+| hand_detection.h | Provides interfaces for specific task scenarios (here palm detection), including preprocessing, inference, postprocessing, and result drawing |
+| hand_detection.cc | Provides the implementation of the task scenario interfaces defined in hand_detection.h |
+| yolov8_detect.h | Provides interfaces for specific task scenarios (here YOLO 80-class detection), including preprocessing, inference, postprocessing, and result drawing |
+| yolov8_detect.cc | Provides the implementation of the task scenario interfaces defined in yolov8_detect.h |
+| anchors_320.cc | Anchor data used by the face detection task |
+| main.cc | Main function implementation, implementing specific AI application scenarios based on the interfaces provided by face_detection.h, hand_detection.h, and yolov8_detect.h, using three task scenarios to perform face detection, palm detection, and YOLO 80-class detection on the images captured by the three cameras. The KPUs are exclusive between multiple threads, requiring the addition of thread synchronization locks |
 
 - `ai_base.h` and `ai_base.cc` implement the encapsulation base class for model inference, implementing the interfaces for `kmodel` initialization, model input and output initialization, running, and getting output. See the file comments for the code; `scoped_timing.h` provides timing utilities; **these files generally do not need to be modified**.
 
@@ -82,7 +82,7 @@ The following describes the roles of different files in the existing code:
 
 - `setting.h`, `video_pipeline.h`, and `video_pipeline.cc` implement the configuration and operations of UVC camera, display device, decoder, noai2d format conversion, dump frame and insert display frame, as well as AI inference frame acquisition and OSD display overlay methods. They currently support `LT9611 HDMI 1920*1080` and `ST7701 LCD 800*480` display modes; **you only need to modify these files if you need to add new screen support; otherwise, they can remain unchanged**. At the same time, if you need to add new camera channels, you also need to modify these files.
 
-- `face_detection.h`, `face_detection.cc`, `hand_detection.h`, `hand_detection.cc`, `yolov8_detect.h`, `yolov8_detect.cc`, and `main.cc` are the files that users need to focus on when developing applications. For writing reference, see the corresponding files under `src/rtsmart/examples/ai/triple_camera_ai`. Users can replace the application tasks according to their own needs. The header file and implementation file of the task scenario mainly **implement the input preprocessing, inference (usually directly calling the `run` method in `ai_base.h`), and model postprocessing code for the task model**; the `main.cc` file needs to modify the logic of the multi-thread model inference, including **the instance initialization of specific task scenario classes, and the calls to preprocessing, model inference, postprocessing, and result drawing interfaces**.
+- `face_detection.h`, `face_detection.cc`, `hand_detection.h`, `hand_detection.cc`, `yolov8_detect.h`, `yolov8_detect.cc` and `main.cc` It's a document that users need to focus on when developing applications and to prepare references `src/rtsmart/examples/ai/triple_camera_ai` The corresponding files are sufficient and the user can replace the task with the scene that he or she needs. of which mission scenario headlines and realization documents **Pre-entry processing, reasoning (general direct call) of the mission model `ai_base.h` Medium `run`), code for the reprocessing part of the model**; The `main.cc` file needs to modify the logic of the reasoning of the multilinear model, including **Initialization of mission-specific scenario-type examples, call for pre-processing, model reasoning, reprocessing and results mapping interfaces**。
 
 ### Code Details
 
@@ -90,20 +90,20 @@ The following describes the roles of different files in the existing code:
 
 The macro definition parameters configured in `setting.h` are mainly used to set the camera output image, screen display, OSD layer, and the resolution of the AI inference image.
 
-|Macro Definition Parameter|Description|
-|:-:|:-:|
-|`ISP_WIDTH`|ISP output width|
-|`ISP_HEIGHT`|ISP output height|
-|`DISPLAY_MODE`|Display mode, 0 for 1920×1080 LT9611, 1 for 800×480 ST7701|
-|`DISPLAY_WIDTH`|Display screen width|
-|`DISPLAY_HEIGHT`|Display screen height|
-|`AI_FRAME_WIDTH`|AI inference frame width|
-|`AI_FRAME_HEIGHT`|AI inference frame height|
-|`AI_FRAME_CHANNEL`|AI inference frame channel count|
-|`USE_OSD`|Whether to use OSD, 0 for not used, 1 for used|
-|`OSD_WIDTH`|OSD layer width, used to display AI inference results|
-|`OSD_HEIGHT`|OSD layer height, used to display AI inference results|
-|`OSD_CHANNEL`|OSD layer channel count|
+| Macro Definition Parameter | Description |
+| :-: | :-: |
+| `ISP_WIDTH` | ISP output width |
+| `ISP_HEIGHT` | ISP output height |
+| `DISPLAY_MODE` | Display mode, 0 for 1920×1080 LT9611, 1 for 800×480 ST7701 |
+| `DISPLAY_WIDTH` | Display screen width |
+| `DISPLAY_HEIGHT` | Display screen height |
+| `AI_FRAME_WIDTH` | AI inference frame width |
+| `AI_FRAME_HEIGHT` | AI inference frame height |
+| `AI_FRAME_CHANNEL` | AI inference frame channel count |
+| `USE_OSD` | Whether to use OSD, 0 for not used, 1 for used |
+| `OSD_WIDTH` | OSD layer width, used to display AI inference results |
+| `OSD_HEIGHT` | OSD layer height, used to display AI inference results |
+| `OSD_CHANNEL` | OSD layer channel count |
 
 Details are as follows:
 
@@ -131,7 +131,7 @@ This channel is the data split from the camera configuration image to the displa
 #define AI_FRAME_CHANNEL 3
 ```
 
-This channel is the data split from the camera configuration image to the AI channel for model preprocessing. You can set it according to the AI requirements. The output here is data in `PIXEL_FORMAT_RGB_888_PLANAR` format of `3*360*640`. The data layout is `CHW`, which needs to satisfy the model input.
+This is a route from which the image is distributed from the camera to the AI channel for model pre-processing. You can set it up according to AI's needs. `3*360*640` It's... `PIXEL_FORMAT_RGB_888_PLANAR` formatting data. The data is configured to `CHW`, which needs to satisfy the model input.
 
 > **Note:**
 >
@@ -153,33 +153,33 @@ This is the OSD drawing result channel configuration information, and its resolu
 
 #### `ai_base.h` Description
 
-`AIBase` in `ai_base.h` is the encapsulation class that implements model inference, including model initialization, input and output shape, tensor initialization, model inference, and output acquisition.
+`ai_base.h` Medium `AIBase` It is the encapsulation category for model reasoning, including initialization of models, input outputshape, initialization of tensor, model reasoning, acquisition of output, etc.
 
 ```cpp
 /**
- * @brief AI base class, encapsulates nncase-related operations
- * Mainly encapsulates the loading, input setting, running, and output acquisition operations of nncase. Subsequent demo development only needs to focus on the model's preprocessing and postprocessing
+ * @brief AI基类，封装nncase相关操作
+ * 主要封装了nncase的加载、设置输入、运行、获取输出操作，后续开发demo只需要关注模型的前处理、后处理即可
  */
 class AIBase
 {
 public:
     /**
-     * @brief AI base class constructor, loads kmodel, and initializes kmodel input and output
-     * @param kmodel_file kmodel file path
-     * @param debug_mode  0 (no debugging), 1 (only show time), 2 (show all print information)
+     * @brief AI基类构造函数，加载kmodel,并初始化kmodel输入、输出
+     * @param kmodel_file kmodel文件路径
+     * @param debug_mode  0（不调试）、 1（只显示时间）、2（显示所有打印信息）
      * @return None
      */
     AIBase(const char *kmodel_file,const string model_name, const int debug_mode = 1);
 
     /**
-     * @brief AI base class destructor
+     * @brief AI基类析构函数
      * @return None
      */
     ~AIBase();
 
     /**
-     * @brief Get kmodel input tensor by index
-     * @param idx Input data pointer
+     * @brief 根据索引获取kmodel输入tensor
+     * @param idx 输入数据指针
      * @return None
      */
     runtime_tensor get_input_tensor(size_t idx);
@@ -187,13 +187,13 @@ public:
     void set_input_tensor(size_t idx,runtime_tensor &input_tensor);
 
     /**
-     * @brief Run kmodel inference
+     * @brief 推理kmodel
      * @return None
      */
     void run();
 
     /**
-     * @brief Get kmodel output, the result is saved in the corresponding class property
+     * @brief 获取kmodel输出，结果保存在对应的类属性中
      * @return None
      */
     void get_output();
@@ -202,30 +202,30 @@ public:
 
 
 protected:
-    string model_name_;                    // Model name
-    int debug_mode_;                       // Debug mode, 0 (no print), 1 (print time), 2 (print all)
-    vector<float *> p_outputs_;            // Pointer list corresponding to kmodel output
+    string model_name_;                    // 模型名字
+    int debug_mode_;                       // 调试模型，0（不打印），1（打印时间），2（打印所有）
+    vector<float *> p_outputs_;            // kmodel输出对应的指针列表
     vector<vector<int>> input_shapes_;     //{{N,C,H,W},{N,C,H,W}...}
-    vector<vector<int>> output_shapes_;    //{{N,C,H,W},{N,C,H,W}...}} or {{N,C},{N,C}...}} etc.
+    vector<vector<int>> output_shapes_;    //{{N,C,H,W},{N,C,H,W}...}} 或 {{N,C},{N,C}...}}等
 private:
     /**
-     * @brief Initialize kmodel input for the first time, and get the input shape
+     * @brief 首次初始化kmodel输入，并获取输入shape
      * @return None
      */
     void set_input_init();
 
     /**
-     * @brief Initialize kmodel output for the first time, and get the output shape
+     * @brief 首次初始化kmodel输出，并获取输出shape
      * @return None
      */
     void set_output_init();
 
-    interpreter kmodel_interp_;        // kmodel interpreter, built from the kmodel file, responsible for model loading, input and output setting, and inference
-    vector<unsigned char> kmodel_vec_; // The entire kmodel data obtained by reading the kmodel file, used to pass to the kmodel interpreter to load the kmodel
+    interpreter kmodel_interp_;        // kmodel解释器，从kmodel文件构建，负责模型的加载、输入输出设置和推理
+    vector<unsigned char> kmodel_vec_; // 通过读取kmodel文件得到整个kmodel数据，用于传给kmodel解释器加载kmodel
 };
 ```
 
-In the above encapsulation structure, what we may mainly use in application development are the `shape` of the input and output `tensor`, which can be obtained from `input_shapes_` and `output_shapes_`. The data pointer of the output `tensor` can be obtained from `p_outputs_`. For example, to get the pointer of the model's first output:
+In the above encapsulation structure, the main things we may use in application development are the input and output `tensor`'s `shape`, which can be obtained from `input_shapes_` and `output_shapes_`. The output `tensor`'s data pointer can be obtained from `p_outputs_`, for example, to get the pointer to the model's first output:
 
 ```cpp
 float *output0 = p_outputs_[0];
@@ -252,12 +252,12 @@ That is to say — **inherit AIBase and complete the specific task logic**.
 
 This class is mainly responsible for 4 things:
 
-| Module                    | Whether Must Be Written by Yourself | Function              |
-| --------------------- | ------- | --------------- |
-| **Preprocess**  | ✅Must implement   | Convert the input image into the format required by the model |
-| **Inference**  |  ✅Directly call the interface in AIBase   | Already encapsulated by AIBase    |
-| **Postprocess** | ✅ Must implement  | Convert the model output into understandable results   |
-| **Draw**       | ✅ Must implement  | Draw the results on the image        |
+| Module | Whether Must Be Written by Yourself | Function |
+| --- | --- | --- |
+| **Preprocess** | ✅Must implement | Convert the input image into the format required by the model |
+| **Inference** | ✅Directly call the interface in AIBase | Already encapsulated by AIBase |
+| **Postprocess** | ✅ Must implement | Convert the model output into understandable results |
+| **Draw** | ✅ Must implement | Draw the results on the image |
 
 Here, it is assumed that the header file and implementation of the application scenario class are `myapp.h` and `myapp.cc`. The structure of `myapp.h` can be written following `face_detection.h`:
 
@@ -274,26 +274,26 @@ using std::vector;
 
 
 /**
- * @brief Custom data structure used in the postprocessing process, e.g., a detection box needs to include coordinates xywh, classification index, and confidence, which can be defined as needed
+ * @brief Custom data structure used during postprocessing. For example, detection boxes need to include coordinates xywh, class index, and confidence. Define it as needed.
  */
 typedef struct ExampleResults
 {
-    //The data structure used here needs to be defined as needed
+    // Define the data structures used as needed here
 } ExampleResults;
 
 /**
  * @brief Application class to be developed, inheriting AIBase
- * Mainly encapsulates the process from preprocessing, running to postprocessing to give results for each frame of image based on specific application scenarios
+ * Mainly encapsulates the process of processing each frame image based on a specific application scenario, from preprocessing and inference to postprocessing and producing results.
  */
 class MyApp : public AIBase
 {
 public:
     /**
-     * @brief Video stream inference, MyApp constructor, loads kmodel, initializes kmodel input and output and other parameters used by the application such as thresholds, and configures the corresponding preprocessing method
+     * @brief Video stream inference. The MyApp constructor loads the kmodel, initializes the kmodel input and output and other parameters used by the application, such as thresholds, and configures the corresponding preprocessing method.
      * @param kmodel_file kmodel file path
      * @param other_params Other parameters, such as various thresholds
-     * @param image_size   The shape of one frame of input image from the camera AI channel
-     * @param debug_mode  0 (no debugging), 1 (only show time), 2 (show all print information)
+     * @param image_size   Input shape for one frame of the camera AI channel image
+     * @param debug_mode  0 (no debugging), 1 (display time only), 2 (display all printed information)
      * @return None
      */
     MyApp(char *kmodel_file, other_params, FrameCHWSize image_size, int debug_mode);
@@ -305,7 +305,7 @@ public:
     ~MyApp();
 
     /**
-     * @brief Preprocess
+     * @brief Preprocessing
      * @param input_tensor Input tensor
      * @return None
      */
@@ -318,17 +318,17 @@ public:
     void inference();
 
     /**
-     * @brief Postprocess the kmodel inference result, using the passed-in image_size, restore the coordinates and other information to the original image resolution, and store the results in results
-     * @param image_size  The shape of the input image
-     * @param results Postprocess result storage container
+     * @brief Postprocessing of kmodel inference results, using the passed image_size to restore coordinates and other information to the original image resolution, and storing the results in results
+     * @param image_size  Input image shape
+     * @param results Storage container for postprocessing results
      * @return None
      */
     void post_process(FrameCHWSize image_size,vector<ExampleReults> &results);
 
      /**
      * @brief Draw results
-     * @param draw_frame  The transparent image (video OSD) or original image (single image inference) to draw results on, of type cv::Mat
-     * @param results     Postprocess results
+     * @param draw_frame  Transparent image on which results are to be drawn (video OSD) or original image (single-image inference), of type cv::Mat
+     * @param results     Postprocessing results
      * @return None
      */
     void draw_result(cv::Mat& draw_frame,vector<ExampleReults>& results);
@@ -336,10 +336,10 @@ public:
 
     std::unique_ptr<ai2d_builder> ai2d_builder_; // ai2d builder
     runtime_tensor ai2d_out_tensor_;             // ai2d output tensor
-    FrameCHWSize image_size_;                    // The shape of the input image
-    FrameCHWSize input_size_;                    // The shape of the model input
+    FrameCHWSize image_size_;                    // Input image shape
+    FrameCHWSize input_size_;                    // Model input shape
 
-    //Other member variables used by the current task scenario can be defined here, such as classification diagrams
+    // Other member variables used by the current task scenario can be defined here, such as classification drawings
     // ***
 };
 
@@ -374,34 +374,34 @@ int main(int argc, char *argv[])
 
     int debug_mode = atoi(argv[5]);
 
-    // 1. Create video pipeline (all three sensors are probed as 2LANE)
+    // 1. 创建视频管线（三路传感器均按 2LANE 探测）
     PipeLine pl(debug_mode);
     if (pl.Create() != 0) {
         cout << "PipeLine Create failed, exit" << endl;
         return -1;
     }
 
-    // 2. Camera mode
+    // 2. 摄像头模式
     std::thread t0(face_det_video_proc, std::ref(pl),argv, 0, 4);
 
     std::thread t1(hand_det_video_proc, std::ref(pl),argv, 1, 5);
 
     std::thread t2(yolov8_det_video_proc, std::ref(pl),argv, 2, 6);
 
-    // The main thread waits for the exit command
+    // 主线程等待退出指令
     while (getchar() != 'q')
     {
         usleep(10000);
     }
 
-    // Notify threads to exit
+    // 通知线程退出
     face_det_isp_stop.store(true);
     t0.join();
     person_det_isp_stop.store(true);
     t1.join();
     hand_det_isp_stop.store(true);
     t2.join();
-    // 3. Destroy the pipeline
+    // 3. 销毁管线
     pl.Destroy();
     cout << "exit success" << endl;
     return 0;
@@ -423,7 +423,7 @@ When `q` is entered and the enter key is pressed, the three thread loop flag var
 For `src/CMakeLists.txt` in the source code directory, modifications are needed to add the subdirectories to be compiled. Here the source code is split into two `CMakeLists.txt`, which can also be combined into one. Users unfamiliar with this part can ignore it:
 
 ```cmake
-add_subdirectory(src) 
+add_subdirectory(src)
 ```
 
 For `triple_camera_ai/src/CMakeLists.txt` within the triple-camera AI application task subdirectory, modifications are needed to the files to be compiled and the generated executable ELF name:
@@ -436,7 +436,7 @@ set(bin triple_cam_ai.elf)
 The compilation script `triple_camera_ai/build_app.sh` defines the environment variables used for compilation, and also needs to modify the ELF file copy path:
 
 ```shell
-# Copy the generated ELF and kmodel files to the k230_bin directory
+# Copy the generated elf, kmodel, and other files to the k230_bin directory
 collect_outputs() {
     local elf_file="${BUILD_DIR}/bin/triple_cam_ai.elf"
 
@@ -482,11 +482,11 @@ After the script execution is complete, the intermediate compilation products ar
 
 - **Compilation Method Two**
 
-Execute `make menuconfig` in the `RTOS SDK` root directory, select `RT-Smart UserSpace Examples Configuration`->`Enable build ai examples`->`Enable Build Triple Camera AI Programs`, save and exit. As shown in the figure below:
+Yes. `RTOS SDK` Execute under Root Directory `make menuconfig`, Select `RT-Smart UserSpace Examples Configuration` -> `Enable build ai examples` -> `Enable Build Triple Camera AI Programs`, save and exit. The following figures are provided:
 
 ![rtos_triple_cam_ai_menuconfig](https://www.kendryte.com/api/post/attachment?id=856)
 
-Because a `Makefile` is provided, directly execute
+Because it's attached.`Makefile file`, Direct execution
 
 ```bash
 make -j

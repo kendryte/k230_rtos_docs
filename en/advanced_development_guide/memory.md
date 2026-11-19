@@ -30,7 +30,7 @@ Source code reference:
 
 ## Two Configuration Modes
 
-## 1. Static Configuration Mode
+## Static Configuration Mode
 
 When `CONFIG_AUTO_DETECT_DDR_SIZE=n`, a set of fixed values from `Kconfig.memory_static` is used:
 
@@ -47,7 +47,7 @@ Applicable scenarios:
 - Board DDR is fixed (e.g., SiP with fixed capacity)
 - Need precise control over the size of each region
 
-## 2. Auto DDR Detection Mode
+## Auto DDR Detection Mode
 
 When `CONFIG_AUTO_DETECT_DDR_SIZE=y`, the tier configurations in `Kconfig.memory_auto` are used:
 
@@ -191,7 +191,7 @@ This is a typical "system region + MMZ region" contiguous partitioning scheme.
 
 ## Frequently Asked Questions
 
-### 1. Why does the actual behavior not match expectations under auto DDR detection?
+### Why does the actual behavior not match expectations under auto DDR detection?
 
 First confirm:
 
@@ -199,7 +199,7 @@ First confirm:
 1. Whether the corresponding tier option exists (512/1024/2048)
 1. Whether the board side can correctly obtain the ATAG DDR size (otherwise it will fall back to the 512M tier)
 
-### 2. After modifying the memory configuration, compilation passes but runtime crashes?
+### After modifying the memory configuration, compilation passes but runtime crashes?
 
 Priority troubleshooting:
 

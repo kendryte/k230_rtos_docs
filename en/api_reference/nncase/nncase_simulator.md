@@ -8,11 +8,11 @@ In addition to the model compilation API, `nncase` also provides APIs for inferr
 
 ### MemoryRange
 
-【Description】
+**Description**
 
 MemoryRange class, used to represent memory range.
 
-【Definition】
+**Syntax**
 
 ```python
 py::class_<memory_range>(m, "MemoryRange")
@@ -24,26 +24,26 @@ py::class_<memory_range>(m, "MemoryRange")
     .def_readwrite("size", &memory_range::size);
 ```
 
-【Properties】
+**Properties**
 
-| Name     | Type           | Description                                                              |
-| -------- | -------------- | ------------------------------------------------------------------------ |
-| location | int            | Memory location, 0 means input, 1 means output, 2 means rdata, 3 means data, 4 means shared_data |
-| dtype    | python data type | Data type                                                              |
-| start    | int            | Memory start address                                                     |
-| Size     | int            | Memory size                                                              |
+| Name | Type | Description |
+| --- | --- | --- |
+| location | int | Memory location, 0 means input, 1 means output, 2 means rdata, 3 means data, 4 means shared_data |
+| dtype | python data type | Data type |
+| start | int | Memory start address |
+| Size | int | Memory size |
 
-【Example】
+**Example**
 
 `mr = nncase.MemoryRange()`
 
 ### RuntimeTensor
 
-【Description】
+**Description**
 
 RuntimeTensor class, used to represent runtime tensor.
 
-【Definition】
+**Syntax**
 
 ```python
 py::class_<runtime_tensor>(m, "RuntimeTensor")
@@ -81,90 +81,90 @@ py::class_<runtime_tensor>(m, "RuntimeTensor")
     })
 ```
 
-【Properties】
+**Properties**
 
-| Name  | Type           | Description          |
-| ----- | -------------- | -------------------- |
-| dtype | python data type | Tensor's data type  |
-| shape | list           | Tensor's shape       |
+| Name | Type | Description |
+| --- | --- | --- |
+| dtype | python data type | Tensor's data type |
+| shape | list | Tensor's shape |
 
 ### from_numpy
 
-【Description】
+**Description**
 
 Construct a RuntimeTensor object from numpy.ndarray.
 
-【Definition】
+**Syntax**
 
 `from_numpy(py::array arr)`
 
-【Parameters】
+**Parameters**
 
-| Name | Type          | Description           |
-| ---- | ------------- | --------------------- |
-| Arr  | numpy.ndarray | numpy.ndarray object  |
+| Name | Type | Description |
+| --- | --- | --- |
+| Arr | numpy.ndarray | numpy.ndarray object |
 
-【Return Value】
+**Return Value**
 
 RuntimeTensor object.
 
-【Example】
+**Example**
 
 `tensor = nncase.RuntimeTensor.from_numpy(self.inputs[i]['data'])`
 
 ### copy_to
 
-【Description】
+**Description**
 
 Copy RuntimeTensor.
 
-【Definition】
+**Syntax**
 
 `copy_to(RuntimeTensor to)`
 
-【Parameters】
+**Parameters**
 
-| Name | Type          | Description           |
-| ---- | ------------- | --------------------- |
-| to   | RuntimeTensor | RuntimeTensor object  |
+| Name | Type | Description |
+| --- | --- | --- |
+| to | RuntimeTensor | RuntimeTensor object |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Example】
+**Example**
 
 `sim.get_output_tensor(i).copy_to(to)`
 
 ### to_numpy
 
-【Description】
+**Description**
 
 Convert RuntimeTensor to numpy.ndarray object.
 
-【Definition】
+**Syntax**
 
 `to_numpy()`
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 numpy.ndarray object.
 
-【Example】
+**Example**
 
 `arr = sim.get_output_tensor(i).to_numpy()`
 
 ### Simulator
 
-【Description】
+**Description**
 
 Simulator class, used to infer kmodel on PC.
 
-【Definition】
+**Syntax**
 
 ```python
 py::class_<interpreter>(m, "Simulator")
@@ -181,206 +181,206 @@ py::class_<interpreter>(m, "Simulator")
     .def("run", [](interpreter &interp) { interp.run().unwrap_or_throw(); })
 ```
 
-【Properties】
+**Properties**
 
-| Name         | Type | Description      |
-| ------------ | ---- | ---------------- |
-| inputs_size  | int  | Number of inputs |
-| outputs_size | int  | Number of outputs |
+| Name | Type | Description |
+| --- | --- | --- |
+| inputs_size | int | Number of inputs |
+| outputs_size | int | Number of outputs |
 
-【Example】
+**Example**
 
 `sim = nncase.Simulator()`
 
 ### load_model
 
-【Description】
+**Description**
 
 Load kmodel.
 
-【Definition】
+**Syntax**
 
 `load_model(model_content)`
 
-【Parameters】
+**Parameters**
 
-| Name          | Type     | Description        |
-| ------------- | -------- | ------------------ |
+| Name | Type | Description |
+| --- | --- | --- |
 | model_content | byte\[\] | kmodel byte stream |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Example】
+**Example**
 
 `sim.load_model(kmodel)`
 
 ### get_input_desc
 
-【Description】
+**Description**
 
 Get the description information of the input at the specified index.
 
-【Definition】
+**Syntax**
 
 `get_input_desc(index)`
 
-【Parameters】
+**Parameters**
 
-| Name  | Type | Description        |
-| ----- | ---- | ------------------ |
-| index | int  | Index of the input |
+| Name | Type | Description |
+| --- | --- | --- |
+| index | int | Index of the input |
 
-【Return Value】
+**Return Value**
 
 `MemoryRange`
 
-【Example】
+**Example**
 
 `input_desc_0 = sim.get_input_desc(0)`
 
 ### get_output_desc
 
-【Description】
+**Description**
 
 Get the description information of the output at the specified index.
 
-【Definition】
+**Syntax**
 
 `get_output_desc(index)`
 
-【Parameters】
+**Parameters**
 
-| Name  | Type | Description        |
-| ----- | ---- | ------------------ |
-| index | int  | Index of the output |
+| Name | Type | Description |
+| --- | --- | --- |
+| index | int | Index of the output |
 
-【Return Value】
+**Return Value**
 
 `MemoryRange`
 
-【Example】
+**Example**
 
 `output_desc_0 = sim.get_output_desc(0)`
 
 ### get_input_tensor
 
-【Description】
+**Description**
 
 Get the RuntimeTensor of the input at the specified index.
 
-【Definition】
+**Syntax**
 
 `get_input_tensor(index)`
 
-【Parameters】
+**Parameters**
 
-| Name  | Type | Description                |
-| ----- | ---- | -------------------------- |
-| index | int  | Index of the input tensor  |
+| Name | Type | Description |
+| --- | --- | --- |
+| index | int | Index of the input tensor |
 
-【Return Value】
+**Return Value**
 
 `RuntimeTensor`
 
-【Example】
+**Example**
 
 `input_tensor_0 = sim.get_input_tensor(0)`
 
 ### set_input_tensor
 
-【Description】
+**Description**
 
 Set the RuntimeTensor of the input at the specified index.
 
-【Definition】
+**Syntax**
 
 `set_input_tensor(index, tensor)`
 
-【Parameters】
+**Parameters**
 
-| Name   | Type          | Description                |
-| ------ | ------------- | -------------------------- |
-| index  | int           | Index of the input tensor  |
-| tensor | RuntimeTensor | Input tensor               |
+| Name | Type | Description |
+| --- | --- | --- |
+| index | int | Index of the input tensor |
+| tensor | RuntimeTensor | Input tensor |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Example】
+**Example**
 
 `sim.set_input_tensor(0, nncase.RuntimeTensor.from_numpy(self.inputs[0]['data']))`
 
 ### get_output_tensor
 
-【Description】
+**Description**
 
 Get the RuntimeTensor of the output at the specified index.
 
-【Definition】
+**Syntax**
 
 `get_output_tensor(index)`
 
-【Parameters】
+**Parameters**
 
-| Name  | Type | Description                |
-| ----- | ---- | -------------------------- |
-| index | int  | Index of the output tensor |
+| Name | Type | Description |
+| --- | --- | --- |
+| index | int | Index of the output tensor |
 
-【Return Value】
+**Return Value**
 
 `RuntimeTensor`
 
-【Example】
+**Example**
 
 `output_arr_0 = sim.get_output_tensor(0).to_numpy()`
 
 ### set_output_tensor
 
-【Description】
+**Description**
 
 Set the RuntimeTensor of the output at the specified index.
 
-【Definition】
+**Syntax**
 
 `set_output_tensor(index, tensor)`
 
-【Parameters】
+**Parameters**
 
-| Name   | Type          | Description                |
-| ------ | ------------- | -------------------------- |
-| index  | int           | Index of the output tensor |
-| tensor | RuntimeTensor | Output tensor              |
+| Name | Type | Description |
+| --- | --- | --- |
+| index | int | Index of the output tensor |
+| tensor | RuntimeTensor | Output tensor |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Example】
+**Example**
 
 `sim.set_output_tensor(0, tensor)`
 
 ### run
 
-【Description】
+**Description**
 
 Run kmodel inference.
 
-【Definition】
+**Syntax**
 
 `run()`
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Example】
+**Example**
 
 `sim.run()`
 

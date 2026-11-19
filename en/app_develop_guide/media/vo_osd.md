@@ -1,4 +1,4 @@
-# VO OSD Demo
+# OSD Image Overlay Example
 
 ## Introduction
 

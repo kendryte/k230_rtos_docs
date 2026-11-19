@@ -1,4 +1,4 @@
-# K230 Third-Party Libraries Reference
+# Third-Party Library Reference
 
 ## Overview
 
@@ -40,7 +40,7 @@ This document provides a brief explanation from an integration perspective, help
 
 ## Usage Recommendations
 
-### 1. First Review the SDK Integration Approach
+### First Review the SDK Integration Approach
 
 If your goal is to integrate a third-party library into a K230 project, please read the following content first:
 
@@ -48,7 +48,7 @@ If your goal is to integrate a third-party library into a K230 project, please r
 - The build subdirectory organization in `libs/3rd-party/Makefile`
 - The `Makefile`, `CMakeLists.txt`, and sample source code in the corresponding sample directories
 
-### 2. Then Review the Third-Party Official Documentation
+### Review the Third-Party Official Documentation
 
 If your goal is to learn the API of the library itself, please prioritize the official documentation over this SDK documentation. The reasons are:
 
@@ -56,7 +56,7 @@ If your goal is to learn the API of the library itself, please prioritize the of
 - Upstream project APIs are updated more frequently
 - Official documentation usually contains more complete parameters, limitations, and migration notes
 
-### 3. Pay Attention to SDK-side Differences
+### Pay Attention to SDK-side Differences
 
 When using third-party libraries, you also need to pay attention to several SDK-side differences:
 

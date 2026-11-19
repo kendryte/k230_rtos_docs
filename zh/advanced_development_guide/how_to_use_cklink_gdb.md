@@ -1,4 +1,4 @@
-# 使用 CKLINK 和 GDB 调试 RT-Smart
+# CKLINK 与 GDB 调试指南
 
 本文介绍如何使用 CKLINK、XuanTie DebugServer 和 GDB 调试 K230 RT-Smart，包括内核调试和用户态 ELF 程序调试。
 
@@ -113,7 +113,7 @@ src/rtsmart/rtsmart/kernel/bsp/maix3/rtthread.elf
 
 建议用户态程序使用以下调试编译选项：
 
-```make
+```text
 -Og -g3 -gdwarf-4 -fno-omit-frame-pointer
 ```
 
@@ -151,13 +151,13 @@ Ubuntu 默认安装的 `/usr/bin/gdb` 通常是 x86_64 本机 GDB，不能直接
 
 GDB 启动后，连接 DebugServer：
 
-```gdb
+```text
 target remote <DEBUGSERVER_IP>:<GDB_PORT>
 ```
 
 示例：
 
-```gdb
+```text
 target remote 172.23.176.1:1030
 ```
 
@@ -169,14 +169,14 @@ target remote 172.23.176.1:1030
 
 例如：
 
-```gdb
+```text
 b rt_thread_startup
 c
 ```
 
 常用命令：
 
-```gdb
+```text
 bt
 info registers
 n
@@ -194,7 +194,7 @@ p variable_name
 
 内核代码通常可以直接使用 `break`。如果某些位置软件断点失败，可以改用硬件断点：
 
-```gdb
+```text
 hbreak function_name
 ```
 
@@ -204,7 +204,7 @@ hbreak function_name
 
 以 timer 示例为例，加载用户态 ELF 符号：
 
-```gdb
+```text
 add-symbol-file src/rtsmart/examples/elf/peripheral/timer.elf 0x200000000
 ```
 
@@ -212,7 +212,7 @@ add-symbol-file src/rtsmart/examples/elf/peripheral/timer.elf 0x200000000
 
 然后给用户态函数下硬件断点：
 
-```gdb
+```text
 hbreak test_hard_timer
 c
 ```
@@ -225,7 +225,7 @@ c
 
 程序运行到断点后，GDB 会停住。此时可以查看调用栈、变量和源码位置：
 
-```gdb
+```text
 bt
 n
 p ret
@@ -234,7 +234,7 @@ p/x ret
 
 如果希望程序刚进入用户态 ELF 时就停住，可以对入口地址设置一次性硬件断点：
 
-```gdb
+```text
 thbreak *0x200000000
 c
 ```
@@ -243,33 +243,33 @@ c
 
 连接 DebugServer：
 
-```gdb
+```text
 target remote <DEBUGSERVER_IP>:<GDB_PORT>
 ```
 
 内核断点：
 
-```gdb
+```text
 b rt_thread_startup
 hbreak function_name
 ```
 
 加载用户态 ELF 符号：
 
-```gdb
+```text
 add-symbol-file src/rtsmart/examples/elf/peripheral/timer.elf 0x200000000
 ```
 
 用户态断点：
 
-```gdb
+```text
 hbreak test_hard_timer
 thbreak *0x200000000
 ```
 
 运行和单步：
 
-```gdb
+```text
 c
 n
 s
@@ -277,7 +277,7 @@ s
 
 查看信息：
 
-```gdb
+```text
 bt
 info registers
 p variable_name

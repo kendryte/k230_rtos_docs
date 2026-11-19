@@ -1,4 +1,4 @@
-# 多媒体中间件API手册
+# 多媒体中间件 API手册
 
 ## 概述
 
@@ -13,7 +13,7 @@
 ### 模块列表
 
 | 模块 | 功能说明 |
-|---|---|
+| --- | --- |
 | rtsp-server | RTSP服务端，将板端音视频数据以RTSP协议发送给客户端 |
 | rtsp-client | RTSP客户端，从RTSP服务器获取音视频数据 |
 | rtsp-pusher | RTSP推流器，将板端视频数据推送到第三方流媒体服务器 |
@@ -95,287 +95,288 @@ KdRtspServer提供以下API：
 
 #### KdRtspServer::Init
 
-【描述】
+**描述**
 
 rtsp-server初始化。
 
-【语法】
+**语法**
 
 ```c
 int Init(Port port = 8554, IOnBackChannel *back_channel = nullptr);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| port  | rtsp服务端口。 | 输入      |
-| back_channel     | 对端来的音频数据回调指针。   | 输入      |
+| --- | --- | --- |
+| port | rtsp服务端口。 | 输入 |
+| back_channel | 对端来的音频数据回调指针。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
-| 0      | 成功。                        |
-| 非0    | 失败。                        |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_server.h
 - 库文件：librtsp_server.a
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### KdRtspServer::DeInit
 
-【描述】
+**描述**
 
 反初始化。
 
-【语法】
+**语法**
 
 ```c
 void DeInit();
 ```
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：rtsp_server.h
 - 库文件：librtsp_server.a
 
-【举例】
+**示例**
 
 无。
 
 #### KdRtspServer::CreateSession
 
-【描述】
+**描述**
 
 创建RtspSession。
 
-【语法】
+**语法**
 
 ```c
 int CreateSession(const std::string &session_name, const SessionAttr &session_attr);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | session_name | stream url。 | 输入 |
 | session_attr | session 配置参数。 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_server.h
 - 库文件：librtsp_server.a
 
-【注意】
+**注意事项**
 
-【举例】
+**示例**
 
 无。
 
 #### KdRtspServer::DestroySession
 
-【描述】
+**描述**
 
 销毁rtsp session。
 
-【语法】
+**语法**
 
 ```c
 int DestroySession(const std::string &session_name);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| session_name | stream url。| 输入 |
+| --- | --- | --- |
+| session_name | stream url。 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_server.h
 - 库文件：librtsp_server.a
 
-【注意】
+**注意事项**
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 #### KdRtspServer::Start
 
-【描述】
+**描述**
 
 开启rtsp server服务。
 
-【语法】
+**语法**
 
 ```c
 void Start();
 ```
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：rtsp-server.h
 - 库文件：librtsp_server.a
 
-【注意】
+**注意事项**
+
 无
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 #### KdRtspServer::Stop
 
-【描述】
+**描述**
 
 停止rtsp-server服务。
 
-【语法】
+**语法**
 
 ```c
 void Stop();
 ```
 
-【参数】
+**参数**
 
 无
 
-【返回值】
+**返回值**
 
 无
 
-【需求】
+**需求**
 
 - 头文件：rtsp_server.h
 - 库文件：librtsp_server.a
 
-【注意】
+**注意事项**
 
-【举例】
+**示例**
 
 无。
 
 #### KdRtspServer::SendVideoData
 
-【描述】
+**描述**
 
 写入视频码流数据。
 
-【语法】
+**语法**
 
 ```c
 int SendVideoData(const std::string &session_name, const uint8_t *data, size_t size, uint64_t timestamp);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| session_name  | stream url | 输入 |
-| data   | 视频码流地址。 | 输入 |
-| size   | 视频码流大小。 | 输入 |
-| timestamp   | 码流时间戳（毫秒） | 输入 |
+| --- | --- | --- |
+| session_name | stream url | 输入 |
+| data | 视频码流地址。 | 输入 |
+| size | 视频码流大小。 | 输入 |
+| timestamp | 码流时间戳（毫秒） | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_server.h
 - 库文件：librtsp_server.a
 
-【举例】
+**示例**
 
 无。
 
 #### KdRtspServer::SendAudioData
 
-【描述】
+**描述**
 
 写入音频码流数据。
 
-【语法】
+**语法**
 
 ```c
 int SendAudioData(const std::string &session_name, const uint8_t *data, size_t size, uint64_t timestamp);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| session_name  | stream url | 输入 |
-| data   | 音频码流地址。 | 输入 |
-| size   | 音频码流大小。 | 输入 |
-| timestamp   | 码流时间戳（毫秒） | 输入 |
+| --- | --- | --- |
+| session_name | stream url | 输入 |
+| data | 音频码流地址。 | 输入 |
+| size | 音频码流大小。 | 输入 |
+| timestamp | 码流时间戳（毫秒） | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
-| 0      | 成功。                        |
-| 非0    | 失败。  |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_server.h
 - 库文件：librtsp_server.a
 
-【举例】
+**示例**
 
 无。
 
@@ -391,21 +392,21 @@ KdRtspClient模块提供以下API：
 
 #### KdRtspClient::Init
 
-【描述】
+**描述**
 
 初始化
 
-【语法】
+**语法**
 
 ```c
 int Init(const RtspClientInitParam &param);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| param  | rtspclient初始化参数 | 输入 |
+| --- | --- | --- |
+| param | rtspclient初始化参数 | 输入 |
 
 ```c
     class IOnAudioData {
@@ -436,181 +437,181 @@ int Init(const RtspClientInitParam &param);
     };
 ```
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_client.h
 - 库文件：librtsp_client.a
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### KdRtspClient::Deinit
 
-【描述】
+**描述**
 
 反初始化。
 
-【语法】
+**语法**
 
 void DeInit();
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：rtsp_client.h
 - 库文件：librtsp_client.a
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### KdRtspClient::Open
 
-【描述】
+**描述**
 
 打开并运行rtspclient连接
 
-【语法】
+**语法**
 
 ```c
 int Open(const char *url);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| url  | rtsp url。 | 输入 |
+| --- | --- | --- |
+| url | rtsp url。 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_client.h
 - 库文件: librtsp_client.a
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### KdRtspClient::Close
 
-【描述】
+**描述**
 
 关闭rtsp client。
 
-【语法】
+**语法**
 
 ```c
 void Close();
 ```
 
-【参数】
+**参数**
 
-【返回值】
+**返回值**
 
-【需求】
+**需求**
 
 - 头文件：rtsp_client.h
 - 库文件: librtsp_client.a
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### KdRtspClient::SendAudioData
 
-【描述】
+**描述**
 
 写入音频back channnel码流数据。
 
-【语法】
+**语法**
 
 ```c
 int SendAudioData(const uint8_t *data, size_t size, uint64_t timestamp);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| data  | 音频码流数据地址 | 输入 |
-| size  | 音频码流数据大小 | 输出 |
+| --- | --- | --- |
+| data | 音频码流数据地址 | 输入 |
+| size | 音频码流数据大小 | 输出 |
 | timestamp | 音频码流数据时间戳（毫秒） | 输出 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_client.h
 - 库文件：librtsp_client.a
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
@@ -627,246 +628,246 @@ KdPlayer模块提供以下API：
 
 #### kd_player_init
 
-【描述】
+**描述**
 
 播放器初始化。
 
-【语法】
+**语法**
 
 ```c
 k_s32 kd_player_init();
 ```
 
-【参数】
+**参数**
 
 无
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：kplayer.h
 - 源码位置：src/rtsmart/examples/mpp/sample_player（直接编译进 sample_player 示例，不再作为独立库打包）
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### kd_player_deinit
 
-【描述】
+**描述**
 
 反初始化。
 
-【语法】
+**语法**
 
 ```c
 k_s32 kd_player_deinit();
 ```
 
-【参数】
+**参数**
 
 无
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：kplayer.h
 - 源码位置：src/rtsmart/examples/mpp/sample_player（直接编译进 sample_player 示例，不再作为独立库打包）
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### kd_player_setdatasource
 
-【描述】
+**描述**
 
 反初始化。
 
-【语法】
+**语法**
 
 ```c
 k_s32 kd_player_setdatasource(const k_char* filePath);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| filePath  | 媒体文件路径 | 输入 |
+| --- | --- | --- |
+| filePath | 媒体文件路径 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：kplayer.h
 - 源码位置：src/rtsmart/examples/mpp/sample_player（直接编译进 sample_player 示例，不再作为独立库打包）
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### kd_player_regcallback
 
-【描述】
+**描述**
 
 注册播放器事件回调。
 
-【语法】
+**语法**
 
 ```c
 k_s32 kd_player_regcallback( K_PLAYER_EVENT_FN pfnCallback,void* pData);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| pfnCallback  | 回调函数指针 | 输入 |
-| pData  | 回调数据指针 | 输入 |
+| --- | --- | --- |
+| pfnCallback | 回调函数指针 | 输入 |
+| pData | 回调数据指针 | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：kplayer.h
 - 源码位置：src/rtsmart/examples/mpp/sample_player（直接编译进 sample_player 示例，不再作为独立库打包）
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### kd_player_start
 
-【描述】
+**描述**
 
 开始播放。
 
-【语法】
+**语法**
 
 ```c
 k_s32 kd_player_start();
 ```
 
-【参数】
+**参数**
 
 无
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：kplayer.h
 - 源码位置：src/rtsmart/examples/mpp/sample_player（直接编译进 sample_player 示例，不再作为独立库打包）
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### kd_player_stop
 
-【描述】
+**描述**
 
 停止播放。
 
-【语法】
+**语法**
 
 ```c
 k_s32 kd_player_stop();
 ```
 
-【参数】
+**参数**
 
 无
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：kplayer.h
 - 源码位置：src/rtsmart/examples/mpp/sample_player（直接编译进 sample_player 示例，不再作为独立库打包）
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
@@ -885,351 +886,351 @@ MP4格式封装解封装提供如下API：
 
 #### kd_mp4_create
 
-【描述】
+**描述**
 
 MP4实例创建
 
-【语法】
+**语法**
 
 ```c
 int kd_mp4_create(KD_HANDLE *mp4_handle, k_mp4_config_s *mp4_cfg);
 ```
 
-【参数】
+**参数**
 
-|     参数   |     描述    |   输入/输出   |
-|------------|------------|--------------|
-| mp4_handle | MP4实例句柄 |     输出     |
-| mp4_cfg    | 参数配置信息 |     输入     |
+| 参数 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| mp4_handle | MP4实例句柄 | 输出 |
+| mp4_cfg | 参数配置信息 | 输入 |
 
-【返回值】
+**返回值**
 
-|  返回值  |   描述  |
-|----------|--------|
-|    0     |  成功  |
-|   非0    |  失败  |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功 |
+| 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：mp4_format.h
 - 库文件：libmp4_format.a
 
-【注意】
+**注意事项**
 
 通过mp4_cfg配置信息可以指定当前创建的MP4实例时muxer实例或者demuxer实例
 
-【举例】
+**示例**
 
 参考 samples下 mp4_muxer和mp4_demuxer
 
-【相关主题】
+**相关主题**
 
 无
 
 #### kd_mp4_destroy
 
-【描述】
+**描述**
 
 MP4实例销毁
 
-【语法】
+**语法**
 
 ```c
 int kd_mp4_destroy(KD_HANDLE mp4_handle);
 ```
 
-【参数】
+**参数**
 
-|    参数    |    描述    |    输入/输出    |
-|------------|------------|----------------|
-| mp4_handle | MP4实例句柄 |     输入       |
+| 参数 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| mp4_handle | MP4实例句柄 | 输入 |
 
-【返回值】
+**返回值**
 
-|    返回值    |    描述    |
-|--------------|-----------|
-|      0       |    成功    |
-|     非0      |    失败     |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功 |
+| 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：mp4_format.h
 - 库文件：libmp4_format.a
 
-【注意】
+**注意事项**
 
 无
 
-【举例】
+**示例**
 
 参考 samples下 mp4_muxer和mp4_demuxer
 
-【相关主题】
+**相关主题**
 
 无
 
 #### kd_mp4_create_track
 
-【描述】
+**描述**
 
 为MP4创建track
 
-【语法】
+**语法**
 
 ```c
 int kd_mp4_create_track(KD_HANDLE mp4_handle, KD_HANDLE *track_handle, k_mp4_track_info_s *mp4_track_info);
 ```
 
-【参数】
+**参数**
 
-|    参数    |    描述    |    输入/输出    |
-|------------|------------|----------------|
-| mp4_handle | MP4实例句柄 |    输入        |
-|track_handle| track句柄   |    输出        |
-|mp4_track_info| track配置 |    输入        |
+| 参数 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| mp4_handle | MP4实例句柄 | 输入 |
+| track_handle | track句柄 | 输出 |
+| mp4_track_info | track配置 | 输入 |
 
-【返回值】
+**返回值**
 
-|    返回值   |    描述    |
-|-------------|------------|
-|     0       |    成功     |
-|    非0      |    失败     |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功 |
+| 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：mp4_format.h
 - 库文件：libmp4_format.a
 
-【注意】
+**注意事项**
 
 - 该API为muxer API，当创建的MP4实例为muxer实例时使用
 - 目前每个MP4支持创建最多3个track
 
-【举例】
+**示例**
 
 参考 samples下 mp4_muxer
 
-【相关主题】
+**相关主题**
 
 无
 
 #### kd_mp4_destroy_tracks
 
-【描述】
+**描述**
 
 为MP4销毁所有track
 
-【语法】
+**语法**
 
 ```c
 int kd_mp4_destroy_tracks(KD_HANDLE mp4_handle);
 ```
 
-【参数】
+**参数**
 
-|    参数    |    描述    |    输入/输出    |
-|------------|------------|----------------|
-| mp4_handle |  MP4实例   |   输入          |
+| 参数 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| mp4_handle | MP4实例 | 输入 |
 
-【返回值】
+**返回值**
 
-|    返回值    |    描述    |
-|--------------|-----------|
-|     0        |   成功     |
-|    非0       |   失败     |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功 |
+| 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：mp4_format.h
 - 库文件：libmp4_format.a
 
-【注意】
+**注意事项**
 
 - 该API为muxer API，当创建的MP4实例为muxer实例时使用
 - 请在创建MP4实例和track之后调用该接口
 
-【举例】
+**示例**
 
 参考 samples下 mp4_muxer
 
-【相关主题】
+**相关主题**
 
 无
 
 #### kd_mp4_write_frame
 
-【描述】
+**描述**
 
 MP4中写入帧数据
 
-【语法】
+**语法**
 
 ```c
 int kd_mp4_write_frame(KD_HANDLE mp4_handle, KD_HANDLE track_handle, k_mp4_frame_data_s *frame_data);
 ```
 
-【参数】
+**参数**
 
-|    参数    |    描述    |    输入/输出    |
-|------------|------------|----------------|
-|  mp4_handle| MP4实例句柄 |  输入          |
-| track_handle| track句柄  |  输入          |
-| frame_data  |  帧数据信息 |  输入         |
+| 参数 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| mp4_handle | MP4实例句柄 | 输入 |
+| track_handle | track句柄 | 输入 |
+| frame_data | 帧数据信息 | 输入 |
 
-【返回值】
+**返回值**
 
-|    返回值    |    描述    |
-|--------------|-----------|
-|      0       |    成功    |
-|     非0      |    失败    |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功 |
+| 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：mp4_format.h
 - 库文件：libmp4_format.a
 
-【注意】
+**注意事项**
 
 - 该API为muxer API，当创建的MP4实例为muxer实例时使用
 - 请在创建MP4实例和track之后调用该接口
 - frame_data->time_stamp 单位为微秒
 
-【举例】
+**示例**
 
 参考 samples下 mp4_muxer
 
-【相关主题】
+**相关主题**
 
 无
 
 #### kd_mp4_get_file_info
 
-【描述】
+**描述**
 
 获取MP4文件信息
 
-【语法】
+**语法**
 
 ```c
 int kd_mp4_get_file_info(KD_HANDLE mp4_handle, k_mp4_file_info_s *file_info);
 ```
 
-【参数】
+**参数**
 
-|    参数    |    描述    |    输入/输出    |
-|------------|------------|----------------|
-| mp4_handle | MP4实例句柄 |   输入         |
-| file_info  | MP4文件信息 |   输出         |
+| 参数 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| mp4_handle | MP4实例句柄 | 输入 |
+| file_info | MP4文件信息 | 输出 |
 
-【返回值】
+**返回值**
 
-|    返回值    |    描述    |
-|--------------|-----------|
-|      0       |    成功    |
-|     非0      |    失败    |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功 |
+| 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：mp4_format.h
 - 库文件：libmp4_format.a
 
-【注意】
+**注意事项**
 
 - 该API为demuxer API，当创建的MP4实例为demuxer实例时使用
 
-【举例】
+**示例**
 
 参考 samples下 mp4_demuxer
 
-【相关主题】
+**相关主题**
 
 无
 
 #### kd_mp4_get_track_by_index
 
-【描述】
+**描述**
 
 根据下标获取track信息
 
-【语法】
+**语法**
 
 ```c
 int kd_mp4_get_track_by_index(KD_HANDLE mp4_handle, uint32_t index, k_mp4_track_info_s *mp4_track_info);
 ```
 
-【参数】
+**参数**
 
-|    参数    |    描述    |    输入/输出    |
-|------------|------------|----------------|
-| mp4_handle | MP4实例句柄|   输入          |
-|   index    |   下标     |   输入          |
-| mp4_track_info | track信息 | 输出         |
+| 参数 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| mp4_handle | MP4实例句柄 | 输入 |
+| index | 下标 | 输入 |
+| mp4_track_info | track信息 | 输出 |
 
-【返回值】
+**返回值**
 
-|    返回值    |    描述    |
-|--------------|------------|
-|      0       |    成功     |
-|     非0      |    失败     |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功 |
+| 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：mp4_format.h
 - 库文件：libmp4_format.a
 
-【注意】
+**注意事项**
 
 - 该API为demuxer API，当创建的MP4实例为demuxer实例时使用
 
-【举例】
+**示例**
 
 参考 samples下 mp4_demuxer
 
-【相关主题】
+**相关主题**
 
 无
 
 #### kd_mp4_get_frame
 
-【描述】
+**描述**
 
 获取track码流信息
 
-【语法】
+**语法**
 
 ```c
 int kd_mp4_get_frame(KD_HANDLE mp4_handle, k_mp4_frame_data_s *frame_data);
 ```
 
-【参数】
+**参数**
 
-|    参数    |    描述    |    输入/输出    |
-|------------|------------|----------------|
-| mp4_handle |  MP4实例句柄|    输入        |
-| frame_data |  码流信息   |    输出        |
+| 参数 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| mp4_handle | MP4实例句柄 | 输入 |
+| frame_data | 码流信息 | 输出 |
 
-【返回值】
+**返回值**
 
-|    返回值    |    描述    |
-|--------------|-----------|
-|      0       |   成功     |
-|     非0      |   失败     |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功 |
+| 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：mp4_format.h
 - 库文件：libmp4_format.a
 
-【注意】
+**注意事项**
 
 - 该API为demuxer API，当创建的MP4实例为demuxer实例时使用
 - frame_data->time_stamp 单位为微秒
 
-【举例】
+**示例**
 
 参考 samples下 mp4_demuxer
 
-【相关主题】
+**相关主题**
 
 无
 
@@ -1245,21 +1246,21 @@ rtsp推流提供如下API：
 
 #### KdRtspPusher::Init
 
-【描述】
+**描述**
 
 初始化
 
-【语法】
+**语法**
 
 ```c
 int Init(const RtspPusherInitParam &param);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| param  | rtsppusher初始化参数 | 输入 |
+| --- | --- | --- |
+| param | rtsppusher初始化参数 | 输入 |
 
 ```c
 class IRtspPusherEvent {
@@ -1276,173 +1277,174 @@ struct RtspPusherInitParam {
 };
 ```
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_pusher.h
 - 库文件：librtsp_pusher.a
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### KdRtspPusher::Deinit
 
-【描述】
+**描述**
 
 反初始化。
 
-【语法】
+**语法**
 
 void DeInit();
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：rtsp_pusher.h
 - 库文件：librtsp_pusher.a
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### KdRtspPusher::Open
 
-【描述】
+**描述**
 
 与流媒体服务器建立rtsp推流连接。
 
-【语法】
+**语法**
 
 int Open();
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_pusher.h
 - 库文件：librtsp_pusher.a
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 #### KdRtspPusher::Close
 
-【描述】
+**描述**
 
 关闭流媒体服务器连接。
 
-【语法】
+**语法**
 
 void Close();
 
-【参数】
+**参数**
 
-【返回值】
+**返回值**
 
-【需求】
+**需求**
 
 - 头文件：rtsp_pusher.h
 - 库文件：librtsp_pusher.a
 
-【注意】
+**注意事项**
 
 无。
 
-【举例】
+**示例**
 
 无。
-【相关主题】
+
+**相关主题**
 
 无。
 
 #### KdRtspPusher::PushVideoData
 
-【描述】
+**描述**
 
 推送视频数据到流媒体。
 
-【语法】
+**语法**
 
 int  PushVideoData(const uint8_t *data, size_t size, bool key_frame,uint64_t timestamp);
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
-| data  | 视频码流数据地址 | 输入 |
-| size  | 视频码流数据大小 | 输入 |
-| key_frame  | 是否是关键帧 | 输入 |
+| --- | --- | --- |
+| data | 视频码流数据地址 | 输入 |
+| size | 视频码流数据大小 | 输入 |
+| key_frame | 是否是关键帧 | 输入 |
 | timestamp | 视频码流数据时间戳（微秒） | 输入 |
 
-【返回值】
+**返回值**
 
-| 返回值 | 描述                          |
-|--------|-------------------------------|
-| 0      | 成功。                        |
-| 非0    | 失败。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：rtsp_pusher.h
 - 库文件：librtsp_pusher.a
 
-【注意】
+**注意事项**
 
 当前版本只支持264编码推流。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
@@ -1502,27 +1504,27 @@ typedef void (*kd_ogg_frame_callback)(const uint8_t *data, size_t len, void *use
 
 ###### kd_ogg_muxer_init
 
-【描述】
+**描述**
 
 初始化 Ogg 封装器实例。
 
-【语法】
+**语法**
 
 ```c
 int kd_ogg_muxer_init(kd_ogg_muxer **ogg_muxer, kd_ogg_muxer_params *params);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | ogg_muxer | 输出的封装器句柄 | 输出 |
 | params | 初始化参数（见下表） | 输入 |
 
 `kd_ogg_muxer_params` 结构体成员：
 
 | 成员 | 描述 |
-|---|---|
+| --- | --- |
 | filename[128] | 若非空，则写入文件；若为空，则使用 write_cb 流式输出 |
 | sample_rate | 音频采样率（如 48000） |
 | channels | 声道数（如 1 或 2） |
@@ -1530,139 +1532,139 @@ int kd_ogg_muxer_init(kd_ogg_muxer **ogg_muxer, kd_ogg_muxer_params *params);
 | write_cb | 流模式下的写回调（当 filename 为空时必须提供） |
 | user_data | 传递给回调的用户数据指针 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功 |
 | 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：libogg.h
 - 库文件：libogg.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ###### kd_ogg_write_frame
 
-【描述】
+**描述**
 
 向 Ogg 封装器写入一帧音频数据。
 
-【语法】
+**语法**
 
 ```c
 int kd_ogg_write_frame(kd_ogg_muxer *ogg_muxer, kd_ogg_frame_params *frame);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | ogg_muxer | 已初始化的封装器句柄 | 输入 |
 | frame | 包含 data, len, frame_samples 的帧信息 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功 |
 | 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：libogg.h
 - 库文件：libogg.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ###### kd_ogg_write_frame_ex
 
-【描述】
+**描述**
 
 扩展版本，支持获取生成的 Ogg 页面数据（适用于需要手动处理页面的场景）。
 
-【语法】
+**语法**
 
 ```c
 int kd_ogg_write_frame_ex(kd_ogg_muxer *ogg_muxer, kd_ogg_frame_params_ex *frame);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | ogg_muxer | 已初始化的封装器句柄 | 输入 |
 | frame | 包含输入帧数据及输出页面缓冲区的扩展帧信息 | 输入/输出 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功 |
 | 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：libogg.h
 - 库文件：libogg.a
 
-【注意】
+**注意事项**
 
 调用者需确保 out_page 缓冲区足够大.
 
-【相关主题】
+**相关主题**
 
 无。
 
 ###### kd_ogg_muxer_destroy
 
-【描述】
+**描述**
 
 销毁 Ogg 封装器实例并释放资源。
 
-【语法】
+**语法**
 
 ```c
 int kd_ogg_muxer_destroy(kd_ogg_muxer *ogg_muxer);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | ogg_muxer | 已初始化的封装器句柄 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功 |
 | 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：libogg.h
 - 库文件：libogg.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
@@ -1670,167 +1672,167 @@ int kd_ogg_muxer_destroy(kd_ogg_muxer *ogg_muxer);
 
 ###### kd_ogg_demuxer_init
 
-【描述】
+**描述**
 
 初始化 Ogg 解封装器实例。
 
-【语法】
+**语法**
 
 ```c
 int kd_ogg_demuxer_init(kd_ogg_demuxer **ogg_demuxer, kd_ogg_demuxer_params *params);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | ogg_demuxer | 输出的解封装器句柄 | 输出 |
 | params | 初始化参数（见下表） | 输入 |
 
 `kd_ogg_demuxer_params` 结构体成员：
 
 | 成员 | 描述 |
-|---|---|
+| --- | --- |
 | filename[128] | 若非空，从文件读取；若为空，需通过 feed_page 输入数据 |
 | frame_cb | 接收解封装后音频帧的回调（必须提供） |
 | user_data | 传递给回调的用户数据 |
 | sample_rate | 初始化后由 demuxer 填充实际值 |
 | channels | 初始化后由 demuxer 填充实际值 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功 |
 | 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：libogg.h
 - 库文件：libogg.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ###### kd_ogg_demuxer_feed_page
 
-【描述】
+**描述**
 
 向解封装器输入一个完整的 Ogg 页面数据（用于流模式）。
 
-【语法】
+**语法**
 
 ```c
 int kd_ogg_demuxer_feed_page(kd_ogg_demuxer *ogg_demuxer, const uint8_t *page_data, size_t page_size);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | ogg_demuxer | 已初始化的解封装器句柄 | 输入 |
 | page_data | Ogg 页面数据地址 | 输入 |
 | page_size | Ogg 页面数据大小 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功 |
 | 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：libogg.h
 - 库文件：libogg.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ###### kd_ogg_demuxer_feed_page_ex
 
-【描述】
+**描述**
 
 扩展版本，支持从页面中提取原始帧数据到指定缓冲区。
 
-【语法】
+**语法**
 
 ```c
 int kd_ogg_demuxer_feed_page_ex(kd_ogg_demuxer *ogg_demuxer, kd_ogg_page_params_ex *page);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | ogg_demuxer | 已初始化的解封装器句柄 | 输入 |
 | page | 包含输入页面数据及输出帧缓冲区的扩展页面信息 | 输入/输出 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功 |
 | 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：libogg.h
 - 库文件：libogg.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ###### kd_ogg_demuxer_destroy
 
-【描述】
+**描述**
 
 销毁 Ogg 解封装器实例。
 
-【语法】
+**语法**
 
 ```c
 int kd_ogg_demuxer_destroy(kd_ogg_demuxer *ogg_demuxer);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | ogg_demuxer | 已初始化的解封装器句柄 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功 |
 | 非0 | 失败 |
 
-【需求】
+**需求**
 
 - 头文件：libogg.h
 - 库文件：libogg.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
@@ -1862,78 +1864,78 @@ Peer模块提供以下API：
 
 ##### peer_init
 
-【描述】
+**描述**
 
 WebRTC全局初始化，在使用任何其他WebRTC API之前必须调用。
 
-【语法】
+**语法**
 
 ```c
 int peer_init();
 ```
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 必须在创建PeerConnection或连接信令服务之前调用此函数。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_deinit
 
-【描述】
+**描述**
 
 WebRTC全局反初始化，释放全局资源。在不再使用WebRTC功能时调用。
 
-【语法】
+**语法**
 
 ```c
 void peer_deinit();
 ```
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 应在销毁所有PeerConnection实例并断开信令连接之后调用此函数。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
@@ -1977,7 +1979,7 @@ PeerConnection模块使用以下数据类型和枚举：
 SDP类型枚举，用于区分Offer和Answer。
 
 | 枚举值 | 描述 |
-|---|---|
+| --- | --- |
 | SDP_TYPE_OFFER | SDP Offer。 |
 | SDP_TYPE_ANSWER | SDP Answer。 |
 
@@ -1986,7 +1988,7 @@ SDP类型枚举，用于区分Offer和Answer。
 PeerConnection连接状态枚举。
 
 | 枚举值 | 描述 |
-|---|---|
+| --- | --- |
 | PEER_CONNECTION_CLOSED | 连接已关闭。 |
 | PEER_CONNECTION_NEW | 新建连接，尚未开始ICE协商。 |
 | PEER_CONNECTION_CHECKING | 正在进行ICE连接检查。 |
@@ -2000,7 +2002,7 @@ PeerConnection连接状态枚举。
 DataChannel数据类型枚举。
 
 | 枚举值 | 描述 |
-|---|---|
+| --- | --- |
 | DATA_CHANNEL_NONE | 无DataChannel。 |
 | DATA_CHANNEL_STRING | 字符串类型DataChannel。 |
 | DATA_CHANNEL_BINARY | 二进制类型DataChannel。 |
@@ -2010,7 +2012,7 @@ DataChannel数据类型枚举。
 DataChannel传输可靠性类型枚举，用于创建DataChannel时指定传输特性。
 
 | 枚举值 | 描述 |
-|---|---|
+| --- | --- |
 | DATA_CHANNEL_RELIABLE | 可靠有序传输。 |
 | DATA_CHANNEL_RELIABLE_UNORDERED | 可靠无序传输。 |
 | DATA_CHANNEL_PARTIAL_RELIABLE_REXMIT | 部分可靠，重传保证。 |
@@ -2023,7 +2025,7 @@ DataChannel传输可靠性类型枚举，用于创建DataChannel时指定传输�
 媒体编解码类型枚举。
 
 | 枚举值 | 描述 |
-|---|---|
+| --- | --- |
 | CODEC_NONE | 无编解码。 |
 | CODEC_H264 | H.264视频编解码。 |
 | CODEC_H265 | H.265视频编解码。 |
@@ -2065,506 +2067,506 @@ typedef struct PeerConfiguration {
 
 ##### peer_connection_create
 
-【描述】
+**描述**
 
 创建PeerConnection实例。
 
-【语法】
+**语法**
 
 ```c
 PeerConnection* peer_connection_create(PeerConfiguration* config);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | config | PeerConnection配置参数。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 非NULL | 成功，返回PeerConnection实例指针。 |
 | NULL | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 调用前需先调用peer_init()完成全局初始化。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_destroy
 
-【描述】
+**描述**
 
 销毁PeerConnection实例并释放资源。
 
-【语法】
+**语法**
 
 ```c
 void peer_connection_destroy(PeerConnection* pc);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 销毁前应先调用peer_connection_close()关闭连接。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_close
 
-【描述】
+**描述**
 
 关闭PeerConnection连接。
 
-【语法】
+**语法**
 
 ```c
 void peer_connection_close(PeerConnection* pc);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_loop
 
-【描述】
+**描述**
 
 驱动PeerConnection事件循环，处理网络收发和状态更新。需在主循环中周期性调用。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_loop(PeerConnection* pc);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 此函数应在连接建立后持续调用以维持连接正常工作。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_get_state
 
-【描述】
+**描述**
 
 获取PeerConnection当前连接状态。
 
-【语法】
+**语法**
 
 ```c
 PeerConnectionState peer_connection_get_state(PeerConnection* pc);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | PeerConnectionState枚举值 | 当前连接状态。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_state_to_string
 
-【描述】
+**描述**
 
 将PeerConnectionState枚举值转换为可读字符串。
 
-【语法】
+**语法**
 
 ```c
 const char* peer_connection_state_to_string(PeerConnectionState state);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | state | PeerConnection连接状态枚举值。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 非NULL | 成功，返回状态对应的字符串。 |
 | NULL | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_create_offer
 
-【描述】
+**描述**
 
 创建SDP Offer，用于发起WebRTC连接协商。调用后需通过peer_connection_onicecandidate回调获取ICE候选信息。
 
-【语法】
+**语法**
 
 ```c
 const char* peer_connection_create_offer(PeerConnection* pc);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 非NULL | 成功，返回SDP Offer字符串。 |
 | NULL | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 返回的SDP字符串在下次调用此函数前有效，如需长期保存请自行复制。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_create_answer
 
-【描述】
+**描述**
 
 创建SDP Answer，用于响应远端SDP Offer。需在调用peer_connection_set_remote_description设置远端Offer后调用。
 
-【语法】
+**语法**
 
 ```c
 const char* peer_connection_create_answer(PeerConnection* pc);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 非NULL | 成功，返回SDP Answer字符串。 |
 | NULL | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 返回的SDP字符串在下次调用此函数前有效，如需长期保存请自行复制。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_set_local_description
 
-【描述】
+**描述**
 
 设置本地SDP描述。
 
-【语法】
+**语法**
 
 ```c
 void peer_connection_set_local_description(PeerConnection* pc, const char* sdp, SdpType sdp_type);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | sdp | SDP描述字符串。 | 输入 |
 | sdp_type | SDP类型（Offer或Answer）。 | 输入 |
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_set_remote_description
 
-【描述】
+**描述**
 
 设置远端SDP描述。
 
-【语法】
+**语法**
 
 ```c
 void peer_connection_set_remote_description(PeerConnection* pc, const char* sdp, SdpType sdp_type);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | sdp | 远端SDP描述字符串。 | 输入 |
 | sdp_type | SDP类型（Offer或Answer）。 | 输入 |
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_add_ice_candidate
 
-【描述】
+**描述**
 
 添加远端ICE候选信息。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_add_ice_candidate(PeerConnection* pc, char* ice_candidate);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | ice_candidate | ICE候选字符串。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | -1 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_onicecandidate
 
-【描述】
+**描述**
 
 注册ICE候选回调函数，当发现新的ICE候选时触发。
 
-【语法】
+**语法**
 
 ```c
 void peer_connection_onicecandidate(PeerConnection* pc, void (*onicecandidate)(char* sdp_text, void* userdata));
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | onicecandidate | ICE候选回调函数。回调参数：sdp_text为ICE候选SDP文本，userdata为用户数据。 | 输入 |
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 回调中获取的ICE候选需通过信令通道发送给对端。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_oniceconnectionstatechange
 
-【描述】
+**描述**
 
 注册ICE连接状态变更回调函数，当ICE连接状态发生变化时触发。
 
-【语法】
+**语法**
 
 ```c
 void peer_connection_oniceconnectionstatechange(PeerConnection* pc,
     void (*oniceconnectionstatechange)(PeerConnectionState state, void* userdata));
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | oniceconnectionstatechange | ICE连接状态变更回调函数。回调参数：state为当前连接状态，userdata为用户数据。 | 输入 |
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_ondatachannel
 
-【描述】
+**描述**
 
 注册DataChannel事件回调函数，包括消息接收、通道打开和通道关闭事件。
 
-【语法】
+**语法**
 
 ```c
 void peer_connection_ondatachannel(PeerConnection* pc,
@@ -2573,49 +2575,49 @@ void peer_connection_ondatachannel(PeerConnection* pc,
     void (*onclose)(void* userdata));
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | onmessage | 消息接收回调函数。回调参数：msg为消息内容，len为消息长度，userdata为用户数据，sid为Stream ID。 | 输入 |
 | onopen | DataChannel打开回调函数。回调参数：userdata为用户数据。 | 输入 |
 | onclose | DataChannel关闭回调函数。回调参数：userdata为用户数据。 | 输入 |
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_create_datachannel
 
-【描述】
+**描述**
 
 创建DataChannel。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_create_datachannel(PeerConnection* pc, DecpChannelType channel_type,
     uint16_t priority, uint32_t reliability_parameter, char* label, char* protocol);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | channel_type | DataChannel传输可靠性类型。 | 输入 |
 | priority | DataChannel优先级。 | 输入 |
@@ -2623,43 +2625,43 @@ int peer_connection_create_datachannel(PeerConnection* pc, DecpChannelType chann
 | label | DataChannel标签名称。 | 输入 |
 | protocol | DataChannel协议名称。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_create_datachannel_sid
 
-【描述】
+**描述**
 
 创建指定Stream ID的DataChannel。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_create_datachannel_sid(PeerConnection* pc, DecpChannelType channel_type,
     uint16_t priority, uint32_t reliability_parameter, char* label, char* protocol, uint16_t sid);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | channel_type | DataChannel传输可靠性类型。 | 输入 |
 | priority | DataChannel优先级。 | 输入 |
@@ -2668,421 +2670,421 @@ int peer_connection_create_datachannel_sid(PeerConnection* pc, DecpChannelType c
 | protocol | DataChannel协议名称。 | 输入 |
 | sid | 指定的Stream ID。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_datachannel_send
 
-【描述】
+**描述**
 
 通过DataChannel发送文本消息。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_datachannel_send(PeerConnection* pc, char* message, size_t len);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | message | 消息缓冲区。 | 输入 |
 | len | 消息长度。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_datachannel_send_sid
 
-【描述】
+**描述**
 
 通过指定Stream ID的DataChannel发送文本消息。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_datachannel_send_sid(PeerConnection* pc, char* message, size_t len, uint16_t sid);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | message | 消息缓冲区。 | 输入 |
 | len | 消息长度。 | 输入 |
 | sid | Stream ID。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_datachannel_send_binary
 
-【描述】
+**描述**
 
 通过DataChannel发送二进制数据（PPID=53）。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_datachannel_send_binary(PeerConnection* pc, const char* data, size_t len);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | data | 数据缓冲区。 | 输入 |
 | len | 数据长度。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | -1 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_datachannel_send_binary_sid
 
-【描述】
+**描述**
 
 通过指定Stream ID的DataChannel发送二进制数据（PPID=53）。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_datachannel_send_binary_sid(PeerConnection* pc, const char* data, size_t len, uint16_t sid);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | data | 数据缓冲区。 | 输入 |
 | len | 数据长度。 | 输入 |
 | sid | Stream ID。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | -1 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_lookup_sid
 
-【描述】
+**描述**
 
 根据DataChannel的label查找对应的Stream ID。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_lookup_sid(PeerConnection* pc, const char* label, uint16_t* sid);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | label | DataChannel标签名称。 | 输入 |
 | sid | 输出的Stream ID。 | 输出 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败（未找到对应DataChannel）。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_lookup_sid_label
 
-【描述】
+**描述**
 
 根据Stream ID查找DataChannel的label。
 
-【语法】
+**语法**
 
 ```c
 char* peer_connection_lookup_sid_label(PeerConnection* pc, uint16_t sid);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | sid | Stream ID。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 非NULL | 成功，返回label字符串。 |
 | NULL | 失败（未找到对应DataChannel）。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_send_audio
 
-【描述】
+**描述**
 
 发送音频数据。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_send_audio(PeerConnection* pc, const uint8_t* packet, size_t bytes, uint64_t timestamp_us);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | packet | 音频数据缓冲区。 | 输入 |
 | bytes | 音频数据大小（字节）。 | 输入 |
 | timestamp_us | 时间戳（微秒）。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 音频数据格式需与PeerConfiguration中配置的audio_codec一致。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_send_video
 
-【描述】
+**描述**
 
 发送视频数据。
 
-【语法】
+**语法**
 
 ```c
 int peer_connection_send_video(PeerConnection* pc, const uint8_t* packet, size_t bytes, uint64_t timestamp_us);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | packet | 视频数据缓冲区。 | 输入 |
 | bytes | 视频数据大小（字节）。 | 输入 |
 | timestamp_us | 时间戳（微秒）。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 视频数据格式需与PeerConfiguration中配置的video_codec一致。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_on_receiver_packet_loss
 
-【描述】
+**描述**
 
 注册接收端丢包率回调函数，当收到RTCP接收端报告时触发。
 
-【语法】
+**语法**
 
 ```c
 void peer_connection_on_receiver_packet_loss(PeerConnection* pc,
     void (*on_receiver_packet_loss)(float fraction_loss, uint32_t total_loss, void* userdata));
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 | on_receiver_packet_loss | 丢包率回调函数。回调参数：fraction_loss为丢包率（0.0~1.0），total_loss为总丢包数，userdata为用户数据。 | 输入 |
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 可根据丢包率动态调整编码参数或请求关键帧。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_connection_get_sctp
 
-【描述】
+**描述**
 
 获取SCTP实例指针，用于底层SCTP协议操作。
 
-【语法】
+**语法**
 
 ```c
 void* peer_connection_get_sctp(PeerConnection* pc);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | pc | PeerConnection实例指针。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 非NULL | 成功，返回SCTP实例指针。 |
 | NULL | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_connection.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 此接口为底层接口，一般应用无需使用。
 
-【相关主题】
+**相关主题**
 
 无。
 
@@ -3100,133 +3102,133 @@ PeerSignaling模块提供以下API：
 
 ##### peer_signaling_connect
 
-【描述】
+**描述**
 
 连接信令服务器，建立与信令服务的通信通道。
 
-【语法】
+**语法**
 
 ```c
 int peer_signaling_connect(const char* url, const char* token, PeerConnection* pc);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | url | 信令服务器URL。 | 输入 |
 | token | 认证令牌。 | 输入 |
 | pc | PeerConnection实例指针。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_signaling.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 调用前需先创建PeerConnection实例。
 
-【举例】
+**示例**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_signaling_disconnect
 
-【描述】
+**描述**
 
 断开信令服务器连接。
 
-【语法】
+**语法**
 
 ```c
 void peer_signaling_disconnect();
 ```
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer_signaling.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 无。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_signaling_loop
 
-【描述】
+**描述**
 
 驱动信令事件循环，处理信令消息的收发。需在主循环中周期性调用。
 
-【语法】
+**语法**
 
 ```c
 int peer_signaling_loop();
 ```
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | 非0 | 失败。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_signaling.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 此函数应在信令连接建立后持续调用以维持信令通信正常工作。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_signaling_set_custom_rpc_handler
 
-【描述】
+**描述**
 
 注册自定义RPC方法处理回调，用于处理信令层未识别的应用层自定义RPC方法。需在peer_signaling_connect()之后调用。同一时间只能注册一个处理回调，后续调用会替换之前的回调。传入NULL可取消注册。
 
-【语法】
+**语法**
 
 ```c
 void peer_signaling_set_custom_rpc_handler(peer_signaling_custom_rpc_cb cb, void* userdata);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | cb | 自定义RPC方法处理回调函数。 | 输入 |
 | userdata | 传递给回调函数的用户数据指针。 | 输入 |
 
@@ -3240,7 +3242,7 @@ typedef int (*peer_signaling_custom_rpc_cb)(const char* method, cJSON* params, i
 回调参数说明：
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | method | RPC方法名称（如 "list_recordings"）。 | 输入 |
 | params | "params"字段的cJSON对象（可能为NULL）。 | 输入 |
 | id | JSON-RPC请求ID。 | 输入 |
@@ -3251,64 +3253,64 @@ typedef int (*peer_signaling_custom_rpc_cb)(const char* method, cJSON* params, i
 回调返回值：
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 方法已处理（必须设置result或error）。 |
 | -1 | 方法未处理（信令层将返回METHOD_NOT_FOUND）。 |
 
-【返回值】
+**返回值**
 
 无。
 
-【需求】
+**需求**
 
 - 头文件：peer_signaling.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 回调函数在信令线程（peer_signaling_loop）中被调用，实现时需保证线程安全。
 
-【相关主题】
+**相关主题**
 
 无。
 
 ##### peer_signaling_publish
 
-【描述】
+**描述**
 
 通过信令层已有的MQTT连接向指定MQTT主题发布消息，复用peer_signaling_connect()建立的MQTT连接，无需额外创建MQTT客户端。仅在MQTT模式（proto == 0）下可用。
 
-【语法】
+**语法**
 
 ```c
 int peer_signaling_publish(const char* topic, const char* message);
 ```
 
-【参数】
+**参数**
 
 | 参数名称 | 描述 | 输入/输出 |
-|---|---|---|
+| --- | --- | --- |
 | topic | MQTT主题（如 "/devices/heartbeat"）。 | 输入 |
 | message | 消息内容（JSON字符串）。 | 输入 |
 
-【返回值】
+**返回值**
 
 | 返回值 | 描述 |
-|---|---|
+| --- | --- |
 | 0 | 成功。 |
 | -1 | 失败（HTTP模式或MQTT连接未建立）。 |
 
-【需求】
+**需求**
 
 - 头文件：peer_signaling.h
 - 库文件：libpeer.a
 
-【注意】
+**注意事项**
 
 - 仅在MQTT信令模式下可用，HTTP模式调用将返回-1。
 - 需在peer_signaling_connect()成功建立MQTT连接后调用。
 
-【相关主题】
+**相关主题**
 
 无。
 

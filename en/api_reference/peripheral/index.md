@@ -1,26 +1,25 @@
-# Peripheral Interface API Manual
+# Peripherals and System Services
 
-This chapter provides reference for common peripheral driver interfaces, covering basic capabilities such as GPIO, I2C, SPI, UART, PWM, timer, and more.
+This chapter provides an RT-Smart peripheral driver and system service interface reference, covering functions such as GPIO, I2C, SPI, UART, PWM, timers, USB input, network management, and firmware upgrade.
 
 ```{toctree}
 :maxdepth: 1
 
-adc.md
-fft.md
 fpioa.md
 gpio.md
-i2c.md
-pmu.md
-pwm.md
+uart.md
 sbus.md
+i2c.md
 spi.md
 timer.md
-tsensor.md
+pwm.md
 wdt.md
-uart.md
-netmgmt.md
-ota.md
+adc.md
+tsensor.md
 touch.md
 usb_hid.md
-
+fft.md
+pmu.md
+netmgmt.md
+ota.md
 ```

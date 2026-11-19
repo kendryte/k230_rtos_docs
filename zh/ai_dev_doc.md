@@ -1,4 +1,4 @@
-# AI开发文档
+# AI 应用开发指南
 
 ## KPU硬件基本原理
 
@@ -33,18 +33,18 @@ KPU支持各种主流的神经网络模型结构，适用于广泛的边缘视�
 
 RT-Smart SDK 的应用示例位于 `src/rtsmart/examples/ai` 目录下，这里为你逐一介绍各类示例，方便快速上手。
 
-| 应用目录                      | 说明                                                                                           | 适用场景                                 |
-| :------------------------ | :------------------------------------------------------------------------------------------- | :----------------------------------- |
-| **usage_ai2d**            | 演示 AI2D 硬件支持的 **5 种预处理方法**：读取图片 → 创建 Tensor → AI2D 预处理 → 保存结果。                               | 学会 **用 AI2D 做预处理**                   |
-| **usage_kpu**             | 以 YOLOv8 为例，展示从输入设置、预处理、推理、到输出后处理的全流程代码。支持图片和视频推理，基于底层 API 开发，无场景封装。                         | 学习 **KPU 推理全流程** 的必备示例               |
-| **face_detection**        | 人脸检测示例，提供 **单模型任务** 的完整参考代码。                                                                 | 适合开发自己的 **单模型 AI 应用**                |
-| **face_recognition**      | 人脸识别示例，演示 **双模型任务** 的实现方式，可直接用于实际场景。                                                         | 想做 **多模型 AI 应用** 的好参考                |
-| **triple_camera_ai**      | 三摄 + AI 推理应用示例，已封装摄像头、显示、格式转换等模块，让你直接关注开发逻辑。                                                 | 开发 **三摄 + AI 推理应用** 的参考              |
-| **uvc_face_detection**    | 基于 UVC 摄像头的人脸检测示例，已封装摄像头、显示、格式转换等模块，让你直接关注推理逻辑。                                              | 开发 **UVC 摄像头 AI 应用** 的参考             |
-| **yolo**                  | 封装好的 YOLO 部署工具，支持 **YOLOv5 / YOLOv8 / YOLO11**，覆盖分类、检测、分割、旋转检测四类任务，支持图片/视频两种部署模式，一次编译多种运行方式。 | **快速测试 YOLO 系列模型**                   |
-| **ai_demo**               | 收录了 **50+ AI 应用示例**，全面展示 K230 芯片的强大性能与多样化场景支持。示例中对摄像头、显示、多媒体等做了统一封装，让你专注于模型推理。               | 想一次体验各种 AI 应用的同学重点关注                 |
-| **multi_object_tracking** | 多目标跟踪示例，已封装摄像头、显示、格式转换等模块，提供多种跟踪算法。                                                          | 丰富 **多目标跟踪应用** 的参考                   |
-| **cloudplat_deploy_code** | 实现在线训练平台和 AICube 的部署代码，用户需要在完成编译后配合平台得到的 `deploy_config.json` 和 kmodel 使用。                   | 方便用户部署使用在线云训练平台和 AICube 训练得到的 kmodel |
+| 应用目录 | 说明 | 适用场景 |
+| :-- | :-- | :-- |
+| **usage_ai2d** | 演示 AI2D 硬件支持的 **5 种预处理方法**：读取图片 → 创建 Tensor → AI2D 预处理 → 保存结果。 | 学会 **用 AI2D 做预处理** |
+| **usage_kpu** | 以 YOLOv8 为例，展示从输入设置、预处理、推理、到输出后处理的全流程代码。支持图片和视频推理，基于底层 API 开发，无场景封装。 | 学习 **KPU 推理全流程** 的必备示例 |
+| **face_detection** | 人脸检测示例，提供 **单模型任务** 的完整参考代码。 | 适合开发自己的 **单模型 AI 应用** |
+| **face_recognition** | 人脸识别示例，演示 **双模型任务** 的实现方式，可直接用于实际场景。 | 想做 **多模型 AI 应用** 的好参考 |
+| **triple_camera_ai** | 三摄 + AI 推理应用示例，已封装摄像头、显示、格式转换等模块，让你直接关注开发逻辑。 | 开发 **三摄 + AI 推理应用** 的参考 |
+| **uvc_face_detection** | 基于 UVC 摄像头的人脸检测示例，已封装摄像头、显示、格式转换等模块，让你直接关注推理逻辑。 | 开发 **UVC 摄像头 AI 应用** 的参考 |
+| **yolo** | 封装好的 YOLO 部署工具，支持 **YOLOv5 / YOLOv8 / YOLO11**，覆盖分类、检测、分割、旋转检测四类任务，支持图片/视频两种部署模式，一次编译多种运行方式。 | **快速测试 YOLO 系列模型** |
+| **ai_demo** | 收录了 **50+ AI 应用示例**，全面展示 K230 芯片的强大性能与多样化场景支持。示例中对摄像头、显示、多媒体等做了统一封装，让你专注于模型推理。 | 想一次体验各种 AI 应用的同学重点关注 |
+| **multi_object_tracking** | 多目标跟踪示例，已封装摄像头、显示、格式转换等模块，提供多种跟踪算法。 | 丰富 **多目标跟踪应用** 的参考 |
+| **cloudplat_deploy_code** | 实现在线训练平台和 AICube 的部署代码，用户需要在完成编译后配合平台得到的 `deploy_config.json` 和 kmodel 使用。 | 方便用户部署使用在线云训练平台和 AICube 训练得到的 kmodel |
 
 ### AI Demo介绍
 
@@ -67,59 +67,59 @@ RT-Smart SDK 的应用示例位于 `src/rtsmart/examples/ai` 目录下，这里�
 
 - 关于K230和K230D的区别，请参考：**[产品中心](https://www.kendryte.com/zh/products)**
 
-| Demo 子目录           | 场景                     |      说明                  |链接|
-| :-------------------- | ------------------------ |--------------------------- |---|
-| anomaly_det           | 异常检测                 | 异常检测示例提供的模型使用patchcore异常检测方法训练得到，能够从输入图片中辨别出玻璃瓶口是否存在异常。异常检测通常会被应用在工业图像检测、医疗图像分析、安防监控等领域。                            |[anomaly_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/anomaly_det)|
-| bytetrack             | 多目标跟踪               | ByteTrack多目标追踪示例使用YOLOv5作为目标检测算法，应用卡尔曼滤波算法进行边界框预测，应用匈牙利算法进行目标和轨迹间的匹配。  |[bytetrack](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/bytetrack)|
-| crosswalk_detect      | 人行横道检测              | 人行横道检测使用YOLOV5网络，该应用对图片或视频中的人行横道进行检测，可用于辅助驾驶等场景。                        |[crosswalk_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/crosswalk_detect)|
-| distraction_reminder  | 非正视检测                  | 非正视检测示例主要采用了人脸姿态估计作为基础，通过逻辑判断实现对司机注意力不集中于前方的提醒。人脸检测采用了retina-face模型，人脸朝向估计98个2D关键点拟合                        | [distraction_reminder](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/distraction_reminder)|
-| dms_system            | 驾驶员监控系统             | dms示例以手掌检测和人脸检测为基础，通过逻辑判断实现对行驶车辆司机的违规行为（抽烟、打电话、喝水）进行提醒。人脸检测采用了retina-face网络结构，backbone选取0.25-mobilenet。手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2。 | [dms_system](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/dms_system)|
-| dynamic_gesture       | 视觉动态手势识别            | 视觉动态手势识别可以对上下左右摆手和五指捏合五个动作进行识别，用于隔空操作控制场景。 手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构,动态手势识别采用了tsm结构，backbone选取了mobilenetV2。                            | [dynamic_gesture](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/dynamic_gesture)|
-| eye_gaze              | 注视估计                 |   注视估计示例根据人脸预测人正在看哪里，对视频帧或图片，先进行人脸检测，然后对每个人脸进行注视估计，预测出注视向量，并以箭头的方式显示到屏幕上。该应用采用retina-face网络实现人脸检测，使用L2CS-Net实现注视估计。注视估计可以应用到汽车安全领域。                          | [eye_gaze](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/eye_gaze)|
-| face_alignment        | 人脸对齐                 | 人脸对齐示例可得到图像或视频中的每个人脸的深度图（depth）或归一化投影坐标编码图。人脸检测采用了retina-face网络结构，backbone选取0.25-mobilenet，人脸对齐网络基于3DDFA(3D Dense Face Alignment)实现。            | [face_alignment](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_alignment)|
-| face_detection        | 人脸检测                 |  人脸检测实例可得到图像或视频中的每个人脸检测框以及每个人脸的左眼球/右眼球/鼻尖/左嘴角/右嘴角五个关键点位置。人脸检测采用了retina-face网络结构，backbone选取0.25-mobilenet。                           | [face_detection](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_detection)|
-| face_emotion          | 面部表情识别              | 面部表情识别使用两个模型实现图像/视频中每个人的表情识别的功能，可识别的表情类别包括Neutral、Happiness、Sadness、Anger、Disgust、Fear、Surprise。人脸检测使用retina-face网络结构；表情分类选用mobilenet为backbone进行分类，得到人物表情。                            | [face_emotion](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_emotion)|
-| face_gender           | 性别分类                 | 人脸性别分类示例使用两个模型实现判断图像/视频中每个人的性别的功能，每个人物性别用M或F表示，其中M表示男性（Male），F表示女性（Female）。 人脸检测使用retina-face网络结构；性别分类选用EfficientNetB3为backbone进行分类，得到人物性别。                           | [face_gender](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_gender)|
-| face_glasses          | 是否佩戴眼镜分类         | 是否佩戴眼镜分类示例使用两个模型实现判断图像/视频每个人是否佩戴眼镜。 人脸检测检测模型使用retina-face网络结构；人脸眼镜分类模型选用SqueezeNet-1.1为backbone，用于对每个人脸框判断眼镜佩戴情况。                           | [face_glasses](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_glasses)|
-| face_landmark         | 人脸密集关键点            | 人脸密集关键点检测应用使用两个模型实现检测图像/视频中每张人脸的106关键点，并根据106关键点绘制人脸、五官等轮廓，不同轮廓使用不用的颜色表示。人脸检测使用retina-face网络结构；密集关键点检测选用0.5-mobilenet为backbone，用于对每张人脸检测106个关键点，106关键点包括人脸的脸颊、嘴巴、眼睛、鼻子和眉毛区域。                            | [face_landmark](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_landmark)|
-| face_mask             | 是否佩戴口罩分类          | 是否佩戴口罩分类应用使用两个模型实现判断图像/视频每个人是否佩戴口罩。在需要佩戴口罩的应用场景中，若发现有人没有佩戴口罩，可进行相关提醒。人脸检测检测模型使用retina-face网络结构；人脸口罩分类模型使用mobilenet-v2为backbone，用于对每个人脸框判断口罩佩戴情况。                            | [face_mask](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_mask)|
-| face_mesh             | 3D人脸网格              |  3D人脸网格可得到图像或视频中的每个人脸的三维网格结构。人脸检测采用了retina-face网络结构，backbone选取0.25-mobilenet，人脸对齐网络基于3DDFA(3D Dense Face Alignment)实现。| [face_mesh](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_mesh)|
-| face_parse            | 人脸分割                  | 人脸分割示例使用两个模型实现对图像/视频中每个人脸的分割功能，人脸分割包含对人脸眼睛、鼻子、嘴巴等部位按照像素进行区分，不同的区域用不同的颜色表示。 人脸检测采用了retina-face网络结构，人脸部位分割使用DeepNetV3网络结构，backbone使用mobilenet-1.0。                           | [face_parse](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_parse)|
-| face_pose             | 人脸姿态估计             | 人脸姿态估计使用两个模型实现对图像/视频中每个人的脸部朝向的角度进行估计的功能。人脸朝向用一般用欧拉角（roll/yaw/pitch）表示，其中roll代表了人脸左右摇头的程度；yaw代表了人脸左右旋转的程度；pitch代表了人脸低头抬头的程度。人脸检测采用了retina-face模型，人脸朝向估计98个2D关键点拟合。                            | [face_pose](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_pose)|
-| face_verification     | 人脸身份验证             | 人脸身份验证是一种基于人脸生物特征的身份验证技术，旨在确认个体是否是其所声称的身份。该技术通过分析和比对用户的脸部特征来验证其身份，通常是在人脸验证系统通过对比两张图片，确定两张图像中的人脸是否属于同一个人。 人脸检测采用了retina-face模型，人脸朝特征化使用ResNet50,输出512维特征。                           | [face_verification](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_verification)|
-| falldown_detect       | 跌倒检测                 |  跌倒检测可以对图片或视频中的人的跌倒状态进行检测。该示例使用yolov5n模型实现。                           | [falldown_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/falldown_detect)|
-| finger_guessing       | 猜拳游戏                 |  猜拳游戏示例通过手部手势识别区分石头鸡剪刀布，包括手掌检测和手部21关键点识别两个模型，通过21个关键点的位置约束确定手势类别。手掌检测部分采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测部分采用了resnet50网络结构。                          | [finger_guessing](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/finger_guessing)|
-| fitness               | 蹲起动作计数             |  蹲起动作计数示例实现视频中人的蹲起动作计数功能，适用于健身状态检测等场景。使用yolov8n-pose模型实现。                           | [fitness](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/fitness)|
-| head_detection        | 人头检测计数             |  人头检测计数示例实现了获取图片或视频中出现的人头的坐标和数量的功能。使用yolov8模型实现。                           | [head_detection](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/head_detection)|
-| helmet_detect         | 安全帽检测               | 安全帽检测实例实现了对图片或视频中出现的人是否佩戴安全帽进行检测，适用于建筑制造业的安全预防场景。使用yolov5模型实现。                            | [helmet_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/helmet_detect)|
-| kws                   | 关键词唤醒               |关键词唤醒通过音频识别模型检测音频流中是否包含训练时设定的关键词，如果检测到对应的关键词，给出语音响应。本示例提供的模型为WeNet训练得到，正负样本分别采用在k230开发板上采集的“xiaonan”音频和开源数据集speech_commands。                             | [kws](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/kws)|
-| licence_det           | 车牌检测                 | 车牌检测可以检测图像或视频中的出现的车牌。 车牌检测采用了retinanet网络结构。                          | [licence_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/licence_det)|
-| licence_det_rec       | 车牌识别                 | 车牌识别可以识别图图像或视频中出现的车牌的位置以及牌照信息。车牌检测采用了retinanet网络结构，车牌识别采用了以MobileNetV3为backbone的RLNet网络结构。                            | [licence_det_rec](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/licence_det_rec)|
-| nanotracker           | 单目标跟踪               | 单目标跟踪在前几秒在注册框中防止特征明显的待跟踪物品实现追踪注册，然后实时对该物品进行视觉追踪。 跟踪算法使用NanoTrack。                           | [nanotracker](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/nanotracker)|
-| object_detect_yolov8n | YOLOV8多目标检测         | YOLOv8多目标检测检测示例实现COCO数据集80类别检测。使用yolov8n模型。                            | [object_detect_yolov8n](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/object_detect_yolov8n)|
-| ocr                   | ocr检测+识别             | OCR识别示例可检测到图像或视频中的文本位置以及相应的文字内容。OCR识别任务采用了CRNN网络结构，OCR检测任务采用了DBnet的网络结构。                           | [ocr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/ocr)|
-| person_attr           | 人体属性                 | 人体属性检测可以识别图片或视频中的人体位置坐标，性别、年龄、是否佩戴眼镜、是否持物。人体检测使用YOLOv5模型实现，人体属性使用PULC人模型实现。                            | [person_attr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_attr)|
-| person_detect         | 人体检测                 |  人体检测可以检测图片或视频中的人体位置坐标信息，并用检测框标记出来。本示例使用yolov5模型实现。                           | [person_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_detect)|
-| person_distance       | 行人测距                 |  行人测距是先通过行人检测检测行人，再通过检测框在图像中的大小去估算目标距离。其中行人检测采用了yolov5n的网络结构。使用该应用，可得到图像或视频中的每个行人的检测框以及估算的距离。该技术可应用在车辆辅助驾驶系统、智能交通等领域。该应用需要根据摄像头调整计算数据，现有示例可能识别不准。                   | [person_distance](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_distance)|
-| pose_detect           | 人体关键点检测           |  人体关键点检测模型的输出是一组代表图像或视频中人体对象上的关键点（17个），以及每个点的置信度得分，并使用不同颜色的线将关键点连接成人体的形状。本示例使用yolov8n-pose模型实现。                           | [pose_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/pose_detect)|
-| pphumanseg            | 人像分割                 | 人像分割指对图片或视频中的人体轮廓范围进行识别，将其与背景进行分离，返回分割后的二值图、灰度图、前景人像图等，实现背景图像的替换与合成。 可应用于人像抠图、照片合成、人像特效、背景特效等场景，大大提升图片和视频工具效率。本示例使用pphumanseg模型实现。                            | [pphumanseg](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/pphumanseg)|
-| puzzle_game           | 拼图游戏                 | 拼图游戏可得到图像或视频中的每个手掌的21个骨骼关键点位置。并且可以实现拼图游戏的功能，张开拇指和中指，将其中点放到空格旁边的非空格，拟合两指，当前非空格会移动到空格内。 示例中手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。                           | [puzzle_game](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/puzzle_game)|
-| segment_yolov8n       | YOLOV8多目标分割         | YOLOv8多目标分割检测示例实现COCO数据集80类别分割掩码。使用yolov8n-seg模型。                            | [segment_yolov8n](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/segment_yolov8n)|
-| self_learning         | 自学习（度量学习分类）    | 自学习通过在注册框内注册物品特征，然后再不重新训练的前提下识别框内的物品。程序启动后输入i打断运行，输入n为新建特征，输入d是删除特征，特征注册完毕后会继续开始识别检测框内的物品和注册的物品的相似程度，并完成分类，按esc键退出程序。特征化模型使用ppshitu_lite模型。                           | [self_learning](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/self_learning)|
-| smoke_detect          | 吸烟检测                 |  吸烟检测对图片或视频中存在的吸烟行为进行实时监测识别。该示例使用yolov5模型实现。                           | [smoke_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/smoke_detect)|
-| space_resize          | 手势隔空缩放             | 手势隔空缩放可得到图像或视频中的每个手掌的21个骨骼关键点位置，并且我们通过拇指中指来实现隔空缩放图像。手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。                            | [space_resize](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/space_resize)|
-| sq_hand_det           | 手掌检测                 |  手掌检测可获取图像或视频中的每个手掌的检测框。手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2。                           | [sq_hand_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_hand_det)|
-| sq_handkp_class       | 手掌关键点手势分类       |   手掌关键点手势分类可得到图像或视频中的每个手掌的21个骨骼关键点位置,并根据关键点的位置二维约束获得静态手势。共支持握拳，五指张开，一手势，yeah手势，三手势，八手势，六手势，点赞，拇指食指小拇指张开共9种手势。本示例中手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。                          | [sq_handkp_class](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_class)|
-| sq_handkp_det         | 手掌关键点检测           | 手掌关键点检测示例可得到图像或视频中的每个手掌的21个骨骼关键点位置。手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。                           | [sq_handkp_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_det)|
-| sq_handkp_flower      | 指尖区域花卉分类         | 指尖区域花卉识别可得到图像或视频中的两个手掌的食指指尖包围区域内的花卉类别。可支持102种花卉的种类识别。本示例手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。花朵分类backbone选取了1.0-mobilenetV2。                            | [sq_handkp_flower](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_flower)|
-| sq_handkp_ocr         | 手指区域OCR识别          | 手指区域OCR识别可得到图像或视频中的每个手掌的食指左上区域范围内识别到的文字。手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。文字检测采用了retinanet网络结构，文字识别采用了以MobileNetV3为backbone的RLnet网络结构。                            | [sq_handkp_ocr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_ocr)|
-| sq_handreco           | 手势识别                 | 手势识别可得到图像或视频中的每个手势的类别。仅支持五指张开、八手势、  yeah手势三种。 本示例中手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手势识别backbone选取了1.0-mobilenetV2。                        | [sq_handreco](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handreco)|
-| traffic_light_detect  | 交通信号灯检测           | 可检测到图像或视频中的交红绿黄信号灯。本示例使用yolov5模型实现。                            | [traffic_light_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/traffic_light_detect)|
-| translate_en_ch       | 英翻中翻译               | 英翻中翻译可以实现简单的英翻中翻译任务，效果一般。机器翻译模型应用了transformer结构。                       | [translate_en_ch](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/translate_en_ch)|
-| tts_zh                | 中文转语音               | 中文文字转语音（text to chinese speech, tts_zh）使用三个模型实现。用户默认输入三次文字，生成文字对应的wav文件。 本示例将FastSpeech2模型拆分成两个模型，Encoder+Variance Adaptor为fastspeech1，Decoder为fastspeech2，声码器选择hifigan。持续时间特征在fastspeech1之后添加。                       | [tts_zh](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/tts_zh)|
-| vehicle_attr          | 车辆属性识别             | 车辆属性识别可以识别图像或视频中每个车辆，并返回该车辆的位置坐标、车型、车身颜色。本示例采用了yolov5网络结构实现了车辆检测，车辆属性检测使用PULC模型。                         | [vehicle_attr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/vehicle_attr)|
-| virtual_keyboard      | 隔空虚拟键盘             | 隔空虚拟键盘可以使用屏幕上的虚拟键盘输出字符。拇指和食指捏合是输入动作。本示例中手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。                          | [virtual_keyboard](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/virtual_keyboard)|
-| yolop_lane_seg        | 路面车道线分割           | 路面车道线分割可在图像或视频中实现路面分割，即检测到车道线和可行驶区域，并加以颜色区分。本示例使用yolop模型实现。         | [yolop_lane_seg](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/yolop_lane_seg)|
+| Demo 子目录 | 场景 | 说明 | 链接 |
+| :-- | --- | --- | --- |
+| anomaly_det | 异常检测 | 异常检测示例提供的模型使用patchcore异常检测方法训练得到，能够从输入图片中辨别出玻璃瓶口是否存在异常。异常检测通常会被应用在工业图像检测、医疗图像分析、安防监控等领域。 | [anomaly_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/anomaly_det) |
+| bytetrack | 多目标跟踪 | ByteTrack多目标追踪示例使用YOLOv5作为目标检测算法，应用卡尔曼滤波算法进行边界框预测，应用匈牙利算法进行目标和轨迹间的匹配。 | [bytetrack](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/bytetrack) |
+| crosswalk_detect | 人行横道检测 | 人行横道检测使用YOLOV5网络，该应用对图片或视频中的人行横道进行检测，可用于辅助驾驶等场景。 | [crosswalk_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/crosswalk_detect) |
+| distraction_reminder | 非正视检测 | 非正视检测示例主要采用了人脸姿态估计作为基础，通过逻辑判断实现对司机注意力不集中于前方的提醒。人脸检测采用了retina-face模型，人脸朝向估计98个2D关键点拟合 | [distraction_reminder](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/distraction_reminder) |
+| dms_system | 驾驶员监控系统 | dms示例以手掌检测和人脸检测为基础，通过逻辑判断实现对行驶车辆司机的违规行为（抽烟、打电话、喝水）进行提醒。人脸检测采用了retina-face网络结构，backbone选取0.25-mobilenet。手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2。 | [dms_system](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/dms_system) |
+| dynamic_gesture | 视觉动态手势识别 | 视觉动态手势识别可以对上下左右摆手和五指捏合五个动作进行识别，用于隔空操作控制场景。 手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构,动态手势识别采用了tsm结构，backbone选取了mobilenetV2。 | [dynamic_gesture](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/dynamic_gesture) |
+| eye_gaze | 注视估计 | 注视估计示例根据人脸预测人正在看哪里，对视频帧或图片，先进行人脸检测，然后对每个人脸进行注视估计，预测出注视向量，并以箭头的方式显示到屏幕上。该应用采用retina-face网络实现人脸检测，使用L2CS-Net实现注视估计。注视估计可以应用到汽车安全领域。 | [eye_gaze](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/eye_gaze) |
+| face_alignment | 人脸对齐 | 人脸对齐示例可得到图像或视频中的每个人脸的深度图（depth）或归一化投影坐标编码图。人脸检测采用了retina-face网络结构，backbone选取0.25-mobilenet，人脸对齐网络基于3DDFA(3D Dense Face Alignment)实现。 | [face_alignment](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_alignment) |
+| face_detection | 人脸检测 | 人脸检测实例可得到图像或视频中的每个人脸检测框以及每个人脸的左眼球/右眼球/鼻尖/左嘴角/右嘴角五个关键点位置。人脸检测采用了retina-face网络结构，backbone选取0.25-mobilenet。 | [face_detection](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_detection) |
+| face_emotion | 面部表情识别 | 面部表情识别使用两个模型实现图像/视频中每个人的表情识别的功能，可识别的表情类别包括Neutral、Happiness、Sadness、Anger、Disgust、Fear、Surprise。人脸检测使用retina-face网络结构；表情分类选用mobilenet为backbone进行分类，得到人物表情。 | [face_emotion](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_emotion) |
+| face_gender | 性别分类 | 人脸性别分类示例使用两个模型实现判断图像/视频中每个人的性别的功能，每个人物性别用M或F表示，其中M表示男性（Male），F表示女性（Female）。 人脸检测使用retina-face网络结构；性别分类选用EfficientNetB3为backbone进行分类，得到人物性别。 | [face_gender](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_gender) |
+| face_glasses | 是否佩戴眼镜分类 | 是否佩戴眼镜分类示例使用两个模型实现判断图像/视频每个人是否佩戴眼镜。 人脸检测检测模型使用retina-face网络结构；人脸眼镜分类模型选用SqueezeNet-1.1为backbone，用于对每个人脸框判断眼镜佩戴情况。 | [face_glasses](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_glasses) |
+| face_landmark | 人脸密集关键点 | 人脸密集关键点检测应用使用两个模型实现检测图像/视频中每张人脸的106关键点，并根据106关键点绘制人脸、五官等轮廓，不同轮廓使用不用的颜色表示。人脸检测使用retina-face网络结构；密集关键点检测选用0.5-mobilenet为backbone，用于对每张人脸检测106个关键点，106关键点包括人脸的脸颊、嘴巴、眼睛、鼻子和眉毛区域。 | [face_landmark](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_landmark) |
+| face_mask | 是否佩戴口罩分类 | 是否佩戴口罩分类应用使用两个模型实现判断图像/视频每个人是否佩戴口罩。在需要佩戴口罩的应用场景中，若发现有人没有佩戴口罩，可进行相关提醒。人脸检测检测模型使用retina-face网络结构；人脸口罩分类模型使用mobilenet-v2为backbone，用于对每个人脸框判断口罩佩戴情况。 | [face_mask](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_mask) |
+| face_mesh | 3D人脸网格 | 3D人脸网格可得到图像或视频中的每个人脸的三维网格结构。人脸检测采用了retina-face网络结构，backbone选取0.25-mobilenet，人脸对齐网络基于3DDFA(3D Dense Face Alignment)实现。 | [face_mesh](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_mesh) |
+| face_parse | 人脸分割 | 人脸分割示例使用两个模型实现对图像/视频中每个人脸的分割功能，人脸分割包含对人脸眼睛、鼻子、嘴巴等部位按照像素进行区分，不同的区域用不同的颜色表示。 人脸检测采用了retina-face网络结构，人脸部位分割使用DeepNetV3网络结构，backbone使用mobilenet-1.0。 | [face_parse](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_parse) |
+| face_pose | 人脸姿态估计 | 人脸姿态估计使用两个模型实现对图像/视频中每个人的脸部朝向的角度进行估计的功能。人脸朝向用一般用欧拉角（roll/yaw/pitch）表示，其中roll代表了人脸左右摇头的程度；yaw代表了人脸左右旋转的程度；pitch代表了人脸低头抬头的程度。人脸检测采用了retina-face模型，人脸朝向估计98个2D关键点拟合。 | [face_pose](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_pose) |
+| face_verification | 人脸身份验证 | 人脸身份验证是一种基于人脸生物特征的身份验证技术，旨在确认个体是否是其所声称的身份。该技术通过分析和比对用户的脸部特征来验证其身份，通常是在人脸验证系统通过对比两张图片，确定两张图像中的人脸是否属于同一个人。 人脸检测采用了retina-face模型，人脸朝特征化使用ResNet50,输出512维特征。 | [face_verification](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/face_verification) |
+| falldown_detect | 跌倒检测 | 跌倒检测可以对图片或视频中的人的跌倒状态进行检测。该示例使用yolov5n模型实现。 | [falldown_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/falldown_detect) |
+| finger_guessing | 猜拳游戏 | 猜拳游戏示例通过手部手势识别区分石头鸡剪刀布，包括手掌检测和手部21关键点识别两个模型，通过21个关键点的位置约束确定手势类别。手掌检测部分采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测部分采用了resnet50网络结构。 | [finger_guessing](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/finger_guessing) |
+| fitness | 蹲起动作计数 | 蹲起动作计数示例实现视频中人的蹲起动作计数功能，适用于健身状态检测等场景。使用yolov8n-pose模型实现。 | [fitness](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/fitness) |
+| head_detection | 人头检测计数 | 人头检测计数示例实现了获取图片或视频中出现的人头的坐标和数量的功能。使用yolov8模型实现。 | [head_detection](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/head_detection) |
+| helmet_detect | 安全帽检测 | 安全帽检测实例实现了对图片或视频中出现的人是否佩戴安全帽进行检测，适用于建筑制造业的安全预防场景。使用yolov5模型实现。 | [helmet_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/helmet_detect) |
+| kws | 关键词唤醒 | 关键词唤醒通过音频识别模型检测音频流中是否包含训练时设定的关键词，如果检测到对应的关键词，给出语音响应。本示例提供的模型为WeNet训练得到，正负样本分别采用在k230开发板上采集的“xiaonan”音频和开源数据集speech_commands。 | [kws](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/kws) |
+| licence_det | 车牌检测 | 车牌检测可以检测图像或视频中的出现的车牌。 车牌检测采用了retinanet网络结构。 | [licence_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/licence_det) |
+| licence_det_rec | 车牌识别 | 车牌识别可以识别图图像或视频中出现的车牌的位置以及牌照信息。车牌检测采用了retinanet网络结构，车牌识别采用了以MobileNetV3为backbone的RLNet网络结构。 | [licence_det_rec](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/licence_det_rec) |
+| nanotracker | 单目标跟踪 | 单目标跟踪在前几秒在注册框中防止特征明显的待跟踪物品实现追踪注册，然后实时对该物品进行视觉追踪。 跟踪算法使用NanoTrack。 | [nanotracker](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/nanotracker) |
+| object_detect_yolov8n | YOLOV8多目标检测 | YOLOv8多目标检测检测示例实现COCO数据集80类别检测。使用yolov8n模型。 | [object_detect_yolov8n](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/object_detect_yolov8n) |
+| ocr | ocr检测+识别 | OCR识别示例可检测到图像或视频中的文本位置以及相应的文字内容。OCR识别任务采用了CRNN网络结构，OCR检测任务采用了DBnet的网络结构。 | [ocr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/ocr) |
+| person_attr | 人体属性 | 人体属性检测可以识别图片或视频中的人体位置坐标，性别、年龄、是否佩戴眼镜、是否持物。人体检测使用YOLOv5模型实现，人体属性使用PULC人模型实现。 | [person_attr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_attr) |
+| person_detect | 人体检测 | 人体检测可以检测图片或视频中的人体位置坐标信息，并用检测框标记出来。本示例使用yolov5模型实现。 | [person_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_detect) |
+| person_distance | 行人测距 | 行人测距是先通过行人检测检测行人，再通过检测框在图像中的大小去估算目标距离。其中行人检测采用了yolov5n的网络结构。使用该应用，可得到图像或视频中的每个行人的检测框以及估算的距离。该技术可应用在车辆辅助驾驶系统、智能交通等领域。该应用需要根据摄像头调整计算数据，现有示例可能识别不准。 | [person_distance](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/person_distance) |
+| pose_detect | 人体关键点检测 | 人体关键点检测模型的输出是一组代表图像或视频中人体对象上的关键点（17个），以及每个点的置信度得分，并使用不同颜色的线将关键点连接成人体的形状。本示例使用yolov8n-pose模型实现。 | [pose_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/pose_detect) |
+| pphumanseg | 人像分割 | 人像分割指对图片或视频中的人体轮廓范围进行识别，将其与背景进行分离，返回分割后的二值图、灰度图、前景人像图等，实现背景图像的替换与合成。 可应用于人像抠图、照片合成、人像特效、背景特效等场景，大大提升图片和视频工具效率。本示例使用pphumanseg模型实现。 | [pphumanseg](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/pphumanseg) |
+| puzzle_game | 拼图游戏 | 拼图游戏可得到图像或视频中的每个手掌的21个骨骼关键点位置。并且可以实现拼图游戏的功能，张开拇指和中指，将其中点放到空格旁边的非空格，拟合两指，当前非空格会移动到空格内。 示例中手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。 | [puzzle_game](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/puzzle_game) |
+| segment_yolov8n | YOLOV8多目标分割 | YOLOv8多目标分割检测示例实现COCO数据集80类别分割掩码。使用yolov8n-seg模型。 | [segment_yolov8n](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/segment_yolov8n) |
+| self_learning | 自学习（度量学习分类） | 自学习通过在注册框内注册物品特征，然后再不重新训练的前提下识别框内的物品。程序启动后输入i打断运行，输入n为新建特征，输入d是删除特征，特征注册完毕后会继续开始识别检测框内的物品和注册的物品的相似程度，并完成分类，按esc键退出程序。特征化模型使用ppshitu_lite模型。 | [self_learning](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/self_learning) |
+| smoke_detect | 吸烟检测 | 吸烟检测对图片或视频中存在的吸烟行为进行实时监测识别。该示例使用yolov5模型实现。 | [smoke_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/smoke_detect) |
+| space_resize | 手势隔空缩放 | 手势隔空缩放可得到图像或视频中的每个手掌的21个骨骼关键点位置，并且我们通过拇指中指来实现隔空缩放图像。手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。 | [space_resize](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/space_resize) |
+| sq_hand_det | 手掌检测 | 手掌检测可获取图像或视频中的每个手掌的检测框。手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2。 | [sq_hand_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_hand_det) |
+| sq_handkp_class | 手掌关键点手势分类 | 手掌关键点手势分类可得到图像或视频中的每个手掌的21个骨骼关键点位置,并根据关键点的位置二维约束获得静态手势。共支持握拳，五指张开，一手势，yeah手势，三手势，八手势，六手势，点赞，拇指食指小拇指张开共9种手势。本示例中手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。 | [sq_handkp_class](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_class) |
+| sq_handkp_det | 手掌关键点检测 | 手掌关键点检测示例可得到图像或视频中的每个手掌的21个骨骼关键点位置。手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。 | [sq_handkp_det](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_det) |
+| sq_handkp_flower | 指尖区域花卉分类 | 指尖区域花卉识别可得到图像或视频中的两个手掌的食指指尖包围区域内的花卉类别。可支持102种花卉的种类识别。本示例手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。花朵分类backbone选取了1.0-mobilenetV2。 | [sq_handkp_flower](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_flower) |
+| sq_handkp_ocr | 手指区域OCR识别 | 手指区域OCR识别可得到图像或视频中的每个手掌的食指左上区域范围内识别到的文字。手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。文字检测采用了retinanet网络结构，文字识别采用了以MobileNetV3为backbone的RLnet网络结构。 | [sq_handkp_ocr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handkp_ocr) |
+| sq_handreco | 手势识别 | 手势识别可得到图像或视频中的每个手势的类别。仅支持五指张开、八手势、  yeah手势三种。 本示例中手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手势识别backbone选取了1.0-mobilenetV2。 | [sq_handreco](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/sq_handreco) |
+| traffic_light_detect | 交通信号灯检测 | 可检测到图像或视频中的交红绿黄信号灯。本示例使用yolov5模型实现。 | [traffic_light_detect](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/traffic_light_detect) |
+| translate_en_ch | 英翻中翻译 | 英翻中翻译可以实现简单的英翻中翻译任务，效果一般。机器翻译模型应用了transformer结构。 | [translate_en_ch](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/translate_en_ch) |
+| tts_zh | 中文转语音 | 中文文字转语音（text to chinese speech, tts_zh）使用三个模型实现。用户默认输入三次文字，生成文字对应的wav文件。 本示例将FastSpeech2模型拆分成两个模型，Encoder+Variance Adaptor为fastspeech1，Decoder为fastspeech2，声码器选择hifigan。持续时间特征在fastspeech1之后添加。 | [tts_zh](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/tts_zh) |
+| vehicle_attr | 车辆属性识别 | 车辆属性识别可以识别图像或视频中每个车辆，并返回该车辆的位置坐标、车型、车身颜色。本示例采用了yolov5网络结构实现了车辆检测，车辆属性检测使用PULC模型。 | [vehicle_attr](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/vehicle_attr) |
+| virtual_keyboard | 隔空虚拟键盘 | 隔空虚拟键盘可以使用屏幕上的虚拟键盘输出字符。拇指和食指捏合是输入动作。本示例中手掌检测采用了yolov5网络结构，backbone选取了1.0-mobilenetV2，手掌关键点检测采用了resnet50网络结构。 | [virtual_keyboard](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/virtual_keyboard) |
+| yolop_lane_seg | 路面车道线分割 | 路面车道线分割可在图像或视频中实现路面分割，即检测到车道线和可行驶区域，并加以颜色区分。本示例使用yolop模型实现。 | [yolop_lane_seg](https://github.com/canmv-k230/k230_rtsmart_examples/tree/canmv_k230/ai/ai_demo/yolop_lane_seg) |
 
 ## AI模型推理的基本流程
 
@@ -249,7 +249,7 @@ RT-Smart SDK 的应用示例位于 `src/rtsmart/examples/ai` 目录下，这里�
 - **使用合适工具**：使用K230开发板配合摄像头模块，可编写脚本自动采集。
 - **同步标注信息**：在采集过程中尽量同步记录标签信息，便于后期标注。
 - **初步质量检查**：剔除模糊、曝光过度、遮挡严重等无效样本。
-  
+
 ### 数据标注
 
 ```{note}
@@ -264,7 +264,7 @@ RT-Smart SDK 的应用示例位于 `src/rtsmart/examples/ai` 目录下，这里�
 - **标注策略**：根据任务需求和数据特点，选择合适的标注策略，如边界框标注、关键点标注等。
 
 关于常见的视觉任务，这里推荐使用X-AnyLabeling进行标注。下载链接: [X-AnyLabeling-release](https://github.com/CVHub520/X-AnyLabeling/releases)。
-  
+
 ### 模型训练
 
 ```{note}
@@ -424,16 +424,16 @@ import math
 def parse_model_input_output(model_file, input_shape):
     # 加载ONNX模型
     onnx_model = onnx.load(model_file)
-    
+
     # 获取模型中所有输入节点名称
     input_all = [node.name for node in onnx_model.graph.input]
-    
+
     # 获取模型中已经被初始化的参数（如权重等），这些不属于输入数据
     input_initializer = [node.name for node in onnx_model.graph.initializer]
-    
+
     # 真实输入 = 所有输入 - 初始化器
     input_names = list(set(input_all) - set(input_initializer))
-    
+
     # 从图中提取真实输入张量
     input_tensors = [node for node in onnx_model.graph.input if node.name in input_names]
 
@@ -616,27 +616,27 @@ python to_kmodel.py --target k230 --model best.onnx --dataset_path test --input_
 
 `CompileOptions` 类, 用于配置 `nncase` 编译选项，各属性说明如下：
 
-| 属性名称                    |         类型          | 是否必须 | 描述                                                                                                                   |
-| :-------------------------- | :-------------------: | :------: | ---------------------------------------------------------------------------------------------------------------------- |
-| target                      |        string         |    是    | 指定编译目标, 如'cpu', 'k230'                                                                                          |
-| dump_ir                     |         bool          |    否    | 指定是否dump IR, 默认为False                                                                                           |
-| dump_asm                    |         bool          |    否    | 指定是否dump asm汇编文件, 默认为False                                                                                  |
-| dump_dir                    |        string         |    否    | 前面指定dump_ir等开关后, 这里指定dump的目录, 默认为""                                                                  |
-| input_file                  |        string         |    否    | ONNX模型超过2GB时，用于指定参数文件路径，默认为""                                                                      |
-| preprocess                  |         bool          |    否    | 是否开启前处理，默认为False。以下参数仅在 `preprocess=True`时生效                                                      |
-| input_type                  |        string         |    否    | 开启前处理时指定输入数据类型，默认为"float"。当 `preprocess`为 `True`时，必须指定为"uint8"或者"float32"                |
-| input_shape                 |       list[int]       |    否    | 开启前处理时指定输入数据的shape，默认为[]。当 `preprocess`为 `True`时，必须指定                                        |
-| input_range                 |      list[float]      |    否    | 开启前处理时指定输入数据反量化后的浮点数范围，默认为[ ]。当 `preprocess`为 `True`且 `input_type`为 `uint8`时，必须指定 |
-| input_layout                |        string         |    否    | 指定输入数据的layout，默认为""                                                                                         |
-| swapRB                      |         bool          |    否    | 是否在 `channel`维度反转数据，默认为False                                                                              |
-| mean                        |      list[float]      |    否    | 前处理标准化参数均值，默认为[0,0,0]                                                                                    |
-| std                         |      list[float]      |    否    | 前处理标准化参数方差，默认为[1,1,1]                                                                                    |
-| letterbox_value             |         float         |    否    | 指定前处理letterbox的填充值，默认为0                                                                                   |
-| output_layout               |        string         |    否    | 指定输出数据的layout, 默认为""                                                                                         |
-| shape_bucket_enable         |         bool          |    是    | 是否开启ShapeBucket功能，默认为False。在 `dump_ir=True`时生效                                                          |
-| shape_bucket_range_info     | Dict[str, [int, int]] |    是    | 每个输入shape维度信息中的变量的范围，最小值必须大于等于1                                                               |
-| shape_bucket_segments_count |          int          |    是    | 输入变量的范围划分为几段                                                                                               |
-| shape_bucket_fix_var_map    |    Dict[str, int]     |    否    | 固定shape维度信息中的变量为特定的值|
+| 属性名称 | 类型 | 是否必须 | 描述 |
+| :-- | :-: | :-: | --- |
+| target | string | 是 | 指定编译目标, 如'cpu', 'k230' |
+| dump_ir | bool | 否 | 指定是否dump IR, 默认为False |
+| dump_asm | bool | 否 | 指定是否dump asm汇编文件, 默认为False |
+| dump_dir | string | 否 | 前面指定dump_ir等开关后, 这里指定dump的目录, 默认为"" |
+| input_file | string | 否 | ONNX模型超过2GB时，用于指定参数文件路径，默认为"" |
+| preprocess | bool | 否 | 是否开启前处理，默认为False。以下参数仅在 `preprocess=True`时生效 |
+| input_type | string | 否 | 开启前处理时指定输入数据类型，默认为"float"。当 `preprocess`为 `True`时，必须指定为"uint8"或者"float32" |
+| input_shape | list[int] | 否 | 开启前处理时指定输入数据的shape，默认为[]。当 `preprocess`为 `True`时，必须指定 |
+| input_range | list[float] | 否 | 开启前处理时指定输入数据反量化后的浮点数范围，默认为[ ]。当 `preprocess`为 `True`且 `input_type`为 `uint8`时，必须指定 |
+| input_layout | string | 否 | 指定输入数据的layout，默认为"" |
+| swapRB | bool | 否 | 是否在 `channel`维度反转数据，默认为False |
+| mean | list[float] | 否 | 前处理标准化参数均值，默认为[0,0,0] |
+| std | list[float] | 否 | 前处理标准化参数方差，默认为[1,1,1] |
+| letterbox_value | float | 否 | 指定前处理letterbox的填充值，默认为0 |
+| output_layout | string | 否 | 指定输出数据的layout, 默认为"" |
+| shape_bucket_enable | bool | 是 | 是否开启ShapeBucket功能，默认为False。在 `dump_ir=True`时生效 |
+| shape_bucket_range_info | Dict[str, [int, int]] | 是 | 每个输入shape维度信息中的变量的范围，最小值必须大于等于1 |
+| shape_bucket_segments_count | int | 是 | 输入变量的范围划分为几段 |
+| shape_bucket_fix_var_map | Dict[str, int] | 否 | 固定shape维度信息中的变量为特定的值 |
 
 关于前处理的配置说明，请参考 API 文档：[nncase 模型编译API手册前处理流程](./api_reference/nncase/nncase_compile.md#preprocess)。将部分前处理操作封装在模型内可以提高开发板推理时的前处理效率，支持的前处理包括：`swapRB`(RGB->BGR or BGR->RGB)、`Transpose`(NHWC->NCHW or NCHW->NHWC)、`Normalization`（减均值除方差）、`Dequantize`等。比如：onnx模型需要的输入是`RGB`的，我们使用`opencv`读取的图片是`BGR`，正常onnx模型推理的预处理我们需要先将`BGR`转成`RGB`给onnx模型使用。转kmodel的时候我们就可以设置 `swapRB` 为 `True` ，这样kmodel中自带交换`RB`通道的预处理步骤，在进行kmodel推理的预处理时，我们就可以忽略交换`RB`通道的步骤，将此步骤放到kmodel内部。
 
@@ -658,17 +658,17 @@ compiler.import_onnx(model_content, import_options)
 
 `PTQTensorOptions` 类, 用于配置 `nncase PTQ` 选项：
 
-| 名称                           | 类型   | 是否必须 | 描述 |
-| ------------------------------ | ------ | -------- | ---- |
-| samples_count                  | int    |    否    |  指定用于量化的校正集数量    |
-| calibrate_method               | string |    否    |  指定量化方法，可选'NoClip'、'Kld'，默认为'Kld'   |
-| finetune_weights_method        | string |    否    |  指定是否对权重进行微调，可选'NoFineTuneWeights'、'UseSquant'，默认为'NoFineTuneWeights'  |
-| quant_type                     | string |    否    |  指定数据量化类型，可选'uint8'，'int8'，'int16'，`quant_type`和`w_quant_type`两种类型不可同时为'int16'  |
-| w_quant_type                   | string |    否    |  指定权重量化类型，可选'uint8'，'int8'，'int16'，`quant_type`和`w_quant_type`两种类型不可同时为'int16' |
-| quant_scheme                   | string |    否    |  导入量化参数配置文件的路径 |
-| quant_scheme_strict_mode       | bool   |    否    |  是否严格按照quant_scheme执行量化  |
-| export_quant_scheme            | bool   |    否    |  是否导出量化参数配置文件  |
-| export_weight_range_by_channel | bool   |    否    |  是否导出 `bychannel`形式的weights量化参数，该参数建议设置为 `True`  |
+| 名称 | 类型 | 是否必须 | 描述 |
+| --- | --- | --- | --- |
+| samples_count | int | 否 | 指定用于量化的校正集数量 |
+| calibrate_method | string | 否 | 指定量化方法，可选'NoClip'、'Kld'，默认为'Kld' |
+| finetune_weights_method | string | 否 | 指定是否对权重进行微调，可选'NoFineTuneWeights'、'UseSquant'，默认为'NoFineTuneWeights' |
+| quant_type | string | 否 | 指定数据量化类型，可选'uint8'，'int8'，'int16'，`quant_type`和`w_quant_type`两种类型不可同时为'int16' |
+| w_quant_type | string | 否 | 指定权重量化类型，可选'uint8'，'int8'，'int16'，`quant_type`和`w_quant_type`两种类型不可同时为'int16' |
+| quant_scheme | string | 否 | 导入量化参数配置文件的路径 |
+| quant_scheme_strict_mode | bool | 否 | 是否严格按照quant_scheme执行量化 |
+| export_quant_scheme | bool | 否 | 是否导出量化参数配置文件 |
+| export_weight_range_by_channel | bool | 否 | 是否导出 `bychannel`形式的weights量化参数，该参数建议设置为 `True` |
 
 混合量化具体使用流程见 [MixQuant说明](https://github.com/kendryte/nncase/blob/release/2.0/docs/MixQuant.md)。
 
@@ -676,8 +676,8 @@ compiler.import_onnx(model_content, import_options)
 
 - **量化校正集设置**
 
-| 名称 | 类型                  | 描述           |
-| ---- | --------------------- | -------------- |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
 | data | List[List[np.ndarray]] | 读取的校准数据 |
 
 量化过程中使用的校正数据通过 `set_tensor_data` 方法进行设置，接口参数类型为 `List[List[np.ndarray]]`，比如：模型有一个输入，校正数据量设置为10，传入的校正数据维度为 `[10,1,3,320,320]`；如果模型有两个输入，校正数据量设置为10，传入的校正数据维度为 `[[10,1,3,224,224],[10,1,3,320,320]]`。
@@ -1071,7 +1071,7 @@ KPU 输出的是一堆数字，我们得把这些“干货”解析出来。比�
 - UVC摄像头
 
 本节就这三种输入数据来源进行详细介绍。
-  
+
 #### 图片文件输入
 
 从开发板读入一张图片数据，创建`cv::Mat`实例，并从`cv::Mat实例的data指针`创建`runtime tensor`实例。示例代码如下，`opencv`读入一张图，`cv::Mat`默认实例是`BGR HWC格式`，首先将其转换成`RGB CHW`格式，然后创建一个空的tensor，并映射出Host端的可写内存区域，拷贝数据到张量内，然后同步到设备中：
@@ -1118,7 +1118,7 @@ auto input_buf = input_tensor.impl()->to_host().unwrap()->buffer().as_host().unw
 memcpy(reinterpret_cast<char *>(input_buf.data()), chw_vec.data(), chw_vec.size());
 hrt::sync(input_tensor, sync_op_t::sync_write_back, true).expect("write back input failed");
 ```
-  
+
 #### MIPI视频流输入
 
 k230 vicap模块负责图像采集和数据处理，支持MIPI接口摄像头。MIPI摄像头可以通过vicap模块采集图像数据，vicap模块支持多通道采图，可以将采集到的图像数据转换为`runtime_tensor`类型，供kmodel模型推理使用。vicap模块的配置和使用请参考 [VICAP API文档](./api_reference/mpp/vicap.md)。
@@ -1305,7 +1305,7 @@ if (ret)
 ```cpp
 #define ISP_WIDTH 1920
 #define ISP_HEIGHT 1080
-#define DISPLAY_MODE 1   
+#define DISPLAY_MODE 1
 #define DISPLAY_WIDTH 800
 #define DISPLAY_HEIGHT 480
 #define DISPLAY_ROTATE 1
@@ -1571,7 +1571,7 @@ if (ret)
     printf("kd_mpi_vicap_dump_release failed.\n");
 }
 ```
-  
+
 #### UVC视频流输入
 
 k230 RT-Smart的最新代码支持USB摄像头。UVC模块提供了摄像头检测、配置和图像采集功能，支持单摄像头操作。获取的视频流图像也可以作为kmodel模型的输入实现推理。UVC模块的相关文档链接见：[RTOS UVC 介绍](./app_develop_guide/media/uvc.md)。
@@ -1585,7 +1585,7 @@ UVC推理流程如下图所示：
 ```cpp
 #define UVC_WIDTH 640
 #define UVC_HEIGHT 480
-#define DISPLAY_MODE 1   
+#define DISPLAY_MODE 1
 #define DISPLAY_WIDTH 640
 #define DISPLAY_HEIGHT 480
 #define DISPLAY_ROTATE 1
@@ -1620,7 +1620,7 @@ unsigned char is_jpeg = 1;
 uvc_format init_format = { UVC_WIDTH, UVC_HEIGHT, is_jpeg, 0 };
 uvc_frame cur_frame;
 
-k_s32 ret = 0; 
+k_s32 ret = 0;
 
 // 解码器创建vb方法
 static k_s32 vdec_vb_create_pool(int width, int height)
@@ -1862,7 +1862,7 @@ if (ret) {
     printf("uvc_put_frame fail\n");
 }
 ```
-  
+
 ### 图像tensor预处理
 
 我们之前已经成功把图像数据变成了一个 tensor，但问题来了——这个 tensor 可能跟模型“胃口不合”。比如大小不对、颜色通道不对。这时候，就需要我们出马，把 tensor 加工一下，让它变成模型可以接受的格式。这整个处理过程就叫“预处理”，而完成这个工作的，就是我们今天的主角 —— ai2d 模块！
@@ -1964,7 +1964,7 @@ ai2d_builder_->invoke(input_tensor,output_tensor_).expect("error occurred in ai2
 ```
 
 关于`ai2d`的五种预处理方法，在源码`src/rtsmart/examples/ai/usage_ai2d`中给出了示例，执行目录下的`build_app.sh`既可以编译得到可执行文件，编译产物在`k230_bin`目录下，可以拷贝到开发板上执行并查看结果。
-  
+
 ### KPU推理
 
 前面我们已经把图像预处理好了，输入 tensor 也准备就绪——现在终于轮到**主角登场**啦，那就是我们的“神经网络加速单元”——**KPU**！
@@ -1991,7 +1991,7 @@ runtime_tensor output_tensor;
 const char* kmodel_path="./test.kmodel";
 
 // 加载模型
-interpreter interp;     
+interpreter interp;
 std::ifstream ifs(kmodel_path, std::ios::binary);
 interp.load_model(ifs).expect("Invalid kmodel");
 //设置输入tensor,这里只设置了一个，如果有多个，可以按照索引设置
@@ -2048,16 +2048,16 @@ typedef struct Bbox{
 float get_iou_value(cv::Rect rect1, cv::Rect rect2)
 {
     int xx1, yy1, xx2, yy2;
- 
+
     xx1 = std::max(rect1.x, rect2.x);
     yy1 = std::max(rect1.y, rect2.y);
     xx2 = std::min(rect1.x + rect1.width - 1, rect2.x + rect2.width - 1);
     yy2 = std::min(rect1.y + rect1.height - 1, rect2.y + rect2.height - 1);
- 
+
     int insection_width, insection_height;
     insection_width = std::max(0, xx2 - xx1 + 1);
     insection_height = std::max(0, yy2 - yy1 + 1);
- 
+
     float insection_area, union_area, iou;
     insection_area = float(insection_width) * insection_height;
     union_area = float(rect1.width*rect1.height + rect2.width*rect2.height - insection_area);
@@ -2086,7 +2086,7 @@ void nms(std::vector<Bbox> &bboxes,  float confThreshold, float nmsThreshold, st
             }
             else
             {
-                j++;    
+                j++;
             }
         }
     }
@@ -2156,7 +2156,7 @@ nms(bboxes, conf_thresh, nms_thresh, nms_result);
 ```
 
 上述代码给出了YOLOv8 四类打印数字识别模型的后处理步骤。
-  
+
 ### 结果绘制
 
 现在我们已经得到了识别结果啦！每个数字的“身份”和“位置”我们都知道了，接下来就是让这些结果**变得“看得见”**——也就是在图像上画出检测框、标上数字，告诉大家：“看！这里有个 1！”、“那边是个 3！”
@@ -2176,7 +2176,7 @@ nms(bboxes, conf_thresh, nms_thresh, nms_result);
 ```cpp
 #define ISP_WIDTH 1920
 #define ISP_HEIGHT 1080
-#define DISPLAY_MODE 0   
+#define DISPLAY_MODE 0
 #define DISPLAY_WIDTH 1920
 #define DISPLAY_HEIGHT 1080
 #define DISPLAY_ROTATE 0
@@ -2432,10 +2432,10 @@ if (ret)
 ```
 
 通过上述步骤，我们基本上就完成了使用RT-Smart的开发一个应用的完整步骤。用户从转模型开始，需要对模型推理的整个过程有比较好的了解。
-  
+
 ### 显示设备介绍
 
-对于显示输出，k230提供了两种显示设备，你可以选择使用`HDMI/LCD屏幕`两种方式中的一种。对应模块的API文档见链接：[视频输出模块API文档](./api_reference/mpp/display.md#kd_mpi_vo_chn_insert_frame)。下面分别介绍这两种方式：
+对于显示输出，k230提供了两种显示设备，你可以选择使用`HDMI/LCD屏幕`两种方式中的一种。对应模块的API文档见链接：[视频输出模块API文档](./api_reference/mpp/display.md#kd_mpi_vo_insert_frame)。下面分别介绍这两种方式：
 
 🏷️ **HDMI**：设备类型为`LT9611`，可以参照API文档查看初始化时支持的分辨率、帧率、osd数目。在双通道AI推理下，一般还会创建另一个图层，将一帧和屏幕显示分辨率同样大的OSD透明图像贴在上边显示推理结果。OSD仅支持在`K_VO_OSD0`/`K_VO_OSD1`/`K_VO_OSD2`/`K_VO_OSD3`四层显示。示例代码如下：
 
@@ -2607,7 +2607,7 @@ python classify/train.py --model yolov5n-cls.pt --data cat_dog --epochs 100 --ba
 
 模型转换需要在训练环境安装如下库：
 
-```Shell
+```shell
 # linux平台：nncase和nncase-kpu可以在线安装，nncase-2.x 需要安装 dotnet-7
 sudo apt-get install -y dotnet-sdk-7.0
 pip install --upgrade pip
@@ -2644,14 +2644,14 @@ cd ../../
 
 💡 **模型转换脚本(to_kmodel.py)参数说明**：
 
-| 参数名称     | 描述     | 说明                                                         | 类型  |
-| ------------ | -------- | ------------------------------------------------------------| ----- |
-| target       | 目标平台 | 可选项为k230/cpu，对应k230 kpu和cpu；                         | str   |
-| model        | 模型路径 | 待转换的ONNX模型路径；                                        | str   |
-| dataset      | 校准图片集  | 模型转换时使用的图片数据，在量化阶段使用，可以从训练数据中取一部分                    | str   |
-| input_width  | 输入宽度 | 模型输入的宽度                                             | int   |
-| input_height | 输入高度 | 模型输入的高度                                             | int   |
-| ptq_option   | 量化方式 | 量化策略为`Kld`和`NoClip`,组合data和weights的量化精度,0为`NoClip`+[uint8,uint8], 1为`NoClip`+[uint8,int16], 2为`NoClip`+[int16,uint8]，3为`Kld`+[uint8,uint8], 4为`Kld`+[uint8,int16], 5为`Kld`+[int16,uint8] | 0/1/2/3/4/5 |
+| 参数名称 | 描述 | 说明 | 类型 |
+| --- | --- | --- | --- |
+| target | 目标平台 | 可选项为k230/cpu，对应k230 kpu和cpu； | str |
+| model | 模型路径 | 待转换的ONNX模型路径； | str |
+| dataset | 校准图片集 | 模型转换时使用的图片数据，在量化阶段使用，可以从训练数据中取一部分 | str |
+| input_width | 输入宽度 | 模型输入的宽度 | int |
+| input_height | 输入高度 | 模型输入的高度 | int |
+| ptq_option | 量化方式 | 量化策略为`Kld`和`NoClip`,组合data和weights的量化精度,0为`NoClip`+[uint8,uint8], 1为`NoClip`+[uint8,int16], 2为`NoClip`+[int16,uint8]，3为`Kld`+[uint8,uint8], 4为`Kld`+[uint8,int16], 5为`Kld`+[int16,uint8] | 0/1/2/3/4/5 |
 
 #### 在k230上使用RT-Smart部署模型
 
@@ -2678,23 +2678,23 @@ cd ../../
 
 - **参数说明**
 
-| 参数名称               | 默认值          | 说明                                                                 |
-|------------------------|----------------|----------------------------------------------------------------------|
-| `-ai_frame_width`      | 640            | 设置 AI 帧的宽度，默认值为 640，您可以自己选择使用的值。                                      |
-| `-ai_frame_height`     | 360            | 设置 AI 帧的高度，默认值为 360，您可以自己选择使用的值。                                      |
-| `-display_mode`        | 0              | 设置显示模式，默认值为 0：<br> - 模式 0: LT9611 <br> - 模式 1: ST7701 <br> - 模式 2: HX8377 |
-| `-model_type`          | yolov8         | 设置模型类型，默认值为 yolov8，可选值：yolov5/yolov8/yolo11/yolo26。          |
-| `-task_type`           | detect         | 设置任务类型，默认值为 detect，可选值：classify/detect/segment/obb/pose。       |
-| `-task_mode`           | video          | 设置任务模式，默认值为 video，可选值：image/video |
-| `-image_path`          | test.jpg       | 设置图像路径，默认值为 test.jpg。                                      |
-| `-kmodel_path`         | yolov8n.kmodel | 设置 kmodel 路径，默认值为 yolov8n.kmodel。                            |
-| `-labels_txt_filepath` | coco_labels.txt| 设置标签文本文件路径，默认值为 coco_labels.txt，每个标签独占一行。                        |
-| `-conf_thres`          | 0.35           | 设置置信度阈值，默认值为 0.35。                                        |
-| `-nms_thres`           | 0.65           | 设置非极大值抑制阈值，默认值为 0.65。                                  |
-| `-mask_thres`          | 0.5            | 设置掩码阈值，默认值为 0.5，分割任务特定参数。                          |
-| `-kp_num`              | 17             | 设置关键点个数，默认值为17（人体骨骼关键点场景）。                       |
-| `-kp_dim`              | 3               | 设置模型关键点维度，仅支持2/3，默认值为 3（人体骨骼关关键点场景）。       |
-| `-debug_mode`          | 0              | 设置调试模式，默认值为 0，可选值：0/1，0为不调试，1为调试打印。             |
+| 参数名称 | 默认值 | 说明 |
+| --- | --- | --- |
+| `-ai_frame_width` | 640 | 设置 AI 帧的宽度，默认值为 640，您可以自己选择使用的值。 |
+| `-ai_frame_height` | 360 | 设置 AI 帧的高度，默认值为 360，您可以自己选择使用的值。 |
+| `-display_mode` | 0 | 设置显示模式，默认值为 0：<br> - 模式 0: LT9611 <br> - 模式 1: ST7701 <br> - 模式 2: HX8377 |
+| `-model_type` | yolov8 | 设置模型类型，默认值为 yolov8，可选值：yolov5/yolov8/yolo11/yolo26。 |
+| `-task_type` | detect | 设置任务类型，默认值为 detect，可选值：classify/detect/segment/obb/pose。 |
+| `-task_mode` | video | 设置任务模式，默认值为 video，可选值：image/video |
+| `-image_path` | test.jpg | 设置图像路径，默认值为 test.jpg。 |
+| `-kmodel_path` | yolov8n.kmodel | 设置 kmodel 路径，默认值为 yolov8n.kmodel。 |
+| `-labels_txt_filepath` | coco_labels.txt | 设置标签文本文件路径，默认值为 coco_labels.txt，每个标签独占一行。 |
+| `-conf_thres` | 0.35 | 设置置信度阈值，默认值为 0.35。 |
+| `-nms_thres` | 0.65 | 设置非极大值抑制阈值，默认值为 0.65。 |
+| `-mask_thres` | 0.5 | 设置掩码阈值，默认值为 0.5，分割任务特定参数。 |
+| `-kp_num` | 17 | 设置关键点个数，默认值为17（人体骨骼关键点场景）。 |
+| `-kp_dim` | 3 | 设置模型关键点维度，仅支持2/3，默认值为 3（人体骨骼关关键点场景）。 |
+| `-debug_mode` | 0 | 设置调试模式，默认值为 0，可选值：0/1，0为不调试，1为调试打印。 |
 
 ##### 部署模型实现图片推理
 
@@ -2761,7 +2761,7 @@ yolo detect train data=fall_det.yaml model=yolov8n.pt epochs=300 imgsz=320
 
 模型转换需要在训练环境安装如下库：
 
-```Shell
+```shell
 # linux平台：nncase和nncase-kpu可以在线安装，nncase-2.x 需要安装 dotnet-7
 sudo apt-get install -y dotnet-sdk-7.0
 pip install --upgrade pip
@@ -2798,14 +2798,14 @@ cd ../../
 
 💡 **模型转换脚本(to_kmodel.py)参数说明**：
 
-| 参数名称     | 描述     | 说明                                                         | 类型  |
-| ------------ | -------- | ------------------------------------------------------------| ----- |
-| target       | 目标平台 | 可选项为k230/cpu，对应k230 kpu和cpu；                              | str   |
-| model        | 模型路径 | 待转换的ONNX模型路径；                                        | str   |
-| dataset      | 校准图片集  | 模型转换时使用的图片数据，在量化阶段使用，可以从训练集中取一部分图片替换                   | str   |
-| input_width  | 输入宽度 | 模型输入的宽度                                             | int   |
-| input_height | 输入高度 | 模型输入的高度                                             | int   |
-| ptq_option   | 量化方式 | 量化策略为`Kld`和`NoClip`,组合data和weights的量化精度,0为`NoClip`+[uint8,uint8], 1为`NoClip`+[uint8,int16], 2为`NoClip`+[int16,uint8]，3为`Kld`+[uint8,uint8], 4为`Kld`+[uint8,int16], 5为`Kld`+[int16,uint8] | 0/1/2/3/4/5 |
+| 参数名称 | 描述 | 说明 | 类型 |
+| --- | --- | --- | --- |
+| target | 目标平台 | 可选项为k230/cpu，对应k230 kpu和cpu； | str |
+| model | 模型路径 | 待转换的ONNX模型路径； | str |
+| dataset | 校准图片集 | 模型转换时使用的图片数据，在量化阶段使用，可以从训练集中取一部分图片替换 | str |
+| input_width | 输入宽度 | 模型输入的宽度 | int |
+| input_height | 输入高度 | 模型输入的高度 | int |
+| ptq_option | 量化方式 | 量化策略为`Kld`和`NoClip`,组合data和weights的量化精度,0为`NoClip`+[uint8,uint8], 1为`NoClip`+[uint8,int16], 2为`NoClip`+[int16,uint8]，3为`Kld`+[uint8,uint8], 4为`Kld`+[uint8,int16], 5为`Kld`+[int16,uint8] | 0/1/2/3/4/5 |
 
 #### 在k230上使用RT-Smart部署模型
 
@@ -2832,23 +2832,23 @@ cd ../../
 
 - **参数说明**
 
-| 参数名称               | 默认值          | 说明                                                                 |
-|------------------------|----------------|----------------------------------------------------------------------|
-| `-ai_frame_width`      | 640            | 设置 AI 帧的宽度，默认值为 640，您可以自己选择使用的值。                                      |
-| `-ai_frame_height`     | 360            | 设置 AI 帧的高度，默认值为 360，您可以自己选择使用的值。                                      |
-| `-display_mode`        | 0              | 设置显示模式，默认值为 0：<br> - 模式 0: LT9611 <br> - 模式 1: ST7701 <br> - 模式 2: HX8377 |
-| `-model_type`          | yolov8         | 设置模型类型，默认值为 yolov8，可选值：yolov5/yolov8/yolo11/yolo26。          |
-| `-task_type`           | detect         | 设置任务类型，默认值为 detect，可选值：classify/detect/segment/obb/pose。       |
-| `-task_mode`           | video          | 设置任务模式，默认值为 video，可选值：image/video |
-| `-image_path`          | test.jpg       | 设置图像路径，默认值为 test.jpg。                                      |
-| `-kmodel_path`         | yolov8n.kmodel | 设置 kmodel 路径，默认值为 yolov8n.kmodel。                            |
-| `-labels_txt_filepath` | coco_labels.txt| 设置标签文本文件路径，默认值为 coco_labels.txt，每个标签独占一行。                        |
-| `-conf_thres`          | 0.35           | 设置置信度阈值，默认值为 0.35。                                        |
-| `-nms_thres`           | 0.65           | 设置非极大值抑制阈值，默认值为 0.65。                                  |
-| `-mask_thres`          | 0.5            | 设置掩码阈值，默认值为 0.5，分割任务特定参数。                          |
-| `-kp_num`              | 17             | 设置关键点个数，默认值为17（人体骨骼关键点场景）。                       |
-| `-kp_dim`              | 3               | 设置模型关键点维度，仅支持2/3，默认值为 3（人体骨骼关关键点场景）。       |
-| `-debug_mode`          | 0              | 设置调试模式，默认值为 0，可选值：0/1，0为不调试，1为调试打印。             |
+| 参数名称 | 默认值 | 说明 |
+| --- | --- | --- |
+| `-ai_frame_width` | 640 | 设置 AI 帧的宽度，默认值为 640，您可以自己选择使用的值。 |
+| `-ai_frame_height` | 360 | 设置 AI 帧的高度，默认值为 360，您可以自己选择使用的值。 |
+| `-display_mode` | 0 | 设置显示模式，默认值为 0：<br> - 模式 0: LT9611 <br> - 模式 1: ST7701 <br> - 模式 2: HX8377 |
+| `-model_type` | yolov8 | 设置模型类型，默认值为 yolov8，可选值：yolov5/yolov8/yolo11/yolo26。 |
+| `-task_type` | detect | 设置任务类型，默认值为 detect，可选值：classify/detect/segment/obb/pose。 |
+| `-task_mode` | video | 设置任务模式，默认值为 video，可选值：image/video |
+| `-image_path` | test.jpg | 设置图像路径，默认值为 test.jpg。 |
+| `-kmodel_path` | yolov8n.kmodel | 设置 kmodel 路径，默认值为 yolov8n.kmodel。 |
+| `-labels_txt_filepath` | coco_labels.txt | 设置标签文本文件路径，默认值为 coco_labels.txt，每个标签独占一行。 |
+| `-conf_thres` | 0.35 | 设置置信度阈值，默认值为 0.35。 |
+| `-nms_thres` | 0.65 | 设置非极大值抑制阈值，默认值为 0.65。 |
+| `-mask_thres` | 0.5 | 设置掩码阈值，默认值为 0.5，分割任务特定参数。 |
+| `-kp_num` | 17 | 设置关键点个数，默认值为17（人体骨骼关键点场景）。 |
+| `-kp_dim` | 3 | 设置模型关键点维度，仅支持2/3，默认值为 3（人体骨骼关关键点场景）。 |
+| `-debug_mode` | 0 | 设置调试模式，默认值为 0，可选值：0/1，0为不调试，1为调试打印。 |
 
 ##### 部署模型实现图片推理
 
@@ -2911,7 +2911,7 @@ yolo segment train data=fruits_seg.yaml model=yolo11n-seg.pt epochs=100 imgsz=32
 
 模型转换需要在训练环境安装如下库：
 
-```Shell
+```shell
 # linux平台：nncase和nncase-kpu可以在线安装，nncase-2.x 需要安装 dotnet-7
 sudo apt-get install -y dotnet-sdk-7.0
 pip install --upgrade pip
@@ -2948,14 +2948,14 @@ cd ../../
 
 💡 **模型转换脚本(to_kmodel.py)参数说明**：
 
-| 参数名称     | 描述     | 说明                                                         | 类型  |
-| ------------ | -------- | ------------------------------------------------------------| ----- |
-| target       | 目标平台 | 可选项为k230/cpu，对应k230 kpu和cpu；                              | str   |
-| model        | 模型路径 | 待转换的ONNX模型路径；                                        | str   |
-| dataset      | 校准图片集  | 模型转换时使用的图片数据，在量化阶段使用，可以从训练集中取一部分替换                    | str   |
-| input_width  | 输入宽度 | 模型输入的宽度                                             | int   |
-| input_height | 输入高度 | 模型输入的高度                                             | int   |
-| ptq_option   | 量化方式 | 量化策略为`Kld`和`NoClip`,组合data和weights的量化精度,0为`NoClip`+[uint8,uint8], 1为`NoClip`+[uint8,int16], 2为`NoClip`+[int16,uint8]，3为`Kld`+[uint8,uint8], 4为`Kld`+[uint8,int16], 5为`Kld`+[int16,uint8] | 0/1/2/3/4/5 |
+| 参数名称 | 描述 | 说明 | 类型 |
+| --- | --- | --- | --- |
+| target | 目标平台 | 可选项为k230/cpu，对应k230 kpu和cpu； | str |
+| model | 模型路径 | 待转换的ONNX模型路径； | str |
+| dataset | 校准图片集 | 模型转换时使用的图片数据，在量化阶段使用，可以从训练集中取一部分替换 | str |
+| input_width | 输入宽度 | 模型输入的宽度 | int |
+| input_height | 输入高度 | 模型输入的高度 | int |
+| ptq_option | 量化方式 | 量化策略为`Kld`和`NoClip`,组合data和weights的量化精度,0为`NoClip`+[uint8,uint8], 1为`NoClip`+[uint8,int16], 2为`NoClip`+[int16,uint8]，3为`Kld`+[uint8,uint8], 4为`Kld`+[uint8,int16], 5为`Kld`+[int16,uint8] | 0/1/2/3/4/5 |
 
 #### 在k230上使用RT-Smart部署模型
 
@@ -2982,23 +2982,23 @@ cd ../../
 
 - **参数说明**
 
-| 参数名称               | 默认值          | 说明                                                                 |
-|------------------------|----------------|----------------------------------------------------------------------|
-| `-ai_frame_width`      | 640            | 设置 AI 帧的宽度，默认值为 640，您可以自己选择使用的值。                                      |
-| `-ai_frame_height`     | 360            | 设置 AI 帧的高度，默认值为 360，您可以自己选择使用的值。                                      |
-| `-display_mode`        | 0              | 设置显示模式，默认值为 0：<br> - 模式 0: LT9611 <br> - 模式 1: ST7701 <br> - 模式 2: HX8377 |
-| `-model_type`          | yolov8         | 设置模型类型，默认值为 yolov8，可选值：yolov5/yolov8/yolo11/yolo26。          |
-| `-task_type`           | detect         | 设置任务类型，默认值为 detect，可选值：classify/detect/segment/obb/pose。       |
-| `-task_mode`           | video          | 设置任务模式，默认值为 video，可选值：image/video |
-| `-image_path`          | test.jpg       | 设置图像路径，默认值为 test.jpg。                                      |
-| `-kmodel_path`         | yolov8n.kmodel | 设置 kmodel 路径，默认值为 yolov8n.kmodel。                            |
-| `-labels_txt_filepath` | coco_labels.txt| 设置标签文本文件路径，默认值为 coco_labels.txt，每个标签独占一行。                        |
-| `-conf_thres`          | 0.35           | 设置置信度阈值，默认值为 0.35。                                        |
-| `-nms_thres`           | 0.65           | 设置非极大值抑制阈值，默认值为 0.65。                                  |
-| `-mask_thres`          | 0.5            | 设置掩码阈值，默认值为 0.5，分割任务特定参数。                          |
-| `-kp_num`              | 17             | 设置关键点个数，默认值为17（人体骨骼关键点场景）。                       |
-| `-kp_dim`              | 3               | 设置模型关键点维度，仅支持2/3，默认值为 3（人体骨骼关关键点场景）。       |
-| `-debug_mode`          | 0              | 设置调试模式，默认值为 0，可选值：0/1，0为不调试，1为调试打印。             |
+| 参数名称 | 默认值 | 说明 |
+| --- | --- | --- |
+| `-ai_frame_width` | 640 | 设置 AI 帧的宽度，默认值为 640，您可以自己选择使用的值。 |
+| `-ai_frame_height` | 360 | 设置 AI 帧的高度，默认值为 360，您可以自己选择使用的值。 |
+| `-display_mode` | 0 | 设置显示模式，默认值为 0：<br> - 模式 0: LT9611 <br> - 模式 1: ST7701 <br> - 模式 2: HX8377 |
+| `-model_type` | yolov8 | 设置模型类型，默认值为 yolov8，可选值：yolov5/yolov8/yolo11/yolo26。 |
+| `-task_type` | detect | 设置任务类型，默认值为 detect，可选值：classify/detect/segment/obb/pose。 |
+| `-task_mode` | video | 设置任务模式，默认值为 video，可选值：image/video |
+| `-image_path` | test.jpg | 设置图像路径，默认值为 test.jpg。 |
+| `-kmodel_path` | yolov8n.kmodel | 设置 kmodel 路径，默认值为 yolov8n.kmodel。 |
+| `-labels_txt_filepath` | coco_labels.txt | 设置标签文本文件路径，默认值为 coco_labels.txt，每个标签独占一行。 |
+| `-conf_thres` | 0.35 | 设置置信度阈值，默认值为 0.35。 |
+| `-nms_thres` | 0.65 | 设置非极大值抑制阈值，默认值为 0.65。 |
+| `-mask_thres` | 0.5 | 设置掩码阈值，默认值为 0.5，分割任务特定参数。 |
+| `-kp_num` | 17 | 设置关键点个数，默认值为17（人体骨骼关键点场景）。 |
+| `-kp_dim` | 3 | 设置模型关键点维度，仅支持2/3，默认值为 3（人体骨骼关关键点场景）。 |
+| `-debug_mode` | 0 | 设置调试模式，默认值为 0，可选值：0/1，0为不调试，1为调试打印。 |
 
 ##### 部署模型实现图片推理
 
@@ -3061,7 +3061,7 @@ yolo obb train data=pen_obb.yaml model=yolo11n-obb.pt epochs=100 imgsz=320
 
 模型转换需要在训练环境安装如下库：
 
-```Shell
+```shell
 # linux平台：nncase和nncase-kpu可以在线安装，nncase-2.x 需要安装 dotnet-7
 sudo apt-get install -y dotnet-sdk-7.0
 pip install --upgrade pip
@@ -3098,14 +3098,14 @@ cd ../../
 
 💡 **模型转换脚本(to_kmodel.py)参数说明**：
 
-| 参数名称     | 描述     | 说明                                                         | 类型  |
-| ------------ | -------- | ------------------------------------------------------------| ----- |
-| target       | 目标平台 | 可选项为k230/cpu，对应k230 kpu和cpu；                              | str   |
-| model        | 模型路径 | 待转换的ONNX模型路径；                                        | str   |
-| dataset      | 校准图片集  | 模型转换时使用的图片数据，在量化阶段使用，可以从训练集中取一部分替换                    | str   |
-| input_width  | 输入宽度 | 模型输入的宽度                                             | int   |
-| input_height | 输入高度 | 模型输入的高度                                             | int   |
-| ptq_option   | 量化方式 | 量化策略为`Kld`和`NoClip`,组合data和weights的量化精度,0为`NoClip`+[uint8,uint8], 1为`NoClip`+[uint8,int16], 2为`NoClip`+[int16,uint8]，3为`Kld`+[uint8,uint8], 4为`Kld`+[uint8,int16], 5为`Kld`+[int16,uint8] | 0/1/2/3/4/5 |
+| 参数名称 | 描述 | 说明 | 类型 |
+| --- | --- | --- | --- |
+| target | 目标平台 | 可选项为k230/cpu，对应k230 kpu和cpu； | str |
+| model | 模型路径 | 待转换的ONNX模型路径； | str |
+| dataset | 校准图片集 | 模型转换时使用的图片数据，在量化阶段使用，可以从训练集中取一部分替换 | str |
+| input_width | 输入宽度 | 模型输入的宽度 | int |
+| input_height | 输入高度 | 模型输入的高度 | int |
+| ptq_option | 量化方式 | 量化策略为`Kld`和`NoClip`,组合data和weights的量化精度,0为`NoClip`+[uint8,uint8], 1为`NoClip`+[uint8,int16], 2为`NoClip`+[int16,uint8]，3为`Kld`+[uint8,uint8], 4为`Kld`+[uint8,int16], 5为`Kld`+[int16,uint8] | 0/1/2/3/4/5 |
 
 #### 在k230上使用RT-Smart部署模型
 
@@ -3132,23 +3132,23 @@ cd ../../
 
 - **参数说明**
 
-| 参数名称               | 默认值          | 说明                                                                 |
-|------------------------|----------------|----------------------------------------------------------------------|
-| `-ai_frame_width`      | 640            | 设置 AI 帧的宽度，默认值为 640，您可以自己选择使用的值。                                      |
-| `-ai_frame_height`     | 360            | 设置 AI 帧的高度，默认值为 360，您可以自己选择使用的值。                                      |
-| `-display_mode`        | 0              | 设置显示模式，默认值为 0：<br> - 模式 0: LT9611 <br> - 模式 1: ST7701 <br> - 模式 2: HX8377 |
-| `-model_type`          | yolov8         | 设置模型类型，默认值为 yolov8，可选值：yolov5/yolov8/yolo11/yolo26。          |
-| `-task_type`           | detect         | 设置任务类型，默认值为 detect，可选值：classify/detect/segment/obb/pose。       |
-| `-task_mode`           | video          | 设置任务模式，默认值为 video，可选值：image/video |
-| `-image_path`          | test.jpg       | 设置图像路径，默认值为 test.jpg。                                      |
-| `-kmodel_path`         | yolov8n.kmodel | 设置 kmodel 路径，默认值为 yolov8n.kmodel。                            |
-| `-labels_txt_filepath` | coco_labels.txt| 设置标签文本文件路径，默认值为 coco_labels.txt，每个标签独占一行。                        |
-| `-conf_thres`          | 0.35           | 设置置信度阈值，默认值为 0.35。                                        |
-| `-nms_thres`           | 0.65           | 设置非极大值抑制阈值，默认值为 0.65。                                  |
-| `-mask_thres`          | 0.5            | 设置掩码阈值，默认值为 0.5，分割任务特定参数。                          |
-| `-kp_num`              | 17             | 设置关键点个数，默认值为17（人体骨骼关键点场景）。                       |
-| `-kp_dim`              | 3               | 设置模型关键点维度，仅支持2/3，默认值为 3（人体骨骼关关键点场景）。       |
-| `-debug_mode`          | 0              | 设置调试模式，默认值为 0，可选值：0/1，0为不调试，1为调试打印。             |
+| 参数名称 | 默认值 | 说明 |
+| --- | --- | --- |
+| `-ai_frame_width` | 640 | 设置 AI 帧的宽度，默认值为 640，您可以自己选择使用的值。 |
+| `-ai_frame_height` | 360 | 设置 AI 帧的高度，默认值为 360，您可以自己选择使用的值。 |
+| `-display_mode` | 0 | 设置显示模式，默认值为 0：<br> - 模式 0: LT9611 <br> - 模式 1: ST7701 <br> - 模式 2: HX8377 |
+| `-model_type` | yolov8 | 设置模型类型，默认值为 yolov8，可选值：yolov5/yolov8/yolo11/yolo26。 |
+| `-task_type` | detect | 设置任务类型，默认值为 detect，可选值：classify/detect/segment/obb/pose。 |
+| `-task_mode` | video | 设置任务模式，默认值为 video，可选值：image/video |
+| `-image_path` | test.jpg | 设置图像路径，默认值为 test.jpg。 |
+| `-kmodel_path` | yolov8n.kmodel | 设置 kmodel 路径，默认值为 yolov8n.kmodel。 |
+| `-labels_txt_filepath` | coco_labels.txt | 设置标签文本文件路径，默认值为 coco_labels.txt，每个标签独占一行。 |
+| `-conf_thres` | 0.35 | 设置置信度阈值，默认值为 0.35。 |
+| `-nms_thres` | 0.65 | 设置非极大值抑制阈值，默认值为 0.65。 |
+| `-mask_thres` | 0.5 | 设置掩码阈值，默认值为 0.5，分割任务特定参数。 |
+| `-kp_num` | 17 | 设置关键点个数，默认值为17（人体骨骼关键点场景）。 |
+| `-kp_dim` | 3 | 设置模型关键点维度，仅支持2/3，默认值为 3（人体骨骼关关键点场景）。 |
+| `-debug_mode` | 0 | 设置调试模式，默认值为 0，可选值：0/1，0为不调试，1为调试打印。 |
 
 ##### 部署模型实现图片推理
 
@@ -3192,15 +3192,15 @@ Canaan开发者社区模型训练功能是为简化开发流程，提高开发�
 
 💡 **任务介绍**：
 
-| 任务名称  | 任务说明                                                                                                           |
-| ----- | --------------------------------------------------------------------------------------------------------------------- |
-| 图像分类  | 对图片进行分类，得到图片的类别结果和分数。                                                                            |
-| 图像检测  | 在图片中检测出目标物体，并给出物体的位置信息、类别信息和分数。                                                          |
-| 语义分割  | 对图片中的目标区域进行分割，将图片中的不同标签区域切割出来，属于像素级任务。                                              |
-| OCR检测 | 在图片中检测出文本区域，并给出文本区域的位置信息。                                                                        |
-| OCR识别 | 在图片中识别出文本内容。                                                                                                |
-| 度量学习  | 训练可以将图片特征化的模型，使用该模型创建特征库，通过特征对比，在不重新训练模型的前提下对新的类别进行分类，也可称为自学习。   |
-| 多标签分类 | 对图片进行多类别分类，一些图片可能不只是属于某个单一的类别，天空和大海可以同时存在，得到图片的多标签分类结果。               |
+| 任务名称 | 任务说明 |
+| --- | --- |
+| 图像分类 | 对图片进行分类，得到图片的类别结果和分数。 |
+| 图像检测 | 在图片中检测出目标物体，并给出物体的位置信息、类别信息和分数。 |
+| 语义分割 | 对图片中的目标区域进行分割，将图片中的不同标签区域切割出来，属于像素级任务。 |
+| OCR检测 | 在图片中检测出文本区域，并给出文本区域的位置信息。 |
+| OCR识别 | 在图片中识别出文本内容。 |
+| 度量学习 | 训练可以将图片特征化的模型，使用该模型创建特征库，通过特征对比，在不重新训练模型的前提下对新的类别进行分类，也可称为自学习。 |
+| 多标签分类 | 对图片进行多类别分类，一些图片可能不只是属于某个单一的类别，天空和大海可以同时存在，得到图片的多标签分类结果。 |
 
 #### 部署步骤
 
@@ -3242,20 +3242,20 @@ Canaan开发者社区模型训练功能是为简化开发流程，提高开发�
 
 您可以在`common_files`中的`setting.h`配置参数，关于参数配置的解析如下，主要用于配置屏幕显示：
 
-|宏定义参数|说明|
-|:-:|:-:|
-|`ISP_WIDTH`|ISP输出宽度|
-|`ISP_HEIGHT`|ISP输出高度|
-|`DISPLAY_MODE`|显示模式，0为1920×1080 LT9611，1为800×480 ST7701|
-|`DISPLAY_WIDTH`|显示屏幕宽度|
-|`DISPLAY_HEIGHT`|显示屏幕高度|
-|`AI_FRAME_WIDTH`|AI推理帧宽度|
-|`AI_FRAME_HEIGHT`|AI推理帧高度|
-|`AI_FRAME_CHANNEL`|AI推理帧通道数|
-|`USE_OSD`|是否使用OSD，0为不使用，1为使用|
-|`OSD_WIDTH`|OSD图层宽度,用于显示AI推理结果|
-|`OSD_HEIGHT`|OSD图层高度,用于显示AI推理结果|
-|`OSD_CHANNEL`|OSD图层通道数|
+| 宏定义参数 | 说明 |
+| :-: | :-: |
+| `ISP_WIDTH` | ISP输出宽度 |
+| `ISP_HEIGHT` | ISP输出高度 |
+| `DISPLAY_MODE` | 显示模式，0为1920×1080 LT9611，1为800×480 ST7701 |
+| `DISPLAY_WIDTH` | 显示屏幕宽度 |
+| `DISPLAY_HEIGHT` | 显示屏幕高度 |
+| `AI_FRAME_WIDTH` | AI推理帧宽度 |
+| `AI_FRAME_HEIGHT` | AI推理帧高度 |
+| `AI_FRAME_CHANNEL` | AI推理帧通道数 |
+| `USE_OSD` | 是否使用OSD，0为不使用，1为使用 |
+| `OSD_WIDTH` | OSD图层宽度,用于显示AI推理结果 |
+| `OSD_HEIGHT` | OSD图层高度,用于显示AI推理结果 |
+| `OSD_CHANNEL` | OSD图层通道数 |
 
 **源码编译**：
 
@@ -3363,16 +3363,16 @@ AICube中对于K230系列芯片支持的视觉任务有8种，任务介绍如下
 
 💡 **任务介绍**：
 
-| 任务名称  | 任务说明                                                                                                           |
-| ----- | --------------------------------------------------------------------------------------------------------------------- |
-| 图像分类  | 对图片进行分类，得到图片的类别结果和分数。                                                                            |
-| 图像检测  | 在图片中检测出目标物体，并给出物体的位置信息、类别信息和分数。                                                          |
-| 语义分割  | 对图片中的目标区域进行分割，将图片中的不同标签区域切割出来，属于像素级任务。                                              |
-| OCR检测 | 在图片中检测出文本区域，并给出文本区域的位置信息。                                                                        |
-| OCR识别 | 在图片中识别出文本内容。                                                                                                |
-| 度量学习  | 训练可以将图片特征化的模型，使用该模型创建特征库，通过特征对比，在不重新训练模型的前提下对新的类别进行分类，也可称为自学习。   |
-| 多标签分类 | 对图片进行多类别分类，一些图片可能不只是属于某个单一的类别，天空和大海可以同时存在，得到图片的多标签分类结果。               |
-|异常检测| 用于检测某类产品中的异常类别，常用于工业质检等领域。|
+| 任务名称 | 任务说明 |
+| --- | --- |
+| 图像分类 | 对图片进行分类，得到图片的类别结果和分数。 |
+| 图像检测 | 在图片中检测出目标物体，并给出物体的位置信息、类别信息和分数。 |
+| 语义分割 | 对图片中的目标区域进行分割，将图片中的不同标签区域切割出来，属于像素级任务。 |
+| OCR检测 | 在图片中检测出文本区域，并给出文本区域的位置信息。 |
+| OCR识别 | 在图片中识别出文本内容。 |
+| 度量学习 | 训练可以将图片特征化的模型，使用该模型创建特征库，通过特征对比，在不重新训练模型的前提下对新的类别进行分类，也可称为自学习。 |
+| 多标签分类 | 对图片进行多类别分类，一些图片可能不只是属于某个单一的类别，天空和大海可以同时存在，得到图片的多标签分类结果。 |
+| 异常检测 | 用于检测某类产品中的异常类别，常用于工业质检等领域。 |
 
 #### 使用说明
 
@@ -3406,16 +3406,16 @@ AI Cube包含5个功能页，“项目”页面主要实现项目管理功能，
 
 关于不同任务的示例数据集和示例任务，对应关系如下：
 
-| 数据集名称     | 示例任务   | 说明                   |
-| -------------- | ---------- | ---------------------- |
-| vegetable_cls  | 图像分类   | 蔬菜分类场景           |
-| insect         | 目标检测   | 昆虫检测场景           |
-| Ocular_lesions | 语义分割   | 眼球病变区域分割场景   |
-| dataset_td100  | OCR检测    | OCR文字检测场景        |
-| ProductionDate | OCR识别    | 生产日期识别场景       |
-| drink          | 度量学习   | 饮料瓶分类场景         |
+| 数据集名称 | 示例任务 | 说明 |
+| --- | --- | --- |
+| vegetable_cls | 图像分类 | 蔬菜分类场景 |
+| insect | 目标检测 | 昆虫检测场景 |
+| Ocular_lesions | 语义分割 | 眼球病变区域分割场景 |
+| dataset_td100 | OCR检测 | OCR文字检测场景 |
+| ProductionDate | OCR识别 | 生产日期识别场景 |
+| drink | 度量学习 | 饮料瓶分类场景 |
 | multilabel2000 | 多标签分类 | 自然风光多标签分类场景 |
-| bottle         | 异常检测   | 瓶口异常检测场景       |
+| bottle | 异常检测 | 瓶口异常检测场景 |
 
 您可以使用我们提供的示例数据集，也可以自己按照`新建项目界面`对应任务格式组织您的数据集。AICube遇到的大多数问题都是数据的问题，我们只对数据集的目录结构实现了检查，并没有对数据内部的标注信息做检查，请谨慎的处理数据。
 
@@ -3435,36 +3435,36 @@ AI Cube包含5个功能页，“项目”页面主要实现项目管理功能，
 
 常见参数解析：
 
-| 平台参数名称     | 常用参数定义            | 参数含义解析                                                 |
-| ---------------- | ----------------------- | ------------------------------------------------------------ |
-| 模型             | model                   | 不同结构的网络模型，用于实现不同的任务；                     |
-| Backbone         | model backbone          | 模型中的特征提取部分网络结构，比如检测和分割任务的模型；     |
-| 是否预训练       | pretrain                | 是否加载AICube提供的预训练模型;                             |
-| 预训练模型语言   | pretrain language       | **OCR识别**的特定任务参数，选择训练预训练模型的样本语言；其他任务忽略；        |
-| 模型大小         | model size              | n、s、m、l、x，同一模型的变体，区别是模型尺寸，用于平衡准确率和速率； |
-| 模型宽度         | model width             | 宽度越大，参数量越大;                                        |
-| 图像尺寸         | model input size        | 模型输入分辨率，单值表示输入为[x,x]，双值表示输入为[x,y];    |
-| ASPP空洞率       | ASPP dilation rate      | **语义分割**的特定任务参数，不同空洞卷积和池化操作的尺度，不同的空洞率进行空洞卷积可以扩大感受野，获得更广阔的的上下文信息； |
-| 编码长度         | embedding length        | **度量学习**的特定任务参数，样本被向量化的向量长度；             |
-| 自动数据增强     | TrivialAugment          | 无参数单图随机自动数据增强;                                  |
-| 其他数据增强方法 | —                       | 亮度、对比度、饱和度、色度、锐度增强，翻转，旋转，随机缩放，随机裁剪，透视变换，高斯模糊，直方图均衡化，灰度世界算法，CutOut，Random Erasing，Mask; |
-| 学习率           | learning rate           | 优化算法的参数，每次迭代的调整步长；                         |
-| 迭代轮数         | epoch                   | 一个epoch是神经网络使用全部训练样本训练一次的过程；          |
-| 训练批大小       | batchsize               | 每次前向和反向传播使用的样本数量；                           |
-| 优化器           | optimizer               | 优化网络的时候使用的优化函数，比如SGD、Adam等；              |
-| AutoAnchor       | autoanchor              | 目标检测任务中的锚框自适应；                                 |
-| NMS选项          | nms option              | 目标检测任务中区别类内和类间的非极大值抑制选项；             |
-| 置信度阈值       | confidience threshold   | 用于预测框类别的过滤，低于此阈值的预测框都将被删除；         |
-| 交并比阈值       | IOU threshold           | 对多个重叠框进行极大值筛选，计算所有检测框的得分，依次与得分最高的检测框对比，大于此阈值的检测框被删除；OCR检测中的Box阈值类似； |
-| 自动混合精度     | AMP                     | 针对不同层采用不同的数据精度，以节省显存并提高计算速度；     |
-| 指数移动平均     | EMA                     | 平滑方法，防止异常值的影响，权重随时间指数递减；             |
-| 早停             | Early Stopping          | 增加模型泛化性和防止过拟合的方法；                           |
-| 预热策略         | WarmUp                  | 操作训练初始阶段的learning rate，使模型更快的收敛；          |
-| 多尺度训练       | MST                     | 实现对不同尺度的输入图像进行训练，提高检测模型对不同大小物体的检测泛化性； |
-| 损失函数         | loss function           | 用于评估模型预测值和真实值的差距程度，损失越小，模型性能越好； |
-| 学习率调度       | learning rate scheduler | 学习率调整策略，训练过程中动态的调整学习率以适应梯度下降过程，包括StepLR、CosineAnnealingLR、LinearLR、MultiStepLR等； |
-| 损失刷新步长     | loss refresh step       | 界面Loss曲线绘制频率，以batch为单位；                        |
-| GPU索引          | gpu index               | 显卡索引；                                                 |
+| 平台参数名称 | 常用参数定义 | 参数含义解析 |
+| --- | --- | --- |
+| 模型 | model | 不同结构的网络模型，用于实现不同的任务； |
+| Backbone | model backbone | 模型中的特征提取部分网络结构，比如检测和分割任务的模型； |
+| 是否预训练 | pretrain | 是否加载AICube提供的预训练模型; |
+| 预训练模型语言 | pretrain language | **OCR识别**的特定任务参数，选择训练预训练模型的样本语言；其他任务忽略； |
+| 模型大小 | model size | n、s、m、l、x，同一模型的变体，区别是模型尺寸，用于平衡准确率和速率； |
+| 模型宽度 | model width | 宽度越大，参数量越大; |
+| 图像尺寸 | model input size | 模型输入分辨率，单值表示输入为[x,x]，双值表示输入为[x,y]; |
+| ASPP空洞率 | ASPP dilation rate | **语义分割**的特定任务参数，不同空洞卷积和池化操作的尺度，不同的空洞率进行空洞卷积可以扩大感受野，获得更广阔的的上下文信息； |
+| 编码长度 | embedding length | **度量学习**的特定任务参数，样本被向量化的向量长度； |
+| 自动数据增强 | TrivialAugment | 无参数单图随机自动数据增强; |
+| 其他数据增强方法 | — | 亮度、对比度、饱和度、色度、锐度增强，翻转，旋转，随机缩放，随机裁剪，透视变换，高斯模糊，直方图均衡化，灰度世界算法，CutOut，Random Erasing，Mask; |
+| 学习率 | learning rate | 优化算法的参数，每次迭代的调整步长； |
+| 迭代轮数 | epoch | 一个epoch是神经网络使用全部训练样本训练一次的过程； |
+| 训练批大小 | batchsize | 每次前向和反向传播使用的样本数量； |
+| 优化器 | optimizer | 优化网络的时候使用的优化函数，比如SGD、Adam等； |
+| AutoAnchor | autoanchor | 目标检测任务中的锚框自适应； |
+| NMS选项 | nms option | 目标检测任务中区别类内和类间的非极大值抑制选项； |
+| 置信度阈值 | confidience threshold | 用于预测框类别的过滤，低于此阈值的预测框都将被删除； |
+| 交并比阈值 | IOU threshold | 对多个重叠框进行极大值筛选，计算所有检测框的得分，依次与得分最高的检测框对比，大于此阈值的检测框被删除；OCR检测中的Box阈值类似； |
+| 自动混合精度 | AMP | 针对不同层采用不同的数据精度，以节省显存并提高计算速度； |
+| 指数移动平均 | EMA | 平滑方法，防止异常值的影响，权重随时间指数递减； |
+| 早停 | Early Stopping | 增加模型泛化性和防止过拟合的方法； |
+| 预热策略 | WarmUp | 操作训练初始阶段的learning rate，使模型更快的收敛； |
+| 多尺度训练 | MST | 实现对不同尺度的输入图像进行训练，提高检测模型对不同大小物体的检测泛化性； |
+| 损失函数 | loss function | 用于评估模型预测值和真实值的差距程度，损失越小，模型性能越好； |
+| 学习率调度 | learning rate scheduler | 学习率调整策略，训练过程中动态的调整学习率以适应梯度下降过程，包括StepLR、CosineAnnealingLR、LinearLR、MultiStepLR等； |
+| 损失刷新步长 | loss refresh step | 界面Loss曲线绘制频率，以batch为单位； |
+| GPU索引 | gpu index | 显卡索引； |
 
 按照不同的任务配置好对应参数后，可以点击`增强样本按钮`查看经过数据增强的部分示例样本；点击`学习率曲线`可以查看不同的学习率策略导致的学习率变化；点击`开始训练按钮`，训练的信息会在右上方面板显示，损失曲线和指标曲线会在中间位置绘制；示例样本的预测结果会在右下面板迭代显示每个epoch的变化。训练时界面如下图：
 
@@ -3474,9 +3474,9 @@ AI Cube包含5个功能页，“项目”页面主要实现项目管理功能，
 
 进入`评估页面`，选择训练好的模型，然后选择测试方式。测试方式如下：
 
-| 测试方式     | 说明                                                         |
-| ------------ | ------------------------------------------------------------ |
-| 测试集测试   | 对拆分得到的测试集进行测试评估，输出测试指标数据；           |
+| 测试方式 | 说明 |
+| --- | --- |
+| 测试集测试 | 对拆分得到的测试集进行测试评估，输出测试指标数据； |
 | 额外数据测试 | 使用和训练数据集相同格式的带标注数据进行测试，输出测试指标数据； |
 | 图像目录测试 | 只选择使用训练的模型和参数对图片目录下的所有无标注样本进行推理，无测试指标； |
 
@@ -3521,20 +3521,20 @@ AI Cube包含5个功能页，“项目”页面主要实现项目管理功能，
 
 您可以在`common_files`中的`setting.h`配置参数，关于参数配置的解析如下，主要用于配置屏幕显示：
 
-|宏定义参数|说明|
-|:-:|:-:|
-|`ISP_WIDTH`|ISP输出宽度|
-|`ISP_HEIGHT`|ISP输出高度|
-|`DISPLAY_MODE`|显示模式，0为1920×1080 LT9611，1为800×480 ST7701|
-|`DISPLAY_WIDTH`|显示屏幕宽度|
-|`DISPLAY_HEIGHT`|显示屏幕高度|
-|`AI_FRAME_WIDTH`|AI推理帧宽度|
-|`AI_FRAME_HEIGHT`|AI推理帧高度|
-|`AI_FRAME_CHANNEL`|AI推理帧通道数|
-|`USE_OSD`|是否使用OSD，0为不使用，1为使用|
-|`OSD_WIDTH`|OSD图层宽度,用于显示AI推理结果|
-|`OSD_HEIGHT`|OSD图层高度,用于显示AI推理结果|
-|`OSD_CHANNEL`|OSD图层通道数|
+| 宏定义参数 | 说明 |
+| :-: | :-: |
+| `ISP_WIDTH` | ISP输出宽度 |
+| `ISP_HEIGHT` | ISP输出高度 |
+| `DISPLAY_MODE` | 显示模式，0为1920×1080 LT9611，1为800×480 ST7701 |
+| `DISPLAY_WIDTH` | 显示屏幕宽度 |
+| `DISPLAY_HEIGHT` | 显示屏幕高度 |
+| `AI_FRAME_WIDTH` | AI推理帧宽度 |
+| `AI_FRAME_HEIGHT` | AI推理帧高度 |
+| `AI_FRAME_CHANNEL` | AI推理帧通道数 |
+| `USE_OSD` | 是否使用OSD，0为不使用，1为使用 |
+| `OSD_WIDTH` | OSD图层宽度,用于显示AI推理结果 |
+| `OSD_HEIGHT` | OSD图层高度,用于显示AI推理结果 |
+| `OSD_CHANNEL` | OSD图层通道数 |
 
 **源码编译**：
 
@@ -3615,7 +3615,7 @@ cd cloudplat_deploy_code
 - 📢 AICube存在大量的训练参数，对深度学习了解的用户可以根据可能的优化方向调整训练参数，调整模型训练的参数实现重新训练转换！
 
 ## FAQ
-  
+
 ### 开发过程中如何查找问题所在？
 
 📝 首先根据不同的阶段和错误采取不同的方法：

@@ -1,4 +1,4 @@
-# K230 OTA Feature Usage Instructions
+# OTA User Guide
 
 This document describes the partition layout, overall design, and application-layer interface usage of the OTA (Over-The-Air) upgrade feature on the K230 platform, helping you integrate and use OTA capabilities in RT-Smart applications.
 
@@ -119,7 +119,7 @@ On the application side, you only need to care about the `k230_ota.c` interface 
 
 ## `k230_ota.c` Interface Description
 
-Header file: `src/rtsmart/libs/rtsmart_hal/components/k230_ota/k230_ota.h`  
+Header file: `src/rtsmart/libs/rtsmart_hal/components/k230_ota/k230_ota.h`
 Implementation: `src/rtsmart/libs/rtsmart_hal/components/k230_ota/k230_ota.c`
 
 ### Type Definitions

@@ -1,4 +1,4 @@
-# How to Run Example Programs
+# Example Program Running Guide
 
 This document details how to enable, compile, and run example programs in the K230 RTOS SDK, and configure them to start automatically on boot.
 

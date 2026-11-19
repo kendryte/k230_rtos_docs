@@ -1,4 +1,4 @@
-# GSDMA Demo
+# Image Rotation and Memory Transfer (GSDMA) Example
 
 ## Introduction
 

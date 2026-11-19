@@ -22,7 +22,7 @@ The YOLO code is located in the `src/rtsmart/examples/ai/yolo` directory. The co
 
 The following is the existing code structure:
 
-``` shell
+```shell
 |YOLO
 ├── cmake
 ├── src
@@ -53,24 +53,24 @@ The following is the existing code structure:
 
 The following describes the code files:
 
-| File Name                    |         Function     |
-|--------------------------- | -----------------|
-|ai_base.h|Provides interfaces used during model inference|
-|ai_bash.cc|Provides interface implementations for the model inference methods defined in ai_bash.h|
-|scoped_timing.hpp|Provides timing utilities to assist in development and debugging|
-|pipeline.h|Provides class wrappers for the media components used in video stream inference, wrapping initialization parts such as screen, video output, camera, video capture, and OSD into unified interfaces, and also provides interfaces for getting a frame, releasing the current frame, inserting a frame, and destroying the PipeLine instance|
-|pipeline.cc|Provides the interface implementations wrapped in pipeline.h |
-|utils.h|Provides common utility function interfaces such as binary data reading, image saving, and preprocessing configuration|
-|utils.cc|Provides implementations of the utility functions defined in utils.h|
-|yolo11.h|Provides interfaces for initialization, preprocessing, inference, postprocessing, and result drawing of the yolo11 model|
-|yolo11.cc|Provides interface implementations for the yolo11 model|
-|yolov5.h|Provides interfaces for initialization, preprocessing, inference, postprocessing, and result drawing of the yolov5 model|
-|yolov5.cc|Provides interface implementations for the yolov5 model|
-|yolov8.h|Provides interfaces for initialization, preprocessing, inference, postprocessing, and result drawing of the yolov8 model|
-|yolov8.cc|Provides interface implementations for the yolov8 model|
-|yolo26.h|Provides interfaces for initialization, preprocessing, inference, postprocessing, and result drawing of the yolo26 model|
-|yolo26.cc|Provides interface implementations for the yolo26 model|
-|main.cc|Implementation of the main function, which implements specific AI application scenarios based on the interfaces provided by face_detection.h|
+| File Name | Function |
+| --- | --- |
+| ai_base.h | Provides interfaces used during model inference |
+| ai_bash.cc | Provides interface implementations for the model inference methods defined in ai_bash.h |
+| scoped_timing.hpp | Provides timing utilities to assist in development and debugging |
+| pipeline.h | Provides class wrappers for the media components used in video stream inference, wrapping initialization parts such as screen, video output, camera, video capture, and OSD into unified interfaces, and also provides interfaces for getting a frame, releasing the current frame, inserting a frame, and destroying the PipeLine instance |
+| pipeline.cc | Provides the interface implementations wrapped in pipeline.h |
+| utils.h | Provides common utility function interfaces such as binary data reading, image saving, and preprocessing configuration |
+| utils.cc | Provides implementations of the utility functions defined in utils.h |
+| yolo11.h | Provides interfaces for initialization, preprocessing, inference, postprocessing, and result drawing of the yolo11 model |
+| yolo11.cc | Provides interface implementations for the yolo11 model |
+| yolov5.h | Provides interfaces for initialization, preprocessing, inference, postprocessing, and result drawing of the yolov5 model |
+| yolov5.cc | Provides interface implementations for the yolov5 model |
+| yolov8.h | Provides interfaces for initialization, preprocessing, inference, postprocessing, and result drawing of the yolov8 model |
+| yolov8.cc | Provides interface implementations for the yolov8 model |
+| yolo26.h | Provides interfaces for initialization, preprocessing, inference, postprocessing, and result drawing of the yolo26 model |
+| yolo26.cc | Provides interface implementations for the yolo26 model |
+| main.cc | Implementation of the main function, which implements specific AI application scenarios based on the interfaces provided by face_detection.h |
 
 Among them, the `utils` directory contains the example models and images used for on-board deployment, and `build_app.sh` is the compilation script.
 
@@ -106,11 +106,11 @@ After the script execution is completed, the compilation intermediate products a
 
 - **Compilation Method Two**
 
-Execute `make menuconfig` in the `RTOS SDK` root directory, select `RT-Smart UserSpace Examples Configuration`->`Enable build ai examples`->`Enable Build YOLO Programs`, save and exit. As shown in the figure below:
+Yes. `RTOS SDK` Execute under Root Directory `make menuconfig`, Select `RT-Smart UserSpace Examples Configuration` -> `Enable build ai examples` -> `Enable Build YOLO Programs`, save and exit. The following figures are provided:
 
 ![rtos_yolo_menuconfig](https://www.kendryte.com/api/post/attachment?id=844)
 
-Because the `Makefile file` is provided, directly execute
+Because it's attached.`Makefile file`, Direct execution
 
 ```bash
 make -j
@@ -130,23 +130,23 @@ This command can also implement individual compilation, and the compilation prod
 
 The parameters for running on the board are described below:
 
-| Parameter Name          | Default Value   | Description                                                                 |
-|------------------------|----------------|----------------------------------------------------------------------|
-| `-ai_frame_width`      | 640            | Set the AI frame width, the default value is 640, you can choose the value you want to use.                                      |
-| `-ai_frame_height`     | 360            | Set the AI frame height, the default value is 360, you can choose the value you want to use.                                      |
-| `-display_mode`        | 0              | Set the display mode, the default value is 0:<br> - Mode 0: LT9611 <br> - Mode 1: ST7701 <br> - Mode 2: HX8377 |
-| `-model_type`          | yolov8         | Set the model type, the default value is yolov8, optional values: yolov5/yolov8/yolo11/yolo26.          |
-| `-task_type`           | detect         | Set the task type, the default value is detect, optional values: classify/detect/segment/obb/pose.       |
-| `-task_mode`           | video          | Set the task mode, the default value is video, optional values: image/video |
-| `-image_path`          | test.jpg       | Set the image path, the default value is test.jpg.                                      |
-| `-kmodel_path`         | yolov8n.kmodel | Set the kmodel path, the default value is yolov8n.kmodel.                            |
-| `-labels_txt_filepath` | coco_labels.txt| Set the label text file path, the default value is coco_labels.txt, each label occupies one line.                        |
-| `-conf_thres`          | 0.35           | Set the confidence threshold, the default value is 0.35.                                        |
-| `-nms_thres`           | 0.65           | Set the non-maximum suppression threshold, the default value is 0.65.                                  |
-| `-mask_thres`          | 0.5            | Set the mask threshold, the default value is 0.5, specific parameter for segmentation tasks.                          |
-| `-kp_num`              | 17             | Set the number of keypoints, the default value is 17 (human skeleton keypoint scenario).                       |
-| `-kp_dim`              | 3               | Set the model keypoint dimension, only supports 2/3, the default value is 3 (human skeleton keypoint scenario).       |
-| `-debug_mode`          | 0              | Set the debug mode, the default value is 0, optional values: 0/1, 0 means no debug, 1 means debug print.             |
+| Parameter Name | Default Value | Description |
+| --- | --- | --- |
+| `-ai_frame_width` | 640 | Set the AI frame width, the default value is 640, you can choose the value you want to use. |
+| `-ai_frame_height` | 360 | Set the AI frame height, the default value is 360, you can choose the value you want to use. |
+| `-display_mode` | 0 | Set the display mode, the default value is 0:<br> - Mode 0: LT9611 <br> - Mode 1: ST7701 <br> - Mode 2: HX8377 |
+| `-model_type` | yolov8 | Set the model type, the default value is yolov8, optional values: yolov5/yolov8/yolo11/yolo26. |
+| `-task_type` | detect | Set the task type, the default value is detect, optional values: classify/detect/segment/obb/pose. |
+| `-task_mode` | video | Set the task mode, the default value is video, optional values: image/video |
+| `-image_path` | test.jpg | Set the image path, the default value is test.jpg. |
+| `-kmodel_path` | yolov8n.kmodel | Set the kmodel path, the default value is yolov8n.kmodel. |
+| `-labels_txt_filepath` | coco_labels.txt | Set the label text file path, the default value is coco_labels.txt, each label occupies one line. |
+| `-conf_thres` | 0.35 | Sets the confidence threshold with a default value of 0.35. |
+| `-nms_thres` | 0.65 | Sets a non-extension inhibitor threshold with a default value of 0.65. |
+| `-mask_thres` | 0.5 | Set the mask threshold, the default value is 0.5, specific parameter for segmentation tasks. |
+| `-kp_num` | 17 | Set the number of keypoints, the default value is 17 (human skeleton keypoint scenario). |
+| `-kp_dim` | 3 | Set the model keypoint dimension, only supports 2/3, the default value is 3 (human skeleton keypoint scenario). |
+| `-debug_mode` | 0 | Set the debug mode, the default value is 0, optional values: 0/1, 0 means no debug, 1 means debug print. |
 
 ### Running Example
 
@@ -159,14 +159,14 @@ Then use the serial port debugging tool to connect to the development board, and
 - Video Inference
 
 ```shell
-#You can execute: ./video_run.sh
+#您可以执行： ./video_run.sh
 ./yolo.elf -ai_frame_width 640 -ai_frame_height 360 -display_mode 0 -model_type yolov8 -task_type detect -task_mode video -kmodel_path yolov8n.kmodel -labels_txt_filepath coco_labels.txt -conf_thres 0.35 -nms_thres 0.65 -mask_thres 0.5 -debug_mode 0
 ```
 
 - Image Inference
 
 ```shell
-#You can execute: ./image_run.sh
+#您可以执行：./image_run.sh
 ./yolo.elf -model_type yolov8 -task_type detect -task_mode image -image_path test.jpg -kmodel_path yolov8n.kmodel -labels_txt_filepath coco_labels.txt -conf_thres 0.35 -nms_thres 0.65 -mask_thres 0.5 -debug_mode 0
 ```
 

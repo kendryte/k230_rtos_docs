@@ -1,4 +1,4 @@
-# How to Add a Sensor
+# Image Sensor Driver Adaptation Guide
 
 > Note: This document is a complete practical guide for adding a new Sensor driver integration (configuration, driver, application layer, debugging).
 > If you only need to enable a model already supported by the SDK, see the user guide first: [How to Configure a Sensor](../userguide/how_to_configure_sensor.md).

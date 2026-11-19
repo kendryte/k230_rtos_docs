@@ -1,4 +1,4 @@
-# RVV Application
+# RISC-V Vector (RVV) Application Guide
 
 ## Introduction
 
@@ -71,7 +71,7 @@ To use RVV inline functions in code, the corresponding header file needs to be i
 
 ### RVV Basic Usage
 
-#### 1. Vector Configuration and Loading
+#### Vector Configuration and Loading
 
 ```c
 #include <riscv_vector.h>
@@ -92,7 +92,7 @@ void vector_add_example(float* a, float* b, float* c, int n) {
 }
 ```
 
-#### 2. Vector Width Configuration
+#### Vector Width Configuration
 
 RVV supports different vector widths (LMUL):
 
@@ -104,7 +104,7 @@ vfloat32m4_t v4 = ...; // 4x vector length
 vfloat32m8_t v8 = ...; // 8x vector length
 ```
 
-#### 3. Conditional Processing
+#### Conditional Processing
 
 Use masks for conditional processing:
 
@@ -125,7 +125,7 @@ void vector_conditional_example(float* a, float* b, float* c, int n) {
 }
 ```
 
-#### 4. Reduction Operations
+#### Reduction Operations
 
 Use reduction operations for accumulation:
 

@@ -1,4 +1,4 @@
-# 播放器示例
+# 媒体播放器示例
 
 ## 简介
 
@@ -34,7 +34,7 @@
 ### 播放器事件
 
 | 事件 | 说明 |
-|------|------|
+| --- | --- |
 | K_PLAYER_EVENT_EOF | 播放结束 |
 | K_PLAYER_EVENT_ERROR | 播放错误 |
 
@@ -57,7 +57,7 @@ Demo 源码位置：`src/rtsmart/examples/mpp/sample_player`
 ### 参数说明
 
 | 参数名 | 说明 |
-|--------|------|
+| --- | --- |
 | file_path | 要播放的mp4文件路径 |
 | connect_type | VO 连接器类型，可在板端运行 `list_connector` 查看支持的类型 |
 

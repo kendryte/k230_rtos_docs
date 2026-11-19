@@ -1,4 +1,4 @@
-# ADC Example
+# ADC Usage Example
 
 ## Introduction
 

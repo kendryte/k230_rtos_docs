@@ -1,4 +1,4 @@
-# K230 OTA API Reference
+# Firmware Upgrade (OTA) API Reference
 
 ## Overview
 
@@ -8,52 +8,105 @@ K230 provides an independent OTA HAL interface for streaming `kdimg` images to t
 - User-space HAL implementation: `src/rtsmart/libs/rtsmart_hal/components/k230_ota/k230_ota.c`
 - Reference example: `src/rtsmart/examples/peripheral/ota/test_ota.c`
 
-## Main Interfaces
+## API Reference
 
-### `k230_ota_create`
+### k230_ota_create
+
+**Description**
+
+Creates an OTA session and opens the OTA device.
+
+**Syntax**
 
 ```c
 k230_ota_t* k230_ota_create(void);
 ```
 
-Creates an OTA session and opens the OTA device.
+**Parameters**
 
-- Return value: returns a non-NULL handle on success; returns `NULL` on failure.
+None
 
-### `k230_ota_update`
+**Return Value**
 
-```c
-int k230_ota_update(k230_ota_t* ctx, const void* buf, size_t size);
-```
+Successfully returned non-empty handle; failed to return `NULL`.
+
+### k230_ota_update
+
+**Description**
 
 Writes a chunk of image data to the OTA device, suitable for loop-based chunked calls.
 
 - `ctx`: session handle returned by `k230_ota_create()`
 - `buf`: data buffer to be written
 - `size`: number of bytes to write
-- Return value: returns `0` on success; returns a negative value on failure
 
-### `k230_ota_destroy`
+**Syntax**
+
+```c
+int k230_ota_update(k230_ota_t* ctx, const void* buf, size_t size);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `ctx` | OTA session handle. | Input |
+| `buf` | Data buffer to be written. | Input |
+| `size` | Number of data bytes. | Input |
+
+**Return Value**
+
+Successfully returns `0`; returns a negative value on failure
+
+### k230_ota_destroy
+
+**Description**
+
+Destroys the OTA session, releases resources, and closes the device.
+
+**Syntax**
 
 ```c
 void k230_ota_destroy(k230_ota_t* ctx);
 ```
 
-Destroys the OTA session, releases resources, and closes the device.
+**Parameters**
 
-### `k230_ota_write_file`
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| `ctx` | OTA session handle. | Input |
 
-```c
-int k230_ota_write_file(const char* image_path, size_t chunk_size);
-```
+**Return Value**
+
+None.
+
+### k230_ota_write_file
+
+**Description**
 
 Convenience interface: directly writes the image file to the OTA device in chunks of `chunk_size`.
 
 - `image_path`: image path
 - `chunk_size`: size of each write (in bytes)
-- Return value: returns `0` on success; returns a negative value on failure
 
-## Recommended Usage Flow
+**Syntax**
+
+```c
+int k230_ota_write_file(const char* image_path, size_t chunk_size);
+```
+
+**Parameters**
+
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| `image_path` | Image file path. | Input |
+| `chunk_size` | Number of bytes written each time. | Input |
+
+**Return Value**
+
+Returns `0` on success; returns a negative value on failure
+
+## Usage Process
 
 1. Prepare and verify the image file (recommended to first perform size, format, and integrity checks)
 1. Call `k230_ota_create()` to establish a session
@@ -61,7 +114,7 @@ Convenience interface: directly writes the image file to the OTA device in chunk
 1. Call `k230_ota_destroy()` to close the session
 1. Reboot the device for the new firmware to take effect
 
-## Minimal Example
+## Usage Example
 
 ```c
 #include "k230_ota.h"

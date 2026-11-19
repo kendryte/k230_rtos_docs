@@ -1,4 +1,4 @@
-# Third-Party Component Application Development
+# Third-Party Component Application Guide
 
 This section covers the integration and usage examples of third-party libraries in the RTOS SDK, facilitating quick reuse of common component capabilities.
 
@@ -6,16 +6,16 @@ This section covers the integration and usage examples of third-party libraries 
 :maxdepth: 1
 
 cjson.md
-ffmpeg.md
-freetype.md
-libpeer.md
-libwebsockets.md
-live555.md
-lvgl.md
-minihttp.md
-opencv.md
 openblas.md
 rvv.md
-tuya.md
+opencv.md
+freetype.md
 vglite.md
+lvgl.md
+ffmpeg.md
+live555.md
+minihttp.md
+libwebsockets.md
+libpeer.md
+tuya.md
 ```

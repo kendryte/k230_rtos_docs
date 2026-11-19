@@ -1,4 +1,4 @@
-# MP4 Demo
+# MP4 Muxing Example
 
 ## Introduction
 

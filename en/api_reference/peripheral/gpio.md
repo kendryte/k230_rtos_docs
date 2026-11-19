@@ -1,209 +1,371 @@
-# GPIO HAL Interface Documentation
+# General-Purpose Input/Output (GPIO) API Reference
 
-## Hardware Introduction
+## Overview
 
-The k230 has 2 GPIO banks, each GPIO bank contains 32 GPIO ports, totaling 64 GPIO ports. Each GPIO port supports input and output functions, and supports rising edge interrupts, falling edge interrupts, high/low level interrupts, and both edge interrupts. The interrupts of each GPIO port of the k230 are independent of each other and do not affect each other.
+The k230 has 2 GPIO banks, each containing 32 GPIO ports, for a total of 64 GPIO ports. Every GPIO port supports input and output functions, rising-edge interrupts, falling-edge interrupts, high- and low-level interrupts, and both-edge interrupts. The interrupts of each GPIO port on the k230 are independent of and do not affect one another.
 
----
+## API Reference
 
-## Data Structure Description
+### drv_gpio_inst_create
 
-### `gpio_pin_edge_t`
+**Description**
 
-**Description**: GPIO interrupt trigger edge type enumeration.
+Creates a GPIO instance. Before creating the instance, ensure that the corresponding pin has been configured as a GPIO function through FPIOA.
 
-- `GPIO_PE_RISING`: Rising edge trigger
-- `GPIO_PE_FALLING`: Falling edge trigger
-- `GPIO_PE_BOTH`: Both edge trigger
-- `GPIO_PE_HIGH`: High level trigger
-- `GPIO_PE_LOW`: Low level trigger
+**Syntax**
 
-### `gpio_drive_mode_t`
+```c
+int drv_gpio_inst_create(int pin, drv_gpio_inst_t** inst);
+```
 
-**Description**: GPIO drive mode enumeration.
+**Parameters**
 
-- `GPIO_DM_OUTPUT`: Output mode
-- `GPIO_DM_INPUT`: Input mode
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pin` | GPIO pin number, ranging from `[0, 71]` | Input |
+| `inst` | Used to store the pointer to the created GPIO instance | Output |
 
-### `gpio_pin_value_t`
+**Return Value**
 
-**Description**: GPIO pin level value enumeration.
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `GPIO_PV_LOW`: Low level
-- `GPIO_PV_HIGH`: High level
+### drv_gpio_inst_destroy
 
-### `drv_gpio_inst_t`
+**Description**
 
-**Description**: GPIO instance structure, containing pin configuration and status information.
+Destroys a GPIO instance and releases its resources.
 
----
+**Syntax**
 
-## Function Interface Description
+```c
+void drv_gpio_inst_destroy(drv_gpio_inst_t** inst);
+```
 
-### `int drv_gpio_inst_create(int pin, drv_gpio_inst_t** inst);`
+**Parameters**
 
-**Function**: Creates a GPIO instance. Before creation, ensure that the corresponding pin has been configured as a GPIO function via FPIOA.
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Pointer to the GPIO instance pointer | Input/Output |
 
-**Parameters**:
+**Return Value**
 
-- `pin`: GPIO pin number, range `[0, 71]`
-- `inst`: Used to store the pointer to the created GPIO instance
+None.
 
-**Return Value**:
+### drv_gpio_value_set
 
-- `0`: Success
-- `-1`: Failure
+**Description**
 
----
+Sets the GPIO output value (effective only in output mode).
 
-### `void drv_gpio_inst_destroy(drv_gpio_inst_t** inst);`
+**Syntax**
 
-**Function**: Destroys the GPIO instance and releases resources.
+```c
+int drv_gpio_value_set(drv_gpio_inst_t* inst, gpio_pin_value_t val);
+```
 
-**Parameters**:
+**Parameters**
 
-- `inst`: Pointer to the GPIO instance pointer
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | GPIO instance pointer | Input |
+| `val` | Level value to set (`GPIO_PV_LOW` or `GPIO_PV_HIGH`) | Input |
 
----
+**Return Value**
 
-### `int drv_gpio_value_set(drv_gpio_inst_t* inst, gpio_pin_value_t val);`
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-**Function**: Sets the GPIO output value (only valid in output mode).
+### drv_gpio_value_get
 
-**Parameters**:
+**Description**
 
-- `inst`: GPIO instance pointer
-- `val`: The level value to set (`GPIO_PV_LOW` or `GPIO_PV_HIGH`)
+Gets the current level value of a GPIO pin.
 
-**Return Value**:
+**Syntax**
 
-- `0`: Success
-- `-1`: Failure
+```c
+gpio_pin_value_t drv_gpio_value_get(drv_gpio_inst_t* inst);
+```
 
----
+**Parameters**
 
-### `gpio_pin_value_t drv_gpio_value_get(drv_gpio_inst_t* inst);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | GPIO instance pointer | Input |
 
-**Function**: Gets the current level value of the GPIO pin.
+**Return Value**
 
-**Parameters**:
+| Return Value | Description |
+| --- | --- |
+| `GPIO_PV_LOW` | Low level |
+| `GPIO_PV_HIGH` | High level |
 
-- `inst`: GPIO instance pointer
+### drv_gpio_mode_set
 
-**Return Value**:
+**Description**
 
-- `GPIO_PV_LOW`: Low level
-- `GPIO_PV_HIGH`: High level
+Sets the GPIO operating mode.
 
----
+**Syntax**
 
-### `int drv_gpio_mode_set(drv_gpio_inst_t* inst, gpio_drive_mode_t mode);`
+```c
+int drv_gpio_mode_set(drv_gpio_inst_t* inst, gpio_drive_mode_t mode);
+```
 
-**Function**: Sets the GPIO operating mode.
+**Parameters**
 
-**Parameters**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | GPIO instance pointer | Input |
+| `mode` | Operating mode (`GPIO_DM_OUTPUT` or `GPIO_DM_INPUT`) | Input |
 
-- `inst`: GPIO instance pointer
-- `mode`: Operating mode (`GPIO_DM_OUTPUT` or `GPIO_DM_INPUT`)
+**Return Value**
 
-**Return Value**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `0`: Success
-- `-1`: Failure
+### drv_gpio_mode_get
 
----
+**Description**
 
-### `gpio_drive_mode_t drv_gpio_mode_get(drv_gpio_inst_t* inst);`
+Gets the current GPIO operating mode.
 
-**Function**: Gets the current GPIO operating mode.
+**Syntax**
 
-**Parameters**:
+```c
+gpio_drive_mode_t drv_gpio_mode_get(drv_gpio_inst_t* inst);
+```
 
-- `inst`: GPIO instance pointer
+**Parameters**
 
-**Return Value**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | GPIO instance pointer | Input |
 
-- `GPIO_DM_OUTPUT`: Output mode
-- `GPIO_DM_INPUT`: Input mode
-- `GPIO_DM_MAX`: Failed to get
+**Return Value**
 
----
+| Return Value | Description |
+| --- | --- |
+| `GPIO_DM_OUTPUT` | Output mode |
+| `GPIO_DM_INPUT` | Input mode |
+| `GPIO_DM_MAX` | Failed to get the value |
 
-### `int drv_gpio_register_irq(drv_gpio_inst_t* inst, gpio_pin_edge_t mode, int debounce, gpio_irq_callback callback, void* userargs);`
+### drv_gpio_register_irq
 
-**Function**: Registers the GPIO interrupt handler. Only pins 0-63 are supported.
+**Description**
 
-**Parameters**:
+Registers a GPIO interrupt handler. Only pins 0-63 are supported.
 
-- `inst`: GPIO instance pointer
-- `mode`: Interrupt trigger mode
-- `debounce`: Debounce time (unit: ms, minimum value is 10)
-- `callback`: Interrupt callback function
-- `userargs`: User parameters passed to the callback function
+**Syntax**
 
-**Return Value**:
+```c
+int drv_gpio_register_irq(drv_gpio_inst_t* inst, gpio_pin_edge_t mode, int debounce, gpio_irq_callback callback, void* userargs);
+```
 
-- `0`: Success
-- `-1`: Failure
+**Parameters**
 
----
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | GPIO instance pointer | Input |
+| `mode` | Interrupt trigger mode | Input |
+| `debounce` | Debounce time (unit: ms, minimum value: 10) | Input |
+| `callback` | Interrupt callback function | Input |
+| `userargs` | User parameters passed to the callback function | Input |
 
-### `int drv_gpio_unregister_irq(drv_gpio_inst_t* inst);`
+**Return Value**
 
-**Function**: Unregisters the GPIO interrupt.
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-**Parameters**:
+### drv_gpio_unregister_irq
 
-- `inst`: GPIO instance pointer
+**Description**
 
-**Return Value**:
+Unregisters a GPIO interrupt.
 
-- `0`: Success
-- `-1`: Failure
+**Syntax**
 
----
+```c
+int drv_gpio_unregister_irq(drv_gpio_inst_t* inst);
+```
 
-### `int drv_gpio_set_irq(drv_gpio_inst_t* inst, int enable);`
+**Parameters**
 
-**Function**: Enables or disables the GPIO interrupt.
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | GPIO instance pointer | Input |
 
-**Parameters**:
+**Return Value**
 
-- `inst`: GPIO instance pointer
-- `enable`: `1` to enable, `0` to disable
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-**Return Value**:
+### drv_gpio_set_irq
 
-- `0`: Success
-- `-1`: Failure
+**Description**
 
----
+Enables or disables a GPIO interrupt.
+
+**Syntax**
+
+```c
+int drv_gpio_set_irq(drv_gpio_inst_t* inst, int enable);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | GPIO instance pointer | Input |
+| `enable` | `1` enables, `0` disables | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
 ### Helper Functions
 
-#### `int drv_gpio_get_pin_id(drv_gpio_inst_t* inst);`
+#### drv_gpio_get_pin_id
 
-**Function**: Gets the pin number corresponding to the GPIO instance.
+**Description**
 
-#### `int drv_gpio_toggle(drv_gpio_inst_t* inst);`
+Gets the pin number corresponding to a GPIO instance.
 
-**Function**: Toggles the GPIO output level.
+**Syntax**
 
-#### `int drv_gpio_enable_irq(drv_gpio_inst_t* inst);`
+```c
+int drv_gpio_get_pin_id(drv_gpio_inst_t* inst);
+```
 
-**Function**: Enables the GPIO interrupt (equivalent to `drv_gpio_set_irq(inst, 1)`).
+**Parameters**
 
-#### `int drv_gpio_disable_irq(drv_gpio_inst_t* inst);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
 
-**Function**: Disables the GPIO interrupt (equivalent to `drv_gpio_set_irq(inst, 0)`).
+#### drv_gpio_toggle
 
-**Notes**:
+**Description**
 
-1. Before using GPIO, the corresponding pin must first be configured as a GPIO function via FPIOA
-1. The interrupt function only supports pins 0-63
+Toggles the GPIO output level.
+
+**Syntax**
+
+```c
+int drv_gpio_toggle(drv_gpio_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+
+#### drv_gpio_enable_irq
+
+**Description**
+
+Enables a GPIO interrupt (equivalent to `drv_gpio_set_irq(inst, 1)`).
+
+**Syntax**
+
+```c
+int drv_gpio_enable_irq(drv_gpio_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+
+#### drv_gpio_disable_irq
+
+**Description**
+
+Disables a GPIO interrupt (equivalent to `drv_gpio_set_irq(inst, 0)`).
+
+**Syntax**
+
+```c
+int drv_gpio_disable_irq(drv_gpio_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+
+**Notes**
+
+1. Before using a GPIO, the corresponding pin must first be configured as a GPIO function through FPIOA
+1. The interrupt function supports only pins 0-63
 1. The minimum debounce time is 10ms
 
----
+## Data Types
+
+### gpio_pin_edge_t
+
+**Description**
+
+Enumeration of GPIO interrupt trigger edge types.
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `GPIO_PE_RISING` | Rising-edge trigger |
+| `GPIO_PE_FALLING` | Falling-edge trigger |
+| `GPIO_PE_BOTH` | Both-edge trigger |
+| `GPIO_PE_HIGH` | High-level trigger |
+| `GPIO_PE_LOW` | Low-level trigger |
+
+### gpio_drive_mode_t
+
+**Description**
+
+Enumeration of GPIO drive modes.
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `GPIO_DM_OUTPUT` | Output mode |
+| `GPIO_DM_INPUT` | Input mode |
+
+### gpio_pin_value_t
+
+**Description**
+
+Enumeration of GPIO pin level values.
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `GPIO_PV_LOW` | Low level |
+| `GPIO_PV_HIGH` | High level |
+
+### drv_gpio_inst_t
+
+**Description**
+
+GPIO instance structure containing pin configuration and status information.
 
 ## Usage Example
 

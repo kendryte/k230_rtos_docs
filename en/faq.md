@@ -4,7 +4,7 @@
 
 ### Q1: `make` prompts to run `make xxx_defconfig` first, what should I do?
 
-**Symptom**: Running `make` directly before building reports an error asking you to select a configuration first.  
+**Symptom**: Running `make` directly before building reports an error asking you to select a configuration first.
 **Solution**:
 
 ```bash
@@ -30,7 +30,7 @@ make
 
 ### Q3: It says the toolchain is missing. How to handle it?
 
-**Symptom**: `make` reports that the toolchain cannot be found.  
+**Symptom**: `make` reports that the toolchain cannot be found.
 **Solution**:
 
 ```bash
@@ -43,7 +43,7 @@ After the first download completes, build again.
 
 ### Q4: After modifying `src/rtsmart/mpp`, running `make` again does not reflect the changes?
 
-**Symptom**: The image can be compiled, but the modifications do not take effect.  
+**Symptom**: The image can be compiled, but the modifications do not take effect.
 **Solution**: Clean up RT-Smart related artifacts first, then build:
 
 ```bash

@@ -1,4 +1,4 @@
-# VO视频输出 Demo
+# 视频图层显示示例
 
 ## 简介
 
@@ -49,7 +49,7 @@ Demo 源码位置：`src/rtsmart/examples/mpp/sample_vo_video`
 ### 参数说明
 
 | 参数名 | 说明 | 参数范围 |
-|--------|------|----------|
+| --- | --- | --- |
 | connector_type | 连接器类型 | HDMI(101), LCD(20), MIPI等 |
 | width | 输出宽度 | 128-3840 |
 | height | 输出高度 | 64-2160 |

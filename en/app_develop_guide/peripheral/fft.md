@@ -1,4 +1,4 @@
-# FFT HAL Example
+# FFT HAL Usage Example
 
 ## Introduction
 
@@ -76,7 +76,7 @@ After starting the development board, enter the `/sdcard/app/examples/peripheral
 ## Parameter Description
 
 | Parameter | Description | Default |
-| ------ | ---- | ------ |
+| --- | --- | --- |
 | `verbose` | Log verbosity level. `0` outputs only the summary, `1` outputs a summary for each point count, `2` outputs per-point differences | `1` |
 
 ## Example Output
@@ -106,6 +106,6 @@ done failures=0
 - The current judgment threshold is that the maximum error of both the real part and the imaginary part does not exceed `5`.
 - The example directly reuses the MMZ buffer pre-allocated by `drv_fft_open()`, without calling any additional manual adjustment interfaces.
 
-```{admonition} Tip
+```{admonition} Message
 For the interface definition of the FFT HAL, please refer to the [FFT API documentation](../../api_reference/peripheral/fft.md). For an example of real-time audio spectrum display, please refer to the [Media Chapter FFT Spectrum Display Demo](../media/fft.md).
 ```

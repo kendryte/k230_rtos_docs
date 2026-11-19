@@ -2,37 +2,37 @@
 
 ## Overview
 
-`nncase` is a neural network compiler designed for AI accelerators. The APIs presented in this document are `python APIs` used by users to convert trained `TFLite` models or `ONNX` models into a model format that can be accelerated using `kpu`, namely `kmodel`. The current model compilation APIs support deep learning models in formats such as `TFLite/ONNX`. The APIs provided in this document are used to compile `kmodel` on a local PC, not the code that runs on `k230`. For learning about `nncase`, please refer to: [nncase github repo](https://github.com/kendryte/nncase) .
+`nncase` is a neural network compiler designed for AI accelerators. The API given in this document is the `python API` used by the user to convert the trained `TFLite` model or `ONNX` model into a model format capable of using `kpu` acceleration, or `kmodel`. APIs currently compiles models that support in-depth learning models in formats such as `TFLite/ONNX`. The API provided in this document is used to compile `kmodel` on local PCs and is not a code running on `k230`. For `nncase` studies, please refer to:[nncase github repo](https://github.com/kendryte/nncase) 。
 
 ## API Introduction
 
 ### CompileOptions
 
-【Description】
+**Description**
 
 The CompileOptions class is used to configure nncase compilation options. The description of each attribute is as follows:
 
-| Attribute Name              |         Type          | Required | Description                                                                                                                                          |
-| :-------------------------- | :-------------------: | :------: | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| target                      |        string         |    Yes   | Specify the compilation target, such as 'cpu', 'k230'                                                                                                |
-| dump_ir                     |         bool          |    No    | Specify whether to dump IR, default is False                                                                                                         |
-| dump_asm                    |         bool          |    No    | Specify whether to dump asm assembly file, default is False                                                                                          |
-| dump_dir                    |        string         |    No    | After specifying switches such as dump_ir above, specify the dump directory here, default is ""                                                       |
-| input_file                  |        string         |    No    | When the ONNX model exceeds 2GB, used to specify the parameter file path, default is ""                                                              |
-| preprocess                  |         bool          |    No    | Whether to enable preprocessing, default is False. The following parameters only take effect when `preprocess=True`                                 |
-| input_type                  |        string         |    No    | Specify the input data type when preprocessing is enabled, default is "float". When `preprocess` is `True`, must be specified as "uint8" or "float32" |
-| input_shape                 |       list[int]       |    No    | Specify the shape of the input data when preprocessing is enabled, default is []. Must be specified when `preprocess` is `True`                       |
-| input_range                 |      list[float]      |    No    | Specify the float range after dequantization of input data when preprocessing is enabled, default is [ ]. Must be specified when `preprocess` is `True` and `input_type` is `uint8` |
-| input_layout                |        string         |    No    | Specify the layout of input data, default is ""                                                                                                     |
-| swapRB                      |         bool          |    No    | Whether to reverse data in the `channel` dimension, default is False                                                                                |
-| mean                        |      list[float]      |    No    | Mean of preprocessing normalization parameters, default is [0,0,0]                                                                                   |
-| std                         |      list[float]      |    No    | Variance of preprocessing normalization parameters, default is [1,1,1]                                                                                |
-| letterbox_value             |         float         |    No    | Specify the padding value for letterbox in preprocessing, default is 0                                                                               |
-| output_layout               |        string         |    No    | Specify the layout of output data, default is ""                                                                                                     |
-| shape_bucket_enable         |         bool          |    Yes   | Whether to enable the ShapeBucket feature, default is False. Takes effect when `dump_ir=True`                                                        |
-| shape_bucket_range_info     | Dict[str, [int, int]] |    Yes   | The range of variables in each input shape dimension information, the minimum value must be greater than or equal to 1                              |
-| shape_bucket_segments_count |          int          |    Yes   | The number of segments into which the range of input variables is divided                                                                            |
-| shape_bucket_fix_var_map    |    Dict[str, int]     |    No    | Fix the variables in shape dimension information to specific values                                                                                   |
+| Attribute Name | Type | Required | Description |
+| :-- | :-: | :-: | --- |
+| target | string | Yes | Specify the compilation target, such as 'cpu', 'k230' |
+| dump_ir | bool | No | Specify whether to dump IR, default is False |
+| dump_asm | bool | No | Specify whether to dump asm assembly file, default is False |
+| dump_dir | string | No | After specifying switches such as dump_ir above, specify the dump directory here, default is "" |
+| input_file | string | No | When the ONNX model exceeds 2GB, used to specify the parameter file path, default is "" |
+| preprocess | bool | No | Whether to enable preprocessing, default is False. The following parameters only take effect when `preprocess=True` |
+| input_type | string | No | Specify the input data type when preprocessing is enabled, default is "float". When `preprocess` is `True`, must be specified as "uint8" or "float32" |
+| input_shape | list[int] | No | Specify the shape of the input data when preprocessing is enabled, default is []. Must be specified when `preprocess` is `True` |
+| input_range | list[float] | No | Specify the float range after dequantization of input data when preprocessing is enabled, default is [ ]. Must be specified when `preprocess` is `True` and `input_type` is `uint8` |
+| input_layout | string | No | Specify the layout of input data, default is "" |
+| swapRB | bool | No | Whether to reverse data in the `channel` dimension, default is False |
+| mean | list[float] | No | Mean of preprocessing normalization parameters, default is [0,0,0] |
+| std | list[float] | No | Variance of preprocessing normalization parameters, default is [1,1,1] |
+| letterbox_value | float | No | Specify the padding value for letterbox in preprocessing, default is 0 |
+| output_layout | string | No | Specify the layout of output data, default is "" |
+| shape_bucket_enable | bool | Yes | Whether to enable the ShapeBucket feature, default is False. Takes effect when `dump_ir=True` |
+| shape_bucket_range_info | Dict[str, [int, int]] | Yes | The range of variables in each input shape dimension information, the minimum value must be greater than or equal to 1 |
+| shape_bucket_segments_count | int | Yes | The number of segments into which the range of input variables is divided |
+| shape_bucket_fix_var_map | Dict[str, int] | No | Fix the variables in shape dimension information to specific values |
 
 <a id="preprocess"></a>
 
@@ -55,7 +55,7 @@ Parameter description:
 
    a. When the input data type is uint8 with range [0,255], and `input_range` is [0,255], the dequantization only performs type conversion, converting uint8 data to float32, and the `mean` and `std` parameters should still be specified according to [0,255] data.
 
-   b. When the input data type is uint8 with range [0,255], and `input_range` is [0,1], the dequantization will convert fixed-point numbers to floating-point numbers [0,1], and the `mean` and `std` parameters need to be specified according to data in the range 0~1.
+   b. Input data type is uint8 and range is [0,255], `input_range` For [0,1], the counter-quantification converts a fixed point to a floating point [0,1], `mean` and `std` Parameters need to be specified according to 0-1.
 
    <div class="mermaid">
     graph TD;
@@ -64,7 +64,7 @@ Parameter description:
    </div>
 
 1. `input_shape` is the shape of the input data, with the layout being `input_layout`. Currently, both string (`"NHWC"`, `"NCHW"`) and index forms are supported as `input_layout`, and non-4D data processing is supported.
-When `input_layout` is configured in string form, it represents the layout of the input data; when `input_layout` is configured in index form, it indicates that the input data will be transposed according to the currently configured `input_layout`, i.e., `input_layout` is the `perm` parameter of `Transpose`.
+When configured according to string `input_layout`, which is the mode of input data; when configured in the form of index `input_layout`, the input data will be configured according to the current configuration `input_layout` Make data conversions, i.e. `input_layout` Yes. `Transpose` It's... `perm` Parameter
 
 <div class="mermaid">
 graph TD;
@@ -117,7 +117,7 @@ compile_options.shape_bucket_fix_var_map = {"batch_size": 3}
 
 - TFLite
 
-TFLite models differ from ONNX in that the dimensions are not yet labeled with names in the shape. Currently, only one dynamic dimension in the input is supported, and the name is uniformly configured as -1. The configuration method is as follows:
+The TFLite model is different from that of ONNX, and the shape, which currently supports only one dimension in the input, is dynamic and the name is configured to one, as follows:
 
 ```cpp
 compile_options = nncase.CompileOptions()
@@ -165,11 +165,11 @@ if compile_options.shape_bucket_enable:
 
 ### ImportOptions
 
-【Description】
+**Description**
 
 The ImportOptions class, used to configure nncase import options.
 
-【Definition】
+**Syntax**
 
 ```python
 class ImportOptions:
@@ -177,7 +177,7 @@ class ImportOptions:
         pass
 ```
 
-【Example】
+**Example**
 
 Instantiate ImportOptions and configure the values of each property.
 
@@ -188,25 +188,27 @@ import_options = nncase.ImportOptions()
 
 ### PTQTensorOptions
 
-【Description】
+**Description**
 
 The PTQTensorOptions class, used to configure nncase PTQ options.
 
-| Name                           | Type   | Required | Description |
-| ------------------------------ | ------ | -------- | ---- |
-| samples_count                  | int    |    No    |  Specifies the number of calibration samples used for quantization    |
-| calibrate_method               | string |    No    |  Specifies the quantization method, optional 'NoClip' or 'Kld', default is 'Kld'   |
-| finetune_weights_method        | string |    No    |  Specifies whether to fine-tune weights, optional 'NoFineTuneWeights' or 'UseSquant', default is 'NoFineTuneWeights'  |
-| quant_type                     | string |    No    |  Specifies the data quantization type, optional 'uint8', 'int8', 'int16'; `quant_type` and `w_quant_type` cannot both be 'int16'  |
-| w_quant_type                   | string |    No    |  Specifies the weight quantization type, optional 'uint8', 'int8', 'int16'; `quant_type` and `w_quant_type` cannot both be 'int16' |
-| quant_scheme                   | string |    No    |  The path of the imported quantization parameter configuration file |
-| quant_scheme_strict_mode       | bool   |    No    |  Whether to perform quantization strictly according to quant_scheme  |
-| export_quant_scheme            | bool   |    No    |  Whether to export the quantization parameter configuration file  |
-| export_weight_range_by_channel | bool   |    No    |  Whether to export weight quantization parameters in `bychannel` form, this parameter is recommended to be set to `True`  |
+**Properties**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| samples_count | int | No | Specifies the number of calibration samples used for quantization |
+| calibrate_method | string | No | Specifies the quantization method, optional 'NoClip' or 'Kld', default is 'Kld' |
+| finetune_weights_method | string | No | Specifies whether to fine-tune weights, optional 'NoFineTuneWeights' or 'UseSquant', default is 'NoFineTuneWeights' |
+| quant_type | string | No | Specifies the data quantization type, optional 'uint8', 'int8', 'int16'; `quant_type` and `w_quant_type` cannot both be 'int16' |
+| w_quant_type | string | No | Specifies the weight quantization type, optional 'uint8', 'int8', 'int16'; `quant_type` and `w_quant_type` cannot both be 'int16' |
+| quant_scheme | string | No | The path of the imported quantization parameter configuration file |
+| quant_scheme_strict_mode | bool | No | Whether to perform quantization strictly according to quant_scheme |
+| export_quant_scheme | bool | No | Whether to export the quantization parameter configuration file |
+| export_weight_range_by_channel | bool | No | Whether to export weight quantization parameters in `bychannel` form, this parameter is recommended to be set to `True` |
 
 For the specific workflow of mixed quantization, see [MixQuant Instructions](https://github.com/kendryte/nncase/blob/release/2.0/docs/MixQuant.md).
 
-【Example】
+**Example**
 
 ```python
 # ptq_options
@@ -227,11 +229,11 @@ compiler.use_ptq(ptq_options)
 
 ### set_tensor_data
 
-【Description】
+**Description**
 
 Sets tensor data, sets the calibration data during the model conversion process.
 
-【Definition】
+**Syntax**
 
 ```python
     def set_tensor_data(self, data: List[List[np.ndarray]]) -> None:
@@ -240,17 +242,17 @@ Sets tensor data, sets the calibration data during the model conversion process.
             d) for d in itertools.chain.from_iterable(reshape_data)]
 ```
 
-【Parameters】
+**Parameters**
 
-| Name | Type                  | Description           |
-| ---- | --------------------- | -------------- |
+| Name | Type | Description |
+| --- | --- | --- |
 | data | List[List[np.ndarray]] | The read calibration data |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Example】
+**Example**
 
 ```shell
 # ptq_options
@@ -262,11 +264,11 @@ compiler.use_ptq(ptq_options)
 
 ### Compiler
 
-【Description】
+**Description**
 
 The Compiler class, used to compile neural network models.
 
-【Definition】
+**Syntax**
 
 ```python
 class Compiler:
@@ -280,11 +282,11 @@ class Compiler:
 
 ### import_tflite
 
-【Description】
+**Description**
 
 Imports a TFLite model.
 
-【Definition】
+**Syntax**
 
 ```python
 def import_tflite(self, model_content: bytes, options: ImportOptions) -> None:
@@ -292,18 +294,18 @@ def import_tflite(self, model_content: bytes, options: ImportOptions) -> None:
     self._import_module(model_content)
 ```
 
-【Parameters】
+**Parameters**
 
-| Name           | Type          | Description           |
-| -------------- | ------------- | -------------- |
-| model_content  | byte\[\]      | The read model content |
-| import_options | ImportOptions | Import options       |
+| Name | Type | Description |
+| --- | --- | --- |
+| model_content | byte\[\] | The read model content |
+| import_options | ImportOptions | Import options |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Example】
+**Example**
 
 ```python
 model_content = read_model_file(model)
@@ -312,11 +314,11 @@ compiler.import_tflite(model_content, import_options)
 
 ### import_onnx
 
-【Description】
+**Description**
 
 Imports an ONNX model.
 
-【Definition】
+**Syntax**
 
 ```python
 def import_onnx(self, model_content: bytes, options: ImportOptions) -> None:
@@ -324,18 +326,18 @@ def import_onnx(self, model_content: bytes, options: ImportOptions) -> None:
     self._import_module(model_content)
 ```
 
-【Parameters】
+**Parameters**
 
-| Name           | Type          | Description           |
-| -------------- | ------------- | -------------- |
-| model_content  | byte\[\]      | The read model content |
-| import_options | ImportOptions | Import options       |
+| Name | Type | Description |
+| --- | --- | --- |
+| model_content | byte\[\] | The read model content |
+| import_options | ImportOptions | Import options |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Example】
+**Example**
 
 ```python
 model_content = read_model_file(model)
@@ -344,71 +346,71 @@ compiler.import_onnx(model_content, import_options)
 
 ### use_ptq
 
-【Description】
+**Description**
 
 Sets the PTQ configuration options.
 
 - K230 must use quantization by default.
 
-【Definition】
+**Syntax**
 
 `use_ptq(ptq_options)`
 
-【Parameters】
+**Parameters**
 
-| Name        | Type             | Description        |
-| ----------- | ---------------- | ----------- |
+| Name | Type | Description |
+| --- | --- | --- |
 | ptq_options | PTQTensorOptions | PTQ configuration options |
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Example】
+**Example**
 
 `compiler.use_ptq(ptq_options)`
 
 ### compile
 
-【Description】
+**Description**
 
 Compiles the neural network model.
 
-【Definition】
+**Syntax**
 
 `compile()`
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 None.
 
-【Example】
+**Example**
 
 `compiler.compile()`
 
 ### gencode_tobytes
 
-【Description】
+**Description**
 
 Generates a kmodel byte stream.
 
-【Definition】
+**Syntax**
 
 `gencode_tobytes()`
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 `bytes[]`
 
-【Example】
+**Example**
 
 ```python
 kmodel = compiler.gencode_tobytes()

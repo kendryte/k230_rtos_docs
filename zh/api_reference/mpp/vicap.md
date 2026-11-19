@@ -1,8 +1,6 @@
-# K230 VICAP API参考
+# 视频采集与传感器控制（VICAP/Sensor）API 参考
 
 ## 概述
-
-### 概述
 
 VICAP子系统是K230 SOC中负责视频图像输入捕获处理的子系统。通过对sensor输出的信号进行实时处理，得到经过复原、增强后的数字图像，使其更接近现实中人眼所见的图像。主要包括MIPI RxDphy、MIPI CSI、ISP和DW。MIPI用于接收sensor传来的高速差分信号，并将其转为DVP接口，供ISP处理；ISP用于图像信息的处理；DW用于鱼眼矫正和多路resize输出。
 
@@ -94,6 +92,8 @@ VICAP API 按功能分为以下几类：
 
 #### 传感器控制
 
+模拟增益和积分时间的 VICAP 接口使用设备号 `dev_num`；直接操作 Sensor 的接口使用文件描述符 `fd`。
+
 - [kd_mpi_vicap_get_sensor_fd](#kd_mpi_vicap_get_sensor_fd) - 获取传感器文件描述符
 - [kd_mpi_vicap_again_set](#kd_mpi_vicap_again_set) - 设置模拟增益
 - [kd_mpi_vicap_again_get](#kd_mpi_vicap_again_get) - 获取模拟增益
@@ -110,700 +110,531 @@ VICAP API 按功能分为以下几类：
 
 #### kd_mpi_vicap_get_sensor_info
 
-【描述】
+**描述**
 
 根据指定的sensor配置类型获取sensor配置信息
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_get_sensor_info(k_vicap_sensor_type sensor_type, k_vicap_sensor_info *sensor_info)
+k_s32 kd_mpi_vicap_get_sensor_info(k_vicap_sensor_type sensor_type, k_vicap_sensor_info *sensor_info);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**       | **输入/输出** |
-|--------------|----------------|---------------|
-| sensor_type  | Sensor配置类型 | 输入          |
-| sensor_info  | Sensor配置信息 | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| sensor_type | Sensor配置类型 | 输入 |
+| sensor_info | Sensor配置信息 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 应用开发者根据需要要使用的sensor配置类型，需要首先调用该API获取sensor配置信息，并根据配置信息调用后续接口对VICAP其他模块进行初始化。
 
-【举例】
-
-无。
-
-【相关主题】
-
 #### kd_mpi_vicap_set_dev_attr
 
-【描述】
+**描述**
 
 设置VICAP设备属性
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_set_dev_attr(k_vicap_dev dev_num, k_vicap_dev_attr dev_attr)
+k_s32 kd_mpi_vicap_set_dev_attr(k_vicap_dev dev_num, k_vicap_dev_attr dev_attr);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**      | **输入/输出** |
-|--------------|---------------|---------------|
-| dev_num      | VICAP设备号   | 输入          |
-| dev_attr     | VICAP设备属性 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
+| dev_attr | VICAP设备属性 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_get_dev_attr
 
-【描述】
+**描述**
 
 获取VICAP设备属性
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_get_dev_attr(k_vicap_dev dev_num, k_vicap_dev_attr *dev_attr)
+k_s32 kd_mpi_vicap_get_dev_attr(k_vicap_dev dev_num, k_vicap_dev_attr *dev_attr);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**      | **输入/输出** |
-|--------------|---------------|---------------|
-| dev_num      | VICAP设备号   | 输入          |
-| dev_attr     | VICAP设备属性 | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
+| dev_attr | VICAP设备属性 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_set_chn_attr
 
-【描述】
+**描述**
 
 设置VICAP设备属性
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_set_chn_attr(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vicap_chn_attr chn_attr)
+k_s32 kd_mpi_vicap_set_chn_attr(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vicap_chn_attr chn_attr);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**          | **输入/输出** |
-|--------------|-------------------|---------------|
-| dev_num      | VICAP设备号       | 输入          |
-| chn_num      | VICAP输出通道号   | 输入          |
-| chn_attr     | VICAP输出通道属性 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
+| chn_num | VICAP输出通道号 | 输入 |
+| chn_attr | VICAP输出通道属性 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_get_chn_attr
 
-【描述】
+**描述**
 
 获取VICAP设备属性
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_get_chn_attr(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vicap_chn_attr *chn_attr)
+k_s32 kd_mpi_vicap_get_chn_attr(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vicap_chn_attr *chn_attr);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**          | **输入/输出** |
-|--------------|-------------------|---------------|
-| dev_num      | VICAP设备号       | 输入          |
-| chn_num      | VICAP输出通道号   | 输入          |
-| chn_attr     | VICAP输出通道属性 | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
+| chn_num | VICAP输出通道号 | 输入 |
+| chn_attr | VICAP输出通道属性 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_init
 
-【描述】
+**描述**
 
 VICAP设备初始化
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_init(k_vicap_dev dev_num)
+k_s32 kd_mpi_vicap_init(k_vicap_dev dev_num);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**    | **输入/输出** |
-|--------------|-------------|---------------|
-| dev_num      | VICAP设备号 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 使用该接口之前需要先调用kd_mpi_vicap_set_dev_attr设置设备属性，再调用kd_mpi_vicap_set_chn_attr 设置输出通道属性。
 
-【举例】
-
-无
-
-【相关主题】
-
 #### kd_mpi_vicap_deinit
 
-【描述】
+**描述**
 
 VICAP设备去初始化
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_deinit(k_vicap_dev dev_num)
+k_s32 kd_mpi_vicap_deinit(k_vicap_dev dev_num);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**    | **输入/输出** |
-|--------------|-------------|---------------|
-| dev_num      | VICAP设备号 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_start_stream
 
-【描述】
+**描述**
 
 启动VICAP设备输出数据流
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_start_stream(k_vicap_dev dev_num)
+k_s32 kd_mpi_vicap_start_stream(k_vicap_dev dev_num);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**    | **输入/输出** |
-|--------------|-------------|---------------|
-| dev_num      | VICAP设备号 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_stop_stream
 
-【描述】
+**描述**
 
 停止VICAP设备数据流输出
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_stop_stream(k_vicap_dev dev_num)
+k_s32 kd_mpi_vicap_stop_stream(k_vicap_dev dev_num);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**    | **输入/输出** |
-|--------------|-------------|---------------|
-| dev_num      | VICAP设备号 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
-
-无
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_dump_frame
 
-【描述】
+**描述**
 
 根据指定的设备和输出通道dump vicap数据
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_dump_frame(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vicap_dump_format foramt,
-    k_video_frame_info *vf_info, k_u32 milli_sec)
+k_s32 kd_mpi_vicap_dump_frame(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vicap_dump_format foramt, k_video_frame_info *vf_info, k_u32 milli_sec);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| dev_num      | VICAP设备号     | 输入          |
-| chn_num      | VICAP输出通道号 | 输入          |
-| foramt       | Dump数据类型    | 输入          |
-| vf_info      | Dump帧信息      | 输出          |
-| milli_sec    | 超时时间        | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
+| chn_num | VICAP输出通道号 | 输入 |
+| foramt | Dump数据类型 | 输入 |
+| vf_info | Dump帧信息 | 输出 |
+| milli_sec | 超时时间 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_dump_release
 
-【描述】
+**描述**
 
 释放dump数据帧
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_dump_release(k_vicap_dev dev_num, k_vicap_chn chn_num, const k_video_frame_info *vf_info)
+k_s32 kd_mpi_vicap_dump_release(k_vicap_dev dev_num, k_vicap_chn chn_num, const k_video_frame_info *vf_info);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| dev_num      | VICAP设备号     | 输入          |
-| chn_num      | VICAP输出通道号 | 输入          |
-| vf_info      | Dump帧信息      | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
+| chn_num | VICAP输出通道号 | 输入 |
+| vf_info | Dump帧信息 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_set_vi_drop_frame
 
-【描述】
+**描述**
 
 设置硬件丢帧
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_set_vi_drop_frame(k_vicap_csi_num csi, k_vicap_drop_frame *frame, k_bool enable)
+k_s32 kd_mpi_vicap_set_vi_drop_frame(k_vicap_csi_num csi, k_vicap_drop_frame *frame, k_bool enable);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| csi         | VICAP设备号     | 输入          |
-| frame        | 结构体，见下 |               |
-| m | 每隔 m 帧丢 n 帧| 输入 |
-| n | 每隔 m 帧丢 n 帧| 输入 |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| csi | VICAP设备号 | 输入 |
+| frame | 结构体，见下 | |
+| m | 每隔 m 帧丢 n 帧 | 输入 |
+| n | 每隔 m 帧丢 n 帧 | 输入 |
 | mode | hdr mode | 输入 |
-| enable       | 是否开启 | 输入 |
+| enable | 是否开启 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_set_mclk
 
-【描述】
+**描述**
 
 设置 MCLK 频率
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_set_mclk(k_vicap_mclk_id id, k_vicap_mclk_sel sel, k_u8 mclk_div, k_u8 mclk_en)
+k_s32 kd_mpi_vicap_set_mclk(k_vicap_mclk_id id, k_vicap_mclk_sel sel, k_u8 mclk_div, k_u8 mclk_en);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| id         | MCLK ID     | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| id | MCLK ID | 输入 |
 | sel | 时钟源 | 输入 |
 | mclk_div | 分频系数 | 输入 |
 | mclk_en | 是否开启 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 #### kd_mpi_vicap_set_dump_reserved
 
-【描述】
+**描述**
 
 设置是否开启快速dump 模式
 
-【语法】
+**语法**
 
-void kd_mpi_vicap_set_dump_reserved(k_vicap_dev dev_num, k_vicap_chn chn_num, k_bool reserved)
+```c
+void kd_mpi_vicap_set_dump_reserved(k_vicap_dev dev_num, k_vicap_chn chn_num, k_bool reserved);
+```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| dev_num      | VICAP设备号     | 输入          |
-| chn_num      | VICAP输出通道号 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP设备号 | 输入 |
+| chn_num | VICAP输出通道号 | 输入 |
 | reserved | 是否开启快速dump 模式 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
 #### kd_mpi_vicap_set_slave_enable
 
-【描述】
+**描述**
 
 使能slave mode
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_set_slave_enable(k_vicap_slave_id id, k_vicap_slave_enable *enable)
+k_s32 kd_mpi_vicap_set_slave_enable(k_vicap_slave_id id, k_vicap_slave_enable *enable);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| id      | slave mode 的id     | 输入          |
-| enable      | 是否enable slave mode | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| id | slave mode 的id | 输入 |
+| enable | 是否enable slave mode | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
 #### kd_mpi_vicap_set_slave_attr
 
-【描述】
+**描述**
 
 设置slave mode 参数
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_set_slave_attr(k_vicap_slave_id id, k_vicap_slave_info *info)
+k_s32 kd_mpi_vicap_set_slave_attr(k_vicap_slave_id id, k_vicap_slave_info *info);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| id      | slave mode 的id     | 输入          |
-| info      | slave mode 的参数 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| id | slave mode 的id | 输入 |
+| info | slave mode 的参数 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
 #### kd_mpi_vicap_3d_mode_crtl
 
-【描述】
+**描述**
 
 设置3d 模式使能
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_3d_mode_crtl(k_bool enable)
+k_s32 kd_mpi_vicap_3d_mode_crtl(k_bool enable);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| enable      | 3d 模式使能     | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| enable | 3d 模式使能 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
 ### Sensor
 
@@ -833,952 +664,690 @@ k_s32 kd_mpi_vicap_3d_mode_crtl(k_bool enable)
 
 #### kd_mpi_sensor_open
 
-【描述】
+**描述**
 
 根据sensor设备名称打开sensor设备
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_open(const char *sensor_name)
+k_s32 kd_mpi_sensor_open(const char *sensor_name);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**       | **输入/输出** |
-|--------------|----------------|---------------|
-| sensor_name  | Sensor设备名称 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| sensor_name | Sensor设备名称 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 正值       | 成功。返回设备描述符   |
-| 负值       | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 正值 | 成功。返回设备描述符 |
+| 负值 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_close
 
-【描述】
+**描述**
 
 关闭sensor设备
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_close (k_s32 fd)
+k_s32 kd_mpi_sensor_close(k_s32 fd);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_power_set
 
-【描述】
+**描述**
 
 设置sensor电源状态
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_power_set(k_s32 fd, k_bool on)
+k_s32 kd_mpi_sensor_power_set(k_s32 fd, k_bool on);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**                                      | **输入/输出** |
-|--------------|-----------------------------------------------|---------------|
-| fd           | Sensor设备文件描述符                          | 输入          |
-| on           | 设置sensor上电状态，K_TRUE:上电，K_FALSE:下电 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| on | 设置sensor上电状态，K_TRUE:上电，K_FALSE:下电 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_id_get
 
-【描述】
+**描述**
 
 获取sensor id
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_id_get(k_s32 fd, k_u32 *sensor_id)
+k_s32 kd_mpi_sensor_id_get(k_s32 fd, k_u32 *sensor_id);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| sensor_id    | 获取的sensor id      | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| sensor_id | 获取的sensor id | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_init
 
-【描述】
+**描述**
 
 Sensor初始化
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_init(k_s32 fd, k_sensor_mode mode)
+k_s32 kd_mpi_sensor_init(k_s32 fd, k_sensor_mode mode);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**                                    | **输入/输出** |
-|--------------|---------------------------------------------|---------------|
-| fd           | Sensor设备文件描述符                        | 输入          |
-| mode         | 根据指定的sensor mode初始化sensor配置寄存器 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| mode | 根据指定的sensor mode初始化sensor配置寄存器 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_reg_read
 
-【描述】
+**描述**
 
 读取sensor寄存器内容
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_reg_read(k_s32 fd, k_u32 reg_addr, k_u32 *reg_val)
+k_s32 kd_mpi_sensor_reg_read(k_s32 fd, k_u32 reg_addr, k_u32 *reg_val);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| reg_addr     | Sensor寄存器地址     | 输入          |
-| reg_val      | 读取寄存器内容       | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| reg_addr | Sensor寄存器地址 | 输入 |
+| reg_val | 读取寄存器内容 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_reg_write
 
-【描述】
+**描述**
 
 写sensor寄存器内容
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_reg_write(k_s32 fd, k_u32 reg_addr, k_u32 reg_val)
+k_s32 kd_mpi_sensor_reg_write(k_s32 fd, k_u32 reg_addr, k_u32 reg_val);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| reg_addr     | Sensor寄存器地址     | 输入          |
-| reg_val      | 写入sensor寄存器内容 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| reg_addr | Sensor寄存器地址 | 输入 |
+| reg_val | 写入sensor寄存器内容 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_mode_get
 
-【描述】
+**描述**
 
 获取sensor mode配置
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode)
+k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**                      | **输入/输出** |
-|--------------|-------------------------------|---------------|
-| fd           | Sensor设备文件描述符          | 输入          |
-| mode         | 返回获取的sensor mode配置参数 | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| mode | 返回获取的sensor mode配置参数 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_mode_set
 
-【描述】
+**描述**
 
 设置sensor mode配置
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode mode)
+k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**                | **输入/输出** |
-|--------------|-------------------------|---------------|
-| fd           | Sensor设备文件描述符    | 输入          |
-| mode         | 设置sensor mode配置参数 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| mode | 设置sensor mode配置参数 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_stream_enable
 
-【描述】
+**描述**
 
 设置sensor mode配置
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_stream_enable(k_s32 fd, k_s32 enable)
+k_s32 kd_mpi_sensor_stream_enable(k_s32 fd, k_s32 enable);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**                                         | **输入/输出** |
-|--------------|--------------------------------------------------|---------------|
-| fd           | Sensor设备文件描述符                             | 输入          |
-| enable       | 设置sensor流输出状态，0：禁止输出，非0：使能输出 | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| enable | 设置sensor流输出状态，0：禁止输出，非0：使能输出 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_again_set
 
-【描述】
+**描述**
 
 设置sensor 模拟增益
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain)
+k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| gain         | gain配置参数         | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| gain | gain配置参数 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_again_get
 
-【描述】
+**描述**
 
 获取sensor 模拟增益
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain *gain)
+k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| gain         | gain配置参数         | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| gain | gain配置参数 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_dgain_set
 
-【描述】
+**描述**
 
 设置sensor 数字增益
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_dgain_set(k_s32 fd, k_sensor_gain gain)
+k_s32 kd_mpi_sensor_dgain_set(k_s32 fd, k_sensor_gain gain);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| gain         | gain配置参数         | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| gain | gain配置参数 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_dgain_get
 
-【描述】
+**描述**
 
 获取sensor 数字增益
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_dgain_get(k_s32 fd, k_sensor_gain *gain)
+k_s32 kd_mpi_sensor_dgain_get(k_s32 fd, k_sensor_gain *gain);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| gain         | gain配置参数         | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| gain | gain配置参数 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_intg_time_set
 
-【描述】
+**描述**
 
 设置sensor 积分时间
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_intg_time_set(k_s32 fd, k_sensor_intg_time time)
+k_s32 kd_mpi_sensor_intg_time_set(k_s32 fd, k_sensor_intg_time time);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| time         | 积分时间配置参数     | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| time | 积分时间配置参数 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_intg_time_get
 
-【描述】
+**描述**
 
 获取sensor 积分时间
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_intg_time_get(k_s32 fd, k_sensor_intg_time *time)
+k_s32 kd_mpi_sensor_intg_time_get(k_s32 fd, k_sensor_intg_time *time);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| time         | 积分时间配置参数     | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| time | 积分时间配置参数 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_otpdata_get
 
-【描述】
+**描述**
 
 获取 sensor otp 数据
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_otpdata_get(k_s32 fd, void *ota_data)
+k_s32 kd_mpi_sensor_otpdata_get(k_s32 fd, void *ota_data);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| ota_data         | otp 数据    | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| ota_data | otp 数据 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_otpdata_set
 
-【描述】
+**描述**
 
 设置sensor otp 数据
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_sensor_otpdata_set(k_s32 fd, void *ota_data)
+k_s32 kd_mpi_sensor_otpdata_set(k_s32 fd, void *ota_data);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor设备文件描述符 | 输入          |
-| ota_data         | otp 数据    | 输入          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor设备文件描述符 | 输入 |
+| ota_data | otp 数据 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
-
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
-
-无。
-
-【举例】
-
-无。
-
-【相关主题】
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
 #### kd_mpi_sensor_get_exposure_time_range
 
-【描述】
+**描述**
 
 获取 sensor 曝光时间范围
 
-【语法】
+**语法**
 
-k_s32 kd_mpi_sensor_get_exposure_time_range(k_s32 fd, k_sensor_exposure_time_range *range)
+```c
+k_s32 kd_mpi_sensor_get_exposure_time_range(k_s32 fd, k_sensor_exposure_time_range *range);
+```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor 设备文件描述符 | 输入          |
-| range        | 曝光范围配置参数     | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor 设备文件描述符 | 输入 |
+| range | 曝光范围配置参数 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非 0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非 0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
+**注意事项**
 
 返回的曝光时间单位为微秒（us）
 
-【举例】
+**示例**
 
 ```c
 k_sensor_exposure_time_range range;
 k_s32 ret = kd_mpi_sensor_get_exposure_time_range(fd, &range);
 if (ret == 0) {
-    printf("Exposure range: %.0f - %.0f us\n", 
+    printf("Exposure range: %.0f - %.0f us\n",
            range.min_intg_time_us, range.max_intg_time_us);
 }
 ```
 
-【相关主题】
-
 #### kd_mpi_sensor_get_gain_range
 
-【描述】
+**描述**
 
 获取 sensor 增益范围（包括最小值、最大值和步长）
 
-【语法】
+**语法**
 
-k_s32 kd_mpi_sensor_get_gain_range(k_s32 fd, k_sensor_gain_range *range)
+```c
+k_s32 kd_mpi_sensor_get_gain_range(k_s32 fd, k_sensor_gain_info *range);
+```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor 设备文件描述符 | 输入          |
-| range        | 增益范围配置参数     | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor 设备文件描述符 | 输入 |
+| range | 增益范围配置参数 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非 0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非 0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
+**注意事项**
 
 返回的增益范围包含 min_gain、max_gain 和 step_gain
 
-【举例】
+**示例**
 
 ```c
 k_sensor_gain_range range;
 k_s32 ret = kd_mpi_sensor_get_gain_range(fd, &range);
 if (ret == 0) {
-    printf("Gain range: %.2f - %.2f, step: %.6f\n", 
+    printf("Gain range: %.2f - %.2f, step: %.6f\n",
            range.min_gain, range.max_gain, range.step_gain);
 }
 ```
 
-【相关主题】
-
 #### kd_mpi_sensor_get_focus_caps
 
-【描述】
+**描述**
 
 获取 sensor 对焦能力信息（仅支持带自动对焦功能的传感器模组）
 
-【语法】
+**语法**
 
-k_s32 kd_mpi_sensor_get_focus_caps(k_s32 fd, k_sensor_autofocus_caps *caps)
+```c
+k_s32 kd_mpi_sensor_get_focus_caps(k_s32 fd, k_sensor_autofocus_caps *caps);
+```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述**             | **输入/输出** |
-|--------------|----------------------|---------------|
-| fd           | Sensor 设备文件描述符 | 输入          |
-| caps         | 对焦能力配置参数     | 输出          |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| fd | Sensor 设备文件描述符 | 输入 |
+| caps | 对焦能力配置参数 | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非 0        | 失败，参考错误码定义。 |
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功。 |
+| 非 0 | 失败，参考错误码定义。 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_sensor_api.h`
+- 库文件：`libsensor.a`
 
-【需求】
-
-- 头文件：mpi_sensor_api.h
-- 库文件：libsensor.a
-
-【注意】
+**注意事项**
 
 仅支持带自动对焦功能的传感器模组
 
-【举例】
+**示例**
 
 ```c
 k_sensor_autofocus_caps caps;
@@ -1788,49 +1357,43 @@ if (ret == 0) {
 }
 ```
 
-【相关主题】
-
 #### kd_mpi_vicap_get_sensor_fd
 
-【描述】
+**描述**
 
 获取 VICAP 设备关联的传感器文件描述符
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_get_sensor_fd(k_vicap_sensor_attr *sensor_attr)
+k_s32 kd_mpi_vicap_get_sensor_fd(k_vicap_sensor_attr *sensor_attr);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
-| sensor_attr  | 传感器属性结构体指针，包含设备号和返回的 sensor_fd | 输入/输出 |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| sensor_attr | 传感器属性结构体指针，包含设备号和返回的 sensor_fd | 输入/输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | K_SUCCESS (0) | 成功 |
 | K_FAILED (非 0) | 失败，设备号无效或 sensor 未打开 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - 必须先初始化 VICAP 设备并打开 sensor 后才能获取 fd
 - sensor_attr->dev_num 必须在有效范围内（VICAP_DEV_ID_0 到 VICAP_DEV_ID_MAX-1）
 - 返回的 sensor_fd 可用于后续 sensor 相关操作
 
-【举例】
+**示例**
 
 ```c
 k_vicap_sensor_attr sensor_attr;
@@ -1843,52 +1406,46 @@ if (ret == K_SUCCESS) {
 }
 ```
 
-【相关主题】
+**相关主题**
 
 - [kd_mpi_sensor_open](#kd_mpi_sensor_open)
 
----
-
 #### kd_mpi_vicap_tpg_enable
 
-【描述】
+**描述**
 
 使能或禁用测试图案发生器（TPG, Test Pattern Generator）
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_tpg_enable(k_bool enable)
+k_s32 kd_mpi_vicap_tpg_enable(k_bool enable);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
-| enable       | K_TRUE: 使能 TPG, K_FALSE: 禁用 TPG | 输入 |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| enable | K_TRUE: 使能 TPG, K_FALSE: 禁用 TPG | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | 0 | 成功 |
 | 非 0 | 失败，参考错误码定义 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - TPG 用于调试，不依赖真实 sensor 输入
 - 使能后 VICAP 将输出测试图案而非真实图像数据
 
-【举例】
+**示例**
 
 ```c
 // 使能测试图案
@@ -1898,46 +1455,38 @@ kd_mpi_vicap_tpg_enable(K_TRUE);
 kd_mpi_vicap_tpg_enable(K_FALSE);
 ```
 
-【相关主题】
-
----
-
 #### kd_mpi_vicap_register_scene
 
-【描述】
+**描述**
 
 注册场景配置，将场景名称与配置文件路径关联
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_register_scene(const char *scene_name, const char *path)
+k_s32 kd_mpi_vicap_register_scene(const char *scene_name, const char *path);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
 | scene_name | 场景名称（如"day", "night", "indoor"等） | 输入 |
 | path | 配置文件所在目录路径（必须以/结尾，如"/etc/vicap/"） | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | 0 | 成功 |
 | -1 | 失败（参数无效、场景名重复、超出最大场景数等） |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - 在系统初始化后、使用场景前调用
 - 场景名称不能重复（包括不能与"default_scene"重复）
@@ -1945,7 +1494,7 @@ k_s32 kd_mpi_vicap_register_scene(const char *scene_name, const char *path)
 - 最多支持 8 个场景（包括默认场景）
 - 首次调用时会自动注册默认场景"default_scene"（路径：/bin/）
 
-【举例】
+**示例**
 
 ```c
 // 注册白天场景
@@ -1958,55 +1507,49 @@ kd_mpi_vicap_register_scene("night", "/etc/vicap/night/");
 kd_mpi_vicap_register_scene("indoor", "/etc/vicap/indoor/");
 ```
 
-【相关主题】
+**相关主题**
 
 - [kd_mpi_vicap_load_scene](#kd_mpi_vicap_load_scene)
 - [kd_mpi_vicap_get_scene](#kd_mpi_vicap_get_scene)
 
----
-
 #### kd_mpi_vicap_load_scene
 
-【描述】
+**描述**
 
 加载指定场景的配置文件
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_load_scene(const char *scene_name)
+k_s32 kd_mpi_vicap_load_scene(const char *scene_name);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
 | scene_name | 场景名称（必须先通过 register_scene 注册） | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | 0 | 成功 |
 | -1 | 失败（scene_name 为 NULL、场景不存在、配置文件加载失败） |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - **必须在关闭摄像头后、启动摄像头前调用**
 - 场景必须先通过 `kd_mpi_vicap_register_scene` 注册（包括 `default_scene`）
 - 会调用底层 `kd_mpi_isp_set_config_path` 设置路径
 - 加载的配置文件包括：`_manual.json`、`_auto.json`、`.xml`
 
-【举例】
+**示例**
 
 ```c
 // 切换到白天场景
@@ -2027,54 +1570,48 @@ kd_mpi_vicap_load_scene("default_scene");
 kd_mpi_vicap_init(dev);
 ```
 
-【相关主题】
+**相关主题**
 
 - [kd_mpi_vicap_register_scene](#kd_mpi_vicap_register_scene)
 - [kd_mpi_vicap_get_scene](#kd_mpi_vicap_get_scene)
 - [kd_mpi_vicap_init](#kd_mpi_vicap_init)
 - [kd_mpi_vicap_deinit](#kd_mpi_vicap_deinit)
 
----
-
 #### kd_mpi_vicap_get_scene
 
-【描述】
+**描述**
 
 获取当前加载的场景名称
 
-【语法】
+**语法**
 
 ```c
-const char* kd_mpi_vicap_get_scene(void)
+const char* kd_mpi_vicap_get_scene(void);
 ```
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | const char* | 当前场景名称字符串 |
 | NULL | 未设置场景 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - 返回的字符串由内部维护，不需要释放
 - 首次调用返回 NULL，直到调用 `load_scene` 成功
 - 加载默认场景后返回 `"default_scene"`
 
-【举例】
+**示例**
 
 ```c
 const char* current = kd_mpi_vicap_get_scene();
@@ -2089,54 +1626,50 @@ kd_mpi_vicap_load_scene("default_scene");
 printf("Current scene: %s\n", kd_mpi_vicap_get_scene());  // 输出：default_scene
 ```
 
-【相关主题】
+**相关主题**
 
 - [kd_mpi_vicap_register_scene](#kd_mpi_vicap_register_scene)
 - [kd_mpi_vicap_load_scene](#kd_mpi_vicap_load_scene)
 
 #### kd_mpi_vicap_load_image
 
-【描述】
+**描述**
 
 加载用户图像数据到 VICAP（用于离线模式）
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_load_image(k_vicap_dev dev_num, const void *image_data, k_u32 data_len)
+k_s32 kd_mpi_vicap_load_image(k_vicap_dev dev_num, const void *image_data, k_u32 data_len);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
-| dev_num      | VICAP 设备号 | 输入 |
-| image_data   | 图像数据指针 | 输入 |
-| data_len     | 图像数据长度（字节） | 输入 |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP 设备号 | 输入 |
+| image_data | 图像数据指针 | 输入 |
+| data_len | 图像数据长度（字节） | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | 0 | 成功 |
 | 非 0 | 失败，设备号无效或参数错误 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - 仅在离线模式（VICAP_WORK_OFFLINE_MODE）下使用
 - image_data 不能为 NULL
 - 数据格式需要与 VICAP 配置匹配
 
-【举例】
+**示例**
 
 ```c
 // 加载图像数据到 VICAP 设备 0
@@ -2149,54 +1682,48 @@ if (ret == 0) {
 }
 ```
 
-【相关主题】
+**相关主题**
 
 - [kd_mpi_vicap_init](#kd_mpi_vicap_init)
 
----
-
 #### kd_mpi_vicap_dump_register
 
-【描述】
+**描述**
 
 Dump VICAP 寄存器配置到文件（用于调试）
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_dump_register(k_vicap_dev dev_num, const char *file_name)
+k_s32 kd_mpi_vicap_dump_register(k_vicap_dev dev_num, const char *path);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
-| dev_num      | VICAP 设备号 | 输入 |
-| file_name    | 输出文件路径 | 输入 |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP 设备号 | 输入 |
+| file_name | 输出文件路径 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | 0 | 成功 |
 | 非 0 | 失败，文件打开失败或 dump 失败 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - 输出文件包含 ISP 和 Dewarp（如果使能）的寄存器配置
 - 用于调试和问题分析
 - 文件会被覆盖如果已存在
 
-【举例】
+**示例**
 
 ```c
 // Dump VICAP 设备 0 的寄存器配置到文件
@@ -2206,55 +1733,47 @@ if (ret == 0) {
 }
 ```
 
-【相关主题】
-
----
-
 #### kd_mpi_vicap_again_set
 
-【描述】
+**描述**
 
 设置传感器模拟增益（Again）
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_again_set(k_vicap_dev dev_num, k_sensor_gain gain)
+k_s32 kd_mpi_vicap_again_set(k_vicap_dev dev_num, k_sensor_gain gain);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
-| dev_num      | VICAP 设备号 | 输入 |
-| gain         | 增益配置结构体 | 输入 |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP 设备号 | 输入 |
+| gain | 增益配置结构体 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | 0 | 成功 |
 | 非 0 | 失败，参考错误码定义 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - 增益值必须在传感器支持范围内
-- 建议先调用 `kd_mpi_sensor_get_gain_range()` 获取范围
+- 需查询增益范围时，使用有效的 Sensor 文件描述符 `fd` 调用 [`kd_mpi_sensor_get_gain_range()`](#kd_mpi_sensor_get_gain_range)
 - gain 结构体定义参考 [k_sensor_gain](#k_sensor_gain)
 
-【举例】
+**示例**
 
 ```c
-k_sensor_gain gain;
+k_sensor_gain gain = {0};
 gain.gain[0] = 4.0f;  // 设置通道 0 增益为 4.0
 
 k_s32 ret = kd_mpi_vicap_again_set(VICAP_DEV_ID_0, gain);
@@ -2263,112 +1782,104 @@ if (ret == 0) {
 }
 ```
 
-【相关主题】
+**相关主题**
 
 - [kd_mpi_vicap_again_get](#kd_mpi_vicap_again_get)
+- [kd_mpi_vicap_get_sensor_fd](#kd_mpi_vicap_get_sensor_fd)
 - [kd_mpi_sensor_get_gain_range](#kd_mpi_sensor_get_gain_range)
-
----
 
 #### kd_mpi_vicap_again_get
 
-【描述】
+**描述**
 
-获取传感器当前模拟增益值
+获取指定 VICAP 设备所连接传感器的当前模拟增益，通过 `gain` 指针返回结果。
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_again_get(k_vicap_dev dev_num, k_sensor_gain *gain)
+k_s32 kd_mpi_vicap_again_get(k_vicap_dev dev_num, k_sensor_gain *gain);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
-| dev_num      | VICAP 设备号 | 输入 |
-| gain         | 输出增益配置结构体指针 | 输出 |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `dev_num` | VICAP 设备号 | 输入 |
+| `gain` | 指向 [k_sensor_gain](#k_sensor_gain) 的指针，用于接收模拟增益，不能为 `NULL` | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
-| 0 | 成功 |
-| 非 0 | 失败，参考错误码定义 |
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功，`gain` 中包含当前模拟增益 |
+| `K_ERR_VICAP_INVALID_DEVID` | VICAP 设备号无效或设备上下文不存在 |
+| `K_ERR_VICAP_NULL_PTR` | `gain` 为 `NULL` |
+| 其他非 `0` | 底层 Sensor 接口读取失败，错误码原样返回 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
+**注意事项**
 
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
+- 调用前应完成 VICAP 设备与传感器的初始化。
+- 接口通过设备上下文取得 Sensor 句柄，再调用 `kd_mpi_sensor_again_get()`；应用可直接使用 VICAP 设备号查询。
+- 线性模式下读取 `gain.gain[SENSOR_LINEAR_PARAS]`，HDR 模式下按对应曝光帧索引访问。
 
-【注意】
-
-- gain 指针不能为 NULL
-- 返回的增益值单位为倍数（如 4.0 表示 4 倍增益）
-
-【举例】
+**示例**
 
 ```c
-k_sensor_gain gain;
-
+k_sensor_gain gain = {0};
 k_s32 ret = kd_mpi_vicap_again_get(VICAP_DEV_ID_0, &gain);
 if (ret == 0) {
-    printf("Current gain: %.2f\n", gain.gain[0]);
+    printf("Analog gain: %.2f\n", gain.gain[SENSOR_LINEAR_PARAS]);
 }
 ```
 
-【相关主题】
+**相关主题**
 
 - [kd_mpi_vicap_again_set](#kd_mpi_vicap_again_set)
-
----
+- [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get) - 使用 Sensor 文件描述符读取模拟增益
 
 #### kd_mpi_vicap_intg_time_set
 
-【描述】
+**描述**
 
 设置传感器积分时间（曝光时间）
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_intg_time_set(k_vicap_dev dev_num, k_sensor_intg_time time)
+k_s32 kd_mpi_vicap_intg_time_set(k_vicap_dev dev_num, k_sensor_intg_time time);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
-| dev_num      | VICAP 设备号 | 输入 |
-| time         | 积分时间配置结构体（单位：秒） | 输入 |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP 设备号 | 输入 |
+| time | 积分时间配置结构体（单位：秒） | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | 0 | 成功 |
 | 非 0 | 失败，参考错误码定义 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - 积分时间必须在传感器支持范围内
 - 建议先调用 `kd_mpi_sensor_get_exposure_time_range()` 获取范围
 - time 结构体定义参考 [k_sensor_intg_time](#k_sensor_intg_time)
 
-【举例】
+**示例**
 
 ```c
 k_sensor_intg_time time;
@@ -2380,53 +1891,47 @@ if (ret == 0) {
 }
 ```
 
-【相关主题】
+**相关主题**
 
 - [kd_mpi_sensor_get_exposure_time_range](#kd_mpi_sensor_get_exposure_time_range)
 
----
-
 #### kd_mpi_vicap_set_af_enable
 
-【描述】
+**描述**
 
 设置自动对焦功能使能状态
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_set_af_enable(k_vicap_dev dev_num, k_bool enable)
+k_s32 kd_mpi_vicap_set_af_enable(k_vicap_dev dev_num, k_bool enable);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
-| dev_num      | VICAP 设备号 | 输入 |
-| enable       | K_TRUE: 使能自动对焦，K_FALSE: 禁用自动对焦 | 输入 |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP 设备号 | 输入 |
+| enable | K_TRUE: 使能自动对焦，K_FALSE: 禁用自动对焦 | 输入 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | 0 | 成功 |
 | 非 0 | 失败，参考错误码定义 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - 仅支持带自动对焦功能的传感器模组
 - 禁用后需要手动调用对焦接口
 
-【举例】
+**示例**
 
 ```c
 // 使能自动对焦
@@ -2436,53 +1941,47 @@ kd_mpi_vicap_set_af_enable(VICAP_DEV_ID_0, K_TRUE);
 kd_mpi_vicap_set_af_enable(VICAP_DEV_ID_0, K_FALSE);
 ```
 
-【相关主题】
+**相关主题**
 
 - [kd_mpi_vicap_get_af_enable](#kd_mpi_vicap_get_af_enable)
 
----
-
 #### kd_mpi_vicap_get_af_enable
 
-【描述】
+**描述**
 
 获取自动对焦功能的当前使能状态
 
-【语法】
+**语法**
 
 ```c
-k_s32 kd_mpi_vicap_get_af_enable(k_vicap_dev dev_num, k_bool *enable)
+k_s32 kd_mpi_vicap_get_af_enable(k_vicap_dev dev_num, k_bool *enable);
 ```
 
-【参数】
+**参数**
 
-| **参数名称** | **描述** | **输入/输出** |
-|--------------|----------|---------------|
-| dev_num      | VICAP 设备号 | 输入 |
-| enable       | 输出使能状态指针（K_TRUE: 已使能，K_FALSE: 已禁用） | 输出 |
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| dev_num | VICAP 设备号 | 输入 |
+| enable | 输出使能状态指针（K_TRUE: 已使能，K_FALSE: 已禁用） | 输出 |
 
-【返回值】
+**返回值**
 
-| **返回值** | **描述** |
-|------------|----------|
+| 返回值 | 描述 |
+| --- | --- |
 | 0 | 成功 |
 | 非 0 | 失败，参考错误码定义 |
 
-【芯片差异】
+**需求**
 
-无。
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
 
-【需求】
-
-- 头文件：mpi_vicap_api.h
-- 库文件：libvicap.a
-
-【注意】
+**注意事项**
 
 - enable 指针不能为 NULL
 - 返回的使能状态反映当前自动对焦功能的工作状态
 
-【举例】
+**示例**
 
 ```c
 k_bool enable;
@@ -2497,11 +1996,54 @@ if (ret == 0) {
 }
 ```
 
-【相关主题】
+**相关主题**
 
 - [kd_mpi_vicap_set_af_enable](#kd_mpi_vicap_set_af_enable)
 
----
+### 传感器类型、时钟和 IR-Cut
+
+**描述**
+
+查询传感器类型名称、控制 Sensor 时钟和 IR-Cut，以及配置数据库解析和调试。
+
+**语法**
+
+```c
+k_s32 kd_mpi_vicap_get_sensor_type(k_vicap_sensor_type *sensor_type,
+                                 const char *sensor_string);
+const char *kd_mpi_vicap_get_sensor_string(k_vicap_sensor_type sensor_type);
+k_s32 kd_mpi_vicap_sensor_set_mclk(k_sensor_mclk sensor_mclk);
+k_s32 kd_mpi_vicap_sensor_disable_mclk(k_sensor_mclk sensor_mclk);
+k_s32 kd_mpi_vicap_set_ircut(k_vicap_dev dev_num, k_ircut_mode mode);
+k_s32 kd_mpi_vicap_set_database_parse_mode(k_vicap_dev dev_num,
+                                        k_vicap_database_parse_mode parse_mode);
+k_s32 kd_mpi_vicap_tuning_helper(k_vicap_dev dev_num, void *data);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| sensor_type | 名称转换时输出类型，名称查询时传入类型。 | 输入/输出 |
+| sensor_string | 传感器名称。 | 输入 |
+| sensor_mclk | 时钟 ID、来源及分频配置。 | 输入 |
+| dev_num | VICAP 设备号。 | 输入 |
+| mode | `K_IRCUT_MODE_COLOR` 或 `K_IRCUT_MODE_IR`，要求模组支持。 | 输入 |
+| parse_mode | ISP 数据库解析模式。 | 输入 |
+| data | 由调试调用方提供的数据。 | 输入 |
+
+**返回值**
+
+`get_sensor_string()` 返回名称字符串，使用前检查返回值；其他接口返回 `0` 表示成功、非 `0` 表示失败。
+
+**需求**
+
+- 头文件：`mpi_vicap_api.h`
+- 库文件：`libvicap.a`
+
+**注意事项**
+
+时钟辅助接口封装 `kd_mpi_vicap_set_mclk()`。普通采集无需调用 `tuning_helper()`。读取模拟增益可直接调用 [`kd_mpi_vicap_again_get()`](#kd_mpi_vicap_again_get)。本页描述当前 MPI 接口，旧版 MAPI 不属于此头文件。
 
 ## 数据类型
 
@@ -2527,10 +2069,13 @@ if (ret == 0) {
 
 #### k_vicap_sensor_type
 
-【说明】当前系统支持的 Sensor 类型定义。实际可用成员由对应的
+**描述**
+
+当前系统支持的 Sensor 类型定义。实际可用成员由对应的
+
 `CONFIG_MPP_ENABLE_SENSOR_*` 编译选项决定，因此应使用成员名，不应依赖枚举数值。
 
-【定义】
+**语法**
 
 ```c
 typedef enum {
@@ -2615,12 +2160,12 @@ typedef enum {
 #define XS9950_MIPI_CSI2_1280X720_30FPS_YUV422 XS9950_MIPI_CSI2_1280X720_25FPS_YUV422
 ```
 
-【成员】
+**成员**
 
 `CSI<n>` 中的 `<n>` 表示 0、1 或 2，每个已启用的 CSI 接口都有对应的成员。
 
 | 型号 | 规范 Sensor Type 模式 |
-|------|--------------------------|
+| --- | --- |
 | IMX335 | `IMX335_MIPI_CSI<n>_2LANE_1920X1080_30FPS_12BIT_LINEAR`、`IMX335_MIPI_CSI<n>_2LANE_2592X1944_30FPS_12BIT_LINEAR`；可选 4 lane 全尺寸模式 |
 | OV5647 | `OV5647_MIPI_CSI<n>_2592x1944_15FPS_10BIT_LINEAR`、1920x1080@30、1280x960@45、1280x720@60、640x480@90 |
 | GC2093 | `GC2093_MIPI_CSI<n>_1920X1080_30FPS_10BIT_LINEAR`、1920x1080@60、1280x960@90、1280x720@90 |
@@ -2630,16 +2175,18 @@ typedef enum {
 | BF3238 | `BF3238_MIPI_CSI<n>_1920X1080_30FPS_10BIT_LINEAR`、`BF3238_MIPI_CSI<n>_1280X960_30FPS_10BIT_LINEAR` |
 | OV13850 | `OV13850_MIPI_CSI<n>_3840x2160_7FPS_10BIT_LINEAR` |
 
-【注意事项】
+**注意事项**
 
 1. 兼容名称仅用于编译旧应用，新代码应使用上述规范 Sensor Type。
 2. 该列表由 Sensor 驱动开发人员维护，应用开发者通过此处定义的 Sensor Type 打开指定类型的 Sensor 设备。
 
 #### k_vicap_dev
 
-【说明】vicap设备号定义
+**描述**
 
-【定义】
+vicap设备号定义
+
+**语法**
 
 ```c
 typedef enum {
@@ -2650,19 +2197,21 @@ VICAP_DEV_ID_MAX,
 } k_vicap_dev;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**   | **描述**   |
-|----------------|------------|
+| 成员名称 | 描述 |
+| --- | --- |
 | VICAP_DEV_ID_0 | VICAP设备0 |
 | VICAP_DEV_ID_1 | VICAP设备1 |
 | VICAP_DEV_ID_2 | VICAP设备2 |
 
 #### k_vicap_chn
 
-【说明】vicap输出通道号定义
+**描述**
 
-【定义】
+vicap输出通道号定义
+
+**语法**
 
 ```c
 typedef enum {
@@ -2673,19 +2222,21 @@ VICAP_CHN_ID_MAX,
 } k_vicap_chn;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**   | **描述**       |
-|----------------|----------------|
+| 成员名称 | 描述 |
+| --- | --- |
 | VICAP_CHN_ID_0 | VICAP输出通道0 |
 | VICAP_CHN_ID_1 | VICAP输出通道1 |
 | VICAP_CHN_ID_2 | VICAP输出通道2 |
 
 #### k_vicap_csi_num
 
-【说明】vicap csi标号定义
+**描述**
 
-【定义】
+vicap csi标号定义
+
+**语法**
 
 ```c
 typedef enum {
@@ -2695,23 +2246,25 @@ VICAP_CSI2 = 3,
 } k_vicap_csi_num;
 ```
 
-【成员】
+**成员**
 
-| **成员名称** | **描述** |
-|--------------|----------|
-| VICAP_CSI0   | CSI0     |
-| VICAP_CSI1   | CSI1     |
-| VICAP_CSI2   | CSI2     |
+| 成员名称 | 描述 |
+| --- | --- |
+| VICAP_CSI0 | CSI0 |
+| VICAP_CSI1 | CSI1 |
+| VICAP_CSI2 | CSI2 |
 
-【注意事项】
+**注意事项**
 
 Sensor连接的CSI号由硬件物理连接决定。
 
 #### k_vicap_mipi_lanes
 
-【说明】vicap mipi通道数定义
+**描述**
 
-【定义】
+vicap mipi通道数定义
+
+**语法**
 
 ```c
 typedef enum {
@@ -2721,23 +2274,25 @@ VICAP_MIPI_4LANE = 3,
 } k_vicap_mipi_lanes;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**     | **描述** |
-|------------------|----------|
-| VICAP_MIPI_1LANE | 1 lane   |
-| VICAP_MIPI_2LANE | 2 lane   |
-| VICAP_MIPI_4LANE | 4 lane   |
+| 成员名称 | 描述 |
+| --- | --- |
+| VICAP_MIPI_1LANE | 1 lane |
+| VICAP_MIPI_2LANE | 2 lane |
+| VICAP_MIPI_4LANE | 4 lane |
 
-【注意事项】
+**注意事项**
 
 Sensor连接使用的mipi 通道个数由硬件物理连接决定，当使用4lane时，最多只能连接两个sensor。
 
 #### k_vicap_csi_data_type
 
-【说明】vicap mipi通道数定义
+**描述**
 
-【定义】
+vicap mipi通道数定义
+
+**语法**
 
 ```c
 typedef enum {
@@ -2748,24 +2303,22 @@ VICAP_CSI_DATA_TYPE_RAW14 = 0x2D,
 } k_vicap_csi_data_type;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**              | **描述** |
-|---------------------------|----------|
-| VICAP_CSI_DATA_TYPE_RAW8  | RAW8     |
-| VICAP_CSI_DATA_TYPE_RAW10 | RAW10    |
-| VICAP_CSI_DATA_TYPE_RAW12 | RAW12    |
-| VICAP_CSI_DATA_TYPE_RAW14 | RAW14    |
-
-【注意事项】
-
-无
+| 成员名称 | 描述 |
+| --- | --- |
+| VICAP_CSI_DATA_TYPE_RAW8 | RAW8 |
+| VICAP_CSI_DATA_TYPE_RAW10 | RAW10 |
+| VICAP_CSI_DATA_TYPE_RAW12 | RAW12 |
+| VICAP_CSI_DATA_TYPE_RAW14 | RAW14 |
 
 #### k_vicap_data_source
 
-【说明】vicap 数据源
+**描述**
 
-【定义】
+vicap 数据源
+
+**语法**
 
 ```c
 typedef enum {
@@ -2777,23 +2330,23 @@ VICAP_SOURCE_CSI2 = 4, /**< vicap acquire data from the csi2*/
 } k_vicap_data_source;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**             | **描述**                            |
-|--------------------------|-------------------------------------|
-| VICAP_SOURCE_CSI0        | VICAP数据来源为CSI0                 |
-| VICAP_SOURCE_CSI1        | VICAP数据来源为CSI1                 |
+| 成员名称 | 描述 |
+| --- | --- |
+| VICAP_SOURCE_CSI0 | VICAP数据来源为CSI0 |
+| VICAP_SOURCE_CSI1 | VICAP数据来源为CSI1 |
 | VICAP_SOURCE_CSI1_FS_TR0 | VICAP数据来源为CSI1 Flash trigger 0 |
 | VICAP_SOURCE_CSI1_FS_TR1 | VICAP数据来源为CSI1 Flash trigger 1 |
-| VICAP_SOURCE_CSI2        | VICAP数据来源为CSI2                 |
-
-【注意事项】
+| VICAP_SOURCE_CSI2 | VICAP数据来源为CSI2 |
 
 #### k_vicap_vi_dvp_port
 
-【说明】vicap vi dvp端口号
+**描述**
 
-【定义】
+vicap vi dvp端口号
+
+**语法**
 
 ```c
 typedef enum {
@@ -2804,15 +2357,15 @@ VICAP_VI_DVP_PORT_MAX,
 } k_vicap_vi_dvp_port;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**       | **描述**  |
-|--------------------|-----------|
+| 成员名称 | 描述 |
+| --- | --- |
 | VICAP_VI_DVP_PORT0 | DVP 端口0 |
-| VICAP_VI_DVP_PORT1 | DVP端口1  |
-| VICAP_VI_DVP_PORT2 | DVP端口2  |
+| VICAP_VI_DVP_PORT1 | DVP端口1 |
+| VICAP_VI_DVP_PORT2 | DVP端口2 |
 
-【注意事项】
+**注意事项**
 
 1. 默认端口0对应CSI0，端口1对应CSI1，端口2对应CSI2
 1. 只有端口0支持HDR sensor，当用户需要使用HDR模式时，必需要将其绑定到DVP端口0。
@@ -2820,9 +2373,11 @@ VICAP_VI_DVP_PORT_MAX,
 
 #### k_vicap_vi_flash_mode
 
-【说明】vicap 闪光灯光源控制模式
+**描述**
 
-【定义】
+vicap 闪光灯光源控制模式
+
+**语法**
 
 ```c
 typedef enum {
@@ -2833,22 +2388,22 @@ VICAP_FLASH_DISABLE = 3, /**< disable flash light*/
 } k_vicap_vi_flash_mode;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**                       | **描述**                    |
-|------------------------------------|-----------------------------|
-| VICAP_FLASH_FOLLOW_STROBE          | 由strobe信号控制            |
+| 成员名称 | 描述 |
+| --- | --- |
+| VICAP_FLASH_FOLLOW_STROBE | 由strobe信号控制 |
 | VICAP_FLASH_FOLLOW_STROBE_BASE_PWM | 基于PWM模式由strobe信号控制 |
-| VICAP_FLASH_NORMAL_PWM             | 由PWM信号控制               |
-| VICAP_FLASH_DISABLE                | 禁用                        |
-
-【注意事项】
+| VICAP_FLASH_NORMAL_PWM | 由PWM信号控制 |
+| VICAP_FLASH_DISABLE | 禁用 |
 
 #### k_vicap_img_window
 
-【说明】VICAP图像窗口定义
+**描述**
 
-【定义】
+VICAP图像窗口定义
+
+**语法**
 
 ```c
 typedef struct {
@@ -2859,20 +2414,22 @@ k_u16 height;
 } k_vicap_img_window;
 ```
 
-【成员】
+**成员**
 
-| **成员名称** | **描述**     |
-|--------------|--------------|
-| h_start      | 水平起始位置 |
-| v_start      | 垂直起始位置 |
-| width        | 图像宽度     |
-| height       | 图像高度     |
+| 成员名称 | 描述 |
+| --- | --- |
+| h_start | 水平起始位置 |
+| v_start | 垂直起始位置 |
+| width | 图像宽度 |
+| height | 图像高度 |
 
 #### k_vicap_work_mode
 
-【说明】vicap工作模式
+**描述**
 
-【定义】
+vicap工作模式
+
+**语法**
 
 ```c
 typedef enum {
@@ -2882,23 +2439,26 @@ VICAP_WORK_ONLY_MCM_MODE,
 } k_vicap_work_mode;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**            | **描述** |
-|-------------------------|----------|
-| VICAP_WORK_ONLINE_MODE  | 在线模式 |
+| 成员名称 | 描述 |
+| --- | --- |
+| VICAP_WORK_ONLINE_MODE | 在线模式 |
 | VICAP_WORK_OFFLINE_MODE | 离线模式 |
 | VICAP_WORK_ONLY_MCM_MODE | 只工作在mcm模式 |
 
-【注意事项】
+**注意事项**
+
 支持多个摄像头输入时，必须指定为离线模式。
 配置VICAP_WORK_ONLY_MCM_MODE，dump图像只能用yuv444这种格式。
 
 #### k_vicap_sensor_info
 
-【说明】VICAP sensor配置信息
+**描述**
 
-【定义】
+VICAP sensor配置信息
+
+**语法**
 
 ```c
 typedef struct {
@@ -2915,26 +2475,28 @@ k_vicap_sensor_type sensor_type;
 } k_vicap_sensor_info;
 ```
 
-【成员】
+**成员**
 
-| **成员名称** | **描述**                              |
-|--------------|---------------------------------------|
-| sensor_name  | Sensor名字                            |
-| csi_num      | 当前sensor硬件连接的CSI号             |
-| mipi_lanes   | 当前sensor硬件连接的使用的MIPI 通道数 |
-| source_id    | 当前sensor使用的VICAP数据源标号       |
-| is_3d_sensor | 是否为3Dsensor                        |
-| phy_freq     | PHY频率                               |
-| data_type    | MIPI CSI数据类型                      |
-| hdr_mode     | HDR模式                               |
-| flash_mode   | 闪光灯配置模式                        |
-| sensor_type  | Sensor配置类型                        |
+| 成员名称 | 描述 |
+| --- | --- |
+| sensor_name | Sensor名字 |
+| csi_num | 当前sensor硬件连接的CSI号 |
+| mipi_lanes | 当前sensor硬件连接的使用的MIPI 通道数 |
+| source_id | 当前sensor使用的VICAP数据源标号 |
+| is_3d_sensor | 是否为3Dsensor |
+| phy_freq | PHY频率 |
+| data_type | MIPI CSI数据类型 |
+| hdr_mode | HDR模式 |
+| flash_mode | 闪光灯配置模式 |
+| sensor_type | Sensor配置类型 |
 
 #### k_vicap_dump_format
 
-【说明】VICAPdumo数据帧格式
+**描述**
 
-【定义】
+VICAPdumo数据帧格式
+
+**语法**
 
 ```c
 typedef enum {
@@ -2945,10 +2507,10 @@ VICAP_DUMP_YUV444 = 3,
 } k_vicap_dump_format;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**   | **描述**     |
-|----------------|--------------|
+| 成员名称 | 描述 |
+| --- | --- |
 | VICAP_DUMP_YUV | Dump YUV数据 |
 | VICAP_DUMP_RGB | Dump RGB数据 |
 | VICAP_DUMP_RAW | Dump RAW数据 |
@@ -2956,9 +2518,11 @@ VICAP_DUMP_YUV444 = 3,
 
 #### k_vicap_dev_attr
 
-【说明】VICAP设备属性
+**描述**
 
-【定义】
+VICAP设备属性
+
+**语法**
 
 ```c
 typedef struct {
@@ -2974,27 +2538,31 @@ typedef struct {
 } k_vicap_dev_attr;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**  | **描述**                                                     |
-| ------------- | ------------------------------------------------------------ |
-| acq_win       | 图像捕获窗口                                                 |
-| mode          | Vicap工作模式。当支持多个摄像头输入时，必须指定为离线模式。  |
-| pipe_ctrl     | ISP pipeline 控制开关。                                      |
-| cpature_frame | 指定采集数据的帧数，输入范围\[0,1023\]，0：持续采集          |
-| sensor_info   | Sensor配置信息                                               |
-| dw_enable     | Dewarp使能 |
-| buffer_num    | 离线模式下，配置sensor接收数据的缓冲区个数                   |
-| buffer_size   | 离线模式下，配置sensor接收数据的缓冲区大小                   |
-| mirror   | sensor 的mirror 功能                   |
+| 成员名称 | 描述 |
+| --- | --- |
+| acq_win | 图像捕获窗口 |
+| mode | Vicap工作模式。当支持多个摄像头输入时，必须指定为离线模式。 |
+| pipe_ctrl | ISP pipeline 控制开关。 |
+| cpature_frame | 指定采集数据的帧数，输入范围\[0,1023\]，0：持续采集 |
+| sensor_info | Sensor配置信息 |
+| dw_enable | Dewarp使能 |
+| buffer_num | 离线模式下，配置sensor接收数据的缓冲区个数 |
+| buffer_size | 离线模式下，配置sensor接收数据的缓冲区大小 |
+| mirror | sensor 的mirror 功能 |
 
-【注意事项】对于小内存应用场景，建议关闭3DNR模块，减小内存占用。关闭方式为应用设置设备属性时，将 pipe_ctrl.bits.dnr3_enable 设置为0
+**注意事项**
+
+对于小内存应用场景，建议关闭3DNR模块，减小内存占用。关闭方式为应用设置设备属性时，将 pipe_ctrl.bits.dnr3_enable 设置为0
 
 #### k_vicap_chn_attr
 
-【说明】VICAP设备属性
+**描述**
 
-【定义】
+VICAP设备属性
+
+**语法**
 
 ```c
 typedef struct {
@@ -3011,26 +2579,28 @@ typedef struct {
 } k_vicap_chn_attr;
 ```
 
-【成员】
+**成员**
 
-| **成员名称** | **描述**                 |
-| ------------ | ------------------------ |
-| out_win      | 输出窗口大小             |
-| crop_win     | 裁剪窗口大小             |
-| scale_win    | 缩放窗口大小             |
-| crop_enable  | 裁剪使能                 |
-| scale_enable | 缩放使能                 |
-| chn_enable   | 通道使能                 |
-| pix_format   | 输出像素格式             |
-| buffer_num   | 当前通道使用的缓冲区个数 |
-| buffer_size  | 缓冲区大小               |
-| alignment    | 缓冲区对齐方式           |
+| 成员名称 | 描述 |
+| --- | --- |
+| out_win | 输出窗口大小 |
+| crop_win | 裁剪窗口大小 |
+| scale_win | 缩放窗口大小 |
+| crop_enable | 裁剪使能 |
+| scale_enable | 缩放使能 |
+| chn_enable | 通道使能 |
+| pix_format | 输出像素格式 |
+| buffer_num | 当前通道使用的缓冲区个数 |
+| buffer_size | 缓冲区大小 |
+| alignment | 缓冲区对齐方式 |
 
 #### k_vicap_mirror
 
-【说明】vicap sensor mirror 功能
+**描述**
 
-【定义】
+vicap sensor mirror 功能
+
+**语法**
 
 ```c
 typedef enum {
@@ -3039,19 +2609,16 @@ VICAP_MIRROR_HOR = 1,
 VICAP_MIRROR_VER = 2,
 VICAP_MIRROR_BOTH = 3,
 } k_vicap_mirror;
-
 ```
 
-【成员】
+**成员**
 
-| **成员名称**                       | **描述**                    |
-|------------------------------------|-----------------------------|
-| VICAP_MIRROR_NONE          | sensor不需要mirror            |
-| VICAP_MIRROR_HOR           | sensor 横向mirror |
-| VICAP_MIRROR_VER           | sensor 纵向mirror              |
-| VICAP_MIRROR_BOTH          | sensor 横向和纵向mirror                       |
-
-【注意事项】
+| 成员名称 | 描述 |
+| --- | --- |
+| VICAP_MIRROR_NONE | sensor不需要mirror |
+| VICAP_MIRROR_HOR | sensor 横向mirror |
+| VICAP_MIRROR_VER | sensor 纵向mirror |
+| VICAP_MIRROR_BOTH | sensor 横向和纵向mirror |
 
 ### Sensor
 
@@ -3069,7 +2636,11 @@ VICAP_MIRROR_BOTH = 3,
 
 #### k_sensor_bayer_pattern
 
-【定义】sensor 输出的拜耳模式定义
+**描述**
+
+Sensor 输出的拜耳模式定义。
+
+**语法**
 
 ```c
 typedef enum {
@@ -3080,20 +2651,18 @@ BAYER_BGGR = 3,
 BAYER_BUTT } k_sensor_bayer_pattern;
 ```
 
-【成员】
+**成员**
 
-| **成员名称** | **描述** |
-|--------------|----------|
-| BAYER_RGGB   | RGGB模式 |
-| BAYER_GRBG   | GRBG模式 |
-| BAYER_GBRG   | GBRG模式 |
-| BAYER_BGGR   | BGGR模式 |
+| 成员名称 | 描述 |
+| --- | --- |
+| BAYER_RGGB | RGGB模式 |
+| BAYER_GRBG | GRBG模式 |
+| BAYER_GBRG | GBRG模式 |
+| BAYER_BGGR | BGGR模式 |
 
 #### k_sensor_exp_frame_type
 
-【说明】
-
-【定义】
+**语法**
 
 ```c
 typedef enum {
@@ -3104,20 +2673,22 @@ SENSOR_EXPO_FRAME_TYPE_4FRAMES = 3,
 SENSOR_EXPO_FRAME_TYPE_MAX } k_sensor_exp_frame_type;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**                   | **描述**           |
-|--------------------------------|--------------------|
-| SENSOR_EXPO_FRAME_TYPE_1FRAME  | 线性模式，单帧曝光 |
-| SENSOR_EXPO_FRAME_TYPE_2FRAMES | 2帧HDR曝光模式     |
-| SENSOR_EXPO_FRAME_TYPE_3FRAMES | 2帧HDR曝光模式     |
-| SENSOR_EXPO_FRAME_TYPE_4FRAMES | 4帧HDR曝光模式     |
+| 成员名称 | 描述 |
+| --- | --- |
+| SENSOR_EXPO_FRAME_TYPE_1FRAME | 线性模式，单帧曝光 |
+| SENSOR_EXPO_FRAME_TYPE_2FRAMES | 2帧HDR曝光模式 |
+| SENSOR_EXPO_FRAME_TYPE_3FRAMES | 2帧HDR曝光模式 |
+| SENSOR_EXPO_FRAME_TYPE_4FRAMES | 4帧HDR曝光模式 |
 
 #### k_sensor_exposure_param
 
-【说明】sensor曝光参数定义
+**描述**
 
-【定义】
+sensor曝光参数定义
+
+**语法**
 
 ```c
 typedef struct {
@@ -3127,19 +2698,21 @@ float exp_time[SENSOR_EXPO_FRAME_TYPE_MAX];
 } k_sensor_exposure_param;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**   | **描述** |
-|----------------|----------|
+| 成员名称 | 描述 |
+| --- | --- |
 | exp_frame_type | 曝光类型 |
-| gain           | 曝光增益 |
-| exp_time       | 曝光时间 |
+| gain | 曝光增益 |
+| exp_time | 曝光时间 |
 
 #### k_sensor_intg_time
 
-【说明】sensor曝光时间定义
+**描述**
 
-【定义】
+sensor曝光时间定义
+
+**语法**
 
 ```c
 typedef struct {
@@ -3148,38 +2721,40 @@ float intg_time[SENSOR_EXPO_FRAME_TYPE_MAX];
 } k_sensor_intg_time;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**   | **描述** |
-|----------------|----------|
+| 成员名称 | 描述 |
+| --- | --- |
 | exp_frame_type | 曝光类型 |
-| intg_time      | 积分时间 |
+| intg_time | 积分时间 |
 
 #### k_sensor_gain
 
-【说明】曝光增益定义
+**描述**
 
-【定义】
+传感器增益结构体，用于传递模拟增益或数字增益。
+
+**语法**
 
 ```c
 typedef struct {
-k_u8 exp_frame_type;
-float gain[SENSOR_EXPO_FRAME_TYPE_MAX];
+    float gain[4];
 } k_sensor_gain;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**   | **描述** |
-|----------------|----------|
-| exp_frame_type | 曝光类型 |
-| gain           | 曝光增益 |
+| 成员名称 | 描述 |
+| --- | --- |
+| gain | 增益数组，最多 4 个曝光帧。线性模式使用 `gain[SENSOR_LINEAR_PARAS]`，HDR 模式按对应曝光帧索引访问 |
 
 #### k_sensor_size
 
-【说明】sensor支持的图像尺寸定义
+**描述**
 
-【定义】
+sensor支持的图像尺寸定义
+
+**语法**
 
 ```c
 typedef struct {
@@ -3192,22 +2767,24 @@ k_u32 height;
 } k_sensor_size;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**  | **描述** |
-|---------------|----------|
-| bounds_width  | 宽度边界 |
+| 成员名称 | 描述 |
+| --- | --- |
+| bounds_width | 宽度边界 |
 | bounds_height | 高度边界 |
-| top           | 顶部边界 |
-| left          | 左边界   |
-| width         | 宽度     |
-| height        | 高度     |
+| top | 顶部边界 |
+| left | 左边界 |
+| width | 宽度 |
+| height | 高度 |
 
 #### k_sensor_ae_info
 
-【说明】ae参数配置
+**描述**
 
-【定义】
+ae参数配置
+
+**语法**
 
 ```c
 typedef struct {
@@ -3260,61 +2837,63 @@ k_u32 hdr_ratio;
 } k_sensor_ae_info;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**               | **描述**              |
-|----------------------------|-----------------------|
-| frame_length               | 帧长度                |
-| cur_frame_length           | 当前帧长度            |
-| one_line_exp_time          | 行曝光时间（单位：s） |
-| gain_accuracy              | Gain精度              |
-| min_gain                   | 最小增益              |
-| max_gain                   | 最大增益              |
-| integration_time_increment | 积分时间的增量        |
-| gain_increment             | 增益的增量            |
-| max_long_integraion_line   | 最大长帧积分行        |
-| min_long_integraion_line   | 最小长帧积分行        |
-| max_integraion_line        | 最大中帧积分行        |
-| min_integraion_line        | 最小中帧积分行        |
-| max_vs_integraion_line     | 最大短帧积分行        |
-| min_vs_integraion_line     | 最小短帧积分行        |
-| max_long_integraion_time   | 最大长帧积时间        |
-| min_long_integraion_time   | 最小长帧积时间        |
-| max_integraion_time        | 最大中帧积时间        |
-| min_integraion_time        | 最小中帧积时间        |
-| max_vs_integraion_time     | 最大短帧积时间        |
-| min_vs_integraion_time     | 最小短帧积时间        |
-| cur_long_integration_time  | 当前长帧积分时间      |
-| cur_integration_time       | 当前帧积分时间        |
-| cur_vs_integration_time    | 当前短帧积分时间      |
-| cur_long_gain              | 当前长帧增益          |
-| cur_long_again             | 当前长帧模拟增益      |
-| cur_long_dgain             | 当前长帧数字增益      |
-| cur_gain                   | 当前帧增益            |
-| cur_again                  | 当前帧模拟增益        |
-| cur_dgain                  | 当前帧数字增益        |
-| cur_vs_gain                | 当前短帧增益          |
-| cur_vs_again               | 当前短帧模拟增益      |
-| cur_vs_dgain               | 当前短帧数字增益      |
-| long_gain                  | 长帧增益              |
-| gain                       | 中增益                |
-| vs_gain                    | 短帧增益              |
-| a_long_gain                | 长帧模拟增益          |
-| a_gain                     | 中帧模拟增益          |
-| a_vs_gain                  | 短帧模拟增益          |
-| d_long_gain                | 长帧数字增益          |
-| d_gain                     | 中帧数字增益          |
-| d_vs_gain                  | 短帧数字增益          |
-| max_fps                    | 最大帧率              |
-| min_fps                    | 最小帧率              |
-| cur_fps                    | 当前帧率              |
-| hdr_ratio                  | HDR 比率              |
+| 成员名称 | 描述 |
+| --- | --- |
+| frame_length | 帧长度 |
+| cur_frame_length | 当前帧长度 |
+| one_line_exp_time | 行曝光时间（单位：s） |
+| gain_accuracy | Gain精度 |
+| min_gain | 最小增益 |
+| max_gain | 最大增益 |
+| integration_time_increment | 积分时间的增量 |
+| gain_increment | 增益的增量 |
+| max_long_integraion_line | 最大长帧积分行 |
+| min_long_integraion_line | 最小长帧积分行 |
+| max_integraion_line | 最大中帧积分行 |
+| min_integraion_line | 最小中帧积分行 |
+| max_vs_integraion_line | 最大短帧积分行 |
+| min_vs_integraion_line | 最小短帧积分行 |
+| max_long_integraion_time | 最大长帧积时间 |
+| min_long_integraion_time | 最小长帧积时间 |
+| max_integraion_time | 最大中帧积时间 |
+| min_integraion_time | 最小中帧积时间 |
+| max_vs_integraion_time | 最大短帧积时间 |
+| min_vs_integraion_time | 最小短帧积时间 |
+| cur_long_integration_time | 当前长帧积分时间 |
+| cur_integration_time | 当前帧积分时间 |
+| cur_vs_integration_time | 当前短帧积分时间 |
+| cur_long_gain | 当前长帧增益 |
+| cur_long_again | 当前长帧模拟增益 |
+| cur_long_dgain | 当前长帧数字增益 |
+| cur_gain | 当前帧增益 |
+| cur_again | 当前帧模拟增益 |
+| cur_dgain | 当前帧数字增益 |
+| cur_vs_gain | 当前短帧增益 |
+| cur_vs_again | 当前短帧模拟增益 |
+| cur_vs_dgain | 当前短帧数字增益 |
+| long_gain | 长帧增益 |
+| gain | 中增益 |
+| vs_gain | 短帧增益 |
+| a_long_gain | 长帧模拟增益 |
+| a_gain | 中帧模拟增益 |
+| a_vs_gain | 短帧模拟增益 |
+| d_long_gain | 长帧数字增益 |
+| d_gain | 中帧数字增益 |
+| d_vs_gain | 短帧数字增益 |
+| max_fps | 最大帧率 |
+| min_fps | 最小帧率 |
+| cur_fps | 当前帧率 |
+| hdr_ratio | HDR 比率 |
 
 #### k_sensor_mode
 
-【说明】sensor模式参数
+**描述**
 
-【定义】
+sensor模式参数
+
+**语法**
 
 ```c
 typedef struct {
@@ -3332,29 +2911,31 @@ k_sensor_reg_list *reg_list;
 } k_sensor_mode;
 ```
 
-【成员】
+**成员**
 
-| **成员名称**   | **描述**                 |
-|----------------|--------------------------|
-| index          | 当前模式索引             |
-| sensor_type    | Sensor配置类型           |
-| size           | 当前模式sensor尺寸       |
-| fps            | 帧率                     |
-| hdr_mode       | HDR模式                  |
-| stitching_mode | HDR stiching模式         |
-| bit_width      | 输出数据宽度             |
-| bayer_pattern  | 拜耳模式                 |
-| mipi_info      | MIPI参数信息             |
-| ae_info        | AE参数信息               |
-| reg_list       | 当前模式的寄存器配置列表 |
-| otp_type          | otp 类型：sensor 自用的和user             |
-| otp_date    | otp数据           |
+| 成员名称 | 描述 |
+| --- | --- |
+| index | 当前模式索引 |
+| sensor_type | Sensor配置类型 |
+| size | 当前模式sensor尺寸 |
+| fps | 帧率 |
+| hdr_mode | HDR模式 |
+| stitching_mode | HDR stiching模式 |
+| bit_width | 输出数据宽度 |
+| bayer_pattern | 拜耳模式 |
+| mipi_info | MIPI参数信息 |
+| ae_info | AE参数信息 |
+| reg_list | 当前模式的寄存器配置列表 |
+| otp_type | otp 类型：sensor 自用的和user |
+| otp_date | otp数据 |
 
 #### k_sensor_otp_date
 
-【说明】sensor otp参数
+**描述**
 
-【定义】
+sensor otp参数
+
+**语法**
 
 ```c
 typedef struct {
@@ -3363,492 +2944,35 @@ k_u8 otp_date[20];
 } k_sensor_otp_date;
 ```
 
-【成员】
-
-| **成员名称**   | **描述**                 |
-|----------------|--------------------------|
-| otp_type          | otp 类型：sensor 自用的和user             |
-| otp_date    | otp数据           |
-
-## MAPI
-
-该功能模块提供以下API：
-
-- [kd_mapi_vicap_get_sensor_fd]
-- [kd_mapi_vicap_get_sensor_info]
-- [kd_mapi_vicap_set_dev_attr]
-- [kd_mapi_vicap_set_chn_attr]
-- [kd_mapi_vicap_start]
-- [kd_mapi_vicap_stop]
-- [kd_mapi_vicap_dump_frame]
-- [kd_mapi_vicap_release_frame]
-- [kd_mapi_vicap_set_vi_drop_frame]
-- [kd_mapi_vicap_set_mclk]
-- [kd_mapi_vicap_tuning]
-- [kd_mapi_isp_ae_get_roi]
-- [kd_mapi_isp_ae_set_roi]
-- [kd_mapi_sensor_otpdata_get]
-
-### API
-
-#### kd_mapi_vicap_get_sensor_fd
-
-【描述】
-
-根据指定的sensor获取文件描述符
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_get_sensor_fd(k_vicap_sensor_attr *sensor_attr)
-```
-
-【参数】
-
-| **参数名称** | **描述**       | **输入/输出** |
-|--------------|----------------|---------------|
-| sensor_attr  | Sensor属性 | 输入 & 输出     |
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_vicap_get_sensor_info
-
-【描述】
-
-根据指定的sensor配置类型获取sensor配置信息，参见[kd_mpi_vicap_get_sensor_info](#kd_mpi_vicap_get_sensor_info)，将 `sensor_type` 放入 `sensor_info.sensor_type` ，用法一致
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_get_sensor_info(k_vicap_sensor_info *sensor_info)
-```
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_vicap_set_dev_attr
-
-【描述】
-
-设置VICAP设备属性，参见[kd_mpi_vicap_set_dev_attr](#kd_mpi_vicap_set_dev_attr)，将 `dev_num` 放入 `dev_info.vicap_dev`，用法一致
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_set_dev_attr(k_vicap_dev_set_info dev_info)
-```
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_vicap_set_chn_attr
-
-【描述】
-
-设置VICAP通道属性，参见[kd_mpi_vicap_set_chn_attr](#kd_mpi_vicap_set_chn_attr)，将 `dev_num` 放入 `chn_info.vicap_dev`，将 `chn_num` 放入 `chn_info.vicap_chn`，用法一致
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_set_chn_attr(k_vicap_chn_set_info chn_info)
-```
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_vicap_start
-
-【描述】
-
-[kd_mpi_vicap_init](#kd_mpi_vicap_init) + [kd_mpi_vicap_start_stream](#kd_mpi_vicap_start_stream)
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_start(k_vicap_dev vicap_dev)
-```
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_vicap_stop
-
-【描述】
-
-[kd_mpi_vicap_stop_stream](#kd_mpi_vicap_stop_stream) + [kd_mpi_vicap_deinit](#kd_mpi_vicap_deinit)
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_stop(k_vicap_dev vicap_dev)
-```
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_vicap_dump_frame
-
-【描述】
-
-根据指定的设备和输出通道dump vicap数据，参见[kd_mpi_vicap_dump_frame](#kd_mpi_vicap_dump_frame)
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_dump_frame(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vicap_dump_format foramt, k_video_frame_info *vf_info, k_u32 milli_sec)
-```
-
-【参数】
-
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| dev_num      | VICAP设备号     | 输入          |
-| chn_num      | VICAP输出通道号 | 输入          |
-| foramt       | Dump数据类型    | 输入          |
-| vf_info      | Dump帧信息      | 输出          |
-| milli_sec    | 超时时间        | 输入          |
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_vicap_release_frame
-
-【描述】
-
-释放dump数据帧，参见[kd_mpi_vicap_dump_release](#kd_mpi_vicap_dump_release)
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_release_frame(k_vicap_dev dev_num, k_vicap_chn chn_num, const k_video_frame_info *vf_info)
-```
-
-【参数】
-
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| dev_num      | VICAP设备号     | 输入          |
-| chn_num      | VICAP输出通道号 | 输入          |
-| vf_info      | Dump帧信息      | 输入          |
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_vicap_set_vi_drop_frame
-
-【描述】
-
-设置硬件丢帧，参见[kd_mpi_vicap_set_vi_drop_frame](#kd_mapi_vicap_set_vi_drop_frame)
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_set_vi_drop_frame(k_vicap_csi_num csi, k_vicap_drop_frame *frame, k_bool enable)
-```
-
-【参数】
-
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| csi         | VICAP设备号     | 输入          |
-| frame        | 结构体，见下  | |
-| m | 每隔 m 帧丢 n 帧| 输入 |
-| n | 每隔 m 帧丢 n 帧| 输入 |
-| mode | hdr mode | 输入 |
-| enable       | 是否开启 | 输入 |
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_vicap_set_mclk
-
-【描述】
-
-设置 MCLK 频率，参见[kd_mpi_vicap_set_mclk](#kd_mpi_vicap_set_mclk)
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_set_mclk(k_vicap_mclk_id id, k_vicap_mclk_sel sel, k_u8 mclk_div, k_u8 mclk_en)
-```
-
-【参数】
-
-| **参数名称** | **描述**        | **输入/输出** |
-|--------------|-----------------|---------------|
-| id         | MCLK ID     | 输入          |
-| sel | 时钟源 | 输入 |
-| mclk_div | 分频系数 | 输入 |
-| mclk_en | 是否开启 | 输入 |
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_vicap_tuning
-
-【描述】
-
-用于处理 tuning client 发送的命令
-
-【语法】
-
-```c
-k_s32 kd_mapi_vicap_tuning(char* string, k_u32 size, char** response, k_u32* response_len)
-```
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_vicap_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_isp_ae_get_roi
-
-【描述】
-
-获取 AE ROI 配置
-
-【语法】
-
-```c
-k_s32 kd_mapi_isp_ae_get_roi(k_vicap_dev dev_num, k_isp_ae_roi *ae_roi)
-```
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_isp_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_isp_ae_set_roi
-
-【描述】
-
-设置 AE ROI
-
-【语法】
-
-```c
-k_s32 kd_mapi_isp_ae_set_roi(k_vicap_dev dev_num, k_isp_ae_roi ae_roi)
-```
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_isp_api.h
-- 库文件：libmapi.a
-
-#### kd_mapi_sensor_otpdata_get
-
-【描述】
-
-获取sensor otp 数据
-
-【语法】
-
-```c
-k_s32 kd_mapi_sensor_otpdata_get(k_s32 sensor_type, k_sensor_otp_date *otp_data)
-```
-
-【返回值】
-
-| **返回值** | **描述**               |
-|------------|------------------------|
-| 0          | 成功。                 |
-| 非0        | 失败，参考错误码定义。 |
-
-【芯片差异】
-
-无。
-
-【需求】
-
-- 头文件：mapi_isp_api.h
-- 库文件：libmapi.a
+**成员**
+
+| 成员名称 | 描述 |
+| --- | --- |
+| otp_type | otp 类型：sensor 自用的和user |
+| otp_date | otp数据 |
 
 ## 错误码
 
 表 41 VICAP API 错误码
 
-| 错误代码   | 宏定义                    | 描述                                         |
-|------------|---------------------------|----------------------------------------------|
-| 0xA0158001 | K_ERR_VICAP_INVALID_DEVID | 设备 ID 超出合法范围                         |
-| 0xA0158002 | K_ERR_VICAP_INVALID_CHNID | 通道 ID 超出合法范围                         |
-| 0xA0158003 | K_ERR_VICAP_ILLEGAL_PARAM | 参数超出合法范围                             |
-| 0xA0158004 | K_ERR_VICAP_EXIST         | 试图申请或者创建已经存在的设备、通道或者资源 |
-| 0xA0158005 | K_ERR_VICAP_UNEXIST       | 试图使用或者销毁不存在的设备、通道或者资源   |
-| 0xA0158006 | K_ERR_VICAP_NULL_PTR      | 函数参数中有空指针                           |
-| 0xA0158007 | K_ERR_VICAP_NOT_CONFIG    | 使用前未配置                                 |
-| 0xA0158008 | K_ERR_VICAP_NOT_SUPPORT   | 不支持的参数或者功能                         |
-| 0xA0158009 | K_ERR_VICAP_NOT_PERM      | 该操作不允许，如试图修改静态配置参数         |
-| 0xA015800C | K_ERR_VICAP_NOMEM         | 分配内存失败，如系统内存不足                 |
-| 0xA015800D | K_ERR_VICAP_NOBUF         | 分配缓存失败，如申请的数据缓冲区太大         |
-| 0xA015800E | K_ERR_VICAP_BUF_EMPTY     | 缓冲区中无数据                               |
-| 0xA015800F | K_ERR_VICAP_BUF_FULL      | 缓冲区中数据满                               |
-| 0xA0158010 | K_ERR_VICAP_NOTREADY      | 系统没有初始化或没有加载相应模块             |
-| 0xA0158011 | K_ERR_VICAP_BADADDR       | 地址超出合法范围                             |
-| 0xA0158012 | K_ERR_VICAP_BUSY          | VICAP系统忙                                  |
+| 错误代码 | 宏定义 | 描述 |
+| --- | --- | --- |
+| 0xA0158001 | K_ERR_VICAP_INVALID_DEVID | 设备 ID 超出合法范围 |
+| 0xA0158002 | K_ERR_VICAP_INVALID_CHNID | 通道 ID 超出合法范围 |
+| 0xA0158003 | K_ERR_VICAP_ILLEGAL_PARAM | 参数超出合法范围 |
+| 0xA0158004 | K_ERR_VICAP_EXIST | 试图申请或者创建已经存在的设备、通道或者资源 |
+| 0xA0158005 | K_ERR_VICAP_UNEXIST | 试图使用或者销毁不存在的设备、通道或者资源 |
+| 0xA0158006 | K_ERR_VICAP_NULL_PTR | 函数参数中有空指针 |
+| 0xA0158007 | K_ERR_VICAP_NOT_CONFIG | 使用前未配置 |
+| 0xA0158008 | K_ERR_VICAP_NOT_SUPPORT | 不支持的参数或者功能 |
+| 0xA0158009 | K_ERR_VICAP_NOT_PERM | 该操作不允许，如试图修改静态配置参数 |
+| 0xA015800C | K_ERR_VICAP_NOMEM | 分配内存失败，如系统内存不足 |
+| 0xA015800D | K_ERR_VICAP_NOBUF | 分配缓存失败，如申请的数据缓冲区太大 |
+| 0xA015800E | K_ERR_VICAP_BUF_EMPTY | 缓冲区中无数据 |
+| 0xA015800F | K_ERR_VICAP_BUF_FULL | 缓冲区中数据满 |
+| 0xA0158010 | K_ERR_VICAP_NOTREADY | 系统没有初始化或没有加载相应模块 |
+| 0xA0158011 | K_ERR_VICAP_BADADDR | 地址超出合法范围 |
+| 0xA0158012 | K_ERR_VICAP_BUSY | VICAP系统忙 |
 
 ## 调试信息
 

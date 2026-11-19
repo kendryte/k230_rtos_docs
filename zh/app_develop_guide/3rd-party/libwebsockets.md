@@ -1,4 +1,4 @@
-# libwebsockets 示例
+# libwebsockets 使用示例
 
 ## 简介
 
@@ -21,7 +21,7 @@ K230 平台集成的 libwebsockets 具备以下能力：
 
 K230 RTOS SDK 提供三个 libwebsockets 示例：
 
-#### 1. ws_server - WebSocket Echo 服务端
+#### ws_server - WebSocket Echo 服务端
 
 一个简单的 WebSocket Echo 服务端：
 
@@ -29,7 +29,7 @@ K230 RTOS SDK 提供三个 libwebsockets 示例：
 - 将收到的文本消息原样回显给客户端
 - 支持命令行参数配置端口号
 
-#### 2. ws_client - WebSocket 客户端
+#### ws_client - WebSocket 客户端
 
 一个 WebSocket 客户端示例：
 
@@ -38,7 +38,7 @@ K230 RTOS SDK 提供三个 libwebsockets 示例：
 - 支持命令行参数配置服务器地址、端口、路径和消息内容
 - 内置超时机制（默认 10 秒）
 
-#### 3. ws_poll_test - 连接隔离测试
+#### ws_poll_test - 连接隔离测试
 
 一个用于验证 RT-Smart / SAL / lwIP 网络栈 `connect()` + `poll(POLLOUT)` 行为的测试工具：
 

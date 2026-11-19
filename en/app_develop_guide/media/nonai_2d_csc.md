@@ -1,4 +1,4 @@
-# Nonai_csc Demo
+# Image Format Conversion (NonAI 2D CSC) Example
 
 ## Introduction
 
@@ -27,9 +27,9 @@ sample_csc.elf
 The input parameters are as follows:
 
 | Parameter | Description | Default Value |
-|--------|------|--------|
-| -o     | Encoded 265 file | -      |
-| -vo     | Display device type   | -      |
+| --- | --- | --- |
+| -o | Encoded 265 file | - |
+| -vo | Display device type | - |
 
 ## Example
 
@@ -38,7 +38,7 @@ The input parameters are as follows:
 After running:
 
 - The real-time camera image will be displayed on HDMI;
-- Starting from the 90th frame of the encoding stream, the OSD and border positions are dynamically updated;
+- Starting at frame 90 of the encoded stream, update the OSD and border positions dynamically.
 - Meanwhile, the processed RGB888 and RGB565 frames are saved as /data/out_2d_rgb888.rgb and /data/out_2d_rgb565.rgb;
 - The video is output to the specified display;
 - Press the q key on the keyboard to exit the program.
@@ -51,6 +51,6 @@ After running:
 ![RGB565](https://www.kendryte.com/api/post/attachment?id=826)
 ![RGB888](https://www.kendryte.com/api/post/attachment?id=827)
 
-```{admonition} Tip
+```{admonition} Message
 For the specific interfaces of the nonai_2d module, please refer to the [API Documentation](../../api_reference/mpp/nonai_2d.md)
 ```

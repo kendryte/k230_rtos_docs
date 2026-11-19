@@ -1,4 +1,4 @@
-# Nonai_2D Demo
+# Image Overlay (NonAI 2D) Example
 
 ## Introduction
 
@@ -19,11 +19,11 @@ Assuming you have already compiled this Demo correctly. After starting the devel
 The input parameters are as follows:
 
 | Parameter | Description | Default Value |
-|--------|------|--------|
-| -i     | Input filename | -      |
-| -w     | Image width   | -      |
-| -h     | Image height   | -      |
-| -o     | Output filename | -      |
+| --- | --- | --- |
+| -i | Input filename | - |
+| -w | Image width | - |
+| -h | Image height | - |
+| -o | Output filename | - |
 
 ## Example
 
@@ -36,6 +36,6 @@ The input parameters are as follows:
 The output file can be exported to the local machine and viewed using YUV playback software.
 ![osd](https://www.kendryte.com/api/post/attachment?id=825)
 
-```{admonition} Tip
+```{admonition} Message
 For specific interfaces of the nonai_2d module, please refer to [API Documentation](../../api_reference/mpp/nonai_2d.md)
 ```

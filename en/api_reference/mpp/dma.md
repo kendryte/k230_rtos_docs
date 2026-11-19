@@ -1,1171 +1,347 @@
-# K230 DMA API Reference
+# Image Rotation and Memory Copy (GSDMA) API Reference
 
 ## Overview
 
-### Overview
+GSDMA provides two types of functionality: GDMA for image rotation and mirroring, and SDMA for memory copy and fill. The current user interface is located in `mpi_gsdma_api.h`, data types are located in `k_gsdma_comm.h`, and it links against `libgsdma.a`.
 
-GSDMA: DMA stands for Direct Memory Access, which copies data from one address space to another, providing high-speed data transfer between memories. GDMA stands for Graphic Direct Memory Access, responsible for copying images in memory to another block of memory, and can simultaneously complete functions such as image rotation and mirroring. SDMA stands for System Direct Memory Access, responsible for copying data in memory to another block of memory, which is the traditional meaning of DMA.
+Applications submit operations as tasks and do not need to use the legacy channel creation, channel startup, and frame retrieval processes. If rotation or mirroring is only being configured for VO display, directly configure [the layer's `func` attribute](display.md#k_vo_layer_attr).
 
-The software code provides each function of the GSDMA hardware to users in the form of APIs, helping users quickly implement image transfer, rotation, mirroring, 2D functions, and data transfer functions. At the same time, functions such as module status information statistics are implemented.
-
-### Function Description
-
-Abstract the dma hardware as a device with eight channels, among which channels 0\~3 are gdma channels, and channels 4\~7 are sdma channels.
-
-#### gdma
-
-Users use gdma to implement image rotation and mirroring. The main calling process is as follows:
-
-1. Configure the dma device properties;
-1. Start the dma device. After calling this function, the driver will automatically apply for VB space as the data buffer for the destination address;
-1. Configure the gdma channel properties;
-1. Start the gdma channel;
-1. The user applies for VB space in user mode as the source data buffer, and calls kd_mpi_dma_send_frame to send the source address of the data to gdma;
-1. The driver will transfer the data from the source address to the destination address data buffer applied for in step 2;
-1. The user calls kd_mpi_dma_get_frame to obtain the data address in the destination address.
-
-#### sdma
-
-Users use sdma to implement data movement. The main calling process is as follows:
-
-1. Configure the dma device properties;
-1. Start the dma device. After calling this function, the driver will automatically apply for VB space as the data buffer for the destination address;
-1. Configure the sdma channel properties;
-1. Start the sdma channel;
-1. The user applies for VB space in user mode as the source data buffer, and calls kd_mpi_dma_send_frame to send the source address of the data to sdma;
-1. The driver will transfer the data from the source address to the destination address data buffer applied for in step 2;
-1. The user calls kd_mpi_dma_get_frame to obtain the data address in the destination address.
+Except for pointer-returning interfaces, the following interfaces return `0` to indicate success and non-`0` to indicate failure. Before processing images, VB should be initialized and physical memory prepared; see [System Control](mpp_sys.md).
 
 ## API Reference
 
-### DMA Usage
+### Device Management
 
-This function module provides the following APIs:
+#### Initialization and Device Attributes
 
-- [kd_mpi_dma_set_dev_attr](#kd_mpi_dma_set_dev_attr)
-- [kd_mpi_dma_get_dev_attr](#kd_mpi_dma_get_dev_attr)
-- [kd_mpi_dma_start_dev](#kd_mpi_dma_start_dev)
-- [kd_mpi_dma_stop_dev](#kd_mpi_dma_stop_dev)
-- [kd_mpi_dma_set_chn_attr](#kd_mpi_dma_set_chn_attr)
-- [kd_mpi_dma_get_chn_attr](#kd_mpi_dma_get_chn_attr)
-- [kd_mpi_dma_start_chn](#kd_mpi_dma_start_chn)
-- [kd_mpi_dma_stop_chn](#kd_mpi_dma_stop_chn)
-- [kd_mpi_dma_send_frame](#kd_mpi_dma_send_frame)
-- [kd_mpi_dma_get_frame](#kd_mpi_dma_get_frame)
-- [kd_mpi_dma_release_frame](#kd_mpi_dma_release_frame)
+**Description**
 
-#### kd_mpi_dma_set_dev_attr
+Initializes/deinitializes GSDMA and sets or reads device attributes.
 
-【Description】
-
-Configure dma device attributes.
-
-【Syntax】
+**Syntax**
 
 ```c
-k_s32 kd_mpi_dma_set_dev_attr(k_dma_dev_attr_t *attr);
+k_s32 kd_mpi_gsdma_init(void);
+k_s32 kd_mpi_gsdma_deinit(void);
+k_s32 kd_mpi_gsdma_set_dev_attr(k_gsdma_dev_attr_t *attr);
+k_s32 kd_mpi_gsdma_get_dev_attr(k_gsdma_dev_attr_t *attr);
 ```
 
-【Parameters】
-
-| Parameter Name | Description                          | Input/Output |
-|----------|---------------------------|-----------|
-| attr     | Pointer to the dma device attribute structure.  | Input      |
-
-【Return Value】
-
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
-
-【Chip Differences】
-
-None.
-
-【Requirements】
-
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
-
-【Note】
-
-None
-
-【Example】
-
-None
-
-【Related Topics】
-
-[k_dma_dev_attr_t](#k_dma_dev_attr_t)
-
-#### kd_mpi_dma_get_dev_attr
-
-【Description】
-
-Get the configured dma device attributes.
-
-【Syntax】
-
-```c
-k_s32 kd_mpi_dma_get_dev_attr(k_dma_dev_attr_t *attr);
-```
-
-【Parameters】
-
-| Parameter Name | Description                   | Input/Output |
-|----------|------------------------|-----------|
-| attr     | Pointer to the dma device attribute structure | Input      |
-
-【Return Value】
-
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
-
-【Chip Differences】
-
-None
-
-【Requirements】
-
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
-
-【Note】
-
-The dma device attributes can only be obtained after the dma device attributes have been configured.
-
-【Example】
-
-None
-
-【Related Topics】
-
-[k_dma_dev_attr_t](#k_dma_dev_attr_t)
-
-#### kd_mpi_dma_start_dev
-
-【Description】
-
-Start the dma device.
-
-【Syntax】
-
-```c
-k_s32 kd_mpi_dma_start_dev();
-```
-
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|----------|------|-----------|
-| None       | None   | None        |
+| --- | --- | --- |
+| attr | Device attributes. `set` uses it as input, `get` uses it as output, and the type is `k_gsdma_dev_attr_t`. | Input/Output |
 
-【Return Value】
+**Return Values**
 
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
+| Return Value | Description |
+| --- | --- |
+| `0` | Success. |
+| Non-`0` | Failure. See the corresponding module error codes. |
 
-【Chip Differences】
+**Requirements**
 
-None
+- Header file: `mpi_gsdma_api.h`
+- Library file: `libgsdma.a`
 
-【Requirements】
+**Notes**
 
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
+Initialize before use, and deinitialize only after all tasks have completed. Device attributes are used for performance tuning and usually do not need to be modified by ordinary applications.
 
-【Note】
+### Image Rotation and Mirroring
 
-- This function can be called to start the dma only after the dma device attributes have been configured.
+#### kd_mpi_gsdma_send_frame
 
-【Example】
+**Description**
 
-None
+Rotates or mirrors the source image into the destination VB block provided by the application and returns the result through the destination frame description.
 
-【Related Topics】
-
-None
-
-#### kd_mpi_dma_stop_dev
-
-【Description】
-
-Stop the dma device.
-
-【Syntax】
+**Syntax**
 
 ```c
-kd_mpi_dma_stop_dev();
+k_s32 kd_mpi_gsdma_send_frame(k_gdma_chn_cfg_t* cfg, k_video_frame_info* src_frame, k_video_frame_info* dst_frame, k_vb_blk_handle blk_handle, k_s32 timeout_ms);
 ```
 
-【Parameters】
+**Parameters**
 
 | Parameter Name | Description | Input/Output |
-|----------|------|-----------|
-| None       | None   | None        |
+| --- | --- | --- |
+| cfg | Rotation/mirroring configuration. Set `rotation`; there is no need to manually set the internally used `dst_type`. | Input |
+| src_frame | Source image frame description. | Input |
+| dst_frame | Destination image frame description. | Output |
+| blk_handle | Destination VB block provided by the application. | Input |
+| timeout_ms | Wait time in milliseconds; `-1` means wait indefinitely. | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
+| Return Value | Description |
+| --- | --- |
+| `0` | Success. |
+| Non-`0` | Failure. See the error codes for the corresponding module. |
 
-【Chip Differences】
+**Requirements**
 
-None
+- Header file: `mpi_gsdma_api.h`
+- Library file: `libgsdma.a`
 
-【Requirements】
+**Notes**
 
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
+The destination block must have enough capacity to hold the processing result. The width and height are swapped for 90°/270° rotations. The source frame and destination VB block are managed by the caller.
 
-【Note】
+#### kd_mpi_gsdma_send_buffer
 
-- This function can be called to stop the dma device only after the dma device has been started.
+**Description**
 
-【Example】
+Writes the rotation or mirroring result to the specified physical memory.
 
-None
-
-【Related Topics】
-
-None
-
-#### kd_mpi_dma_set_chn_attr
-
-【Description】
-
-Configure dma channel attributes.
-
-【Syntax】
+**Syntax**
 
 ```c
-k_s32 kd_mpi_dma_set_chn_attr(k_u8 chn_num, k_dma_chn_attr_u *attr);
+k_s32 kd_mpi_gsdma_send_buffer(k_gdma_chn_cfg_t* cfg, k_video_frame_info* src_frame, k_u64 buffer_phys_addr, k_u64 buffer_size, k_s32 timeout_ms);
 ```
 
-【Parameters】
+**Parameters**
 
-| Parameter Name | Description                                                                                                                             | Input/Output |
-|----------|----------------------------------------------------------------------------------------------------------------------------------|-----------|
-| chn_num  | Channel number                                                                                                                           | Input      |
-| attr     | Dma channel attributes. This parameter is a union, which can be used to configure gdma channel attributes or sdma channel attributes. Channels 0\~3 are gdma, and channels 4\~7 are sdma | Input      |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| cfg | Rotation/mirroring configuration. | Input |
+| src_frame | Source image frame description. | Input |
+| buffer_phys_addr | Destination physical address. | Input |
+| buffer_size | Destination capacity in bytes. | Input |
+| timeout_ms | Wait timeout in milliseconds. | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
+| Return Value | Description |
+| --- | --- |
+| `0` | Success. |
+| Non-`0` | Failure. See the error codes for the corresponding module. |
 
-【Chip Differences】
+**Requirements**
 
-None
+- Header file: `mpi_gsdma_api.h`
+- Library file: `libgsdma.a`
 
-【Requirements】
+### Memory Copying and Filling
 
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
+#### kd_mpi_gsdma_sdma_memcpy
 
-【Note】
+**Description**
 
-None
+Copies data between physical memory regions.
 
-【Example】
-
-None
-
-【Related Topics】
-
-[k_dma_chn_attr_u](#k_dma_chn_attr_u)
-
-#### kd_mpi_dma_get_chn_attr
-
-【Description】
-
-Get the configured dma channel attributes.
-
-【Syntax】
+**Syntax**
 
 ```c
-k_s32 kd_mpi_dma_get_chn_attr(k_u8 chn_num, k_dma_chn_attr_u *attr);
+k_s32 kd_mpi_gsdma_sdma_memcpy(k_sdma_memcpy_t* cfg);
 ```
 
-【Parameters】
+**Parameters**
 
-| Parameter Name | Description                                                                                                                             | Input/Output |
-|----------|----------------------------------------------------------------------------------------------------------------------------------|-----------|
-| chn_num  | Channel number                                                                                                                           | Input      |
-| attr     | Dma channel attributes. This parameter is a union, which can be used to obtain gdma channel attributes or sdma channel attributes. Channels 0\~3 are gdma, and channels 4\~7 are sdma | Output      |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| cfg | Source/destination physical address, number of bytes to copy, and timeout configuration, of type `k_sdma_memcpy_t`. | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
+| Return Value | Description |
+| --- | --- |
+| `0` | Success. |
+| Non-`0` | Failure. See the error codes for the corresponding module. |
 
-【Chip Differences】
+**Requirements**
 
-None
+- Header file: `mpi_gsdma_api.h`
+- Library file: `libgsdma.a`
 
-【Requirements】
+#### kd_mpi_gsdma_sdma_memset
 
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
+**Description**
 
-【Note】
+Fills physical memory with a fixed value of 1, 2, or 4 bytes.
 
-- The dma channel attributes can only be obtained after the dma channel attributes have been configured.
-
-【Example】
-
-None
-
-【Related Topics】
-
-[k_dma_chn_attr_u](#k_dma_chn_attr_u)
-
-#### kd_mpi_dma_start_chn
-
-【Description】
-
-Start the dma channel.
-
-【Syntax】
+**Syntax**
 
 ```c
-k_s32 kd_mpi_dma_start_chn(k_u8 chn_num);
+k_s32 kd_mpi_gsdma_sdma_memset(k_sdma_memset_t* cfg);
 ```
 
-【Parameters】
+**Parameters**
 
-| Parameter Name | Description     | Input/Output |
-|----------|----------|-----------|
-| chn_num  | Channel number. | Input      |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| cfg | Destination physical address, number of bytes, fill value, data width, and timeout configuration, of type `k_sdma_memset_t`. | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
+| Return Value | Description |
+| --- | --- |
+| `0` | Success. |
+| Non-`0` | Failure. See the error codes for the corresponding module. |
 
-【Chip Differences】
+**Requirements**
 
-None
+- Header file: `mpi_gsdma_api.h`
+- Library file: `libgsdma.a`
 
-【Requirements】
+#### kd_mpi_dma_memcpy / kd_mpi_dma_memset
 
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
+**Description**
 
-【Note】
+Provides auxiliary interfaces with parameter forms similar to those of `memcpy` and `memset`.
 
-- The dma channel can be started only after the dma device has been configured and started, and the dma channel attributes have been configured.
-
-【Example】
-
-None
-
-【Related Topics】
-
-None
-
-#### kd_mpi_dma_stop_chn
-
-【Description】
-
-Pause the dma channel.
-
-【Syntax】
+**Syntax**
 
 ```c
-k_s32 kd_mpi_dma_stop_chn(k_u8 chn_num);
+void *kd_mpi_dma_memcpy(void *dst, const void *src, size_t n);
+void *kd_mpi_dma_memset(void *dst, int c, size_t n);
 ```
 
-【Parameters】
+**Parameters**
 
-| Parameter Name | Description     | Input/Output |
-|----------|----------|-----------|
-| chn_num  | Channel number. | Input      |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| dst | Destination pointer. | Input |
+| src | Source pointer, used by the copy interface. | Input |
+| c | Byte fill value, used by the fill interface. | Input |
+| n | Number of bytes for the operation. | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
+Returns a pointer. Applications that require status codes should use the corresponding `kd_mpi_gsdma_sdma_*` interface.
 
-【Chip Differences】
+**Requirements**
 
-None
+- Header file: `mpi_gsdma_api.h`
+- Library file: `libgsdma.a`
 
-【Requirements】
+**Notes**
 
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
+Use the `kd_mpi_gsdma_sdma_*` interface when physical addresses, timeouts, and transfer status checks must be explicitly specified.
 
-【Note】
+#### kd_mpi_gsdma_mem_transfer
 
-- This function can be called to stop the dma channel only after the dma channel has been started.
+**Description**
 
-【Example】
+Performs one-dimensional or two-dimensional SDMA transfers. It is suitable for scenarios requiring fine-grained control over transfer parameters.
 
-None
-
-【Related Topics】
-
-None
-
-#### kd_mpi_dma_send_frame
-
-【Description】
-
-Send data from user space to the destination address.
-
-【Syntax】
+**Syntax**
 
 ```c
-k_s32 kd_mpi_dma_send_frame(k_u8 chn_num, k_video_frame_info *df_info, k_s32 millisec);
+k_s32 kd_mpi_gsdma_mem_transfer(k_sdma_transfer_cfg_t* cfg);
 ```
 
-【Parameters】
+**Parameters**
 
-| Parameter Name | Description                                                                                                                                                                  | Input/Output |
-|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|
-| chn_num  | Channel number.                                                                                                                                                              | Input      |
-| df_info  | Address information of the data to be sent.                                                                                                                                                  | Input      |
-| millisec | Waiting time. When this parameter is set to -1, it blocks; when this parameter is set to 0, it is non-blocking; when this parameter is set to a value greater than 0, it will wait for the corresponding time until the data is successfully sent. If the data is still not successfully sent after the timeout, it returns failure. | Input      |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| cfg | One-dimensional or two-dimensional transfer parameters, of type `k_sdma_transfer_cfg_t`. | Input |
 
-【Return Value】
+**Return Value**
 
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
+| Return Value | Description |
+| --- | --- |
+| `0` | Success. |
+| Non-`0` | Failure. See the error codes for the corresponding module. |
 
-【Chip Differences】
+**Requirements**
 
-None
-
-【Requirements】
-
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
-
-【Note】
-
-None
-
-【Example】
-
-None
-
-【Related Topics】
-
-[k_video_frame_info](#k_video_frame_info)
-
-#### kd_mpi_dma_get_frame
-
-【Description】
-
-Get the data transferred by dma.
-
-【Syntax】
-
-```c
-k_s32 kd_mpi_dma_get_frame(k_u8 chn_num, k_video_frame_info *df_info, k_s32 millisec);
-```
-
-【Parameters】
-
-| Parameter Name | Description                                                                                                                                                                  | Input/Output |
-|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|
-| chn_num  | Channel number.                                                                                                                                                              | Input      |
-| df_info  | Address information of the obtained data.                                                                                                                                                  | Output      |
-| millisec | Waiting time. When this parameter is set to -1, it blocks; when this parameter is set to 0, it is non-blocking; when this parameter is set to a value greater than 0, it will wait for the corresponding time until the data is successfully obtained. If the data is still not successfully obtained after the timeout, it returns failure. | Input      |
-
-【Return Value】
-
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
-
-【Chip Differences】
-
-None
-
-【Requirements】
-
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
-
-【Note】
-
-None
-
-【Example】
-
-None
-
-【Related Topics】
-
-[k_video_frame_info](#k_video_frame_info)
-
-#### kd_mpi_dma_release_frame
-
-【Description】
-
-Release the obtained dma data.
-
-【Syntax】
-
-```c
-k_s32 kd_mpi_dma_release_frame(k_u8 chn_num, k_video_frame_info *df_info);
-```
-
-【Parameters】
-
-| Parameter Name | Description           | Input/Output |
-|----------|----------------|-----------|
-| chn_num  | Channel number.       | Input      |
-| df_info  | Data to be released. | Input      |
-
-【Return Value】
-
-| Return Value | Description                 |
-|--------|----------------------|
-| 0      | Success                 |
-| Non-0  | Failure, see the error code for its value |
-
-【Chip Differences】
-
-None
-
-【Requirements】
-
-- Header file: mpi_dma_api.h
-- Library file: libdma.a
-
-【Note】
-
-- In the current design, the dma output buffer is 3. If 3 frames of data are obtained without calling this function for release, data input cannot continue. Therefore, the user should release the data in time after obtaining and using it.
-
-【Example】
-
-None
-
-【Related Topics】
-
-[k_video_frame_info](#k_video_frame_info)
+- Header file: `mpi_gsdma_api.h`
+- Library file: `libgsdma.a`
 
 ## Data Types
 
-### Public Data Types
+### k_gsdma_dev_attr_t
 
-#### DMA_MAX_DEV_NUMS
+**Members**
 
-【Description】
+| `k_gsdma_dev_attr_t` Field | Type | Description |
+| --- | --- | --- |
+| `burst_len` | `k_u8` | Burst transfer length |
+| `outstanding` | `k_u8` | Configuration for the number of outstanding transfers |
+| `ckg_bypass` | `k_u8` | Clock gating bypass |
+| `arbitration_weight` | `k_u32` | Arbitration weight |
 
-Maximum number of DMA devices
+### k_gdma_chn_cfg_t
 
-【Definition】
+**Members**
+
+`rotation` specifies the rotation/mirroring mode, while `dst_type` is used internally by the interface. The rotation enumeration is defined as follows:
+
+| Value | Description |
+| --- | --- |
+| `GDMA_ROTATE_NONE` | No rotation |
+| `GDMA_ROTATE_DEGREE_0` | 0° |
+| `GDMA_ROTATE_DEGREE_90` | 90° |
+| `GDMA_ROTATE_DEGREE_180` | 180° |
+| `GDMA_ROTATE_DEGREE_270` | 270° |
+| `GDMA_ROTATE_MIRROR_HOR` | Horizontal mirroring |
+| `GDMA_ROTATE_MIRROR_VER` | Vertical mirroring |
+
+### k_sdma_memcpy_t
+
+**Members**
+
+| Member Name | Type | Description |
+| --- | --- | --- |
+| `dst_phys_addr` | `k_u64` | Destination physical address |
+| `src_phys_addr` | `k_u64` | Source physical address |
+| `size` | `k_u64` | Number of bytes to copy |
+| `timeout_ms` | `k_s32` | Wait timeout in milliseconds |
+
+### k_sdma_memset_t
+
+**Members**
+
+| `k_sdma_memset_t` Field | Type | Description |
+| --- | --- | --- |
+| `phys_addr` | `k_u64` | Destination physical address |
+| `size` | `k_u64` | Number of bytes to fill |
+| `data` | `k_u32` | Fill value |
+| `data_size` | `k_sdma_data_size_e` | 1, 2, or 4 bytes of the fill value used each time |
+| `timeout_ms` | `k_s32` | Wait timeout in milliseconds |
+
+`data_size` can be `SDMA_DATA_SIZE_1_BYTE`, `SDMA_DATA_SIZE_2_BYTE`, or `SDMA_DATA_SIZE_4_BYTE`.
+
+### k_sdma_transfer_cfg_t
+
+**Members**
+
+| `k_sdma_transfer_cfg_t` Field | Description |
+| --- | --- |
+| `src_addr`、`dst_addr` | Source and destination physical addresses; the field type is `void *` |
+| `dimension` | `DIMENSION1` for one-dimensional and `DIMENSION2` for two-dimensional |
+| `line_size` | Number of bytes transferred per line; total transfer length in one-dimensional mode |
+| `line_num` | Number of lines in two-dimensional mode |
+| `line_space` | Line spacing in two-dimensional mode |
+| `user_data` | Data used in fixed-value fill mode |
+| `timeout_ms` | Wait timeout in milliseconds |
+| `ch_cfg` | Settings such as data mode, data width, and endianness |
+
+The `ch_cfg` type is `k_sdma_ch_cfg_t`. Commonly used fields are `dat_mode`, `dat_size`, and `dat_endian`, whose enumerations are `k_sdma_data_mode_e`, `k_sdma_data_size_e`, and `k_sdma_data_endian_e`, respectively. Normal copy uses `SDMA_DATA_MODE_NORMAL_MODE`, while fixed-value fill uses `SDMA_DATA_MODE_FIXED_MODE`.
+
+## Usage Example
+
+After GSDMA initialization, the following function can copy application-allocated physical memory.
 
 ```c
-#define DMA_MAX_DEV_NUMS (1)
-```
+#include "mpi_gsdma_api.h"
 
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-None
-
-#### DMA_MAX_CHN_NUMS
-
-【Description】
-
-Maximum number of DMA channels
-
-【Definition】
-
-\#define DMA_MAX_CHN_NUMS (8)
-
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-None
-
-#### k_dma_mode_e
-
-【Description】
-
-Defines the DMA working mode.
-
-【Definition】
-
-```c
-typedef enum
+k_s32 copy_phys(k_u64 dst, k_u64 src, k_u64 size)
 {
-    DMA_BIND,
-    DMA_UNBIND,
-} k_dma_mode_e;
+    k_sdma_memcpy_t cfg = {
+        .dst_phys_addr = dst,
+        .src_phys_addr = src,
+        .size = size,
+        .timeout_ms = 1000,
+    };
+    return kd_mpi_gsdma_sdma_memcpy(&cfg);
+}
 ```
 
-【Members】
+## Notes
 
-| Member Name | Description         |
-|-------------|---------------------|
-| BIND        | Bind mode.          |
-| UNBIND      | Unbind mode         |
+After the CPU writes to the cache-mapped source image, call `kd_mpi_sys_mmz_flush_cache()` before submitting it to the DMA. Before the CPU reads the destination image written by the DMA through cache mapping, call `kd_mpi_sys_mmz_invalidate_cache()`. The source and destination memory must remain valid while the hardware is using it; an error or timeout cannot serve as proof that the hardware has stopped accessing it.
 
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-[k_gdma_chn_attr_t](#k_gdma_chn_attr_t)
-[k_sdma_chn_attr_t](#k_sdma_chn_attr_t)
-
-#### k_dma_dev_attr_t
-
-【Description】
-
-Defines the DMA device attributes.
-
-【Definition】
-
-```c
-typedef struct
-{
-    k_u8 burst_len;
-    k_u8 outstanding;
-    k_bool ckg_bypass;
-} k_dma_dev_attr_t;
-```
-
-【Members】
-
-| Member Name | Description                          |
-|-------------|--------------------------------------|
-| burst_len   | Configures the burst length of DMA   |
-| outstanding | Configures DMA outstanding           |
-| ckg_bypass  | Configures clock gate bypass         |
-
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-[kd_mpi_dma_set_dev_attr](#kd_mpi_dma_set_dev_attr)
-[kd_mpi_dma_get_dev_attr](#kd_mpi_dma_get_dev_attr)
-
-#### k_dma_chn_attr_u
-
-【Description】
-
-Defines the DMA channel attributes.
-
-【Definition】
-
-```c
-typedef union
-{
-    k_gdma_chn_attr_t gdma_attr;
-    k_sdma_chn_attr_t sdma_attr;
-} k_dma_chn_attr_u;
-```
-
-【Members】
-
-| Member Name | Description              |
-|-------------|--------------------------|
-| gdma_attr   | GDMA channel attribute   |
-| sdma_attr   | SDMA channel attribute   |
-| ckg_bypass  | Configures clock gate bypass |
-
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-[k_gdma_chn_attr_t](#k_gdma_chn_attr_t)
-[k_sdma_chn_attr_t](#k_sdma_chn_attr_t)
-[kd_mpi_dma_set_chn_attr](#kd_mpi_dma_set_chn_attr)
-[kd_mpi_dma_get_chn_attr](#kd_mpi_dma_get_chn_attr)
-
-#### k_video_frame_info
-
-【Description】
-
-Defines the DMA data address.
-
-【Definition】
-
-```c
-typedef struct
-{
-    k_video_frame v_frame;  /**< Video picture frame */
-    k_u32 pool_id;          /**< VB pool ID */
-    k_mod_id mod_id;        /**< Logical unit for generating video frames */
-} k_video_frame_info;
-```
-
-【Members】
-
-| Member Name | Description                                |
-|-------------|--------------------------------------------|
-| v_frame     | Timestamp, valid in bind mode.             |
-| pool_id     | Pool ID of the data VB pool.               |
-| mod_id      | Module ID                                  |
-
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-[kd_mpi_dma_send_frame](#kd_mpi_dma_send_frame)
-[kd_mpi_dma_get_frame](#kd_mpi_dma_get_frame)
-[kd_mpi_dma_release_frame](#kd_mpi_dma_release_frame)
-
-#### k_video_frame
-
-【Description】
-
-Defines the DMA data address. Uses the public data structure k_video_frame, and only part of its members are used.
-
-【Definition】
-
-```c
-typedef struct
-{
-    k_u64 phys_addr[3];
-    k_u64 virt_addr[3];
-    k_u32 time_ref;
-    k_u64 pts;
-} k_video_frame;
-```
-
-【Members】
-
-| Member Name | Description                                                                                                                                                                                            |
-|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| phys_addr   | Physical address of the image. For a single-channel image, only the first physical address needs to be configured; for a dual-channel image, only the first two physical addresses need to be configured; for a three-channel image, three physical addresses need to be configured. |
-| virt_addr   | Virtual address of the image. For a single-channel image, only the first virtual address needs to be configured; for a dual-channel image, only the first two virtual addresses need to be configured; for a three-channel image, three virtual addresses need to be configured.   |
-| time_ref    | Pass-through frame number, input by the previous stage in bind mode                                                                                                                                    |
-| pts         | Pass-through timestamp, input by the previous stage in bind mode                                                                                                                                       |
-
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-[kd_mpi_dma_send_frame](#kd_mpi_dma_send_frame)
-[kd_mpi_dma_get_frame](#kd_mpi_dma_get_frame)
-
-### gdma Channel Data Types
-
-This module has the following data types
-
-- [GDMA_MAX_CHN_NUMS](#gdma_max_chn_nums)
-- [k_gdma_rotation_e](#k_gdma_rotation_e)
-- [k_pixel_format_dma_e](#k_pixel_format_dma_e)
-- [k_gdma_chn_attr_t](#k_gdma_chn_attr_t)
-
-#### GDMA_MAX_CHN_NUMS
-
-【Description】
-
-Maximum number of GDMA channels
-
-【Definition】
-
-```c
-define GDMA_MAX_CHN_NUMS (4)
-```
-
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-None
-
-#### k_gdma_rotation_e
-
-【Description】
-
-Defines the rotation angle of the gdma channel.
-
-【Definition】
-
-```c
-typedef enum
-{
-    DEGREE_0,       /**< Rotate 0 degrees */
-    DEGREE_90,      /**< Rotate 90 degrees */
-    DEGREE_180,     /**< Rotate 180 degrees */
-    DEGREE_270,     /**< Rotate 270 degrees */
-} k_gdma_rotation_e;
-```
-
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-[k_gdma_chn_attr_t](#k_gdma_chn_attr_t)
-
-#### k_pixel_format_dma_e
-
-【Description】
-
-Defines the gdma image format.
-
-【Definition】
-
-```c
-typedef enum
-{
-    DMA_PIXEL_FORMAT_RGB_444 = 0,
-    DMA_PIXEL_FORMAT_RGB_555,
-    DMA_PIXEL_FORMAT_RGB_565,
-    DMA_PIXEL_FORMAT_RGB_888,
-
-    DMA_PIXEL_FORMAT_BGR_444,
-    DMA_PIXEL_FORMAT_BGR_555,
-    DMA_PIXEL_FORMAT_BGR_565,
-    DMA_PIXEL_FORMAT_BGR_888,
-
-    DMA_PIXEL_FORMAT_ARGB_1555,
-    DMA_PIXEL_FORMAT_ARGB_4444,
-    DMA_PIXEL_FORMAT_ARGB_8565,
-    DMA_PIXEL_FORMAT_ARGB_8888,
-
-    DMA_PIXEL_FORMAT_ABGR_1555,
-    DMA_PIXEL_FORMAT_ABGR_4444,
-    DMA_PIXEL_FORMAT_ABGR_8565,
-    DMA_PIXEL_FORMAT_ABGR_8888,
-
-    DMA_PIXEL_FORMAT_YVU_PLANAR_420_8BIT,
-    DMA_PIXEL_FORMAT_YVU_PLANAR_420_10BIT,
-    DMA_PIXEL_FORMAT_YVU_PLANAR_420_16BIT,
-    DMA_PIXEL_FORMAT_YVU_PLANAR_444_8BIT,
-    DMA_PIXEL_FORMAT_YVU_PLANAR_444_10BIT,
-
-    DMA_PIXEL_FORMAT_YUV_PLANAR_420_8BIT,
-    DMA_PIXEL_FORMAT_YUV_PLANAR_420_10BIT,
-    DMA_PIXEL_FORMAT_YUV_PLANAR_420_16BIT,
-
-    DMA_PIXEL_FORMAT_YVU_SEMIPLANAR_420_8BIT,
-    DMA_PIXEL_FORMAT_YVU_SEMIPLANAR_420_10BIT,
-    DMA_PIXEL_FORMAT_YVU_SEMIPLANAR_420_16BIT,
-
-    DMA_PIXEL_FORMAT_YUV_SEMIPLANAR_420_8BIT,
-    DMA_PIXEL_FORMAT_YUV_SEMIPLANAR_420_10BIT,
-    DMA_PIXEL_FORMAT_YUV_SEMIPLANAR_420_16BIT,
-
-    DMA_PIXEL_FORMAT_YUV_400_8BIT,
-    DMA_PIXEL_FORMAT_YUV_400_10BIT,
-    DMA_PIXEL_FORMAT_YUV_400_12BIT,
-    DMA_PIXEL_FORMAT_YUV_400_16BIT,
-
-    DMA_PIXEL_FORMAT_YUV_PACKED_444_8BIT,
-    DMA_PIXEL_FORMAT_YUV_PACKED_444_10BIT,
-
-    /* SVP data format */
-    DMA_PIXEL_FORMAT_BGR_888_PLANAR,
-} k_pixel_format_dma_e;
-```
-
-#### k_gdma_chn_attr_t
-
-【Description】
-
-Defines the gdma channel attributes.
-
-【Definition】
-
-```c
-typedef struct
-{
-    k_u8 buffer_num;
-    k_gdma_rotation_e rotation;
-    k_bool x_mirror;
-    k_bool y_mirror;
-    k_u16 width;
-    k_u16 height;
-    k_u16 src_stride[3];
-    k_u16 dst_stride[3];
-    k_dma_mode_e work_mode;
-    k_pixel_format_dma_e pixel_format;
-} k_gdma_chn_attr_t;
-```
-
-【Members】
-
-| Member Name  | Description                                                                                                                                                                                                                |
-|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| buffer_num   | Number of buffers for the gdma channel, at least 1. |
-| rotation     | Rotation angle of the gdma channel.                                                                                                                                                                                        |
-| x_mirror     | Whether the gdma channel performs horizontal mirroring                                                                                                                                                                    |
-| y_mirror     | Whether the gdma channel performs vertical mirroring                                                                                                                                                                      |
-| width        | Width of the gdma channel, in pixels.                                                                                                                                                                                      |
-| height       | Height of the gdma channel, in pixels.                                                                                                                                                                                     |
-| src_stride   | Source data stride of gdma. If the image format is single-channel mode, only `src_stride[0]` needs to be configured; if the image format is dual-channel mode, `src_stride[0]` and `src_stride[1]` need to be configured; if the image format is tri-channel mode, `src_stride[0]`, `src_stride[1]`, and `src_stride[2]` need to be configured.    |
-| dst_stride   | Destination data stride of gdma. If the image format is single-channel mode, only `dst_stride[0]` needs to be configured; if the image format is dual-channel mode, `dst_stride[0]` and `dst_stride[1]` need to be configured; if the image format is tri-channel mode, `dst_stride[0]`, `dst_stride[1]`, and `dst_stride[2]` need to be configured. |
-| work_mode    | Work mode, which can be either bound mode or unbound mode.                                                                                                                                                                 |
-| pixel_format | Image format.                                                                                                                                                                                                              |
-
-【Notes】
-
-- None.
-
-【Related Data Types and Interfaces】
-
-- [kd_mpi_dma_set_chn_attr](#kd_mpi_dma_set_chn_attr)
-- [kd_mpi_dma_get_chn_attr](#kd_mpi_dma_get_chn_attr)
-
-### sdma Channel Data Types
-
-This module has the following data types
-
-- [SDMA_MAX_CHN_NUMS](#sdma_max_chn_nums)
-- [k_sdma_data_mode_e](#k_sdma_data_mode_e)
-- [k_sdma_chn_attr_t](#k_sdma_chn_attr_t)
-
-#### SDMA_MAX_CHN_NUMS
-
-【Description】
-
-Maximum number of SDMA channels
-
-【Definition】
-
-```c
-#define SDMA_MAX_CHN_NUMS (4)
-```
-
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-None
-
-#### k_sdma_data_mode_e
-
-【Description】
-
-Defines the data transfer mode of sdma channels
-
-【Definition】
-
-```c
-typedef enum
-{
-    DIMENSION1,
-    DIMENSION2,
-} k_sdma_data_mode_e;
-```
-
-【Members】
-
-| Member Name | Description         |
-|-------------|---------------------|
-| DIMENSION1  | 1D DMA transfer mode |
-| DIMENSION1  | 2D DMA transfer mode |
-
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-[k_sdma_chn_attr_t](#k_sdma_chn_attr_t)
-
-#### k_sdma_chn_attr_t
-
-【Description】
-
-Defines sdma channel attributes.
-
-【Definition】
-
-```c
-typedef struct
-{
-    k_u8 buffer_num;
-    k_u32 line_size;
-    k_u16 line_num;
-    k_u16 line_space;
-    k_sdma_data_mode_e data_mode;
-    k_dma_mode_e work_mode;
-} k_sdma_chn_attr_t;
-```
-
-【Members】
-
-| Member Name | Description                                                                                                                                       |
-|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| buffer_num  | Number of sdma channel buffers, at least 1.                                                                                                       |
-| line_size   | For 1D mode, this is the total length of transferred data; for 2D mode, this is the length of a single line of data.                              |
-| line_num    | For 1D mode, this member is invalid; for 2D mode, this is the number of lines transferred.                                                        |
-| line_space  | For 1D mode, this member is invalid; for 2D mode, this is the interval between lines.                                                            |
-| data_mode   | SDMA data transfer mode, including 1D mode and 2D mode.                                                                                           |
-| work_mode   | Work mode, can be bound mode or unbound mode.                                                                                                     |
-
-【Notes】
-
-None
-
-【Related Data Types and Interfaces】
-
-[k_dma_chn_attr_u](#k_dma_chn_attr_u)
-
-## Error Code
-
-### DMA Error Code
-
-Table 41
-
-| Error Code    | Macro Definition           | Description                                  |
-|---------------|----------------------------|----------------------------------------------|
-| 0xa0148001    | K_ERR_DMA_INVALID_DEVID    | Invalid device ID                           |
-| 0xa0148002    | K_ERR_DMA_INVALID_CHNID   | Invalid channel ID                          |
-| 0xa0148003    | K_ERR_DMA_ILLEGAL_PARAM    | Parameter error                             |
-| 0xa0148004    | K_ERR_DMA_EXIST            | DMA device already exists                   |
-| 0xa0148005    | K_ERR_DMA_UNEXIST          | DMA device does not exist                   |
-| 0xa0148006    | K_ERR_DMA_NULL_PTR         | Null pointer error                          |
-| 0xa0148007    | K_ERR_DMA_NOT_CONFIG       | DMA not configured yet                      |
-| 0xa0148008    | K_ERR_DMA_NOT_SUPPORT      | Unsupported feature                         |
-| 0xa0148009    | K_ERR_DMA_NOT_PERM         | Operation not permitted                     |
-| 0xa014800c    | K_ERR_DMA_NOMEM            | Memory allocation failed, e.g., insufficient system memory |
-| 0xa014800d    | K_ERR_DMA_NOBUF            | Insufficient BUFF                           |
-| 0xa014800e    | K_ERR_DMA_BUF_EMPTY        | BUFF is empty                               |
-| 0xa014800f    | K_ERR_DMA_BUF_FULL         | BUFF is full                                |
-| 0xa0148010    | K_ERR_DMA_NOTREADY         | Device not ready                            |
-| 0xa0148011    | K_ERR_DMA_BADADDR          | Incorrect address                           |
-| 0xa0148012    | K_ERR_DMA_BUSY             | DMA is in busy state                        |
-
-## Debugging Information
-
-### Overview
-
-The debugging information uses the proc file system, which can reflect the current system's running status in real time. The recorded information can be used for problem locating and analysis.
-
-【File Directory】
-
-/proc/
-
-【File List】
-
-| File Name  | Description                            |
-|------------|----------------------------------------|
-| umap/dma   | Records the usage of the current DMA module |
-
-### System Binding
-
-#### System Binding Debugging Information
-
-【Debugging Information】
-
-```shell
-msh /\>cat /proc/umap/dma
--------------------------------dma dev attr info---------------------------------
-DevId burst_len outstanding ckg_bypass
-0 0 0 0
-
--------------------------------dma chn 0\~3 attr info-------------------------------
-ChnId rotation x_mirror y_mirror width height work_mode
-0 0 false false 0 0 BIND
-1 0 false false 0 0 BIND
-2 0 false false 0 0 BIND
-3 0 false false 0 0 BIND
-
--------------------------------dma chn 4\~7 attr info-------------------------------
-ChnId line_size line_num line_space data_mode work_mode
-4 0 0 0 1 DIMENSION BIND
-5 0 0 0 1 DIMENSION BIND
-6 0 0 0 1 DIMENSION BIND
-7 0 0 0 1 DIMENSION BIND
-```
-
-【Debugging Information Analysis】
-
-Records the usage of the current DMA module
-
-【Device Parameter Description】
-
-| Parameter    | **Description**       |
-|--------------|-----------------------|
-| DevId        | Device ID             |
-| burst_len    | dma burst length      |
-| outstanding  | dma outstanding       |
-
-【GDMA Channel Parameter Description】
-
-| Parameter  | **Description**                |
-|------------|--------------------------------|
-| ChnId      | Channel ID                     |
-| rotation   | Rotation degrees               |
-| x_mirror   | Whether horizontal mirroring is performed |
-| y_mirror   | Whether vertical mirroring is performed   |
-| width      | Image width, in pixels         |
-| height     | Image height, in pixels        |
-| work_mode  | Working mode                   |
-
-【SDMA Channel Parameter Description】
-
-| Parameter    | **Description**                                                                                                                                          |
-|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ChnId        | Channel ID                                                                                                                                               |
-| line_size    | For 1D mode, it is the total length of the transmitted data; for 2D mode, it is the length of a single row of data.                                      |
-| ine_num      | For 1D mode, this member is invalid; for 2D mode, it is the number of rows to be transmitted.                                                            |
-| line_space   | For 1D mode, this member is invalid; for 2D mode, it is the interval between rows.                                                                       |
-| data_mode    | SDMA data transfer mode, including 1D mode and 2D mode                                                                                                  |
-| work_mode    | Working mode, which can be selected as binding mode or non-binding mode.                                                                                 |
-
-## demo description
-
-### Non-binding mode demo
-
-The non-binding mode demo is located at /bin/sample_dma.elf. After executing /bin/sample_dma.elf, it starts running in a loop. Press e + Enter to end the running.
-
-The demo mainly implements the following functions:
-
-- Use channel 0 to transfer an image with a resolution of 1920\*1080, 8bit, YUV400 single-channel, and output after gdma rotates 90 degrees;
-- Use channel 1 to transfer an image with a resolution of 1280\*720, 8bit, YUV420 dual-channel, and output after gdma rotates 180 degrees;
-- Use channel 2 to transfer an image with a resolution of 1280\*720, 10bit, YUV420 three-channel, and output after gdma performs horizontal and vertical mirroring;
-- Use channel 4 to transfer data, sdma uses 1d mode for transfer;
-- Use channel 5 to transfer data, sdma uses 2d mode for transfer.
-
-### Binding mode demo
-
-The binding mode demo is located at /bin/sample_dma_bind.elf. After executing /bin/sample_dma_bind.elf, it starts running in a loop. Press e + Enter to end the running.
-
-The demo mainly implements the following functions:
-
-- Use the vvi module as the simulated input for the gsdma front-end binding to implement the binding function test;
-- The two channels respectively input images with a resolution of 640\*320, 8bit, YUV400 single-channel, and output after gdma rotates 90 degrees and 180 degrees respectively.
+The interfaces on this page replace the channel-based interfaces in the legacy `mpi_dma_api.h`. Legacy interfaces such as `kd_mpi_dma_set_chn_attr()`, `kd_mpi_dma_start_chn()`, and `kd_mpi_dma_get_frame()` are not included in the current user API. New applications should be written using the task interfaces described above.

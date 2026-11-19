@@ -1,4 +1,4 @@
-# VO Video Output Demo
+# Video Layer Display Example
 
 ## Introduction
 
@@ -49,7 +49,7 @@ In the `K230 RTOS SDK` root directory, use `make menuconfig` to configure build 
 ### Parameter Description
 
 | Parameter Name | Description | Parameter Range |
-|--------|------|----------|
+| --- | --- | --- |
 | connector_type | Connector type | HDMI(101), LCD(20), MIPI, etc. |
 | width | Output width | 128-3840 |
 | height | Output height | 64-2160 |
@@ -97,6 +97,6 @@ Use keys to change output settings:
 Press Ctrl+C to exit.
 ```
 
-```{admonition} Tip
+```{admonition} Message
 Use the list_connector command to view supported connector types and enum values. VO video output is the final stage of multimedia display and needs to work with modules such as VI and VDEC. For specific interfaces of the VO module, please refer to the [Display Output API Documentation](../../api_reference/mpp/display.md).
 ```

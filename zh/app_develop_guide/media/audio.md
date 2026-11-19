@@ -1,4 +1,4 @@
-# Audio Demo
+# 音频采集与播放示例
 
 ## 简介
 
@@ -49,16 +49,16 @@ demo 源码位置：`/src/rtsmart/examples/mpp/sample_audio`。
 
 启动开发板后，进入 `/sdcard/app/examples/mpp` 目录，输入 `./sample_audio.elf -help` 查看 demo 使用方法。
 
-| 参数名       | 说明                                       | 默认值 |
-|--------------|--------------------------------------------|--------|
-| type         | 测试不同模块功能 [0,12]                    | -      |
-| samplerate   | 配置音频输入和输出的采样率（8k-192k)       | 44100  |
-| enablecodec  | 是否启用内置 codec [0,1]。1: 使用内置 codec | 0      |
-| bitwidth     | 设置音频采样精度 [16,24,32]。              | 16     |
-| filename     | 加载或存储 WAV/G711 文件名称。             | -      |
-| channels     | 设置音频声道数，单声道或双声道 [1,2]。     | 2      |
-| monochannel  | 设置为单声道时，选择单声道类型 [0,1]。0: 板载 mic，1: 耳机输入 | 0 |
-| audio3a      | 是否启用 Audio 3A：enable_ans: 0x01, enable_agc: 0x02, enable_aec: 0x04，可叠加多个使能项 | 0 |
+| 参数名 | 说明 | 默认值 |
+| --- | --- | --- |
+| type | 测试不同模块功能 [0,12] | - |
+| samplerate | 配置音频输入和输出的采样率（8k-192k) | 44100 |
+| enablecodec | 是否启用内置 codec [0,1]。1: 使用内置 codec | 0 |
+| bitwidth | 设置音频采样精度 [16,24,32]。 | 16 |
+| filename | 加载或存储 WAV/G711 文件名称。 | - |
+| channels | 设置音频声道数，单声道或双声道 [1,2]。 | 2 |
+| monochannel | 设置为单声道时，选择单声道类型 [0,1]。0: 板载 mic，1: 耳机输入 | 0 |
+| audio3a | 是否启用 Audio 3A：enable_ans: 0x01, enable_agc: 0x02, enable_aec: 0x04，可叠加多个使能项 | 0 |
 
 ```shell
 msh /sharefs/app>./sample_audio.elf

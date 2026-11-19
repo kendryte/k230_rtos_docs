@@ -1,4 +1,4 @@
-# How to Configure the Sensor Driver
+# Image Sensor Driver Configuration Guide
 
 ## Overview
 
@@ -14,7 +14,7 @@ make menuconfig
 Related code and configuration locations:
 
 | Content | Path |
-| :--- | :--- |
+| :-- | :-- |
 | Sensor / CSI / ISP installation switches | `src/rtsmart/mpp/Kconfig` → `MPP Configuration` → `Sensor Configuration` |
 | Sensor drivers and mode tables | `src/rtsmart/mpp/kernel/sensor/` |
 | On-board `list_sensor` command | `src/rtsmart/mpp/kernel/sensor/src/sensor_dev.c` |
@@ -61,9 +61,9 @@ Menu example (`Sensor Configuration`):
 
 ## How to View the Currently Supported Sensors
 
-### Method 1: Check with menuconfig (before compilation)
+### Method I: Menuconfig View (pre-compression)
 
-Under `Sensor Configuration`, find **`Sensor Drivers Configuration`**. Each `Enable <型号>` entry corresponds to a driver already integrated into the SDK, for example:
+Found under `Sensor Configuration` **`Sensor Drivers Configuration`**, Every single one. `Can't you see?` corresponds to one of the drivers that has access to SDK, e.g.:
 
 - `Enable GC2093`
 - `Enable OV5647`
@@ -73,7 +73,7 @@ Under `Sensor Configuration`, find **`Sensor Drivers Configuration`**. Each `Ena
 
 The authoritative list is in `src/rtsmart/mpp/Kconfig` and increases with each version.
 
-### Method 2: Check the board-level defconfig
+### Method II: View tablet level defconfig
 
 ```bash
 grep CONFIG_MPP_ENABLE_SENSOR_ configs/<your_board>_defconfig
@@ -88,7 +88,7 @@ CONFIG_MPP_ENABLE_SENSOR_IMX335=y
 CONFIG_MPP_ENABLE_SENSOR_GC2093=y
 ```
 
-### Method 3: On-board `list_sensor` (confirm whether the driver is enabled)
+### Method III: on-device `list_sensor` (Acknowledges whether the driver is open)
 
 `list_sensor` is an RT-Smart `msh` command exported by `sensor_dev.c`. It first prints the currently detected drivers, supported modes, and lane count for each CSI, then lists all configured Sensor types and marks them as `SUPPORTED` or `NOT DETECTED`.
 
@@ -116,7 +116,7 @@ All Configured Sensor Types:
 Usage notes:
 
 | Symptom | Meaning |
-| :--- | :--- |
+| :-- | :-- |
 | `CSI<n>: <driver> (...)` | A driver has been detected on this CSI. The number in parentheses indicates the number of driver modes. |
 | `CSI<n>: no sensor driver detected` | No loaded Sensor driver has been detected on this CSI. |
 | `[SUPPORTED]` | The configured type appears in the detected driver mode table. |
@@ -126,7 +126,7 @@ Usage notes:
 
 When selecting a sensor at the application layer, use the **name / type** printed by `list_sensor`. Do not hard-code the volatile numeric sequence, as it changes with the Kconfig combination.
 
-The types for CSI0 / CSI1 / CSI2 are isolated by `CONFIG_MPP_ENABLE_CSI_DEV_n` in the enumeration (`k_sensor_comm.h`), the `list_sensor` table, and the `mpi_sensor.c` adaptation table: when a CSI is not enabled, its corresponding types are not built into the firmware.
+The type of CSI0/ CSI1/ CSI2 is separated by `CONFIG_MPP_ENABLE_CSI_DEV_n` on the list (`k_sensor_comm.h`), `list_sensor` and `mpi_sensor.c` adaptation tables: the corresponding type will not be included in the file if a path CSI is not enabled.
 
 ## CSI0 LANE NUM（2LANE / 4LANE）
 
@@ -136,15 +136,15 @@ At the top of `Sensor Hardware Configuration`, there is an independent option **
 MPP Configuration
   └── Sensor Configuration
         ├── CSI0 LANE NUM (2LANE) --->
-        │     ├── (X) 2LANE          # Default; the 4LANE option for each Sensor is hidden
-        │     └── ( ) 4LANE          # CSI0 can use 2L+4L; each Sensor can enable 4LANE Configure
+        │     ├── (X) 2LANE          # Default; the 4LANE option is hidden for each Sensor
+        │     └── ( ) 4LANE          # CSI0 can use 2L+4L; 4LANE Configure can be enabled for each Sensor
         ├── [*] Enable CSI0  --->    # GPIO / I2C / MCLK
-        ├── [*] Enable CSI1          # Can be compiled to coexist; cannot be initialized simultaneously with CSI0 4LANE at runtime
+        ├── [*] Enable CSI1          # Can coexist when compiled; cannot be initialized simultaneously with CSI0 4LANE at runtime
         └── [*] Enable CSI2
 ```
 
 | `CSI0 LANE NUM` | Macro | Effect |
-| :--- | :--- | :--- |
+| :-- | :-- | :-- |
 | 2LANE (default) | `CONFIG_MPP_CSI0_LINK_MODE_2LANE=y` | Each `*_ENABLE_4LANE_CONFIGURE` / IMX415 is hidden and not compiled |
 | 4LANE | `CONFIG_MPP_CSI0_LINK_MODE_4LANE=y` | CSI0 can retain both 2-lane and 4-lane modes; `Enable CSI1` remains selectable |
 
@@ -163,7 +163,7 @@ The models currently providing a per-sensor 4-lane switch include **IMX335**, **
 ```text
 CSI0 LANE NUM (4LANE) --->
 [*] Enable CSI0
-[ ] Enable CSI1          # May remain unselected by default; enable it after fly-wire modification or board revision
+[ ] Enable CSI1          # May be left unselected by default; enable it later after rewiring the board
 [*] Enable IMX335
   └── [*] IMX335 Enable 4LANE Configure
 ```
@@ -173,7 +173,7 @@ The same applies to OV13850 / IMX415.
 Corresponding Kconfig macros:
 
 | Option | Macro |
-| :--- | :--- |
+| :-- | :-- |
 | CSI0 2LANE | `CONFIG_MPP_CSI0_LINK_MODE_2LANE` |
 | CSI0 4LANE | `CONFIG_MPP_CSI0_LINK_MODE_4LANE` |
 | IMX335 4-lane mode | `CONFIG_MPP_SENSOR_IMX335_ENABLE_4LANE_CONFIGURE` |
@@ -187,7 +187,7 @@ IMX335 submenu example:
 ### How to confirm after enabling
 
 - In `.config` / defconfig, it is `CONFIG_MPP_CSI0_LINK_MODE_4LANE=y`
-- Under `Detected Sensor Drivers` in the on-device `list_sensor`, the corresponding `*_CSI0_4LANE_*` mode is present (along with the still-available CSI0 2LANE mode)
+- on-deveice `list_sensor` It's... `Detected Sensor Drivers` There's a corresponding. `*_CSI0_4LANE_*` Mode (and CSI0 2LANE mode still available)
 - When `Enable CSI1` is not enabled, `*_CSI1_*` does not appear; after it is enabled, it appears
 - On the application side, add **`-lane 4`** when detecting the resolution, or specify the 4LANE type using `-stype` (see the next section)
 - The module and ribbon cable must genuinely support 4-lane; if the software is enabled but the hardware supports only 2-lane, link errors or a black screen will occur
@@ -198,17 +198,17 @@ IMX335 submenu example:
 
 Samples such as `sample_vicap_sensor` probe modes by parameters through `kd_mpi_sensor_adapt_get_ex(config, info, lane_pref)` (`mpi_sensor.c`); you can also use `-stype` to force a specified enumeration. The legacy interface `kd_mpi_sensor_adapt_get()` is retained for compatibility, but it always uses `ANY` and cannot specify a lane preference.
 
-### Command-Line Parameters (`sample_vicap_sensor`）
+### Command-Line Parameters (`sample_vicap_sensor`)
 
 See [VICAP Sensor Demo](../app_develop_guide/media/vicap.md) for the complete parameter table and examples. Common probe-related options include:
 
 | Parameter | Meaning | Default |
-| :--- | :--- | :--- |
+| :-- | :-- | :-- |
 | `-s <0\|1\|2>` | CSI port | 2 |
 | `-width` / `-height` / `-fps` | Expected resolution and frame rate | 1920 / 1080 / 30 |
 | `-lane <2\|4>` | Lane preference when resolutions are identical (`lane_pref`) | **ANY** (unrestricted; ties are ranked in favor of 2LANE) |
 | `-stype <id>` | Force `k_vicap_sensor_type` | Not set |
-| `-ofmt <0\|1\|2\|3>` | CHN0: YUV / RGB888 / RGB888P / RAW | 0 |
+| `-ofmt <0\|1\|2\|3>` | CHN0：YUV / RGB888 / RGB888P / RAW | 0 |
 | `-dump <n>` | Automatically dump n frames and then exit | Interactive |
 | `-tile <0\|1>` | Force SW_TILE (debugging) | 0 |
 
@@ -217,16 +217,16 @@ Working mode summary: `-ofmt 3` (RAW) defaults to **ONLINE**; YUV/RGB previews t
 Examples:
 
 ```bash
-# IMX335 2592×1944@30，CSI0；默认 ANY，同分时选 2-lane
+# IMX335 2592×1944@30, CSI0; defaults to ANY, selects 2-lane when tied
 ./sample_vicap_sensor.elf -c <connector> -s 0 -width 2592 -height 1944 -fps 30
 
-# 同上分辨率，明确选 4-lane（需固件 CSI0 LANE NUM=4LANE 且已 Enable 4LANE Configure）
+# Same resolution, explicitly select 4-lane (requires firmware CSI0 LANE NUM=4LANE and Enable 4LANE Configure)
 ./sample_vicap_sensor.elf -c <connector> -s 0 -width 2592 -height 1944 -fps 30 -lane 4
 
-# RAW Dump（ONLINE）并自动存 1 帧
+# RAW Dump (ONLINE) and automatically save 1 frame
 ./sample_vicap_sensor.elf -c <connector> -s 0 -ofmt 3 -dump 1
 
-# 强制 type（以板端 list_sensor 打印为准）
+# Force type (based on the list_sensor output on the board)
 ./sample_vicap_sensor.elf -c <connector> -s 0 -stype <id>
 ```
 
@@ -256,7 +256,7 @@ Therefore, for 2LANE / 4LANE at the same resolution: the default `ANY` ranking f
 ### Sensor Hardware Configuration
 
 | Option | Description |
-| :--- | :--- |
+| :-- | :-- |
 | **CSI0 LANE NUM** | `2LANE` (default) / `4LANE`; see the previous section |
 | Enable CSI0 | When enabled, configure PowerDown / Reset / I2C / MCLK |
 | Enable CSI1 | Can be compiled together with 4LANE; at runtime, CSI0 4LANE and CSI1 cannot be initialized simultaneously |
@@ -265,7 +265,7 @@ Therefore, for 2LANE / 4LANE at the same resolution: the default `ANY` ranking f
 Common options for each CSI (after enabling):
 
 | Option | Description |
-| :--- | :--- |
+| :-- | :-- |
 | PowerDown GPIO | Power pin; set to `-1` if unavailable |
 | Reset GPIO | Reset pin; set to `-1` if unavailable |
 | I2c Bus | Such as `i2c0` |
@@ -274,7 +274,7 @@ Common options for each CSI (after enabling):
 ### Sensor Sub-options
 
 | Option | Description |
-| :--- | :--- |
+| :-- | :-- |
 | `On CSI0/1/2 Use CHIP MCLK` | Whether the Sensor uses the on-chip MCLK on the corresponding CSI |
 | `Enable 4LANE Configure` | Additionally compile the CSI0 4-lane mode; **appears only when `CSI0 LANE NUM=4LANE`** |
 
@@ -295,7 +295,7 @@ src/rtsmart/mpp/userapps/src/sensor/config/
 Naming convention (using IMX335 2592×1944 as an example):
 
 | File | Purpose |
-| :--- | :--- |
+| :-- | :-- |
 | `imx335-2592x1944_auto.json` | Auto mode; one of the inputs for generating `.bin` |
 | `imx335-2592x1944_manual.json` | Manual mode |
 | `imx335-2592x1944.xml` | XML calibration / tuning parameters |
@@ -303,7 +303,7 @@ Naming convention (using IMX335 2592×1944 as an example):
 The two installation switches at the top of `Sensor Configuration`:
 
 | Option | Macro | Function |
-| :--- | :--- | :--- |
+| :-- | :-- | :-- |
 | Install binary ISP configurations | `CONFIG_MPP_ISP_CONFIG_INSTALL_BIN` | Generate and install `*.bin` into the image `bin/` directory |
 | Install JSON and XML ISP configurations | `CONFIG_MPP_ISP_CONFIG_INSTALL_JSON_XML` | Copy matching `.json` / `.xml` files into the image `bin/` directory |
 
@@ -351,7 +351,7 @@ ret = kd_mpi_vicap_init(vicap_dev);
 Enum meanings (`k_vicap_comm.h`):
 
 | Enum | Value | Actual Behavior |
-| :--- | :--- | :--- |
+| :-- | :-- | :-- |
 | `VICAP_DATABASE_PARSE_XML_JSON` | 0 | Use XML + JSON, **without prioritizing bin** |
 | `VICAP_DATABASE_PARSE_HEADER` | 1 | Force bin; initialization fails if the bin does not exist |
 
@@ -373,7 +373,7 @@ Meanwhile, when programs such as `sample_vicap_sensor` do not call this interfac
 - Modify and replace the files on the device, for example:
 
    ```bash
-   # Push from the host (adjust the path according to the actual file system)
+   # 主机侧推送（路径以实际文件系统为准）
    adb push imx335-2592x1944.xml /bin/
    adb push imx335-2592x1944_auto.json /bin/
    adb push imx335-2592x1944_manual.json /bin/
@@ -392,7 +392,7 @@ The default loading paths are constructed from `database_name` (such as `imx335-
 ### Mode Selection Recommendations
 
 | Scenario | Recommendation |
-| :--- | :--- |
+| :-- | :-- |
 | Mass production / fast startup | bin (default probing is sufficient), with parameters baked in |
 | ISP calibration / tuning / frequent parameter changes | Set the code to `VICAP_DATABASE_PARSE_XML_JSON`, and restart the application after changing xml/json |
 | Explicit requirement to use bin | `kd_mpi_vicap_set_database_parse_mode(..., VICAP_DATABASE_PARSE_HEADER)` |

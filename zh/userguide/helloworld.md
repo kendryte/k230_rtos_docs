@@ -1,4 +1,4 @@
-# 如何运行和新增 HelloWorld 应用
+# HelloWorld 应用运行与开发指南
 
 本文档分两部分：
 
@@ -16,7 +16,7 @@ ls src/applications/helloworld
 
 如果目录存在 `Kconfig`、`Makefile`、`main.c`，说明示例已就绪。
 
-### 1. 打开 HelloWorld 编译开关
+### 打开 HelloWorld 编译开关
 
 ```bash
 make menuconfig
@@ -28,7 +28,7 @@ make menuconfig
 Application Configuration > Enable Application HelloWorld
 ```
 
-### 2. 编译并烧录
+### 编译并烧录
 
 ```bash
 make
@@ -36,7 +36,7 @@ make
 
 烧录完成后，应用会被打包到板端的 `/sdcard/app/` 目录。
 
-### 3. 板端运行
+### 板端运行
 
 ```bash
 /sdcard/app/helloworld

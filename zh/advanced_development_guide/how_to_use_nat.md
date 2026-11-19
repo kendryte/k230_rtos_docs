@@ -53,7 +53,7 @@ NAT 可与 lwIP 2.1.2 或 2.2.1 配合使用。网络栈版本的选择和验证
 `LWIP_USING_NAT` 下的参数均在编译时确定：
 
 | Kconfig 选项 | 默认值 | 作用 |
-| --- | ---: | --- |
+| --- | --: | --- |
 | `LWIP_NAT_TABLE_SIZE` | 256 | 最大 NAT 会话数 |
 | `LWIP_NAT_MAX_INTERFACES` | 2 | 可启用 NAT 的内部接口数 |
 | `LWIP_NAT_PORT_MIN` | 40000 | 转换源端口起始值 |

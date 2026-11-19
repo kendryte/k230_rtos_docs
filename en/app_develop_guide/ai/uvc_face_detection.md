@@ -1,4 +1,4 @@
-# UVC+AI Application Development Guide
+# USB Camera Face Detection Example
 
 ## Overview
 
@@ -16,7 +16,7 @@ The model inference part in this example is the same as the model inference part
 1. **vo (video output) module**: Configures the display device (Display) and the properties of each display layer, including position, resolution, frame rate, data format, etc. Used to display display frames sent from the camera or other modules. Includes video layer and osd layer, which are responsible for displaying video frames and overlaid text information respectively. The video layer only supports yuv format, and the osd layer only supports rgb format.
 1. **vdec module**: Responsible for obtaining video stream data from the UVC camera and decoding it from JPEG to YUV420 data frames.
 1. **noai_2d module**: Responsible for converting the YUV420 data frames decoded by the vdec module into RGB data frames for AI model inference, and converting the results drawn on the original frame into YUV420SP data frames for display.
-1. **kpu module**: Responsible for loading `kmodel`, configuring the input and output `tensor` of `kmodel`, and completing model inference.
+1. **kpu module**: Loads `kmodel`, configures `kmodel` input output `tensor` and completes model reasoning.
 1. **ai2d module**: Responsible for preprocessing the model input image, supports five defined preprocessing zooms, see the document [usage_ai2d](./usage_ai2d.md) for usage.
 
 - **Scenario flow**:
@@ -35,45 +35,45 @@ Taking the UVC+face detection task as an example, the existing code structure is
 uvc_face_detection
 ├── cmake
 ├── src
-│    ├── ai_base.cc         # Model inference encapsulation implementation
-│    ├── ai_base.h          # Model inference header file
-│    ├── ai_utils.cc        # Model inference utility methods
-│    ├── ai_utils.h         # Model inference utility methods header file
-│    ├── anchors_320.cc     # anchors used by the 320-input face detection model
-│    ├── anchors_640.cc     # anchors used by the 640-input face detection model
-│    ├── face_detection.cc  # Face detection task scenario implementation, including preprocessing, inference, postprocessing, and result drawing adapted to this scenario model
-│    ├── face_detection.h   # Face detection task scenario header file
-│    ├── main.cc            # Main function implementation, implementing specific AI application scenarios based on the interfaces provided by face_detection.h
-│    ├── scoped_timing.h    # Provides timing tools to help development and debugging
-│    ├── setting.h          # Provides macro definitions for configuration parameters, implementing display device configuration and AI inference image resolution configuration
-│    ├── uvc_pipeline.cc    # UVC camera configuration flow implementation, including JPEG frame data, display device, decoder, format conversion noai_2d, dumping one frame of AI inference image, inserting one frame of display image, etc.
-│    ├── uvc_pipeline.h     # UVC camera configuration flow header file
-│    └── CMakeLists.txt     # CMakeLists.txt for UVC camera configuration flow
-├── utils                   # kmodel and scripts that can be used directly
-├── CMakeLists.txt          # CMakeLists.txt, used to build the entire application (Method 1)
-├── build_app.sh            # Build script
-└── Makefile                # Makefile, used to build the entire application (Method 2)
+│    ├── ai_base.cc         # 模型推理封装实现
+│    ├── ai_base.h          # 模型推理头文件
+│    ├── ai_utils.cc        # 模型推理工具方法
+│    ├── ai_utils.h         # 模型推理工具方法头文件
+│    ├── anchors_320.cc     # 320输入人脸检测模型使用的anchor
+│    ├── anchors_640.cc     # 640输入人脸检测模型使用的anchor
+│    ├── face_detection.cc  # 人脸检测任务场景实现，包括适应该场景模型的前处理、推理、后处理、结果绘制等
+│    ├── face_detection.h   # 人脸检测任务场景头文件
+│    ├── main.cc            # 主函数实现，基于face_detection.h提供的接口实现具体的AI应用场景
+│    ├── scoped_timing.h    # 提供计时工具，帮助开发调试
+│    ├── setting.h          # 提供配置参数的宏定义，实现显示设备配置和AI推理图像分辨率的配置
+│    ├── uvc_pipeline.cc    # UVC摄像头配置流程实现，包括JPEG帧数据、显示设备、解码器、格式转换noai_2d和dump一帧AI推理图像、插入一帧显示图像等
+│    ├── uvc_pipeline.h     # UVC摄像头配置流程头文件
+│    └── CMakeLists.txt     # UVC摄像头配置流程的CMakeLists.txt
+├── utils                   # 可以直接使用的kmodel和脚本
+├── CMakeLists.txt          # CMakeLists.txt，用于构建整个应用（方式一）
+├── build_app.sh            # 编译脚本
+└── Makefile                # Makefile，用于构建整个应用（方式二）
 ```
 
 ### Code Function Introduction
 
 Taking the UVC+face detection task as an example, the functions of different files in the existing code are as follows:
 
-| File Name                    |         Function     |
-|--------------------------- | -----------------|
-|ai_base.h|Provides the interfaces used in the model inference process|
-|ai_bash.cc|Provides the implementation of the model inference methods defined in ai_bash.h|
-|ai_utils.h|Provides common utility function interfaces|
-|ai_utils.cc|Provides the implementation of the utility functions defined in ai_utils.h|
-|scoped_timing.h|Provides timing tools to help development and debugging|
-|setting.h|Provides interfaces for configuration parameters, implementing display device parameter configuration and AI inference image resolution configuration|
-|uvc_pipeline.h|Provides interfaces for the UVC camera configuration flow, including JPEG frame data, display device, decoder, format conversion noai_2d, dumping one frame of AI inference image, inserting one frame of display image, etc.|
-|uvc_pipeline.cc|Provides the implementation of the UVC camera configuration flow interfaces defined in uvc_pipeline.h|
-|face_detection.h|Provides preprocessing, inference, postprocessing, result drawing and other interfaces for specific task scenarios (here is face detection)|
-|face_detection.cc|Provides the implementation of the task scenario interfaces defined in face_detection.h|
-|anchors_320.cc|Anchors data used by the face detection task|
-|anchors_640.cc|Anchors data used by the face detection task|
-|main.cc|Main function implementation, implementing specific AI application scenarios based on the interfaces provided by face_detection.h|
+| File Name | Function |
+| --- | --- |
+| ai_base.h | Provides the interfaces used in the model inference process |
+| ai_bash.cc | Provides the implementation of the model inference methods defined in ai_bash.h |
+| ai_utils.h | Provides common utility function interfaces |
+| ai_utils.cc | Provides the implementation of the utility functions defined in ai_utils.h |
+| scoped_timing.h | Provides timing tools to help development and debugging |
+| setting.h | Provides interfaces for configuration parameters, implementing display device parameter configuration and AI inference image resolution configuration |
+| uvc_pipeline.h | Provides interfaces for the UVC camera configuration flow, including JPEG frame data, display device, decoder, format conversion noai_2d, dumping one frame of AI inference image, inserting one frame of display image, etc. |
+| uvc_pipeline.cc | Provides the implementation of the UVC camera configuration flow interfaces defined in uvc_pipeline.h |
+| face_detection.h | Provides preprocessing, inference, postprocessing, result drawing and other interfaces for specific task scenarios (here is face detection) |
+| face_detection.cc | Provides the implementation of the task scenario interfaces defined in face_detection.h |
+| anchors_320.cc | Anchors data used by the face detection task |
+| anchors_640.cc | Anchors data used by the face detection task |
+| main.cc | Main function implementation, implementing specific AI application scenarios based on the interfaces provided by face_detection.h |
 
 - `ai_base.h` and `ai_base.cc` implement the encapsulated base class for model inference, implementing the `kmodel` initialization, model input and output initialization, running, and output retrieval interfaces. See the file comments for the code; `scoped_timing.h` provides timing tools; **These files generally do not need to be modified**.
 
@@ -81,7 +81,7 @@ Taking the UVC+face detection task as an example, the functions of different fil
 
 - `setting.h`, `uvc_pipeline.h`, and `uvc_pipeline.cc` implement the configuration and operations of the UVC camera, display device, decoder, noai2d format conversion, dump frames, and insert display frames, as well as AI inference frame acquisition and OSD display overlay methods. Currently, it supports two display modes: `LT9611 HDMI 1920*1080` and `ST7701 LCD 800*480`; **You only need to modify this file if you need to add new screen support; otherwise, it can remain unchanged**.
 
-- `face_detection.h`, `face_detection.cc`, and `main.cc` are files that users **need to write themselves** when developing new AI applications. You can refer to the corresponding files under `src/rtsmart/examples/ai/uvc_face_detection` for writing. Among them, the header file and implementation file of the task scenario mainly **implement the input preprocessing, inference (generally directly call the `run` method in `ai_base.h`), and model postprocessing part of the task model**; the `main.cc` file needs to modify the logic of the model inference part, including **the instantiation of the specific task scenario class, and the calls to the preprocessing, model inference, postprocessing, and result drawing interfaces**.
+- `face_detection.h`, `face_detection.cc` and `main.cc` It's a user developing a new AI application.**It's going to need to be done on its own.**, and prepare the corresponding document under `src/rtsmart/examples/ai/uvc_face_detection`. The header of the mission scenario and the main realization document are sufficient.**Pre-entry processing, reasoning (general direct call) of the mission model `ai_base.h` Medium `run`), code for the reprocessing part of the model**; The `main.cc` file needs to modify the logic of the reasoning of the model, including **Initialization of mission-specific scenario-type examples, call for pre-processing, model reasoning, reprocessing and results mapping interfaces**。
 
 ### Code Details
 
@@ -89,16 +89,16 @@ Taking the UVC+face detection task as an example, the functions of different fil
 
 The macro definition parameters configured in `setting.h` are mainly used to set the camera output image, screen display, OSD layer, and the resolution of the AI inference image, etc.
 
-|Macro Definition Parameter|Description|
-|:-:|:-:|
-|`UVC_WIDTH`|UVC camera output width|
-|`UVC_HEIGHT`|UVC camera output height|
-|`DISPLAY_MODE`|Display mode, 0 is 1920×1080 LT9611, 1 is 800×480 ST7701|
-|`DISPLAY_WIDTH`|Display screen width|
-|`DISPLAY_HEIGHT`|Display screen height|
-|`AI_FRAME_WIDTH`|AI inference frame width|
-|`AI_FRAME_HEIGHT`|AI inference frame height|
-|`AI_FRAME_CHANNEL`|AI inference frame number of channels|
+| Macro Definition Parameter | Description |
+| :-: | :-: |
+| `UVC_WIDTH` | UVC camera output width |
+| `UVC_HEIGHT` | UVC camera output height |
+| `DISPLAY_MODE` | Display mode, 0 is 1920×1080 LT9611, 1 is 800×480 ST7701 |
+| `DISPLAY_WIDTH` | Display screen width |
+| `DISPLAY_HEIGHT` | Display screen height |
+| `AI_FRAME_WIDTH` | AI inference frame width |
+| `AI_FRAME_HEIGHT` | AI inference frame height |
+| `AI_FRAME_CHANNEL` | AI inference frame number of channels |
 
 The details are as follows:
 
@@ -113,7 +113,7 @@ This is the resolution configured for the UVC camera, which currently supports `
 #define DISPLAY_MODE 1    //Display mode, 0 is 1920×1080 lt9611, 1 is 800×480 st7701
 #define DISPLAY_WIDTH 640
 #define DISPLAY_HEIGHT 480
-#define DISPLAY_ROTATE 1  // Rotation, 0 is no rotation, 1 is rotation 90 degrees
+#define DISPLAY_ROTATE 1  // Rotation, 0 is no rotation, 1 is 90-degree rotation
 ```
 
 These parameters are mainly used to configure the resolution of the display screen.
@@ -128,33 +128,33 @@ This path is the data that is diverted from the UVC camera configuration image t
 
 #### `ai_base.h` Part Description
 
-`AIBase` in `ai_base.h` is an encapsulated class that implements model inference, including model initialization, input and output shape, tensor initialization, model inference, and output retrieval.
+`ai_base.h` Medium `AIBase` It is the encapsulation category for model reasoning, including initialization of models, input outputshape, initialization of tensor, model reasoning, acquisition of output, etc.
 
 ```cpp
 /**
- * @brief AI base class, encapsulating nncase-related operations
- * Mainly encapsulates nncase loading, input setting, running, and output retrieval operations. Subsequent demo development only needs to focus on model preprocessing and postprocessing
+ * @brief AI基类，封装nncase相关操作
+ * 主要封装了nncase的加载、设置输入、运行、获取输出操作，后续开发demo只需要关注模型的前处理、后处理即可
  */
 class AIBase
 {
 public:
     /**
-     * @brief AI base class constructor, loads kmodel, and initializes kmodel input and output
-     * @param kmodel_file kmodel file path
-     * @param debug_mode  0 (no debug), 1 (only show time), 2 (show all print information)
+     * @brief AI基类构造函数，加载kmodel,并初始化kmodel输入、输出
+     * @param kmodel_file kmodel文件路径
+     * @param debug_mode  0（不调试）、 1（只显示时间）、2（显示所有打印信息）
      * @return None
      */
     AIBase(const char *kmodel_file,const string model_name, const int debug_mode = 1);
 
     /**
-     * @brief AI base class destructor
+     * @brief AI基类析构函数
      * @return None
      */
     ~AIBase();
 
     /**
-     * @brief Get kmodel input tensor by index
-     * @param idx Input data pointer
+     * @brief 根据索引获取kmodel输入tensor
+     * @param idx 输入数据指针
      * @return None
      */
     runtime_tensor get_input_tensor(size_t idx);
@@ -162,13 +162,13 @@ public:
     void set_input_tensor(size_t idx,runtime_tensor &input_tensor);
 
     /**
-     * @brief Run kmodel inference
+     * @brief 推理kmodel
      * @return None
      */
     void run();
 
     /**
-     * @brief Get kmodel output, the result is saved in the corresponding class property
+     * @brief 获取kmodel输出，结果保存在对应的类属性中
      * @return None
      */
     void get_output();
@@ -177,30 +177,30 @@ public:
 
 
 protected:
-    string model_name_;                    // Model name
-    int debug_mode_;                       // Debug mode, 0 (no print), 1 (print time), 2 (print all)
-    vector<float *> p_outputs_;            // Pointer list corresponding to kmodel output
+    string model_name_;                    // 模型名字
+    int debug_mode_;                       // 调试模型，0（不打印），1（打印时间），2（打印所有）
+    vector<float *> p_outputs_;            // kmodel输出对应的指针列表
     vector<vector<int>> input_shapes_;     //{{N,C,H,W},{N,C,H,W}...}
-    vector<vector<int>> output_shapes_;    //{{N,C,H,W},{N,C,H,W}...}} or {{N,C},{N,C}...}}, etc.
+    vector<vector<int>> output_shapes_;    //{{N,C,H,W},{N,C,H,W}...}} 或 {{N,C},{N,C}...}}等
 private:
     /**
-     * @brief Initialize kmodel input for the first time, and get input shape
+     * @brief 首次初始化kmodel输入，并获取输入shape
      * @return None
      */
     void set_input_init();
 
     /**
-     * @brief Initialize kmodel output for the first time, and get output shape
+     * @brief 首次初始化kmodel输出，并获取输出shape
      * @return None
      */
     void set_output_init();
 
-    interpreter kmodel_interp_;        // kmodel interpreter, built from the kmodel file, responsible for model loading, input and output setting, and inference
-    vector<unsigned char> kmodel_vec_; // The entire kmodel data obtained by reading the kmodel file, used to pass to the kmodel interpreter to load kmodel
+    interpreter kmodel_interp_;        // kmodel解释器，从kmodel文件构建，负责模型的加载、输入输出设置和推理
+    vector<unsigned char> kmodel_vec_; // 通过读取kmodel文件得到整个kmodel数据，用于传给kmodel解释器加载kmodel
 };
 ```
 
-In the above encapsulation structure, what we may use during application development is mainly the `shape` of the input and output `tensor`, which can be obtained from `input_shapes_` and `output_shapes_`. The data pointer of the output `tensor` can be obtained from `p_outputs_`, for example, to get the pointer of the first output of the model:
+In the above encapsulation structure, the main things we may use in application development are the input and output `tensor`'s `shape`, which can be obtained from `input_shapes_` and `output_shapes_`. The output `tensor`'s data pointer can be obtained from `p_outputs_`, for example, to get the pointer to the model's first output:
 
 ```cpp
 float *output0 = p_outputs_[0];
@@ -227,12 +227,12 @@ That is to say —— **Inherit AIBase and complete the specific task logic**.
 
 This class is mainly responsible for 4 things:
 
-| Module                    | Whether Must Be Written by Yourself | Function              |
-| --------------------- | ------- | --------------- |
-| **Preprocess**  | ✅Must Implement   | Convert the input image to the format required by the model |
-| **Inference**  |  ✅Directly call the interface in AIBase   | Already encapsulated by AIBase    |
-| **Postprocess** | ✅ Must Implement  | Convert model output into understandable results   |
-| **Draw**       | ✅ Must Implement  | Draw the results on the image        |
+| Module | Whether Must Be Written by Yourself | Function |
+| --- | --- | --- |
+| **Preprocess** | ✅Must Implement | Convert the input image to the format required by the model |
+| **Inference** | ✅Directly call the interface in AIBase | Already encapsulated by AIBase |
+| **Postprocess** | ✅ Must Implement | Convert model output into understandable results |
+| **Draw** | ✅ Must Implement | Draw the results on the image |
 
 Here, assume the header file and implementation of the application scenario class are `myapp.h` and `myapp.cc`, where the structure of `myapp.h` can be written by imitating `face_detection.h`:
 
@@ -249,26 +249,26 @@ using std::vector;
 
 
 /**
- * @brief Custom data structure used in the postprocessing process. For example, a detection box needs to contain the coordinates xywh, classification index, and confidence. Define as needed
+ * @brief Custom data structure used during post-processing. For example, detection boxes need to contain xywh coordinates, class indices, and confidence values. Define it as needed.
  */
 typedef struct ExampleResults
 {
-    //The data structure to be used needs to be defined as needed
+    //Define the data structures needed as appropriate here
 } ExampleResults;
 
 /**
- * @brief Application class to be developed, inherits from AIBase
- * Mainly encapsulates the process of preprocessing, running, and postprocessing for each frame of image based on a specific application scenario
+ * @brief Application class to be developed, inheriting from AIBase
+ * Mainly encapsulates the process for each frame image based on a specific application scenario, from preprocessing and execution to postprocessing and producing results
  */
 class MyApp : public AIBase
 {
 public:
     /**
-     * @brief Video stream inference, MyApp constructor, loads kmodel, and initializes kmodel input, output, and other parameters used by the application, such as thresholds, and configures the corresponding preprocessing method
+     * @brief Video stream inference. The MyApp constructor loads the kmodel, initializes the kmodel inputs and outputs and other application parameters such as thresholds, and configures the corresponding preprocessing method
      * @param kmodel_file kmodel file path
      * @param other_params Other parameters, such as various thresholds
-     * @param image_size   Input shape of one frame of the camera AI channel image
-     * @param debug_mode  0 (no debug), 1 (only show time), 2 (show all print information)
+     * @param image_size   Input shape for one frame of camera AI channel images
+     * @param debug_mode  0 (no debugging), 1 (display time only), 2 (display all printed information)
      * @return None
      */
     MyApp(char *kmodel_file, other_params, FrameCHWSize image_size, int debug_mode);
@@ -280,7 +280,7 @@ public:
     ~MyApp();
 
     /**
-     * @brief Preprocess
+     * @brief Preprocessing
      * @param input_tensor Input tensor
      * @return None
      */
@@ -293,17 +293,17 @@ public:
     void inference();
 
     /**
-     * @brief kmodel inference result postprocessing, using the passed-in image_size, restores coordinate and other information to the original image resolution, and stores the result in results
+     * @brief Post-process the kmodel inference results, using the passed-in image_size to restore coordinates and other information to the original image resolution, and store the results in results
      * @param image_size  Shape of the input image
-     * @param results Postprocessing result storage container
+     * @param results Storage container for post-processing results
      * @return None
      */
     void post_process(FrameCHWSize image_size,vector<ExampleReults> &results);
 
      /**
-     * @brief Draw result
-     * @param draw_frame  Transparent image (video OSD) or original image (single image inference) to be drawn on, of type cv::Mat
-     * @param results     Postprocessing result
+     * @brief Draw the results
+     * @param draw_frame  Transparent image on which to draw the results (video OSD) or original image (single-image inference); type is cv::Mat
+     * @param results     Post-processing results
      * @return None
      */
     void draw_result(cv::Mat& draw_frame,vector<ExampleReults>& results);
@@ -314,7 +314,7 @@ public:
     FrameCHWSize image_size_;                    // Shape of the input image
     FrameCHWSize input_size_;                    // Shape of the model input
 
-    //Other member variables used by the current task scenario can be defined here, such as the classification map
+    //Other member variables used in the current task scenario can be defined here, such as classification diagrams
     // ***
 };
 
@@ -331,18 +331,18 @@ The interfaces defined above need to be implemented in `myapp.cc`, which will no
 
 ```cpp
 FrameCHWSize image_size={AI_FRAME_CHANNEL,AI_FRAME_HEIGHT, AI_FRAME_WIDTH};
-// Create an empty runtime_tensor object to store input data
+// 创建一个空的runtime_tensor对象，用于存储输入数据
 dims_t in_shape { 1, AI_FRAME_CHANNEL, AI_FRAME_HEIGHT, AI_FRAME_WIDTH };
 runtime_tensor input_tensor = host_runtime_tensor::create(typecode_t::dt_uint8,in_shape, hrt::pool_shared).expect("cannot create input tensor");
 auto input_buf = input_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
 
-// Create a UVC_PipeLine object to process the video stream
+// 创建一个UVC_PipeLine对象，用于处理视频流
 UVC_PipeLine pl(debug_mode);
-// Initialize the PipeLine object
+// 初始化PipeLine对象
 pl.Create();
-// Create a DumpRes object to store frame data
+// 创建一个DumpRes对象，用于存储帧数据
 DumpRes dump_res;
-// Initialize the task scenario class instance, and initialize the postprocessing result storage container
+// 初始化任务场景类实例，并初始化后处理结果存储容器
 MyApp my_app(argv[1], atof(argv[2]),atof(argv[3]), image_size, atoi(argv[5]));
 vector<ExampleResults> results;
 
@@ -350,12 +350,12 @@ std::vector<uint8_t> chw_vec;
 std::vector<cv::Mat> rgbChannels(3);
 cv::Mat ori_img;
 int ret=0;
-// Enter the while loop, continuously dump images
+// 进如while循环，不断地dump图片
 while (!isp_stop)
 {
-    // Create a ScopedTiming object to calculate the total time
+    // 创建一个ScopedTiming对象，用于计算总时间
     ScopedTiming st("total time", 1);
-    // Obtain a frame of data from PipeLine, and create a tensor
+    // 从PipeLine中获取一帧数据，并创建tensor
     ret=pl.GetFrame(dump_res);
     if(ret){
         printf("GetFrame fail\n");
@@ -363,10 +363,10 @@ while (!isp_stop)
     }
     {
         ScopedTiming st("create tensor", debug_mode);
-        // Get the virtual address of the current frame's image frame. And create a cv::Mat object ori_img based on this
+        // 获取当前帧的图像帧虚拟地址。并在此基础上创建cv::Mat对象ori_img
         void* vaddr=reinterpret_cast<void*>(dump_res.virt_addr);
         ori_img = cv::Mat(image_size.height, image_size.width, CV_8UC3, vaddr);
-        // Convert ori_img from hwc format to chw format, stored in chw_vec
+        // 将ori_img从hwc格式转换为chw格式，存储在chw_vec中
         chw_vec.clear();
         rgbChannels.clear();
         cv::split(ori_img, rgbChannels);
@@ -380,13 +380,13 @@ while (!isp_stop)
     }
     // usleep(30000);
     results.clear();
-    //Preprocessing, inference, postprocessing
+    //前处理，推理，后处理
     my_app.pre_process(input_tensor);
     my_app.inference();
     my_app.post_process(image_size,results);
-    //The difference from MIPI camera is that it is drawn directly on the original image, not on a transparent image
+    //这里和MIPI摄像头不同的是直接在原图上绘制，而不是在透明图像上绘制
     my_app.draw_result(ori_img,results);
-    // Release frame data
+    // 释放帧数据
     pl.ReleaseFrame(dump_res);
 }
 pl.Destroy();
@@ -399,7 +399,7 @@ The video stream inference process is run by opening a separate thread. If the u
 For `src/CMakeLists.txt` in the source code directory, you need to modify it to add subdirectories to be compiled. Here the source code is split into two `CMakeLists.txt` files, but they can also be combined into one. Users unfamiliar with this part can ignore it:
 
 ```cmake
-add_subdirectory(src) 
+add_subdirectory(src)
 ```
 
 For `uvc_face_detection/src/CMakeLists.txt` in the face detection task subdirectory, you need to modify the files to be compiled and the name of the generated executable elf:
@@ -412,7 +412,7 @@ set(bin uvc_face_detection.elf)
 The compilation script file `uvc_face_detection/build_app.h` defines the environment variables used for compilation, and you also need to modify the elf file copy path:
 
 ```shell
-# Copy the generated elf and kmodel files to the k230_bin directory
+# Copy the generated elf, kmodel, and other files to the k230_bin directory
 collect_outputs() {
     local elf_file="${BUILD_DIR}/bin/uvc_face_detection.elf"
 
@@ -458,11 +458,11 @@ After the script execution is completed, the compilation intermediate products a
 
 - **Compilation Method Two**
 
-Execute `make menuconfig` in the `RTOS SDK` root directory, select `RT-Smart UserSpace Examples Configuration`->`Enable build ai examples`->`Enable Build UVC+AI Programs`, save and exit. As shown in the figure below:
+Yes. `RTOS SDK` Execute under Root Directory `make menuconfig`, Select `RT-Smart UserSpace Examples Configuration` -> `Enable build ai examples` -> `Enable Build UVC+AI Programs`, save and exit. The following figures are provided:
 
 ![rtos_uvc_facedet_menuconfig](https://www.kendryte.com/api/post/attachment?id=842)
 
-Because the `Makefile` is provided, directly execute
+Because it's attached.`Makefile file`, Direct execution
 
 ```bash
 make -j

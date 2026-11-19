@@ -1,4 +1,4 @@
-# Touch Screen Example
+# Touch Input Example
 
 ## Introduction
 

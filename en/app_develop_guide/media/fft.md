@@ -1,4 +1,4 @@
-# FFT Spectrum Display Demo
+# FFT Spectrum Display Example
 
 ## Introduction
 
@@ -36,7 +36,7 @@ After building the firmware in the SDK root directory, the example ELF will be g
 After starting the development board, enter the `/sdcard/app/examples/mpp` directory and run:
 
 ```shell
-./sample_fft_display.elf -c <connector_type> [options]
+./sample_fft_display.elf -c <connector_type> [选项]
 ```
 
 For example, a 01Studio 480x800 screen can use:
@@ -50,7 +50,7 @@ For example, a 01Studio 480x800 screen can use:
 You can view the help by running `./sample_fft_display.elf -h`. The current version supports the following parameters:
 
 | Parameter | Description | Default |
-| ------ | ---- | ------ |
+| --- | --- | --- |
 | `-c <type>` | Connector type, required; use `list_connector` to check | None |
 | `-w <width>` | OSD width | Automatically derived from the rotated panel size |
 | `-h <height>` | OSD height | Automatically derived from the rotated panel size |
@@ -80,6 +80,6 @@ At this point, the screen will continuously display:
 
 Press `Ctrl+C` to exit the example.
 
-```{admonition} Tip
+```{admonition} Message
 The current example uses the FFT HAL interface `drv_fft_*` and no longer uses the legacy `kd_mpi_fft*` API. For interface details, please refer to the [FFT API Documentation](../../api_reference/peripheral/fft.md).
 ```

@@ -1,8 +1,8 @@
-# PMU HAL Interface Documentation
+# Power Management Unit (PMU) API Reference
 
 ## Overview
 
-K230 provides PMU HAL interfaces for handling the long-press shutdown process during system runtime, as well as configuring RTC timed shutdown/timed power-on.
+K230 provides PMU HAL interfaces for handling the long-press shutdown process during system runtime, as well as configuring RTC timed shutdown/power-on.
 
 - User-space HAL header: `src/rtsmart/libs/rtsmart_hal/drivers/pmu/drv_pmu.h`
 - User-space HAL implementation: `src/rtsmart/libs/rtsmart_hal/drivers/pmu/drv_pmu.c`
@@ -10,21 +10,19 @@ K230 provides PMU HAL interfaces for handling the long-press shutdown process du
 
 The PMU HAL currently primarily covers five categories of capabilities:
 
-1. Long-press power button shutdown notification and user-space acknowledgment
+1. Long-press power-key shutdown notification and user-space confirmation
 1. Application-initiated immediate shutdown
 1. RTC timed shutdown and timed power-on (power cycle)
 1. Reading the current level of the shutdown wakeup PAD
 1. Reading the wakeup source captured during the current boot
 
-> Note: Normal RTC time read/write operations and normal alarm/tick interrupt configuration are capabilities of the RTC device interface and are not included in the `drv_pmu.h` HAL header.
+> Note: Normal RTC time read/write and normal alarm/tick interrupt configuration belong to the RTC device interface capabilities and are not included in the `drv_pmu.h` HAL header.
 
-Interfaces are grouped by function: `key_*` handles only power button long-press events, `rtc_*` handles only RTC timed power cycle, and `drv_pmu_shutdown_now()` is the interface for an application to initiate an immediate shutdown.
+The interfaces are grouped by function: `key_*` only handles power-key long-press events, `rtc_*` only handles RTC timed power cycles, and `drv_pmu_shutdown_now()` is the interface for an application to initiate an immediate shutdown.
 
----
+### Kernel Configuration
 
-## Kernel Configuration
-
-The PMU driver and post-shutdown wakeup source must be enabled in the RT-Smart kernel configuration. Configuration entry point:
+The PMU driver and post-shutdown wakeup sources must be enabled in the RT-Smart kernel configuration. Configuration entry point:
 
 ```text
 Drivers Configuration
@@ -44,12 +42,12 @@ PMU PAD64 long press
 
 This menu contains two mutually independent modification switches:
 
-| Configuration Item | Kconfig Symbol | Description |
+| Configuration Item | Kconfig Symbol | Function |
 | --- | --- | --- |
-| Modify PMU long press shutdown seconds | `RT_PMU_LONG_PRESS_SHUTDOWN_CONFIG` | When enabled, displays `PMU long press shutdown seconds` and sets the software long-press shutdown duration during system runtime, in seconds. The range is 1 ~ 30, with a default of 5. |
-| Modify PMU long press poweron seconds | `RT_PMU_LONG_PRESS_POWERON_CONFIG` | When enabled, displays `PMU long press poweron seconds` and sets the hardware long-press power-on threshold after PAD64 shutdown, in seconds. The range is 1 ~ 30, with a default of 5. |
+| Modify PMU long press shutdown seconds | `RT_PMU_LONG_PRESS_SHUTDOWN_CONFIG` | When enabled, displays `PMU long press shutdown seconds` and sets the software long-press shutdown duration during system runtime in seconds. The range is 1 ~ 30, with a default of 5. |
+| Modify PMU long press poweron seconds | `RT_PMU_LONG_PRESS_POWERON_CONFIG` | When enabled, displays `PMU long press poweron seconds` and sets the hardware threshold for long-press power-on after PAD64 shutdown in seconds. The range is 1 ~ 30, with a default of 5. |
 
-Both modification switches are disabled by default. When `Modify PMU long press shutdown seconds` is disabled, the runtime software long-press shutdown duration uses the default 5 seconds; when `Modify PMU long press poweron seconds` is disabled, the driver does not write the PMU hardware long-press power-on threshold register.
+Both modification switches are disabled by default. When `Modify PMU long press shutdown seconds` is disabled, the software long-press shutdown duration during runtime uses the default 5 seconds; when `Modify PMU long press poweron seconds` is disabled, the driver does not write the PMU hardware long-press power-on threshold register.
 
 ### Post-Shutdown PAD Wakeup
 
@@ -61,11 +59,11 @@ PMU shutdown wakeup PADs
 
 The corresponding symbol is `RT_PMU_SHUTDOWN_WAKEUP`. Once enabled, PAD64, PAD65, PAD66, PAD67, PAD68, and PAD69 can be enabled individually; multiple PADs can be enabled simultaneously.
 
-PAD64 is the power button (int0) and is reserved by default for the power button long-press power-on/shutdown process. To use it as a general edge/level wakeup source, enable `RT_PMU_SHUTDOWN_WAKEUP_PAD64` (menu item `Enable PAD64 (power key) as edge/level shutdown wakeup`). Once enabled, PAD64 is completely identical to PAD65 ~ PAD68: during runtime, it can be used as a GPIO to read the current level; during shutdown, it is armed as a PMU edge/level wakeup source according to the configuration; however, **PAD64's runtime long-press power-on/shutdown function is forfeited**. When not enabled, the long-press behavior is retained, and PAD64 is not used as a general wakeup PAD.
+PAD64 is the power key (int0) and is reserved by default for the power-key long-press power-on/shutdown process. If it must be used as a general edge/level wakeup source, enable `RT_PMU_SHUTDOWN_WAKEUP_PAD64` (menu item `Enable PAD64 (power key) as edge/level shutdown wakeup`). Once enabled, PAD64 is completely consistent with PAD65 ~ PAD68: during runtime, its current level can be read as a GPIO, and during shutdown, it is armed as a PMU edge/level wakeup source according to the configuration; however, **PAD64's runtime long-press power-on/shutdown function will be forfeited**. When disabled, the long-press behavior is retained, and PAD64 is not used as a general wakeup PAD.
 
-> **Design Recommendation**: PAD64 is a dedicated power button input, and its "must be held for N seconds before power-on" threshold is essentially debounce and false-trigger protection for the power-on action. **By default, PAD64 should be used for power button long-press power-on/shutdown and should not be configured as a general level/edge wakeup source like PAD68**. Once general wakeup is enabled, any button press (even an momentary touch, or one satisfying the configured level condition) will immediately wake the system—the semantics of "power-on only after a long press" are thereby invalidated, and the power button is reduced to an ordinary wakeup trigger, making false wakeups extremely likely. Therefore, using PAD64 as a general wakeup source is recommended only when the hardware does not expose any other PMU wakeup PADs (PAD65 ~ PAD69) and there is truly no available wakeup pin; in this case, the trigger type and pull-up/pull-down configuration should be combined to minimize the probability of false wakeups.
+> **Selection Recommendation**: PAD64 is a dedicated power-key input, and its "long press for N seconds before power-on" threshold is essentially debounce and false-trigger protection for the power-on action. **By default, PAD64 should be used for power-key long-press power-on/shutdown and should not be configured as a general level/edge wakeup source like PAD68**. Once general wakeup is enabled, any key press (even an instantaneous touch, or one satisfying the configured level condition) will immediately wake the system—the "power-on only after a long press" semantics are thereby invalidated, and the power key degrades into an ordinary wakeup trigger, making false wakeups extremely likely. Therefore, using PAD64 as a general wakeup source is recommended only when the hardware does not expose any other PMU wakeup PADs (PAD65 ~ PAD69) and there is genuinely no available wakeup pin. In this case, the trigger type and pull-up/pull-down configuration should be combined to minimize the probability of false wakeups.
 
-Each PAD has an independent `Enable PAD* shutdown wakeup` submenu. The following configuration for that PAD is displayed only after the corresponding PAD has been enabled, and the three configuration items are at the same level:
+Each PAD has an independent `Enable PAD* shutdown wakeup` submenu. The following configuration for a PAD is displayed only after the corresponding PAD has been enabled, and the three configuration items are at the same level:
 
 ```text
 Enable PAD68 shutdown wakeup
@@ -84,269 +82,369 @@ PAD64, PAD65, PAD66, and PAD67 also display their respective debounce configurat
 | PAD pull-up/pull-down | `RT_PMU_SHUTDOWN_WAKEUP_PAD65_BIAS` | Replace `PAD65` with the corresponding PAD |
 | debounce ticks | `RT_PMU_SHUTDOWN_WAKEUP_PAD65_DEBOUNCE_TICKS` | Supported only by PAD64, PAD65, PAD66, and PAD67 |
 
-After PAD64 is enabled as a general wakeup source, its configuration symbols follow the same rules as the table above: `RT_PMU_SHUTDOWN_WAKEUP_SOURCE_PAD64`, `RT_PMU_SHUTDOWN_WAKEUP_PAD64_TRIGGER`, `RT_PMU_SHUTDOWN_WAKEUP_PAD64_BIAS`, and `RT_PMU_SHUTDOWN_WAKEUP_PAD64_DEBOUNCE_TICKS`, with the default source name `PAD64_WAKEUP`.
+After PAD64 is enabled as a general wakeup source, its configuration symbols follow the same rules as the table above: `RT_PMU_SHUTDOWN_WAKEUP_SOURCE_PAD64`, `RT_PMU_SHUTDOWN_WAKEUP_PAD64_TRIGGER`, `RT_PMU_SHUTDOWN_WAKEUP_PAD64_BIAS`, and `RT_PMU_SHUTDOWN_WAKEUP_PAD64_DEBOUNCE_TICKS`, with the default source name being `PAD64_WAKEUP`.
 
-The available trigger types are high level, low level, rising edge, and falling edge, with rising edge as the default. The PAD pull-up/pull-down options are retain current setting, pull-up, pull-down, and disable pull-up/pull-down, with retaining the current `PMU_IO_CFG_x` setting as the default. The debounce ticks for PAD64, PAD65, PAD66, and PAD67 are measured in 32 KHz PMU clock cycles, with a range of 0 ~ 4095 and a default of 256; PAD68 and PAD69 have no corresponding debounce registers.
+The available trigger types are high level, low level, rising edge, and falling edge, with rising edge as the default. The available PAD pull-up/pull-down settings are retain current setting, pull-up, pull-down, and disable pull-up/pull-down, with retaining the current `PMU_IO_CFG_x` setting as the default. The debounce ticks for PAD64, PAD65, PAD66, and PAD67 are measured in 32 KHz PMU clock cycles, with a range of 0 ~ 4095 and a default of 256; PAD68 and PAD69 have no corresponding debounce registers.
 
-`wakeup source name` is a string compiled into the kernel, for example `PIR_WAKEUP` or `4G_WAKEUP`. The string buffer is 64 bytes; it is recommended to enter a non-empty name of no more than 63 characters. After the system is woken by that PAD, `drv_pmu_wakeup_source_get()` returns this name.
+`wakeup source name` is a string compiled into the kernel, for example `PIR_WAKEUP` or `4G_WAKEUP`. The string buffer is 64 bytes, so it is recommended to enter a non-empty name of no more than 63 characters. After the system is woken by that PAD, `drv_pmu_wakeup_source_get()` returns this name.
 
 Notes:
 
 1. `PMU_IO_CFG_0` ~ `PMU_IO_CFG_5` correspond to PAD64 ~ PAD69, respectively. After runtime initialization is complete, all enabled wakeup PADs are switched to GPIO inputs to facilitate reading the current level; when entering the shutdown process, the driver switches them back to PMU inputs and writes their respective trigger type, pull-up/pull-down, and debounce configurations.
-1. `drv_pmu_wakeup_pad_get_level()` can read only enabled PADs, and the caller must pass in the PAD number; an unenabled PAD returns failure.
-1. The PAD level read is the current runtime GPIO level, not the result of evaluating the trigger condition.
-1. If RTC timed power-on is configured at the same time, the driver enables both the RTC alarm wakeup source and the enabled PAD wakeup sources before shutdown.
+1. `drv_pmu_wakeup_pad_get_level()` can only read an enabled PAD, and the caller must pass the PAD number; an unenabled PAD returns failure.
+1. The PAD level read is the current runtime GPIO level, not the result of the trigger condition evaluation.
+1. If RTC timed power-on is also configured, the driver enables both the RTC alarm wakeup source and the enabled PAD wakeup sources before shutdown.
 1. PAD64 (after being enabled as a general wakeup source) and PAD65 ~ PAD69 all support high-level, low-level, rising-edge, and falling-edge wakeup trigger configurations.
 
-After configuration is complete, recompile and flash the kernel. The next time the system executes the PMU shutdown process, the driver will write the PMU interrupt detection and wakeup routing according to each enabled PAD's configuration before shutdown.
+After completing the configuration, recompile and flash the kernel. The next time the system executes the PMU shutdown process, the driver will write the PMU interrupt detection and wakeup routing according to the configuration of each enabled PAD before shutdown.
 
----
+### Key Shutdown Model
 
-## Button Shutdown Model
+Short-press detection, long-press timing, and key release are all handled by the kernel driver, and user space does not receive these low-level events.
 
-Short press, long-press timing, and button release are all handled by the kernel driver, and the user space does not receive these low-level events.
+1. User space calls `drv_pmu_key_register_notify()` to register a power-key shutdown request notification
+1. The kernel filters out short presses; after the long-press threshold is reached, it sends a shutdown request notification to user space only once
+1. User space calls `drv_pmu_key_wait_shutdown()` to wait for the shutdown request
+1. User space completes cleanup actions such as saving state and unmounting the file system
+1. User space calls `drv_pmu_key_confirm_shutdown()` to confirm that cleanup is complete
+1. After the interface returns, the driver continues to wait for the user to release the power key; the actual shutdown is performed only after confirming that the key has been released
 
-1. The user space calls `drv_pmu_key_register_notify()` to register a notification for power button shutdown requests
-1. The kernel filters out short presses; after the long-press threshold is reached, it sends a shutdown request notification to the user space only once
-1. The user space calls `drv_pmu_key_wait_shutdown()` to wait for the shutdown request
-1. The user space completes cleanup actions such as saving the state and unmounting the file system
-1. The user space calls `drv_pmu_key_confirm_shutdown()` to confirm that cleanup is complete
-1. After the interface returns, the driver continues to wait for the user to release the power button; the actual shutdown is performed only after confirming that the button has been released
+If user space does not send a confirmation, the system remains in its current running state and does not shut down automatically.
 
-If the user space does not send a confirmation, the system remains in its current running state and does not shut down automatically.
+## API Reference
 
----
+### drv_pmu_inst_create
 
-## Data Structure Description
+**Description**
 
-### `drv_pmu_inst_t`
+Creates a PMU HAL instance and opens `/dev/pmu_pwrkey`.
 
-**Description**: PMU HAL instance handle that internally encapsulates the `/dev/pmu_pwrkey` device node, signal wait set, and notification registration state. This type is transparent to the user.
+**Syntax**
 
----
+```c
+int drv_pmu_inst_create(drv_pmu_inst_t **inst);
+```
 
-## Function Interface Description
+**Parameters**
 
-### `int drv_pmu_inst_create(drv_pmu_inst_t **inst);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Returns the created PMU instance | Output |
 
-**Description**: Creates a PMU HAL instance and opens `/dev/pmu_pwrkey`.
+**Return Value**
 
-**Parameters**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `inst`: Returns the created PMU instance
+### drv_pmu_inst_destroy
 
-**Return Value**:
+**Description**
 
-- `0`: Success
-- `-1`: Failure
+Destroys a PMU HAL instance, automatically unregisters notifications, and closes the device.
 
----
+**Syntax**
 
-### `void drv_pmu_inst_destroy(drv_pmu_inst_t **inst);`
+```c
+void drv_pmu_inst_destroy(drv_pmu_inst_t **inst);
+```
 
-**Description**: Destroys the PMU HAL instance, automatically unregisters notifications, and closes the device.
+**Parameters**
 
-**Parameters**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Pointer to a PMU instance pointer | Input/Output |
 
-- `inst`: Pointer to the PMU instance pointer
+**Return Value**
 
----
+None.
 
-### `int drv_pmu_key_register_notify(drv_pmu_inst_t *inst, int signo);`
+### drv_pmu_key_register_notify
 
-**Description**: Registers a PMU event notification.
+**Description**
 
-After registration succeeds, the driver sends the specified signal to the current process. Userspace can wait for a shutdown request by calling `drv_pmu_key_wait_shutdown()`.
+Registers a PMU event notification.
 
-**Parameters**:
+After successful registration, the driver sends the specified signal to the current process, allowing user space to wait for a shutdown request through `drv_pmu_key_wait_shutdown()`.
 
-- `inst`: PMU instance
-- `signo`: Notification signal number; if less than or equal to `0`, `SIGUSR1` is used by default
-
-**Return Value**:
-
-- `0`: Success
-- `-1`: Failure
-
-**Notes**:
-
-- The HAL automatically blocks this signal internally and restores it when the instance is destroyed or the notification is unregistered
+- The HAL automatically blocks this signal internally and restores it when the notification is destroyed or unregistered
 - Repeated calls first unregister the old notification and then register it again
 
----
+**Syntax**
 
-### `int drv_pmu_key_unregister_notify(drv_pmu_inst_t *inst);`
+```c
+int drv_pmu_key_register_notify(drv_pmu_inst_t *inst, int signo);
+```
 
-**Description**: Unregisters the PMU event notification.
+**Parameters**
 
-**Parameters**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | PMU instance | Input |
+| `signo` | Notification signal number; `SIGUSR1` is used by default when less than or equal to `0` | Input |
 
-- `inst`: PMU instance
+**Return Value**
 
-**Return Value**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `0`: Success
-- `-1`: Failure
+### drv_pmu_key_unregister_notify
 
----
+**Description**
 
-### `int drv_pmu_key_wait_shutdown(drv_pmu_inst_t *inst, int timeout_ms);`
+Unregisters a PMU event notification.
 
-**Description**: Waits for a long-press shutdown request confirmed by the kernel.
+**Syntax**
 
-**Parameters**:
+```c
+int drv_pmu_key_unregister_notify(drv_pmu_inst_t *inst);
+```
 
-- `inst`: PMU instance
-- `timeout_ms`: Wait timeout in ms; a value less than `0` means wait indefinitely
+**Parameters**
 
-**Return Value**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | PMU instance | Input |
 
-- `0`: Shutdown request received
-- `1`: Timed out, or the wait was interrupted by a signal
-- `-1`: Failure
+**Return Value**
 
-**Notes**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `drv_pmu_key_register_notify()` must have been called before this function
+### drv_pmu_key_wait_shutdown
+
+**Description**
+
+Waits for a long-press shutdown request confirmed by the kernel.
+
+- `drv_pmu_key_register_notify()` must have been called before invocation
 - A short press does not return a shutdown request
 
----
+**Syntax**
 
-### `int drv_pmu_key_confirm_shutdown(drv_pmu_inst_t *inst);`
+```c
+int drv_pmu_key_wait_shutdown(drv_pmu_inst_t *inst, int timeout_ms);
+```
 
-**Description**: Confirms that userspace cleanup in the power-key long-press shutdown flow has completed.
+**Parameters**
 
-After `drv_pmu_key_wait_shutdown()` returns successfully, this function may be called once userspace cleanup is complete. After the call, the driver continues to wait for the user to release the power key. Userspace does not need to wait for or determine the key-release event.
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | PMU instance | Input |
+| `timeout_ms` | Wait timeout in ms; less than `0` means wait indefinitely | Input |
 
-**Parameters**:
+**Return Value**
 
-- `inst`: PMU instance
+| Return Value | Description |
+| --- | --- |
+| `0` | Shutdown request received |
+| `1` | Timed out, or the wait was interrupted by a signal |
+| `-1` | Failure |
 
-**Return Value**:
+### drv_pmu_key_confirm_shutdown
 
-- `0`: Success
-- `-1`: Failure
+**Description**
 
----
+Confirms that user-space cleanup in the power-key long-press shutdown flow has been completed.
 
-### `int drv_pmu_shutdown_now(drv_pmu_inst_t *inst);`
+After `drv_pmu_key_wait_shutdown()` returns successfully, this function may be called once user-space cleanup is complete. After the call, the driver continues to wait for the user to release the power key, and user space does not need to wait for or determine the release event.
 
-**Description**: Immediately performs a PMU shutdown.
+**Syntax**
 
-This interface does not depend on the power-key long-press event and does not wait for `KEY_RELEASE`. Therefore, it bypasses the key policy requiring a long press for shutdown. The application should complete any necessary cleanup before calling this interface. This interface should not be called during the normal power-key shutdown flow of a product.
+```c
+int drv_pmu_key_confirm_shutdown(drv_pmu_inst_t *inst);
+```
 
----
+**Parameters**
 
-### `int drv_pmu_wakeup_pad_get_level(drv_pmu_inst_t *inst, uint32_t pad, int *level);`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | PMU instance | Input |
 
-**Description**: Reads the current IO level of the specified shutdown wakeup PAD that has been enabled.
+**Return Value**
 
-**Parameters**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `inst`: PMU instance
-- `pad`: PAD number. Supports PAD64 (requires enabling `RT_PMU_SHUTDOWN_WAKEUP_PAD64`), PAD65 through PAD69; only PADs enabled in the kernel configuration can be read
-- `level`: Outputs the current level, where `0` indicates a low level and `1` indicates a high level
+### drv_pmu_shutdown_now
 
-**Return Value**:
+**Description**
 
-- `0`: Success
-- `-1`: Failure; also fails when the shutdown wakeup PAD configuration is not enabled
+Performs a PMU shutdown immediately.
 
-**Notes**:
+This interface does not depend on a power-key long-press event and does not wait for `KEY_RELEASE`. Therefore, it bypasses the key policy that “a long press is required to shut down.” The application should perform any necessary cleanup before calling this interface. This interface should not be called in the power-key shutdown flow of a normal product.
+
+**Syntax**
+
+```c
+int drv_pmu_shutdown_now(drv_pmu_inst_t *inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | Driver instance handle. | Input |
+
+### drv_pmu_wakeup_pad_get_level
+
+**Description**
+
+Reads the current IO level of the specified enabled shutdown wakeup PAD.
 
 - After system initialization, all enabled wakeup PADs are configured as GPIO inputs. This interface can directly read the current level and does not switch the pin multiplexing function on each call
 - When entering the shutdown flow, the driver switches all enabled PADs back to the PMU input function and then configures their respective wakeup detection
 - The value read is the current runtime level, not the logical result of the PMU wakeup trigger condition
 
----
+**Syntax**
 
-### `int drv_pmu_wakeup_source_get(drv_pmu_inst_t *inst, char *name, size_t name_size);`
+```c
+int drv_pmu_wakeup_pad_get_level(drv_pmu_inst_t *inst, uint32_t pad, int *level);
+```
 
-**Description**: Reads the wakeup source name captured during the current system boot.
+**Parameters**
 
-**Parameters**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | PMU instance | Input |
+| `pad` | PAD number; supports PAD64 (`RT_PMU_SHUTDOWN_WAKEUP_PAD64` must be enabled), PAD65 ~ PAD69; only PADs enabled in the kernel configuration can be read | Input |
+| `level` | Outputs the current level; `0` indicates a low level and `1` indicates a high level | Output |
 
-- `inst`: PMU instance
-- `name`: Buffer that receives the wakeup source name
-- `name_size`: Size of the `name` buffer in bytes
+**Return Value**
 
-**Return Value**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure; also fails when shutdown wakeup PAD configuration is not enabled |
 
-- `0`: Success
-- `-1`: Failure
+### drv_pmu_wakeup_source_get
 
-**Possible Wakeup Source Names**:
+**Description**
 
-- PAD wakeup: Returns the corresponding PAD's Kconfig `wakeup source name`, such as `PIR_WAKEUP`; when PAD64 is enabled for general wakeup, returns its source name (default: `PAD64_WAKEUP`)
+Reads the name of the wakeup source captured during the current system startup.
+
+- This interface reads the startup wakeup state saved during PMU initialization, not an event generated in real time during operation
+- The interface returns failure during a normal cold boot or when no wakeup source is identified
+- If the PMU reports multiple wakeup sources simultaneously, the interface returns failure, and the application should not treat the single returned name as the sole source
+- This interface does not require a PAD number; the mapping between PADs and names is determined jointly by the kernel configuration and the PMU state during the current startup
+
+**Syntax**
+
+```c
+int drv_pmu_wakeup_source_get(drv_pmu_inst_t *inst, char *name, size_t name_size);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | PMU instance | Input |
+| `name` | Buffer that outputs the wakeup source name | Output |
+| `name_size` | Size of the `name` buffer in bytes | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+**Possible Wakeup Source Names**
+
+- PAD wakeup: Returns the corresponding PAD's Kconfig `wakeup source name`, such as `PIR_WAKEUP`; when PAD64 is enabled as a general wakeup source, its source name is returned (default: `PAD64_WAKEUP`)
 - PAD64 long-press power-on (when `RT_PMU_SHUTDOWN_WAKEUP_PAD64` is not enabled): `long press key wake up`
 - RTC wakeup: `RTC`
 
-**Notes**:
+### drv_pmu_rtc_schedule_power_cycle
 
-- This interface reads the boot wakeup state saved during PMU initialization, not an event generated in real time during operation
-- During a normal cold boot, or when no wakeup source is recognized, the interface returns failure
-- If the PMU reports multiple wakeup sources simultaneously, the interface returns failure. The application should not treat the single returned name as the only source
-- This interface does not require a PAD number; the mapping between PADs and names is determined jointly by the kernel configuration and the PMU state during the current boot
+**Description**
 
----
-
-### `int drv_pmu_rtc_schedule_power_cycle(drv_pmu_inst_t *inst, uint32_t shutdown_after_s, uint32_t poweron_after_s);`
-
-**Description**: Configures a one-time RTC scheduled shutdown/power-on flow.
+Configures a one-time RTC scheduled shutdown/power-on flow.
 
 The system shuts down after `shutdown_after_s` seconds and automatically powers on after waiting an additional `poweron_after_s` seconds following shutdown.
 
-**Parameters**:
+- Both `shutdown_after_s` and `poweron_after_s` must be greater than or equal to `DRV_PMU_POWER_CYCLE_MIN_DELAY_S`, whose current value is `2` seconds
+- `poweron_after_s` is measured from the moment of shutdown, not from the moment the interface is called
+- This interface configures the power cycle only once; to cancel a task that has not started execution, call `drv_pmu_rtc_cancel_power_cycle()`
+- If the RTC shutdown flow has already entered the actual shutdown stage, calling the cancellation interface cannot guarantee that shutdown will be prevented
 
-- `inst`: PMU instance
-- `shutdown_after_s`: Delay before shutdown in seconds
-- `poweron_after_s`: Delay before powering on again in seconds
+**Syntax**
 
-**Return Value**:
+```c
+int drv_pmu_rtc_schedule_power_cycle(drv_pmu_inst_t *inst, uint32_t shutdown_after_s, uint32_t poweron_after_s);
+```
 
-- `0`: Success
-- `-1`: Failure
+**Parameters**
 
-**Notes**:
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | PMU instance | Input |
+| `shutdown_after_s` | Delay before shutdown, in seconds | Input |
+| `poweron_after_s` | Delay before powering on again, in seconds | Input |
 
-- Both `shutdown_after_s` and `poweron_after_s` must be no less than `DRV_PMU_POWER_CYCLE_MIN_DELAY_S`, whose current value is `2` seconds
-- `poweron_after_s` is measured from the time of shutdown, not from the time this interface is called
-- This interface configures only one power cycle. To cancel a task that has not yet started, call `drv_pmu_rtc_cancel_power_cycle()`
-- If the RTC shutdown flow has already entered the actual shutdown stage, calling the cancel interface cannot guarantee that shutdown will be prevented
+**Return Value**
 
----
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-### `int drv_pmu_rtc_cancel_power_cycle(drv_pmu_inst_t *inst);`
+### drv_pmu_rtc_cancel_power_cycle
 
-**Description**: Cancels the currently configured RTC scheduled shutdown/power-on flow.
+**Description**
 
-**Parameters**:
+Cancels the currently configured RTC scheduled shutdown/power-on flow.
 
-- `inst`: PMU instance
+**Syntax**
 
-**Return Value**:
+```c
+int drv_pmu_rtc_cancel_power_cycle(drv_pmu_inst_t *inst);
+```
 
-- `0`: Success
-- `-1`: Failure
+**Parameters**
 
----
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | PMU instance | Input |
 
-## Recommended Usage Flow
+**Return Value**
 
-### Application Initiates Immediate Shutdown
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+## Data Types
+
+### drv_pmu_inst_t
+
+**Description**
+
+A PMU HAL instance handle that internally encapsulates the `/dev/pmu_pwrkey` device node, signal wait set, and notification registration state. This type is transparent to the user.
+
+## Usage Flow
+
+### Application-Initiated Immediate Shutdown
 
 1. Call `drv_pmu_inst_create()` to create an instance
 1. The application completes the necessary resource cleanup
 1. Call `drv_pmu_shutdown_now()` to shut down immediately
 
-This interface does not represent the power key policy and does not check the long-press state. If the product requires "shutdown only after a long press," the business code should not call this interface and should use only the power key monitoring flow below.
+This interface does not represent the power button policy and does not check the long-press state. If the product requires “Only a long press can power off,” the application code should not call this interface and should use only the power button monitoring flow below.
 
 ### Long-Press Shutdown Scenario
 
 1. Call `drv_pmu_inst_create()` to create a device handle
-1. Call `drv_pmu_key_register_notify()` to register a power key event notification
+1. Call `drv_pmu_key_register_notify()` to register for power button event notifications
 1. Repeatedly call `drv_pmu_key_wait_shutdown()` to wait for a shutdown request
-1. Execute user-space cleanup after receiving the shutdown request
+1. Perform user-space cleanup after receiving a shutdown request
 1. Call `drv_pmu_key_confirm_shutdown()` to confirm that cleanup is complete
 1. Call `drv_pmu_inst_destroy()` before exiting to release resources
 
@@ -357,11 +455,9 @@ This interface does not represent the power key policy and does not check the lo
 1. To cancel, call `drv_pmu_rtc_cancel_power_cycle()`
 1. Call `drv_pmu_inst_destroy()` when finished to release resources
 
----
+## Usage Examples
 
-## Minimal Example
-
-### Long-Press Shutdown Listener Example
+### Example of Listening for a Long Press to Shut Down
 
 ```c
 #include <stdio.h>
@@ -384,7 +480,7 @@ int pmu_wait_shutdown(void)
         if (ret > 0)
             continue;
 
-        /* Perform userspace cleanup */
+        /* Perform user-space cleanup */
         if (drv_pmu_key_confirm_shutdown(pmu) < 0)
             goto err;
         break;
@@ -399,7 +495,7 @@ err:
 }
 ```
 
-### RTC Scheduled Power Cycle Example
+### Example of Scheduled Power On and Shutdown Using the RTC
 
 ```c
 #include <stdint.h>
@@ -426,25 +522,21 @@ out:
 }
 ```
 
----
-
-## Notes
+## Precautions
 
 1. Before use, ensure that the system has enabled `RT_USING_RTC_PMU` and that the device node `/dev/pmu_pwrkey` exists.
-1. `drv_pmu_key_wait_shutdown()` relies on the signal notification mechanism; it is recommended that a dedicated thread handle waiting and processing uniformly.
-1. `drv_pmu_key_confirm_shutdown()` is only applicable to shutdown requests issued by the kernel; after confirmation is called, the driver will wait for the power key to be released before shutting down. A short press is consumed directly on the kernel side and will not trigger a notification or shutdown.
-1. `drv_pmu_shutdown_now()` bypasses the long-press policy, and the application must be responsible for cleanup when using it.
-1. If the application decides not to shut down, it can skip calling `drv_pmu_key_confirm_shutdown()`, and the system will continue running.
-1. `drv_pmu_rtc_schedule_power_cycle()` depends on the current RTC time being correct; it is recommended to confirm that the RTC time has been set before use.
-1. `drv_pmu_wakeup_source_get()` should be called as early as possible after startup; it reads the state saved for the current boot and cannot be used to monitor subsequent wakeup events.
-1. After `RT_PMU_LONG_PRESS_POWERON_CONFIG` is enabled, the driver writes the PMU hardware long-press power-on threshold for PAD64 according to `RT_PMU_LONG_PRESS_POWERON_SECONDS`; when disabled, the driver does not modify this register.
-1. After modifying Kconfig, the kernel configuration must be regenerated, and the kernel must be compiled and flashed; the user-space HAL and `pmu.elf` must also use new versions compatible with the kernel ABI.
+1. `drv_pmu_key_wait_shutdown()` relies on the signal notification mechanism. It is recommended that a dedicated thread uniformly wait for and handle it.
+1. `drv_pmu_key_confirm_shutdown()` applies only to shutdown requests issued by the kernel. After the confirmation is called, the driver waits for the power key to be released and then performs the shutdown. A short press is consumed directly on the kernel side and does not trigger a notification or shutdown.
+1. `drv_pmu_shutdown_now()` bypasses the long-press policy. When using it, the application must be responsible for cleanup.
+1. If the application decides not to shut down, it may omit the call to `drv_pmu_key_confirm_shutdown()`, and the system will continue running.
+1. `drv_pmu_rtc_schedule_power_cycle()` relies on the current RTC time being correct. Before use, it is recommended to first confirm that the RTC time has been set.
+1. `drv_pmu_wakeup_source_get()` should be called as early as possible after startup. It reads the state saved during the current boot and cannot be used to monitor subsequent wake-up events.
+1. After `RT_PMU_LONG_PRESS_POWERON_CONFIG` is enabled, the driver writes the PMU hardware long-press power-on threshold for PAD64 according to `RT_PMU_LONG_PRESS_POWERON_SECONDS`. When it is disabled, the driver does not modify this register.
+1. After modifying Kconfig, the kernel configuration must be regenerated, and the kernel must be compiled and flashed. The user-space HAL and `pmu.elf` must also use new versions that are consistent with the kernel ABI.
 
----
+### Reference Example
 
-## Usage Example
-
-Please refer to `src/rtsmart/examples/peripheral/pmu/test_pmu.c`. The example program is invoked through ELF command-line arguments, not through the built-in msh `pmu` command:
+Please refer to `src/rtsmart/examples/peripheral/pmu/test_pmu.c`. The example program is invoked through ELF command-line arguments, rather than through the built-in msh `pmu` command:
 
 ```text
 /sdcard/app/examples/peripheral/pmu.elf wakeup_source
@@ -455,6 +547,6 @@ Please refer to `src/rtsmart/examples/peripheral/pmu/test_pmu.c`. The example pr
 
 Where:
 
-- `wakeup_source`: reads the wakeup source for the current boot; it may be a configured PAD name, `long press key wake up`, or `RTC`
+- `wakeup_source`: reads the wake-up source for the current boot; it may be a configured PAD name, `long press key wake up`, or `RTC`
 - `wakeup_level <pad>`: continuously reads the current level of the specified enabled PAD
 - `powercycle <shutdown_after_s> <poweron_after_s>`: pass at least `2 2`

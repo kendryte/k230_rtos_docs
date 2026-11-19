@@ -1,4 +1,4 @@
-# NNCASE Application Guide
+# nncase Application Guide
 
 ## Overview
 
@@ -48,223 +48,222 @@ Supported operating systems include Ubuntu 18.04/Ubuntu 20.04/Windows 10/Windows
 
 #### Software Environment
 
-| No.  | Software         | Version              |
-| ---- | ---------------- | -------------------- |
-| 1    | python           | 3.6/3.7/3.8/3.9/3.10 |
-| 2    | pip              | \>=20.3              |
-| 3    | numpy            | 1.19.5               |
-| 4    | onnx             | 1.9.0                |
-| 5    | onnx-simplifier  | 0.3.6                |
-| 6    | Onnxoptimizer    | 0.2.6                |
-| 7    | Onnxruntime      | 1.8.0                |
-| 8    | dotnet-runtime   | 7.0                  |
+| No. | Software | Version |
+| --- | --- | --- |
+| 1 | python | 3.6/3.6/3.8/3.9/3.10 | 2 | pip | \>=20.3 |
+| 3 | numpy | 1.19.5 |
+| 4 | onnx | 1.9.0 |
+| 5 | onnx-simplifier | 0.3.6 |
+| 6 | Onnxoptimizer | 0.2.6 |
+| 7 | Onnxruntime | 1.8.0 |
+| 8 | dotnet-runtime | 7.0 |
 
 ## Operator Support
 
 ### TFLite Operators
 
-| Operator                | Is Supported |
-| ----------------------- | ------------ |
-| ABS                     | Yes          |
-| ADD                     | Yes          |
-| ARG_MAX                 | Yes          |
-| ARG_MIN                 | Yes          |
-| AVERAGE_POOL_2D         | Yes          |
-| BATCH_MATMUL            | Yes          |
-| CAST                    | Yes          |
-| CEIL                    | Yes          |
-| CONCATENATION           | Yes          |
-| CONV_2D                 | Yes          |
-| COS                     | Yes          |
-| CUSTOM                  | Yes          |
-| DEPTHWISE_CONV_2D       | Yes          |
-| DIV                     | Yes          |
-| EQUAL                   | Yes          |
-| EXP                     | Yes          |
-| EXPAND_DIMS             | Yes          |
-| FLOOR                   | Yes          |
-| FLOOR_DIV               | Yes          |
-| FLOOR_MOD               | Yes          |
-| FULLY_CONNECTED         | Yes          |
-| GREATER                 | Yes          |
-| GREATER_EQUAL           | Yes          |
-| L2_NORMALIZATION        | Yes          |
-| LEAKY_RELU              | Yes          |
-| LESS                    | Yes          |
-| LESS_EQUAL              | Yes          |
-| LOG                     | Yes          |
-| LOGISTIC                | Yes          |
-| MAX_POOL_2D             | Yes          |
-| MAXIMUM                 | Yes          |
-| MEAN                    | Yes          |
-| MINIMUM                 | Yes          |
-| MUL                     | Yes          |
-| NEG                     | Yes          |
-| NOT_EQUAL               | Yes          |
-| PAD                     | Yes          |
-| PADV2                   | Yes          |
-| MIRROR_PAD              | Yes          |
-| PACK                    | Yes          |
-| POW                     | Yes          |
-| REDUCE_MAX              | Yes          |
-| REDUCE_MIN              | Yes          |
-| REDUCE_PROD             | Yes          |
-| RELU                    | Yes          |
-| PRELU                   | Yes          |
-| RELU6                   | Yes          |
-| RESHAPE                 | Yes          |
-| RESIZE_BILINEAR         | Yes          |
-| RESIZE_NEAREST_NEIGHBOR | Yes          |
-| ROUND                   | Yes          |
-| RSQRT                   | Yes          |
-| SHAPE                   | Yes          |
-| SIN                     | Yes          |
-| SLICE                   | Yes          |
-| SOFTMAX                 | Yes          |
-| SPACE_TO_BATCH_ND       | Yes          |
-| SQUEEZE                 | Yes          |
-| BATCH_TO_SPACE_ND       | Yes          |
-| STRIDED_SLICE           | Yes          |
-| SQRT                    | Yes          |
-| SQUARE                  | Yes          |
-| SUB                     | Yes          |
-| SUM                     | Yes          |
-| TANH                    | Yes          |
-| TILE                    | Yes          |
-| TRANSPOSE               | Yes          |
-| TRANSPOSE_CONV          | Yes          |
-| QUANTIZE                | Yes          |
-| FAKE_QUANT              | Yes          |
-| DEQUANTIZE              | Yes          |
-| GATHER                  | Yes          |
-| GATHER_ND               | Yes          |
-| ONE_HOT                 | Yes          |
-| SQUARED_DIFFERENCE      | Yes          |
-| LOG_SOFTMAX             | Yes          |
-| SPLIT                   | Yes          |
-| HARD_SWISH              | Yes          |
+| Operator | Is Supported |
+| --- | --- |
+| ABS | Yes |
+| ADD | Yes |
+| ARG_MAX | Yes |
+| ARG_MIN | Yes |
+| AVERAGE_POOL_2D | Yes |
+| BATCH_MATMUL | Yes |
+| CAST | Yes |
+| CEIL | Yes |
+| CONCATENATION | Yes |
+| CONV_2D | Yes |
+| COS | Yes |
+| CUSTOM | Yes |
+| DEPTHWISE_CONV_2D | Yes |
+| DIV | Yes |
+| EQUAL | Yes |
+| EXP | Yes |
+| EXPAND_DIMS | Yes |
+| FLOOR | Yes |
+| FLOOR_DIV | Yes |
+| FLOOR_MOD | Yes |
+| FULLY_CONNECTED | Yes |
+| GREATER | Yes |
+| GREATER_EQUAL | Yes |
+| L2_NORMALIZATION | Yes |
+| LEAKY_RELU | Yes |
+| LESS | Yes |
+| LESS_EQUAL | Yes |
+| LOG | Yes |
+| LOGISTIC | Yes |
+| MAX_POOL_2D | Yes |
+| MAXIMUM | Yes |
+| MEAN | Yes |
+| MINIMUM | Yes |
+| MUL | Yes |
+| NEG | Yes |
+| NOT_EQUAL | Yes |
+| PAD | Yes |
+| PADV2 | Yes |
+| MIRROR_PAD | Yes |
+| PACK | Yes |
+| POW | Yes |
+| REDUCE_MAX | Yes |
+| REDUCE_MIN | Yes |
+| REDUCE_PROD | Yes |
+| RELU | Yes |
+| PRELU | Yes |
+| RELU6 | Yes |
+| RESHAPE | Yes |
+| RESIZE_BILINEAR | Yes |
+| RESIZE_NEAREST_NEIGHBOR | Yes |
+| ROUND | Yes |
+| RSQRT | Yes |
+| SHAPE | Yes |
+| SIN | Yes |
+| SLICE | Yes |
+| SOFTMAX | Yes |
+| SPACE_TO_BATCH_ND | Yes |
+| SQUEEZE | Yes |
+| BATCH_TO_SPACE_ND | Yes |
+| STRIDED_SLICE | Yes |
+| SQRT | Yes |
+| SQUARE | Yes |
+| SUB | Yes |
+| SUM | Yes |
+| TANH | Yes |
+| TILE | Yes |
+| TRANSPOSE | Yes |
+| TRANSPOSE_CONV | Yes |
+| QUANTIZE | Yes |
+| FAKE_QUANT | Yes |
+| DEQUANTIZE | Yes |
+| GATHER | Yes |
+| GATHER_ND | Yes |
+| ONE_HOT | Yes |
+| SQUARED_DIFFERENCE | Yes |
+| LOG_SOFTMAX | Yes |
+| SPLIT | Yes |
+| HARD_SWISH | Yes |
 
 ### ONNX Operators
 
-| Operator              | Is Supported |
-| --------------------- | ------------ |
-| Abs                   | Yes          |
-| Acos                  | Yes          |
-| Acosh                 | Yes          |
-| And                   | Yes          |
-| ArgMax                | Yes          |
-| ArgMin                | Yes          |
-| Asin                  | Yes          |
-| Asinh                 | Yes          |
-| Add                   | Yes          |
-| AveragePool           | Yes          |
-| BatchNormalization    | Yes          |
-| Cast                  | Yes          |
-| Ceil                  | Yes          |
-| Celu                  | Yes          |
-| Clip                  | Yes          |
-| Compress              | Yes          |
-| Concat                | Yes          |
-| Constant              | Yes          |
-| ConstantOfShape       | Yes          |
-| Conv                  | Yes          |
-| ConvTranspose         | Yes          |
-| Cos                   | Yes          |
-| Cosh                  | Yes          |
-| CumSum                | Yes          |
-| DepthToSpace          | Yes          |
-| DequantizeLinear      | Yes          |
-| Div                   | Yes          |
-| Dropout               | Yes          |
-| Elu                   | Yes          |
-| Exp                   | Yes          |
-| Expand                | Yes          |
-| Equal                 | Yes          |
-| Erf                   | Yes          |
-| Flatten               | Yes          |
-| Floor                 | Yes          |
-| Gather                | Yes          |
-| GatherElements        | Yes          |
-| GatherND              | Yes          |
-| Gemm                  | Yes          |
-| GlobalAveragePool     | Yes          |
-| GlobalMaxPool         | Yes          |
-| Greater               | Yes          |
-| GreaterOrEqual        | Yes          |
-| GRU                   | Yes          |
-| Hardmax               | Yes          |
-| HardSigmoid           | Yes          |
-| HardSwish             | Yes          |
-| Identity              | Yes          |
-| InstanceNormalization | Yes          |
-| LayerNormalization    | Yes          |
-| LpNormalization       | Yes          |
-| LeakyRelu             | Yes          |
-| Less                  | Yes          |
-| LessOrEqual           | Yes          |
-| Log                   | Yes          |
-| LogSoftmax            | Yes          |
-| LRN                   | Yes          |
-| LSTM                  | Yes          |
-| MatMul                | Yes          |
-| MaxPool               | Yes          |
-| Max                   | Yes          |
-| Min                   | Yes          |
-| Mul                   | Yes          |
-| Neg                   | Yes          |
-| Not                   | Yes          |
-| OneHot                | Yes          |
-| Pad                   | Yes          |
-| Pow                   | Yes          |
-| PRelu                 | Yes          |
-| QuantizeLinear        | Yes          |
-| RandomNormal          | Yes          |
-| RandomNormalLike      | Yes          |
-| RandomUniform         | Yes          |
-| RandomUniformLike     | Yes          |
-| ReduceL1              | Yes          |
-| ReduceL2              | Yes          |
-| ReduceLogSum          | Yes          |
-| ReduceLogSumExp       | Yes          |
-| ReduceMax             | Yes          |
-| ReduceMean            | Yes          |
-| ReduceMin             | Yes          |
-| ReduceProd            | Yes          |
-| ReduceSum             | Yes          |
-| ReduceSumSquare       | Yes          |
-| Relu                  | Yes          |
-| Reshape               | Yes          |
-| Resize                | Yes          |
-| ReverseSequence       | Yes          |
-| RoiAlign              | Yes          |
-| Round                 | Yes          |
-| Rsqrt                 | Yes          |
-| Selu                  | Yes          |
-| Shape                 | Yes          |
-| Sign                  | Yes          |
-| Sin                   | Yes          |
-| Sinh                  | Yes          |
-| Sigmoid               | Yes          |
-| Size                  | Yes          |
-| Slice                 | Yes          |
-| Softmax               | Yes          |
-| Softplus              | Yes          |
-| Softsign              | Yes          |
-| SpaceToDepth          | Yes          |
-| Split                 | Yes          |
-| Sqrt                  | Yes          |
-| Squeeze               | Yes          |
-| Sub                   | Yes          |
-| Sum                   | Yes          |
-| Tanh                  | Yes          |
-| Tile                  | Yes          |
-| TopK                  | Yes          |
-| Transpose             | Yes          |
-| Trilu                 | Yes          |
-| ThresholdedRelu       | Yes          |
-| Upsample              | Yes          |
-| Unsqueeze             | Yes          |
-| Where                 | Yes          |
+| Operator | Is Supported |
+| --- | --- |
+| Abs | Yes |
+| Acos | Yes |
+| Acosh | Yes |
+| And | Yes |
+| ArgMax | Yes |
+| ArgMin | Yes |
+| Asin | Yes |
+| Asinh | Yes |
+| Add | Yes |
+| AveragePool | Yes |
+| BatchNormalization | Yes |
+| Cast | Yes |
+| Ceil | Yes |
+| Celu | Yes |
+| Clip | Yes |
+| Compress | Yes |
+| Concat | Yes |
+| Constant | Yes |
+| ConstantOfShape | Yes |
+| Conv | Yes |
+| ConvTranspose | Yes |
+| Cos | Yes |
+| Cosh | Yes |
+| CumSum | Yes |
+| DepthToSpace | Yes |
+| DequantizeLinear | Yes |
+| Div | Yes |
+| Dropout | Yes |
+| Elu | Yes |
+| Exp | Yes |
+| Expand | Yes |
+| Equal | Yes |
+| Erf | Yes |
+| Flatten | Yes |
+| Floor | Yes |
+| Gather | Yes |
+| GatherElements | Yes |
+| GatherND | Yes |
+| Gemm | Yes |
+| GlobalAveragePool | Yes |
+| GlobalMaxPool | Yes |
+| Greater | Yes |
+| GreaterOrEqual | Yes |
+| GRU | Yes |
+| Hardmax | Yes |
+| HardSigmoid | Yes |
+| HardSwish | Yes |
+| Identity | Yes |
+| InstanceNormalization | Yes |
+| LayerNormalization | Yes |
+| LpNormalization | Yes |
+| LeakyRelu | Yes |
+| Less | Yes |
+| LessOrEqual | Yes |
+| Log | Yes |
+| LogSoftmax | Yes |
+| LRN | Yes |
+| LSTM | Yes |
+| MatMul | Yes |
+| MaxPool | Yes |
+| Max | Yes |
+| Min | Yes |
+| Mul | Yes |
+| Neg | Yes |
+| Not | Yes |
+| OneHot | Yes |
+| Pad | Yes |
+| Pow | Yes |
+| PRelu | Yes |
+| QuantizeLinear | Yes |
+| RandomNormal | Yes |
+| RandomNormalLike | Yes |
+| RandomUniform | Yes |
+| RandomUniformLike | Yes |
+| ReduceL1 | Yes |
+| ReduceL2 | Yes |
+| ReduceLogSum | Yes |
+| ReduceLogSumExp | Yes |
+| ReduceMax | Yes |
+| ReduceMean | Yes |
+| ReduceMin | Yes |
+| ReduceProd | Yes |
+| ReduceSum | Yes |
+| ReduceSumSquare | Yes |
+| Relu | Yes |
+| Reshape | Yes |
+| Resize | Yes |
+| ReverseSequence | Yes |
+| RoiAlign | Yes |
+| Round | Yes |
+| Rsqrt | Yes |
+| Selu | Yes |
+| Shape | Yes |
+| Sign | Yes |
+| Sin | Yes |
+| Sinh | Yes |
+| Sigmoid | Yes |
+| Size | Yes |
+| Slice | Yes |
+| Softmax | Yes |
+| Softplus | Yes |
+| Softsign | Yes |
+| SpaceToDepth | Yes |
+| Split | Yes |
+| Sqrt | Yes |
+| Squeeze | Yes |
+| Sub | Yes |
+| Sum | Yes |
+| Tanh | Yes |
+| Tile | Yes |
+| TopK | Yes |
+| Transpose | Yes |
+| Trilu | Yes |
+| ThresholdedRelu | Yes |
+| Upsample | Yes |
+| Unsqueeze | Yes |
+| Where | Yes |
 
 ## API Documentation
 
@@ -333,27 +332,27 @@ Use `nncase` to convert `tflite/onnx` models to `kmodel`. The key to the model c
 
 The `CompileOptions` class is used to configure `nncase` compilation options. The description of each property is as follows:
 
-| Property Name                    |         Type          | Required | Description                                                                                                                   |
-| :-------------------------- | :-------------------: | :------: | ---------------------------------------------------------------------------------------------------------------------- |
-| target                      |        string         |    Yes    | Specify the compilation target, e.g. 'cpu', 'k230'                                                                                          |
-| dump_ir                     |         bool          |    No    | Specify whether to dump IR, default is False                                                                                           |
-| dump_asm                    |         bool          |    No    | Specify whether to dump asm assembly file, default is False                                                                                  |
-| dump_dir                    |        string         |    No    | After specifying switches such as dump_ir above, specify the dump directory here, default is ""                                                                  |
-| input_file                  |        string         |    No    | Used to specify the parameter file path when the ONNX model exceeds 2GB, default is ""                                                                      |
-| preprocess                  |         bool          |    No    | Whether to enable preprocessing, default is False. The following parameters take effect only when `preprocess=True`                                                      |
-| input_type                  |        string         |    No    | Specify the input data type when preprocessing is enabled, default is "float". When `preprocess` is `True`, it must be specified as "uint8" or "float32"                |
-| input_shape                 |       list[int]       |    No    | Specify the shape of the input data when preprocessing is enabled, default is []. Must be specified when `preprocess` is `True`                                        |
-| input_range                 |      list[float]      |    No    | Specify the float range after dequantization of the input data when preprocessing is enabled, default is []. Must be specified when `preprocess` is `True` and `input_type` is `uint8` |
-| input_layout                |        string         |    No    | Specify the layout of the input data, default is ""                                                                                         |
-| swapRB                      |         bool          |    No    | Whether to reverse data in the `channel` dimension, default is False                                                                              |
-| mean                        |      list[float]      |    No    | Normalization mean for preprocessing, default is [0,0,0]                                                                                    |
-| std                         |      list[float]      |    No    | Normalization variance for preprocessing, default is [1,1,1]                                                                                    |
-| letterbox_value             |         float         |    No    | Specify the padding value for preprocessing letterbox, default is 0                                                                                   |
-| output_layout               |        string         |    No    | Specify the layout of the output data, default is ""                                                                                         |
-| shape_bucket_enable         |         bool          |    Yes    | Whether to enable the ShapeBucket function, default is False. Takes effect when `dump_ir=True`                                                          |
-| shape_bucket_range_info     | Dict[str, [int, int]] |    Yes    | The range of variables in each input shape dimension information. The minimum value must be greater than or equal to 1                                                               |
-| shape_bucket_segments_count |          int          |    Yes    | The number of segments the range of input variables is divided into                                                                                               |
-| shape_bucket_fix_var_map    |    Dict[str, int]     |    No    | Fix variables in shape dimension information to specific values|
+| Property Name | Type | Required | Description |
+| :-- | :-: | :-: | --- |
+| target | string | Yes | Specify the compilation target, e.g. 'cpu', 'k230' |
+| dump_ir | bool | No | Specify whether to dump IR, default is False |
+| dump_asm | bool | No | Specify whether to dump asm assembly file, default is False |
+| dump_dir | string | No | After specifying switches such as dump_ir above, specify the dump directory here, default is "" |
+| input_file | string | No | Used to specify the parameter file path when the ONNX model exceeds 2GB, default is "" |
+| preprocess | bool | No | Whether to enable preprocessing, default is False. The following parameters take effect only when `preprocess=True` |
+| input_type | string | No | Specify the input data type when preprocessing is enabled, default is "float". When `preprocess` is `True`, it must be specified as "uint8" or "float32" |
+| input_shape | list[int] | No | Specify the shape of the input data when preprocessing is enabled, default is []. Must be specified when `preprocess` is `True` |
+| input_range | list[float] | No | Specify the float range after dequantization of the input data when preprocessing is enabled, default is []. Must be specified when `preprocess` is `True` and `input_type` is `uint8` |
+| input_layout | string | No | Specify the layout of the input data, default is "" |
+| swapRB | bool | No | Whether to reverse data in the `channel` dimension, default is False |
+| mean | list[float] | No | Normalization mean for preprocessing, default is [0,0,0] |
+| std | list[float] | No | Normalization variance for preprocessing, default is [1,1,1] |
+| letterbox_value | float | No | Specify the padding value for preprocessing letterbox, default is 0 |
+| output_layout | string | No | Specify the layout of the output data, default is "" |
+| shape_bucket_enable | bool | Yes | Whether to enable the ShapeBucket function, default is False. Takes effect when `dump_ir=True` |
+| shape_bucket_range_info | Dict[str, [int, int]] | Yes | The range of variables in each input shape dimension information. The minimum value must be greater than or equal to 1 |
+| shape_bucket_segments_count | int | Yes | The number of segments the range of input variables is divided into |
+| shape_bucket_fix_var_map | Dict[str, int] | No | Fix variables in shape dimension information to specific values |
 
 For the configuration description of preprocessing, please refer to the API documentation: [nncase Model Compilation API Manual Preprocessing Flow](../../api_reference/nncase/nncase_compile.md#preprocess). Encapsulating some preprocessing operations within the model can improve the preprocessing efficiency during board inference. Supported preprocessing includes: `swapRB`(RGB->BGR or BGR->RGB), `Transpose`(NHWC->NCHW or NCHW->NHWC), `Normalization` (subtract mean, divide variance), `Dequantize`, etc. For example: the onnx model requires `RGB` input, but the image we read using `opencv` is `BGR`. Normally, for the preprocessing of onnx model inference, we need to convert `BGR` to `RGB` for the onnx model. When converting to kmodel, we can set `swapRB` to `True`, so that the kmodel itself contains the preprocessing step of swapping the `RB` channels. When performing preprocessing for kmodel inference, we can ignore the step of swapping the `RB` channels and put this step inside the kmodel.
 
@@ -361,17 +360,17 @@ For the configuration description of preprocessing, please refer to the API docu
 
 The `PTQTensorOptions` class is used to configure `nncase PTQ` options:
 
-| Name                           | Type   | Required | Description |
-| ------------------------------ | ------ | -------- | ---- |
-| samples_count                  | int    |    No    |  Specify the number of calibration sets used for quantization    |
-| calibrate_method               | string |    No    |  Specify the quantization method, options are 'NoClip', 'Kld', default is 'Kld'   |
-| finetune_weights_method        | string |    No    |  Specify whether to fine-tune weights, options are 'NoFineTuneWeights', 'UseSquant', default is 'NoFineTuneWeights'  |
-| quant_type                     | string |    No    |  Specify the data quantization type, options are 'uint8', 'int8', 'int16'. `quant_type` and `w_quant_type` cannot both be 'int16'  |
-| w_quant_type                   | string |    No    |  Specify the weight quantization type, options are 'uint8', 'int8', 'int16'. `quant_type` and `w_quant_type` cannot both be 'int16' |
-| quant_scheme                   | string |    No    |  Path to the import quantization parameter configuration file |
-| quant_scheme_strict_mode       | bool   |    No    |  Whether to strictly follow quant_scheme for quantization  |
-| export_quant_scheme            | bool   |    No    |  Whether to export the quantization parameter configuration file  |
-| export_weight_range_by_channel | bool   |    No    |  Whether to export weights quantization parameters in `bychannel` form. This parameter is recommended to be set to `True`  |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| samples_count | int | No | Specify the number of calibration sets used for quantization |
+| calibrate_method | string | No | Specify the quantization method, options are 'NoClip', 'Kld', default is 'Kld' |
+| finetune_weights_method | string | No | Specify whether to fine-tune weights, options are 'NoFineTuneWeights', 'UseSquant', default is 'NoFineTuneWeights' |
+| quant_type | string | No | Specify the data quantization type, options are 'uint8', 'int8', 'int16'. `quant_type` and `w_quant_type` cannot both be 'int16' |
+| w_quant_type | string | No | Specify the weight quantization type, options are 'uint8', 'int8', 'int16'. `quant_type` and `w_quant_type` cannot both be 'int16' |
+| quant_scheme | string | No | Path to the import quantization parameter configuration file |
+| quant_scheme_strict_mode | bool | No | Whether to strictly follow quant_scheme for quantization |
+| export_quant_scheme | bool | No | Whether to export the quantization parameter configuration file |
+| export_weight_range_by_channel | bool | No | Whether to export weights quantization parameters in `bychannel` form. This parameter is recommended to be set to `True` |
 
 For the specific usage flow of mixed quantization, see [MixQuant Description](https://github.com/kendryte/nncase/blob/release/2.0/docs/MixQuant.md).
 
@@ -379,8 +378,8 @@ For the configuration description of quantization, please refer to the API docum
 
 #### Calibration Set Settings
 
-| Name | Type                  | Description           |
-| ---- | --------------------- | -------------- |
+| Name | Type | Description |
+| --- | --- | --- |
 | data | List[List[np.ndarray]] | The read calibration data |
 
 The calibration data used in the quantization process is set through the `set_tensor_data` method. The interface parameter type is `List[List[np.ndarray]]`. For example: if the model has one input, the calibration data amount is set to 10, the dimension of the passed-in calibration data is `[10,1,3,224,224]`; if the model has two inputs, the calibration data amount is set to 10, the dimension of the passed-in calibration data is `[[10,1,3,224,224],[10,1,3,320,320]]`.
@@ -479,11 +478,11 @@ def main():
 
     args = parser.parse_args()
 
-    # 更新参数为32倍数
+    # Update parameters to multiples of 32
     input_width = int(math.ceil(args.input_width / 32.0)) * 32
     input_height = int(math.ceil(args.input_height / 32.0)) * 32
 
-    # 模型的输入shape，维度要跟input_layout一致
+    # The model's input shape; the dimensions must match input_layout
     input_shape=[1,3,input_height,input_width]
 
     dump_dir = 'tmp'
@@ -493,37 +492,37 @@ def main():
     # onnx simplify
     model_file = onnx_simplify(args.model, dump_dir,input_shape)
 
-    # 设置CompileOptions
+    # Set CompileOptions
     compile_options = nncase.CompileOptions()
     compile_options.target = args.target
 
-    # 是否采用kmodel模型做预处理
+    # Whether to use the kmodel model for preprocessing
     compile_options.preprocess = True
-    # onnx模型需要RGB的，k230上的摄像头给出的数据也是RGB格式的，因此不需要开启交换RB
+    # The ONNX model requires RGB, and the camera on the K230 also outputs RGB, so swapping RB does not need to be enabled
     compile_options.swapRB = False
-    # 输入图像的shape
+    # The shape of the input image
     compile_options.input_shape = input_shape
-    # 模型输入格式‘uint8’或者‘float32’
+    # Model input format: 'uint8' or 'float32'
     compile_options.input_type = 'uint8'
 
-    # 如果输入是‘uint8’格式，输入反量化之后的范围
+    # If the input is in 'uint8' format, the range after dequantization
     compile_options.input_range = [0, 1]
-    # 预处理的mean/std值，每个channel一个，该数据由YOLOv8源码获取
-    compile_options.mean = [0, 0, 0] 
+    # Preprocessing mean/std values, one per channel; this data is obtained from the YOLOv8 source code
+    compile_options.mean = [0, 0, 0]
     compile_options.std = [1, 1, 1]
 
-    # 设置输入的layout，onnx默认‘NCHW’即可
+    # Set the input layout; the ONNX default 'NCHW' is sufficient
     compile_options.input_layout = "NCHW"
 
-    # 创建Compiler实例
+    # Create a Compiler instance
     compiler = nncase.Compiler(compile_options)
 
-    # 导入onnx模型
+    # Import the ONNX model
     model_content = read_model_file(model_file)
     import_options = nncase.ImportOptions()
     compiler.import_onnx(model_content, import_options)
 
-    # 配置量化方式
+    # Configure the quantization method
     ptq_options = nncase.PTQTensorOptions()
     ptq_options.samples_count = 10
 
@@ -554,14 +553,14 @@ def main():
     else:
         pass
 
-    # 设置校正数据
+    # Set calibration data
     ptq_options.set_tensor_data(generate_data(input_shape, ptq_options.samples_count, args.dataset_path))
     compiler.use_ptq(ptq_options)
 
-    # 启动编译
+    # Start compilation
     compiler.compile()
 
-    # 写入kmodel文件
+    # Write the kmodel file
     kmodel = compiler.gencode_tobytes()
     base,ext=os.path.splitext(args.model)
     kmodel_name=base+".kmodel"

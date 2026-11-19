@@ -1,64 +1,104 @@
-# ADC Hal Interface Document
+# Analog-to-Digital Converter (ADC) API Reference
 
-## Hardware Introduction
+## Overview
 
-The K230 has an integrated ADC converter with 6 channels and a resolution of 12 bits.
+The K230 has one integrated 12-bit ADC with six channels.
 
----
+## API Reference
 
-## Function Interface Description
+### drv_adc_init
 
-### `int drv_adc_init(void);`
+**Description**
 
-**Function**: Initialize the ADC driver.
+Initializes the ADC drive.
 
-**Return Value**:
+**Syntax**
 
-* `0`: Initialization successful
-* `-1`: Failed to open the device
+```c
+int drv_adc_init(void);
+```
 
----
+**Parameters**
 
-### `int drv_adc_deinit(void);`
+None.
 
-**Function**: Deinitialize the ADC driver.
+**Return Value**
 
-**Return Value**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Initialization successful |
+| `-1` | Failed to open device |
 
-* `0`: Success
+### drv_adc_deinit
 
----
+**Description**
 
-### `uint32_t drv_adc_read(int channel);`
+Reverse initialization ADC driver.
 
-**Function**: Read the raw ADC value (integer, 12-bit) of the specified channel.
+**Syntax**
 
-**Parameters**:
+```c
+int drv_adc_deinit(void);
+```
 
-* `channel`: ADC channel number, range `[0, DRV_ADC_MAX_CHANNEL - 1]`
+**Parameters**
 
-**Return Value**:
+None.
 
-* Valid: ADC raw reading, range `0~4095`
-* Invalid: Returns `UINT32_MAX`
+**Return Value**
 
----
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
 
-### `uint32_t drv_adc_read_uv(int channel, uint32_t ref_uv);`
+### drv_adc_read
 
-**Function**: Read the voltage value (unit: μV) of the specified channel.
+**Description**
 
-**Parameters**:
+Reads the original ADC value of the specified channel (integer, 12bit).
 
-* `channel`: ADC channel number
-* `ref_uv`: Reference voltage value, in μV (e.g., if using the default 1.8V, pass `DRV_ADC_DEFAULT_REF_UV`)
+**Syntax**
 
-**Return Value**:
+```c
+uint32_t drv_adc_read(int channel);
+```
 
-* Converted voltage value (μV)
+**Parameters**
 
----
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| `channel` | ADC channel number, range `[0, DRV_ADC_MAX_CHANNEL - 1]` | Input |
 
-## Example
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| When valid | ADC original reading, range `0~4095` |
+| When invalid | returns `UINT32_MAX` |
+
+### drv_adc_read_uv
+
+**Description**
+
+Reads the voltage values of the specified channel (in μV).
+
+**Syntax**
+
+```c
+uint32_t drv_adc_read_uv(int channel, uint32_t ref_uv);
+```
+
+**Parameters**
+
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| `channel` | ADC Channel Number | Input |
+| `ref_uv` | Reference voltage value in μV (if default 1.8V is used, pass `DRV_ADC_DEFAULT_REF_UV`) | Input |
+
+**Return Value**
+
+- Converted voltage value (μV)
+
+## Usage Example
 
 Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_adc.c`

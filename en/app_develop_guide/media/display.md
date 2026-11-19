@@ -1,4 +1,4 @@
-# Display Demo
+# Display Output Example
 
 ## Introduction
 
@@ -55,8 +55,8 @@ If you are adding a new screen driver, please first refer to [`../../advanced_de
 
 ### Parameter Description
 
-| Parameter Name  | Description       | Parameter Range                         |
-|----------------|-------------------|-----------------------------------------|
+| Parameter Name | Description | Parameter Range |
+| --- | --- | --- |
 | connector_type | Connector type | Based on the board-side `list_connector` output |
 
 ### Viewing Results
@@ -94,6 +94,6 @@ Video output started!
 Press Ctrl+C to stop.
 ```
 
-```{admonition} Tip
+```{admonition} Message
 Use the `list_connector` command to view the connector types and enumeration values actually supported by the current firmware. When adding a new panel, you should first confirm that it has been enabled in menuconfig and compiled into the image, then use the sample to verify. For the specific interfaces of the VO module, please refer to the [Display Output API Documentation](../../api_reference/mpp/display.md).
 ```

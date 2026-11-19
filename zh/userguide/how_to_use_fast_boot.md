@@ -1,4 +1,4 @@
-# 如何使用 Fast Boot 与配置 RT-Smart 自动运行
+# 快速启动与应用自动运行指南
 
 ## 功能说明
 
@@ -191,7 +191,7 @@ CanMV K230 start in <微秒数> us
 
 ## 完整示例：Fast Boot 启动 HelloWorld
 
-### 1. 启用应用
+### 启用应用
 
 执行 `make menuconfig`，打开：
 
@@ -205,7 +205,7 @@ Applications Configuration > Enable Applications HelloWorld
 ${SDK_BUILD_IMAGES_DIR}/sdcard/app/helloworld
 ```
 
-### 2. 配置 Fast Boot
+### 配置 Fast Boot
 
 进入 `Fast Boot Configuration`，设置：
 
@@ -217,7 +217,7 @@ Fast boot file path = ${SDK_BUILD_IMAGES_DIR}/sdcard/app/helloworld
 
 保持删除选项开启时，最终文件系统中不会再有 `/sdcard/app/helloworld`；应用只存在于 `rtapp` 分区。
 
-### 3. 配置自动运行
+### 配置自动运行
 
 进入 `RT-Smart Configuration`，把 `Rtsmart auto execute command string` 设置为：
 
@@ -241,7 +241,7 @@ CONFIG_FAST_BOOT_FILE_PATH="${SDK_BUILD_IMAGES_DIR}/sdcard/app/helloworld"
 CONFIG_FAST_BOOT_DELETE_ORIGIIN_FILE=y
 ```
 
-### 4. 编译和烧录
+### 编译和烧录
 
 ```bash
 make

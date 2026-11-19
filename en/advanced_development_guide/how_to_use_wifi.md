@@ -1,4 +1,4 @@
-# Wi-Fi Driver Selection and Board-Level Configuration
+# Wi-Fi Driver and Board Configuration Guide
 
 ## Driver Overview
 

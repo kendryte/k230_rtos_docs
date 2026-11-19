@@ -1,4 +1,4 @@
-# libpeer（WebRTC）说明
+# libpeer（WebRTC）使用指南
 
 ## 简介
 

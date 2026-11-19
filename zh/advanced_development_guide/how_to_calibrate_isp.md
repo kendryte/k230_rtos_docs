@@ -1,4 +1,4 @@
-# Sensor ISP 标定流程
+# 图像传感器 ISP 标定指南
 
 > 说明：本文是 BLC/LSC/CC 标定的操作手册。
 > 若需要查看完整 ISP 调优框架与各模块参数含义，请参考：[`how_to_tune_isp.md`](./how_to_tune_isp.md)。

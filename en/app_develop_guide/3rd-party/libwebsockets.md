@@ -1,4 +1,4 @@
-# libwebsockets Example
+# libwebsockets Usage Example
 
 ## Introduction
 
@@ -21,7 +21,7 @@ The libwebsockets integrated into the K230 platform provides the following capab
 
 The K230 RTOS SDK provides three libwebsockets examples:
 
-#### 1. ws_server - WebSocket Echo Server
+#### ws_server - WebSocket Echo Server
 
 A simple WebSocket Echo server:
 
@@ -29,7 +29,7 @@ A simple WebSocket Echo server:
 - Echoes received text messages back to the client verbatim
 - Supports configuring the port number through command-line arguments
 
-#### 2. ws_client - WebSocket Client
+#### ws_client - WebSocket Client
 
 A WebSocket client example:
 
@@ -38,7 +38,7 @@ A WebSocket client example:
 - Supports configuring the server address, port, path, and message content through command-line arguments
 - Includes a built-in timeout mechanism (10 seconds by default)
 
-#### 3. ws_poll_test - Connection Isolation Test
+#### ws_poll_test - Connection Isolation Test
 
 A testing tool used to verify the behavior of `connect()` + `poll(POLLOUT)` in the RT-Smart / SAL / lwIP network stack:
 

@@ -1,4 +1,4 @@
-# K230 NetMgmt API 参考
+# 网络管理（NetMgmt）API 参考
 
 ## 概述
 
@@ -6,11 +6,935 @@
 接口。网卡由驱动自动注册，应用通过逻辑接口或动态设备名访问，不应依赖固定的
 硬件设备名。
 
----
+## API 参考
 
-## 常量定义
+### Wi-Fi STA功能
+
+#### 物理设备选择
+
+##### netmgmt_wlan_select_device
+
+**描述**
+
+选择后续角色接口所使用的物理 WLAN 设备。
+
+**语法**
+
+```c
+int netmgmt_wlan_select_device(enum netmgmt_wlan_device device, enum rt_netif_t itf);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `device` | `NETMGMT_WLAN_DEVICE_AUTO`、`USB`、`SDIO` 或 `SPI`； | 输入 |
+| `itf` | `RT_NET_DEV_WLAN_STA` 或 `RT_NET_DEV_WLAN_AP`。 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 所选设备不可用或参数无效。 |
+
+**注意事项**
+
+选择会影响后续所有基于 STA/AP 角色的 `netmgmt_wlan_*` 和 `netmgmt_utils_*`
+调用。在多 Wi-Fi 设备环境中，先选择物理设备，再执行连接、扫描或 IP 配置。
+
+#### 自动重连管理
+
+##### netmgmt_wlan_sta_get_auto_reconnect
+
+**描述**
+
+获取自动重连状态
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_get_auto_reconnect(int* enable);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `enable` | 存储状态的指针(0=禁用，1=启用) | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_sta_set_auto_reconnect
+
+**描述**
+
+启用/禁用自动重连
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_set_auto_reconnect(int enable);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `enable` | 0禁用，1启用 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+#### 连接管理
+
+##### netmgmt_wlan_sta_connect_with_ssid
+
+**描述**
+
+使用SSID和密码连接AP
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_connect_with_ssid(char* ssid, char* password);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `ssid` | 网络SSID | 输入 |
+| `password` | 网络密码 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_sta_connect_with_scan_info
+
+**描述**
+
+使用扫描信息连接AP
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_connect_with_scan_info(struct rt_wlan_info_t* info, char* password);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `info` | 扫描结果信息指针 | 输入 |
+| `password` | 网络密码 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_sta_disconnect_ap
+
+**描述**
+
+断开当前AP连接
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_disconnect_ap(void);
+```
+
+**参数**
+
+无。
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_sta_isconnected
+
+**描述**
+
+检查连接状态
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_isconnected(int* status);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `status` | 存储状态的指针(1=已连接，0=未连接) | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+#### AP信息获取
+
+##### netmgmt_wlan_sta_get_ap_info
+
+**描述**
+
+获取已连接AP的信息
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_get_ap_info(struct rt_wlan_info_t* info);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `info` | 存储AP信息的指针 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_sta_get_rssi
+
+**描述**
+
+获取信号强度(RSSI)
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_get_rssi(int* rssi);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `rssi` | 存储RSSI值的指针 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+#### 扫描功能
+
+##### netmgmt_wlan_sta_scan
+
+**描述**
+
+扫描可用AP
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_scan(int* ap_num, struct rt_wlan_info_t ap_infos[RT_WLAN_STA_SCAN_MAX_AP]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `ap_num` | 存储发现AP数量的指针 | 输出 |
+| `ap_infos` | 存储AP信息的数组 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_sta_scan_with_ssid
+
+**描述**
+
+扫描特定SSID
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_scan_with_ssid(char* ssid, struct rt_wlan_info_t* ap_info);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `ssid` | 要搜索的SSID | 输入 |
+| `ap_info` | 存储找到的AP信息的指针 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 找到匹配结果。 |
+| `-1` | 未找到匹配结果。 |
+
+#### MAC地址管理
+
+##### netmgmt_wlan_sta_get_mac
+
+**描述**
+
+获取STA MAC地址
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_get_mac(uint8_t mac[RT_WLAN_BSSID_MAX_LENGTH]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `mac` | 存储MAC地址的缓冲区 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_sta_set_mac
+
+**描述**
+
+设置STA MAC地址
+
+**语法**
+
+```c
+int netmgmt_wlan_sta_set_mac(uint8_t mac[RT_WLAN_BSSID_MAX_LENGTH]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `mac` | 要设置的MAC地址 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+### Wi-Fi AP功能
+
+#### AP管理
+
+##### netmgmt_wlan_ap_start_with_ssid
+
+**描述**
+
+使用SSID和密码启动AP
+
+**语法**
+
+```c
+int netmgmt_wlan_ap_start_with_ssid(char* ssid, char* password);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `ssid` | AP的SSID | 输入 |
+| `password` | AP密码 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_ap_start_with_info
+
+**描述**
+
+使用配置信息启动AP
+
+**语法**
+
+```c
+int netmgmt_wlan_ap_start_with_info(struct rt_wlan_info_t* info, char* password);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `info` | AP配置 | 输入 |
+| `password` | AP密码 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_ap_stop
+
+**描述**
+
+停止AP
+
+**语法**
+
+```c
+int netmgmt_wlan_ap_stop(void);
+```
+
+**参数**
+
+无。
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_ap_isactived
+
+**描述**
+
+检查AP是否活跃
+
+**语法**
+
+```c
+int netmgmt_wlan_ap_isactived(int* status);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `status` | 存储状态的指针(1=活跃，0=不活跃) | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+#### AP信息获取
+
+##### netmgmt_wlan_ap_get_info
+
+**描述**
+
+获取AP配置信息
+
+**语法**
+
+```c
+int netmgmt_wlan_ap_get_info(struct rt_wlan_info_t* info);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `info` | 存储AP信息的指针 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_ap_get_sta_info
+
+**描述**
+
+获取连接的STA客户端
+
+**语法**
+
+```c
+int netmgmt_wlan_ap_get_sta_info(int* sta_num, struct rt_wlan_info_t sta_infos[RT_WLAN_STA_SCAN_MAX_AP]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `sta_num` | 存储STA数量的指针 | 输出 |
+| `sta_infos` | 存储STA信息的数组 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_ap_disconnect_sta
+
+**描述**
+
+断开STA客户端
+
+**语法**
+
+```c
+int netmgmt_wlan_ap_disconnect_sta(uint8_t mac[RT_WLAN_BSSID_MAX_LENGTH]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `mac` | 要断开STA的MAC地址 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+#### 国家代码设置
+
+##### netmgmt_wlan_ap_get_country
+
+**描述**
+
+获取AP国家代码
+
+**语法**
+
+```c
+int netmgmt_wlan_ap_get_country(int* country);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `country` | 存储国家代码的指针 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_wlan_ap_set_country
+
+**描述**
+
+设置AP国家代码
+
+**语法**
+
+```c
+int netmgmt_wlan_ap_set_country(int country);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `country` | 要设置的国家代码 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+### LAN功能
+
+#### 连接状态
+
+##### netmgmt_lan_get_isconnected
+
+**描述**
+
+检查LAN是否连接
+
+**语法**
+
+```c
+int netmgmt_lan_get_isconnected(enum rt_netif_t itf, int* status);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `itf` | 使用 `RT_NET_DEV_LAN` | 输入 |
+| `status` | 存储状态的指针(1=链路已连接且已有有效 IP，0=未连接) | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_lan_get_link_status
+
+**描述**
+
+获取LAN链路状态
+
+**语法**
+
+```c
+int netmgmt_lan_get_link_status(enum rt_netif_t itf, int* status);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `itf` | 使用 `RT_NET_DEV_LAN` | 输入 |
+| `status` | 存储链路状态的指针 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+#### MAC地址管理
+
+##### netmgmt_lan_get_mac
+
+**描述**
+
+获取LAN MAC地址
+
+**语法**
+
+```c
+int netmgmt_lan_get_mac(enum rt_netif_t itf, uint8_t mac[RT_WLAN_BSSID_MAX_LENGTH]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `itf` | 使用 `RT_NET_DEV_LAN` | 输入 |
+| `mac` | 存储MAC地址的缓冲区 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_lan_set_mac
+
+**描述**
+
+设置LAN MAC地址
+
+**语法**
+
+```c
+int netmgmt_lan_set_mac(enum rt_netif_t itf, uint8_t mac[RT_WLAN_BSSID_MAX_LENGTH]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `itf` | 使用 `RT_NET_DEV_LAN` | 输入 |
+| `mac` | 要设置的MAC地址 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+### 网络工具
+
+#### 设备管理
+
+##### netmgmt_utils_get_default_dev
+
+**描述**
+
+获取当前实际生效的默认网络设备
+
+**语法**
+
+```c
+int netmgmt_utils_get_default_dev(char name[32]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `name` | 存储设备名称的 32 字节缓冲区；当前没有可用默认上行时得到空字符串 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_utils_set_default_dev
+
+**描述**
+
+设置首选默认上行设备
+
+**语法**
+
+```c
+int netmgmt_utils_set_default_dev(char name[32]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `name` | `netmgmt_utils_get_dev_list()` 返回的完整设备名；传入 `NULL` 清除首选 设备并恢复自动选择 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+**注意事项**
+
+只有 LAN 与 Wi-Fi STA 可以作为默认上行，Wi-Fi AP 和未知类型设备会被拒绝。
+设置首选设备不关闭自动故障转移：首选设备未就绪时系统选择其他可用上行，首选
+设备恢复后自动切回。
+
+旧拼写 `netmgmt_utils_get_defeault_dev()` 和
+`netmgmt_utils_set_defeault_dev()` 仍保留为已弃用别名，新代码应使用正确拼写。
+
+##### netmgmt_utils_get_dev_list
+
+**描述**
+
+获取网络设备列表
+
+**语法**
+
+```c
+int netmgmt_utils_get_dev_list(int* dev_num, char names[NET_DEV_MAX_CNT][32]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `dev_num` | 存储设备数量的指针 | 输出 |
+| `names` | 存储设备名称的数组 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+**注意事项**
+
+设备名是动态分配的完整名称。USB LAN 通常为 `eth0` 到 `eth9`；WLAN STA/AP
+通常为 `wlanN`/`wlanNap`，其中 `N` 表示物理射频编号。不要把这些示例名称写死
+在应用中。
+
+##### netmgmt_utils_probe_device
+
+**描述**
+
+探测网络接口可用性
+
+**语法**
+
+```c
+int netmgmt_utils_probe_device(enum rt_netif_t itf, int* status);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `itf` | 接口类型 | 输入 |
+| `status` | 存储探测结果的指针 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_utils_get_netdev_name
+
+**描述**
+
+将逻辑接口解析为当前 netdev 名称。
+
+**语法**
+
+```c
+int netmgmt_utils_get_netdev_name(enum rt_netif_t itf, char name[32]);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `itf` | `RT_NET_DEV_WLAN_STA`、`RT_NET_DEV_WLAN_AP` 或 `RT_NET_DEV_LAN`； | 输入 |
+| `name` | 存储名称的 32 字节缓冲区。 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 接口当前不可用。 |
+
+**注意事项**
+
+对于 WLAN，该接口返回由最近一次 `netmgmt_wlan_select_device()` 选择的设备；
+未选择时会尝试自动选择。
+
+#### IP配置
+
+##### netmgmt_utils_get_ifconfig
+
+**描述**
+
+获取接口IP配置
+
+**语法**
+
+```c
+int netmgmt_utils_get_ifconfig(enum rt_netif_t itf, struct ifconfig_t* config);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `itf` | 接口类型 | 输入 |
+| `config` | 存储IP配置的指针 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_utils_set_ifconfig_static
+
+**描述**
+
+设置静态IP配置
+
+**语法**
+
+```c
+int netmgmt_utils_set_ifconfig_static(enum rt_netif_t itf, struct ifconfig_t* config);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `itf` | 接口类型 | 输入 |
+| `config` | 要设置的IP配置 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+##### netmgmt_utils_set_ifconfig_dhcp
+
+**描述**
+
+为接口启用DHCP
+
+**语法**
+
+```c
+int netmgmt_utils_set_ifconfig_dhcp(enum rt_netif_t itf);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `itf` | 接口类型 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功。 |
+| `-1` | 失败。 |
+
+## 数据类型
 
 ### 网络接口类型
+
+**语法**
 
 ```c
 enum rt_netif_t {
@@ -27,6 +951,8 @@ enum rt_netif_t {
 
 ### WLAN 物理设备类型
 
+**语法**
+
 ```c
 enum netmgmt_wlan_device {
     NETMGMT_WLAN_DEVICE_AUTO = 0,
@@ -41,6 +967,8 @@ enum netmgmt_wlan_device {
 
 ### 最大长度限制
 
+**语法**
+
 ```c
 #define RT_WLAN_SSID_MAX_LENGTH 32         // SSID最大长度
 #define RT_WLAN_PASSWORD_MAX_LENGTH 64     // 密码最大长度
@@ -49,373 +977,9 @@ enum netmgmt_wlan_device {
 #define NET_DEV_MAX_CNT 8                  // 最大网络设备数量
 ```
 
----
+### struct rt_wlan_info_t
 
-## Wi-Fi STA功能
-
-### 物理设备选择
-
-#### `netmgmt_wlan_select_device()`
-
-**功能**：选择后续角色接口所使用的物理 WLAN 设备。
-**参数**：
-
-- `device`：`NETMGMT_WLAN_DEVICE_AUTO`、`USB`、`SDIO` 或 `SPI`；
-- `itf`：`RT_NET_DEV_WLAN_STA` 或 `RT_NET_DEV_WLAN_AP`。
-
-**返回值**：成功返回 0，所选设备不可用或参数无效时返回 -1。
-
-选择会影响后续所有基于 STA/AP 角色的 `netmgmt_wlan_*` 和 `netmgmt_utils_*`
-调用。在多 Wi-Fi 设备环境中，先选择物理设备，再执行连接、扫描或 IP 配置。
-
-### 自动重连管理
-
-#### `netmgmt_wlan_sta_get_auto_reconnect()`
-
-**功能**: 获取自动重连状态  
-**参数**:
-
-- `enable`: 存储状态的指针(0=禁用，1=启用)  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_sta_set_auto_reconnect()`
-
-**功能**: 启用/禁用自动重连  
-**参数**:
-
-- `enable`: 0禁用，1启用  
-**返回值**: 成功返回0，失败返回-1  
-
----
-
-### 连接管理
-
-#### `netmgmt_wlan_sta_connect_with_ssid()`
-
-**功能**: 使用SSID和密码连接AP  
-**参数**:
-
-- `ssid`: 网络SSID  
-- `password`: 网络密码  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_sta_connect_with_scan_info()`
-
-**功能**: 使用扫描信息连接AP  
-**参数**:
-
-- `info`: 扫描结果信息指针  
-- `password`: 网络密码  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_sta_disconnect_ap()`
-
-**功能**: 断开当前AP连接  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_sta_isconnected()`
-
-**功能**: 检查连接状态  
-**参数**:
-
-- `status`: 存储状态的指针(1=已连接，0=未连接)  
-**返回值**: 成功返回0，失败返回-1  
-
----
-
-### AP信息获取
-
-#### `netmgmt_wlan_sta_get_ap_info()`
-
-**功能**: 获取已连接AP的信息  
-**参数**:
-
-- `info`: 存储AP信息的指针  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_sta_get_rssi()`
-
-**功能**: 获取信号强度(RSSI)  
-**参数**:
-
-- `rssi`: 存储RSSI值的指针  
-**返回值**: 成功返回0，失败返回-1  
-
----
-
-### 扫描功能
-
-#### `netmgmt_wlan_sta_scan()`
-
-**功能**: 扫描可用AP  
-**参数**:
-
-- `ap_num`: 存储发现AP数量的指针  
-- `ap_infos`: 存储AP信息的数组  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_sta_scan_with_ssid()`
-
-**功能**: 扫描特定SSID  
-**参数**:
-
-- `ssid`: 要搜索的SSID  
-- `ap_info`: 存储找到的AP信息的指针  
-**返回值**: 找到返回0，否则返回-1  
-
----
-
-### MAC地址管理
-
-#### `netmgmt_wlan_sta_get_mac()`
-
-**功能**: 获取STA MAC地址  
-**参数**:
-
-- `mac`: 存储MAC地址的缓冲区  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_sta_set_mac()`
-
-**功能**: 设置STA MAC地址  
-**参数**:
-
-- `mac`: 要设置的MAC地址  
-**返回值**: 成功返回0，失败返回-1  
-
----
-
-## Wi-Fi AP功能
-
-### AP管理
-
-#### `netmgmt_wlan_ap_start_with_ssid()`
-
-**功能**: 使用SSID和密码启动AP  
-**参数**:
-
-- `ssid`: AP的SSID  
-- `password`: AP密码  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_ap_start_with_info()`
-
-**功能**: 使用配置信息启动AP  
-**参数**:
-
-- `info`: AP配置  
-- `password`: AP密码  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_ap_stop()`
-
-**功能**: 停止AP  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_ap_isactived()`
-
-**功能**: 检查AP是否活跃  
-**参数**:
-
-- `status`: 存储状态的指针(1=活跃，0=不活跃)  
-**返回值**: 成功返回0，失败返回-1  
-
----
-
-### AP信息获取
-
-#### `netmgmt_wlan_ap_get_info()`
-
-**功能**: 获取AP配置信息  
-**参数**:
-
-- `info`: 存储AP信息的指针  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_ap_get_sta_info()`
-
-**功能**: 获取连接的STA客户端  
-**参数**:
-
-- `sta_num`: 存储STA数量的指针  
-- `sta_infos`: 存储STA信息的数组  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_ap_disconnect_sta()`
-
-**功能**: 断开STA客户端  
-**参数**:
-
-- `mac`: 要断开STA的MAC地址  
-**返回值**: 成功返回0，失败返回-1  
-
----
-
-### 国家代码设置
-
-#### `netmgmt_wlan_ap_get_country()`
-
-**功能**: 获取AP国家代码  
-**参数**:
-
-- `country`: 存储国家代码的指针  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_wlan_ap_set_country()`
-
-**功能**: 设置AP国家代码  
-**参数**:
-
-- `country`: 要设置的国家代码  
-**返回值**: 成功返回0，失败返回-1  
-
----
-
-## LAN功能
-
-### 连接状态
-
-#### `netmgmt_lan_get_isconnected()`
-
-**功能**: 检查LAN是否连接  
-**参数**:
-
-- `itf`: 使用 `RT_NET_DEV_LAN`
-- `status`: 存储状态的指针(1=链路已连接且已有有效 IP，0=未连接)
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_lan_get_link_status()`
-
-**功能**: 获取LAN链路状态  
-**参数**:
-
-- `itf`: 使用 `RT_NET_DEV_LAN`
-- `status`: 存储链路状态的指针
-**返回值**: 成功返回0，失败返回-1  
-
----
-
-### MAC地址管理
-
-#### `netmgmt_lan_get_mac()`
-
-**功能**: 获取LAN MAC地址  
-**参数**:
-
-- `itf`: 使用 `RT_NET_DEV_LAN`
-- `mac`: 存储MAC地址的缓冲区  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_lan_set_mac()`
-
-**功能**: 设置LAN MAC地址  
-**参数**:
-
-- `itf`: 使用 `RT_NET_DEV_LAN`
-- `mac`: 要设置的MAC地址  
-**返回值**: 成功返回0，失败返回-1  
-
----
-
-## 网络工具
-
-### 设备管理
-
-#### `netmgmt_utils_get_default_dev()`
-
-**功能**: 获取当前实际生效的默认网络设备
-**参数**:
-
-- `name`: 存储设备名称的 32 字节缓冲区；当前没有可用默认上行时得到空字符串
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_utils_set_default_dev()`
-
-**功能**: 设置首选默认上行设备
-**参数**:
-
-- `name`: `netmgmt_utils_get_dev_list()` 返回的完整设备名；传入 `NULL` 清除首选
-  设备并恢复自动选择
-**返回值**: 成功返回0，失败返回-1  
-
-只有 LAN 与 Wi-Fi STA 可以作为默认上行，Wi-Fi AP 和未知类型设备会被拒绝。
-设置首选设备不关闭自动故障转移：首选设备未就绪时系统选择其他可用上行，首选
-设备恢复后自动切回。
-
-旧拼写 `netmgmt_utils_get_defeault_dev()` 和
-`netmgmt_utils_set_defeault_dev()` 仍保留为已弃用别名，新代码应使用正确拼写。
-
-#### `netmgmt_utils_get_dev_list()`
-
-**功能**: 获取网络设备列表  
-**参数**:
-
-- `dev_num`: 存储设备数量的指针  
-- `names`: 存储设备名称的数组  
-**返回值**: 成功返回0，失败返回-1  
-
-设备名是动态分配的完整名称。USB LAN 通常为 `eth0` 到 `eth9`；WLAN STA/AP
-通常为 `wlanN`/`wlanNap`，其中 `N` 表示物理射频编号。不要把这些示例名称写死
-在应用中。
-
-#### `netmgmt_utils_probe_device()`
-
-**功能**: 探测网络接口可用性  
-**参数**:
-
-- `itf`: 接口类型  
-- `status`: 存储探测结果的指针  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_utils_get_netdev_name()`
-
-**功能**：将逻辑接口解析为当前 netdev 名称。
-**参数**：
-
-- `itf`：`RT_NET_DEV_WLAN_STA`、`RT_NET_DEV_WLAN_AP` 或
-  `RT_NET_DEV_LAN`；
-- `name`：存储名称的 32 字节缓冲区。
-
-**返回值**：成功返回 0，接口当前不可用时返回 -1。
-
-对于 WLAN，该接口返回由最近一次 `netmgmt_wlan_select_device()` 选择的设备；
-未选择时会尝试自动选择。
-
----
-
-### IP配置
-
-#### `netmgmt_utils_get_ifconfig()`
-
-**功能**: 获取接口IP配置  
-**参数**:
-
-- `itf`: 接口类型  
-- `config`: 存储IP配置的指针  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_utils_set_ifconfig_static()`
-
-**功能**: 设置静态IP配置  
-**参数**:
-
-- `itf`: 接口类型  
-- `config`: 要设置的IP配置  
-**返回值**: 成功返回0，失败返回-1  
-
-#### `netmgmt_utils_set_ifconfig_dhcp()`
-
-**功能**: 为接口启用DHCP  
-**参数**:
-
-- `itf`: 接口类型  
-**返回值**: 成功返回0，失败返回-1  
-
----
-
-## 数据结构
-
-### `struct rt_wlan_info_t`
+**描述**
 
 包含Wi-Fi网络信息，包括:
 
@@ -428,7 +992,9 @@ enum netmgmt_wlan_device {
 - BSSID(MAC地址)
 - 隐藏状态
 
-### `struct ifconfig_t`
+### struct ifconfig_t
+
+**描述**
 
 包含IP配置信息，包括:
 
@@ -436,8 +1002,6 @@ enum netmgmt_wlan_device {
 - 网关
 - 子网掩码
 - DNS服务器
-
----
 
 ## 注意事项
 

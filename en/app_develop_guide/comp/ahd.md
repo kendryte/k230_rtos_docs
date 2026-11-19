@@ -1,4 +1,4 @@
-# Three-Channel AHD Example
+# Three-Channel AHD Video Example
 
 ## Introduction
 

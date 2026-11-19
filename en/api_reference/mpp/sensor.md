@@ -1,10 +1,10 @@
-# K230 Sensor API Reference
+# Image Sensor (Sensor) API Reference
 
 ## Overview
 
-The Sensor API is used to complete image sensor device operations including opening, powering on, initializing, mode switching, register read/write, and runtime parameter adjustment. This set of interfaces primarily corresponds to the sensor driver control surface and is typically used together with VICAP and ISP.
+The Sensor API is used to open, power on, initialize, switch modes, read and write registers, and adjust runtime parameters for image sensor devices. This group of interfaces primarily corresponds to the sensor driver control plane and is typically used together with VICAP and ISP.
 
-The current API header file is located at `src/rtsmart/mpp/userapps/api/mpi_sensor_api.h`, and the related data type definitions are located in `k_sensor_comm.h` and `k_vicap_comm.h`.
+The current API header is located at `src/rtsmart/mpp/userapps/api/mpi_sensor_api.h`, and the related data type definitions are located in `k_sensor_comm.h` and `k_vicap_comm.h`.
 
 ## Code Location
 
@@ -80,17 +80,17 @@ The current API header file is located at `src/rtsmart/mpp/userapps/api/mpi_sens
 - [kd_mpi_sensor_get_gain_range](#kd_mpi_sensor_get_gain_range)
 - [kd_mpi_sensor_get_focus_caps](#kd_mpi_sensor_get_focus_caps)
 
----
-
-## Interface Detailed Description
+## API Reference
 
 ### Device Lifecycle Management
 
 #### kd_mpi_sensor_open
 
-Open the sensor device.
+**Description**
 
-**Function Prototype**
+Opens the sensor device.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_open(const char *sensor_name);
@@ -98,21 +98,21 @@ k_s32 kd_mpi_sensor_open(const char *sensor_name);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `sensor_name` | `const char*` | Sensor name (e.g., "gc2093_csi2") | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `sensor_name` | Type: `const char*`. Sensor name (e.g., "gc2093_csi2") | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `>= 0` | Sensor file descriptor (fd) |
-| `< 0` | Failure, returns error code |
+| `< 0` | Failure; returns an error code |
 
 **Notes**
 
 - The returned fd is used for all subsequent sensor operations
-- `kd_mpi_sensor_close()` must be called after use to close the device
+- The device must be closed by calling `kd_mpi_sensor_close()` after use
 - The sensor name must match the name registered in the driver
 
 **Example**
@@ -127,13 +127,13 @@ if (fd < 0) {
 kd_mpi_sensor_close(fd);
 ```
 
----
-
 #### kd_mpi_sensor_close
 
-Close the sensor device.
+**Description**
 
-**Function Prototype**
+Closes the sensor device.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_close(k_s32 fd);
@@ -141,29 +141,29 @@ k_s32 kd_mpi_sensor_close(k_s32 fd);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non `0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- The fd is no longer valid after closing
-- Must be used in pair with `kd_mpi_sensor_open()`
-
----
+- The fd is no longer valid after the device is closed
+- Must be used in conjunction with `kd_mpi_sensor_open()`
 
 #### kd_mpi_sensor_power_set
 
-Set the sensor power state.
+**Description**
 
-**Function Prototype**
+Sets the sensor power state.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_power_set(k_s32 fd, k_bool on);
@@ -171,30 +171,30 @@ k_s32 kd_mpi_sensor_power_set(k_s32 fd, k_bool on);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `on` | `k_bool` | K_TRUE: power on, K_FALSE: power off | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `on` | Type: `k_bool`. K_TRUE: power on; K_FALSE: power off | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non `0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- Initialization and configuration can only be performed after power on
-- Ensure the data stream has been stopped before power off
-
----
+- Initialization and configuration can only be performed after power is turned on
+- Ensure that the data stream has been stopped before turning off the power
 
 #### kd_mpi_sensor_init
 
-Initialize the sensor device.
+**Description**
 
-**Function Prototype**
+Initializes the sensor device.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_init(k_s32 fd, k_sensor_mode mode);
@@ -202,30 +202,30 @@ k_s32 kd_mpi_sensor_init(k_s32 fd, k_sensor_mode mode);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `mode` | `k_sensor_mode` | Sensor working mode configuration | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `mode` | Type: `k_sensor_mode`. Sensor operating mode configuration | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non `0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- Must be called after power on
-- The mode structure needs to be correctly configured with parameters such as resolution and frame rate
-
----
+- Must be called after power is turned on
+- The mode structure must be correctly configured with parameters such as resolution and frame rate
 
 #### kd_mpi_sensor_stream_enable
 
-Enable or disable the sensor data stream.
+**Description**
 
-**Function Prototype**
+Enables or disables the sensor data stream.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_stream_enable(k_s32 fd, k_s32 enable);
@@ -233,32 +233,32 @@ k_s32 kd_mpi_sensor_stream_enable(k_s32 fd, k_s32 enable);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `enable` | `k_s32` | 1: enable, 0: disable | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `enable` | Type: `k_s32`. 1: enable; 0: disable | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non `0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- The sensor starts outputting image data after being enabled
-- Output stops after being disabled, but the configuration is retained
-
----
+- After being enabled, the sensor begins outputting image data
+- After being disabled, output stops, but the configuration is retained
 
 ### Device Information and Mode Management
 
 #### kd_mpi_sensor_id_get
 
-Get sensor ID.
+**Description**
 
-**Function Prototype**
+Gets the sensor ID.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_id_get(k_s32 fd, k_u32 *sensor_id);
@@ -266,25 +266,25 @@ k_s32 kd_mpi_sensor_id_get(k_s32 fd, k_u32 *sensor_id);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `sensor_id` | `k_u32*` | Output sensor ID | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `sensor_id` | Type: `k_u32*`. Output sensor ID | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_mode_get
 
-Get current sensor mode configuration.
+**Description**
 
-**Function Prototype**
+Gets the current sensor mode configuration.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode);
@@ -292,25 +292,25 @@ k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `mode` | `k_sensor_mode*` | Output mode configuration | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `mode` | Type: `k_sensor_mode*`. Output mode configuration | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_mode_set
 
-Set sensor working mode.
+**Description**
 
-**Function Prototype**
+Sets the sensor operating mode.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_mode_set(k_s32 fd, k_sensor_mode mode);
@@ -318,29 +318,29 @@ k_s32 kd_mpi_sensor_mode_set(k_s32 fd, k_sensor_mode mode);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `mode` | `k_sensor_mode` | Mode configuration | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `mode` | Type: `k_sensor_mode`. Mode configuration | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- Some mode switches may require restarting the data stream
-
----
+- Switching between certain modes may require restarting the data stream
 
 #### kd_mpi_sensor_mode_enum
 
-Enumerate the modes supported by the sensor.
+**Description**
 
-**Function Prototype**
+Enumerates the modes supported by the sensor.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_mode_enum(k_s32 fd, k_sensor_enum_mode *enum_mode);
@@ -348,25 +348,25 @@ k_s32 kd_mpi_sensor_mode_enum(k_s32 fd, k_sensor_enum_mode *enum_mode);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `enum_mode` | `k_sensor_enum_mode*` | Enum mode information | Input/Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `enum_mode` | Type: `k_sensor_enum_mode*`. Mode enumeration information | Input/Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_caps_get
 
-Get sensor capability information.
+**Description**
 
-**Function Prototype**
+Gets sensor capability information.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_caps_get(k_s32 fd, k_sensor_caps *caps);
@@ -374,25 +374,25 @@ k_s32 kd_mpi_sensor_caps_get(k_s32 fd, k_sensor_caps *caps);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `caps` | `k_sensor_caps*` | Output capability information | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `caps` | Type: `k_sensor_caps*`. Output capability information | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_connection_check
 
-Check sensor connection status.
+**Description**
 
-**Function Prototype**
+Checks the sensor connection status.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_connection_check(k_s32 fd, k_s32 *connection);
@@ -400,25 +400,25 @@ k_s32 kd_mpi_sensor_connection_check(k_s32 fd, k_s32 *connection);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `connection` | `k_s32*` | Output connection status (1: connected, 0: disconnected) | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `connection` | Type: `k_s32*`. Output connection status (1: connected, 0: disconnected) | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_adapt_get
 
-Get sensor information based on configuration.
+**Description**
 
-**Function Prototype**
+Gets sensor information according to the configuration.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_adapt_get(k_vicap_probe_config *config, k_vicap_sensor_info *info);
@@ -426,52 +426,50 @@ k_s32 kd_mpi_sensor_adapt_get(k_vicap_probe_config *config, k_vicap_sensor_info 
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `config` | `k_vicap_probe_config*` | Probe configuration (CSI number, resolution, frame rate) | Input |
-| `info` | `k_vicap_sensor_info*` | Output sensor information | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `config` | Type: `k_vicap_probe_config*`. Probe configuration (CSI number, resolution, frame rate) | Input |
+| `info` | Type: `k_vicap_sensor_info*`. Output sensor information | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_adapt_get_ex
 
-Obtains sensor information according to the configuration and explicitly specified MIPI lane preference. `k_vicap_probe_config` contains only probe conditions such as CSI, resolution, and frame rate, while the lane preference is passed through the third parameter. The legacy interface `kd_mpi_sensor_adapt_get` retains compatibility and always probes with `VICAP_MIPI_LANE_PREF_ANY`.
+**Description**
 
-**Function Prototype**
+Gets sensor information according to the configuration and an explicitly specified MIPI lane preference. `k_vicap_probe_config` contains only probe conditions such as CSI, resolution, and frame rate, while the lane preference is passed through the third parameter. The legacy interface `kd_mpi_sensor_adapt_get` remains compatible and always probes using `VICAP_MIPI_LANE_PREF_ANY`.
+
+**Syntax**
 
 ```c
-k_s32 kd_mpi_sensor_adapt_get_ex(k_vicap_probe_config *config,
-                                  k_vicap_sensor_info *info,
-                                  k_vicap_mipi_lane_pref lane_pref);
+k_s32 kd_mpi_sensor_adapt_get_ex(k_vicap_probe_config *config, k_vicap_sensor_info *info, k_vicap_mipi_lane_pref lane_pref);
 ```
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `config` | `k_vicap_probe_config*` | Probe configuration (CSI number, resolution, frame rate) | Input |
-| `info` | `k_vicap_sensor_info*` | Output sensor information | Output |
-| `lane_pref` | `k_vicap_mipi_lane_pref` | `ANY`, `2LANE`, or `4LANE` probe preference | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `config` | Type: `k_vicap_probe_config*`. Probe configuration (CSI number, resolution, frame rate) | Input |
+| `info` | Type: `k_vicap_sensor_info*`. Output sensor information | Output |
+| `lane_pref` | Type: `k_vicap_mipi_lane_pref`. `ANY`, `2LANE`, or `4LANE` probe preference | Input |
 
 **Description**
 
-- `ANY` does not filter by lane; at the same resolution, firmware sorting prioritizes 2LANE.
+- `ANY` does not filter by lane; for the same resolution, firmware ordering prioritizes 2LANE.
 - An invalid `lane_pref` is treated as `ANY`.
-- 4LANE is supported only on CSI0; passing `VICAP_MIPI_LANE_PREF_4LANE` on CSI1/CSI2 will fail.
+- 4LANE is supported only on CSI0; passing `VICAP_MIPI_LANE_PREF_4LANE` on CSI1/CSI2 fails.
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure; an error code is returned |
+| Non-`0` | Failure; returns an error code |
 
 **Example**
 
@@ -487,15 +485,15 @@ k_s32 ret = kd_mpi_sensor_adapt_get_ex(
     &probe_cfg, &sensor_info, VICAP_MIPI_LANE_PREF_4LANE);
 ```
 
----
-
 ### Register Access
 
 #### kd_mpi_sensor_reg_read
 
+**Description**
+
 Reads a sensor register.
 
-**Function Prototype**
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_reg_read(k_s32 fd, k_u32 reg_addr, k_u32 *reg_val);
@@ -503,31 +501,31 @@ k_s32 kd_mpi_sensor_reg_read(k_s32 fd, k_u32 reg_addr, k_u32 *reg_val);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `reg_addr` | `k_u32` | Register address | Input |
-| `reg_val` | `k_u32*` | Output register value | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `reg_addr` | Type: `k_u32`. Register address | Input |
+| `reg_val` | Type: `k_u32*`. Output register value | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- Used for debugging or special configuration
+- Used for debugging or special configurations
 - Register addresses and bit widths vary by sensor
-
----
 
 #### kd_mpi_sensor_reg_write
 
-Writes to a sensor register.
+**Description**
 
-**Function Prototype**
+Writes a sensor register.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_reg_write(k_s32 fd, k_u32 reg_addr, k_u32 reg_val);
@@ -535,33 +533,33 @@ k_s32 kd_mpi_sensor_reg_write(k_s32 fd, k_u32 reg_addr, k_u32 reg_val);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `reg_addr` | `k_u32` | Register address | Input |
-| `reg_val` | `k_u32` | Register value | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `reg_addr` | Type: `k_u32`. Register address | Input |
+| `reg_val` | Type: `k_u32`. Register value | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- Incorrect register configuration may cause sensor malfunction
-- Refer to the sensor datasheet for details
-
----
+- Incorrect register configurations may cause sensor malfunction
+- Refer to the sensor data sheet for recommendations
 
 ### Exposure and Gain Control
 
 #### kd_mpi_sensor_again_set
 
-Set analog gain (Again).
+**Description**
 
-**Function Prototype**
+Sets the analog gain (Again).
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain);
@@ -569,38 +567,38 @@ k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `gain` | `k_sensor_gain` | Gain value structure | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `gain` | Type: `k_sensor_gain`. Gain value structure | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- The gain value must be within the supported range of the sensor
-- It is recommended to call `kd_mpi_sensor_get_gain_range()` first to obtain the range
+- The gain value must be within the range supported by the sensor
+- It is recommended to first call `kd_mpi_sensor_get_gain_range()` to obtain the range
 
 **Example**
 
 ```c
 k_sensor_gain gain;
-gain.gain[0] = 2.0f;  // Set gain to 2.0
+gain.gain[0] = 2.0f;  // Set the gain to 2.0
 k_s32 ret = kd_mpi_sensor_again_set(fd, gain);
 ```
 
----
-
 #### kd_mpi_sensor_again_get
 
-Get the current analog gain value.
+**Description**
 
-**Function Prototype**
+Gets the current analog gain value.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_again_get(k_s32 fd, k_sensor_gain *gain);
@@ -608,25 +606,25 @@ k_s32 kd_mpi_sensor_again_get(k_s32 fd, k_sensor_gain *gain);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `gain` | `k_sensor_gain*` | Output gain value | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `gain` | Type: `k_sensor_gain*`. Output gain value | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_dgain_set
 
-Set digital gain (Dgain).
+**Description**
 
-**Function Prototype**
+Sets the digital gain (Dgain).
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_dgain_set(k_s32 fd, k_sensor_gain gain);
@@ -634,25 +632,25 @@ k_s32 kd_mpi_sensor_dgain_set(k_s32 fd, k_sensor_gain gain);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `gain` | `k_sensor_gain` | Gain value structure | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `gain` | Type: `k_sensor_gain`. Gain value structure | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_dgain_get
 
-Get the current digital gain value.
+**Description**
 
-**Function Prototype**
+Gets the current digital gain value.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_dgain_get(k_s32 fd, k_sensor_gain *gain);
@@ -660,25 +658,25 @@ k_s32 kd_mpi_sensor_dgain_get(k_s32 fd, k_sensor_gain *gain);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `gain` | `k_sensor_gain*` | Output gain value | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `gain` | Type: `k_sensor_gain*`. Output gain value | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_intg_time_set
 
-Set integration time (exposure time).
+**Description**
 
-**Function Prototype**
+Sets the integration time (exposure time).
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_intg_time_set(k_s32 fd, k_sensor_intg_time time);
@@ -686,22 +684,22 @@ k_s32 kd_mpi_sensor_intg_time_set(k_s32 fd, k_sensor_intg_time time);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `time` | `k_sensor_intg_time` | Integration time structure (unit: seconds) | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `time` | Type: `k_sensor_intg_time`. Integration time structure (unit: seconds) | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- The integration time must be within the supported range of the sensor
-- It is recommended to call `kd_mpi_sensor_get_exposure_time_range()` first to obtain the range
+- The integration time must be within the range supported by the sensor
+- It is recommended to first call `kd_mpi_sensor_get_exposure_time_range()` to obtain the range
 
 **Example**
 
@@ -711,13 +709,13 @@ time.intg_time[0] = 0.01f;  // 10ms
 k_s32 ret = kd_mpi_sensor_intg_time_set(fd, time);
 ```
 
----
-
 #### kd_mpi_sensor_intg_time_get
 
-Get the current integration time.
+**Description**
 
-**Function Prototype**
+Gets the current integration time.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_intg_time_get(k_s32 fd, k_sensor_intg_time *time);
@@ -725,25 +723,25 @@ k_s32 kd_mpi_sensor_intg_time_get(k_s32 fd, k_sensor_intg_time *time);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `time` | `k_sensor_intg_time*` | Output integration time | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `time` | Type: `k_sensor_intg_time*`. Output integration time | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_get_exposure_time_range
 
-Get the exposure time range. Must be called after start.
+**Description**
 
-**Function Prototype**
+Gets the exposure time range. Must be called after start
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_get_exposure_time_range(k_s32 fd, k_sensor_exposure_time_range *range);
@@ -751,17 +749,17 @@ k_s32 kd_mpi_sensor_get_exposure_time_range(k_s32 fd, k_sensor_exposure_time_ran
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `range` | `k_sensor_exposure_time_range*` | Output exposure range (unit: microseconds) | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `range` | Type: `k_sensor_exposure_time_range*`. Output exposure range (unit: microseconds) | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Example**
 
@@ -769,18 +767,18 @@ k_s32 kd_mpi_sensor_get_exposure_time_range(k_s32 fd, k_sensor_exposure_time_ran
 k_sensor_exposure_time_range range;
 k_s32 ret = kd_mpi_sensor_get_exposure_time_range(fd, &range);
 if (ret == 0) {
-    printf("Exposure range: %.0f - %.0f us\n", 
+    printf("Exposure range: %.0f - %.0f us\n",
            range.min_intg_time_us, range.max_intg_time_us);
 }
 ```
 
----
-
 #### kd_mpi_sensor_get_gain_range
 
-Get the gain range. Must be called after start.
+**Description**
 
-**Function Prototype**
+Gets the gain range. Must be called after start
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_get_gain_range(k_s32 fd, k_sensor_gain_info *range);
@@ -788,17 +786,17 @@ k_s32 kd_mpi_sensor_get_gain_range(k_s32 fd, k_sensor_gain_info *range);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `range` | `k_sensor_gain_info*` | Output gain range | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `range` | Type: `k_sensor_gain_info*`. Output gain range | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Example**
 
@@ -806,20 +804,20 @@ k_s32 kd_mpi_sensor_get_gain_range(k_s32 fd, k_sensor_gain_info *range);
 k_sensor_gain_info range;
 k_s32 ret = kd_mpi_sensor_get_gain_range(fd, &range);
 if (ret == 0) {
-    printf("Gain range: %.2f - %.2f, step: %.6f\n", 
+    printf("Gain range: %.2f - %.2f, step: %.6f\n",
            range.min_gain, range.max_gain, range.step_gain);
 }
 ```
-
----
 
 ### Frame Rate Control
 
 #### kd_mpi_sensor_fps_set
 
-Set the sensor frame rate.
+**Description**
 
-**Function Prototype**
+Sets the sensor frame rate.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_fps_set(k_s32 fd, k_u32 fps);
@@ -827,25 +825,25 @@ k_s32 kd_mpi_sensor_fps_set(k_s32 fd, k_u32 fps);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `fps` | `k_u32` | Frame rate value | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `fps` | Type: `k_u32`. Frame rate value | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_fps_get
 
-Get the current frame rate.
+**Description**
 
-**Function Prototype**
+Gets the current frame rate.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_fps_get(k_s32 fd, k_u32 *fps);
@@ -853,27 +851,27 @@ k_s32 kd_mpi_sensor_fps_get(k_s32 fd, k_u32 *fps);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `fps` | `k_u32*` | Output frame rate | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `fps` | Type: `k_u32*`. Output frame rate | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 ### Image Quality Control
 
 #### kd_mpi_sensor_isp_status_get
 
-Get ISP status information.
+**Description**
 
-**Function Prototype**
+Retrieves ISP status information.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_isp_status_get(k_s32 fd, k_sensor_isp_status *isp_status);
@@ -881,25 +879,25 @@ k_s32 kd_mpi_sensor_isp_status_get(k_s32 fd, k_sensor_isp_status *isp_status);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `isp_status` | `k_sensor_isp_status*` | Output ISP status | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `isp_status` | Type: `k_sensor_isp_status*`. Output ISP status | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; an error code is returned |
 
 #### kd_mpi_sensor_blc_set
 
-Set Black Level Correction (BLC).
+**Description**
 
-**Function Prototype**
+Sets black level correction (BLC).
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_blc_set(k_s32 fd, k_sensor_blc blc);
@@ -907,25 +905,25 @@ k_s32 kd_mpi_sensor_blc_set(k_s32 fd, k_sensor_blc blc);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `blc` | `k_sensor_blc` | Black level correction value (includes R/Gr/Gb/B four channels) | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `blc` | Type: `k_sensor_blc`. Black level correction value (including four channels: R/Gr/Gb/B) | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; an error code is returned |
 
 #### kd_mpi_sensor_wb_set
 
-Set White Balance (WB).
+**Description**
 
-**Function Prototype**
+Sets white balance (WB).
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_wb_set(k_s32 fd, k_sensor_white_balance wb);
@@ -933,25 +931,25 @@ k_s32 kd_mpi_sensor_wb_set(k_s32 fd, k_sensor_white_balance wb);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `wb` | `k_sensor_white_balance` | White balance gain (includes R/Gr/Gb/B four channels) | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `wb` | Type: `k_sensor_white_balance`. White balance gains (including four channels: R/Gr/Gb/B) | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; an error code is returned |
 
 #### kd_mpi_sensor_tpg_set
 
-Set Test Pattern Generator (TPG).
+**Description**
 
-**Function Prototype**
+Sets the test pattern generator (TPG).
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_tpg_set(k_s32 fd, k_sensor_test_pattern tpg);
@@ -959,29 +957,29 @@ k_s32 kd_mpi_sensor_tpg_set(k_s32 fd, k_sensor_test_pattern tpg);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `tpg` | `k_sensor_test_pattern` | Test pattern configuration (enable/pattern) | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `tpg` | Type: `k_sensor_test_pattern`. Test pattern configuration (enable/pattern) | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; an error code is returned |
 
 **Notes**
 
-- TPG is used for debugging and does not depend on real image input
-
----
+- TPG is used for debugging and does not depend on actual image input
 
 #### kd_mpi_sensor_tpg_get
 
-Get TPG configuration.
+**Description**
 
-**Function Prototype**
+Retrieves the TPG configuration.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_tpg_get(k_s32 fd, k_sensor_test_pattern *tpg);
@@ -989,25 +987,25 @@ k_s32 kd_mpi_sensor_tpg_get(k_s32 fd, k_sensor_test_pattern *tpg);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `tpg` | `k_sensor_test_pattern*` | Output TPG configuration | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `tpg` | Type: `k_sensor_test_pattern*`. Output TPG configuration | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; an error code is returned |
 
 #### kd_mpi_sensor_expand_curve_get
 
-Get expand curve configuration.
+**Description**
 
-**Function Prototype**
+Retrieves the expansion curve configuration.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_expand_curve_get(k_s32 fd, k_sensor_compand_curve *curve);
@@ -1015,25 +1013,25 @@ k_s32 kd_mpi_sensor_expand_curve_get(k_s32 fd, k_sensor_compand_curve *curve);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `curve` | `k_sensor_compand_curve*` | Output expand curve configuration | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `curve` | Type: `k_sensor_compand_curve*`. Output expansion curve configuration | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; an error code is returned |
 
 #### kd_mpi_sensor_mirror_set
 
-Set mirror flip.
+**Description**
 
-**Function Prototype**
+Sets mirror flip.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_mirror_set(k_s32 fd, k_vicap_mirror_mode mirror);
@@ -1041,83 +1039,83 @@ k_s32 kd_mpi_sensor_mirror_set(k_s32 fd, k_vicap_mirror_mode mirror);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `mirror` | `k_vicap_mirror_mode` | Mirror mode configuration | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `mirror` | Type: `k_vicap_mirror_mode`. Mirror mode configuration | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; an error code is returned |
 
 ### OTP and Focus Control
 
 #### kd_mpi_sensor_otpdata_get
 
-Get OTP data.
+**Description**
 
-**Function Prototype**
+Obtains OTP data.
+
+**Syntax**
 
 ```c
-k_s32 kd_mpi_sensor_otpdata_get(k_s32 fd, void *otp_data);
+k_s32 kd_mpi_sensor_otpdata_get(k_s32 fd, void *ota_data);
 ```
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `otp_data` | `void*` | Output OTP data buffer | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `otp_data` | Type: `void*`. Output OTP data buffer | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_otpdata_set
 
-Set OTP data.
+**Description**
 
-**Function Prototype**
+Sets OTP data.
+
+**Syntax**
 
 ```c
-k_s32 kd_mpi_sensor_otpdata_set(k_s32 fd, void *otp_data);
+k_s32 kd_mpi_sensor_otpdata_set(k_s32 fd, void *ota_data);
 ```
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `otp_data` | `void*` | OTP data buffer | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `otp_data` | Type: `void*`. OTP data buffer | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- OTP write operations should be performed with caution, as they may be irreversible
-
----
+- OTP write operations require caution and may be irreversible
 
 #### kd_mpi_sensor_set_focus_pos
 
-Set focus position.
+**Description**
 
-**Function Prototype**
+Sets the focus position.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_set_focus_pos(k_s32 fd, k_sensor_focus_pos *focus_pos);
@@ -1125,29 +1123,29 @@ k_s32 kd_mpi_sensor_set_focus_pos(k_s32 fd, k_sensor_focus_pos *focus_pos);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `focus_pos` | `k_sensor_focus_pos*` | Focus position configuration | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `focus_pos` | Type: `k_sensor_focus_pos*`. Focus position configuration | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- Only sensor modules with autofocus capability are supported
-
----
+- Only sensor modules with autofocus functionality are supported
 
 #### kd_mpi_sensor_get_focus_pos
 
-Get the current focus position.
+**Description**
 
-**Function Prototype**
+Obtains the current focus position.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_get_focus_pos(k_s32 fd, k_sensor_focus_pos *focus_pos);
@@ -1155,25 +1153,25 @@ k_s32 kd_mpi_sensor_get_focus_pos(k_s32 fd, k_sensor_focus_pos *focus_pos);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `focus_pos` | `k_sensor_focus_pos*` | Output focus position | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `focus_pos` | Type: `k_sensor_focus_pos*`. Output focus position | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_get_focus_caps
 
-Get focus capability information.
+**Description**
 
-**Function Prototype**
+Obtains focus capability information.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_get_focus_caps(k_s32 fd, k_sensor_autofocus_caps *caps);
@@ -1181,25 +1179,25 @@ k_s32 kd_mpi_sensor_get_focus_caps(k_s32 fd, k_sensor_autofocus_caps *caps);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `caps` | `k_sensor_autofocus_caps*` | Output focus capability information | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `caps` | Type: `k_sensor_autofocus_caps*`. Output focus capability information | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 #### kd_mpi_sensor_set_focus_power
 
-Set the focus power state.
+**Description**
 
-**Function Prototype**
+Sets the focus power state.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_set_focus_power(k_s32 fd, k_bool power);
@@ -1207,27 +1205,27 @@ k_s32 kd_mpi_sensor_set_focus_power(k_s32 fd, k_bool power);
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `fd` | `k_s32` | Sensor file descriptor | Input |
-| `power` | `k_bool` | K_TRUE: power on, K_FALSE: power off | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `fd` | Type: `k_s32`. Sensor file descriptor | Input |
+| `power` | Type: `k_bool`. K_TRUE: power on, K_FALSE: power off | Input |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
-
----
+| Non-`0` | Failure; returns an error code |
 
 ### Information Query Interface
 
 #### kd_mpi_sensor_list_mode
 
-Gets the list of modes supported by the sensor.
+**Description**
 
-**Function Prototype**
+Obtains the list of modes supported by the sensor.
+
+**Syntax**
 
 ```c
 k_s32 kd_mpi_sensor_list_mode(const char *sensor_name, k_sensor_mode_list *list);
@@ -1235,21 +1233,21 @@ k_s32 kd_mpi_sensor_list_mode(const char *sensor_name, k_sensor_mode_list *list)
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `sensor_name` | `const char*` | Sensor name | Input |
-| `list` | `k_sensor_mode_list*` | Output mode list | Output |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `sensor_name` | Type: `const char*`. Sensor name | Input |
+| `list` | Type: `k_sensor_mode_list*`. Output mode list | Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
+| --- | --- |
 | `0` | Success |
-| Non-`0` | Failure, returns error code |
+| Non-`0` | Failure; returns an error code |
 
 **Notes**
 
-- Returns up to 6 modes
+- Returns at most 6 modes
 - Automatically matches the corresponding sensor_type and csi_num based on sensor_name
 
 **Example**
@@ -1259,90 +1257,133 @@ k_sensor_mode_list list;
 k_s32 ret = kd_mpi_sensor_list_mode("gc2093_csi2", &list);
 if (ret == 0) {
     for (k_u32 i = 0; i < list.count; i++) {
-        printf("Mode %u: %ux%u@%ufps\n", 
+        printf("Mode %u: %ux%u@%ufps\n",
                i, list.modes[i].width, list.modes[i].height, list.modes[i].fps);
     }
 }
 ```
 
----
+<a id="ir-cut-control"></a>
 
-Opens the device based on the sensor name.
+### IR-Cut Control
 
-**Function Prototype**
+**Description**
+
+Queries the IR-Cut capabilities of a sensor module and sets or reads the color/infrared mode.
+
+**Syntax**
 
 ```c
+k_s32 kd_mpi_sensor_get_ircut_caps(k_s32 fd, k_sensor_ircut_caps *caps);
+k_s32 kd_mpi_sensor_ircut_set(k_s32 fd, k_ircut_mode mode);
+k_s32 kd_mpi_sensor_ircut_get(k_s32 fd, k_ircut_mode *mode);
 ```
 
 **Parameters**
 
-| Parameter | Type | Description | Input/Output |
-|------|------|------|-----------|
-| `sensor_name` | `const char*` | Sensor name | Input |
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| fd | An opened sensor handle. | Input |
+| caps | Outputs module capabilities; `isSupport` indicates whether it is supported, and `type` indicates the control method. | Output |
+| mode | `K_IRCUT_MODE_COLOR` (color) or `K_IRCUT_MODE_IR` (infrared); input when setting and output when reading. | Input/Output |
 
 **Return Value**
 
 | Return Value | Description |
-|--------|------|
-| `>= 0` | Sensor file descriptor |
-| `< 0` | Failure, returns error code |
+| --- | --- |
+| `0` | Success. |
+| Non-`0` | Failure. See the error codes for the corresponding module. |
+
+**Requirements**
+
+- Header file: `mpi_sensor_api.h`
+- Library file: `libsensor.a`
 
 **Notes**
 
-- This function is a convenience version of `kd_mpi_sensor_open()`
-- Internally, it finds the matching sensor configuration and opens the device
+Query the capabilities before use. VICAP applications can also call `kd_mpi_vicap_set_ircut()`; for automatic determination, see [ISP Interface](isp.md#day-night-detection).
 
----
+### Detecting Sensors by CSI
 
-## Typical Usage Flow
+**Description**
+
+Detects sensor modes on CSI0, CSI1, and CSI2.
+
+**Syntax**
 
 ```c
-// 1. 打开传感器
+k_s32 kd_mpi_adapt_sensor_get(k_vicap_adapt_id *csi0_adapt_id, k_vicap_adapt_id *csi1_adapt_id, k_vicap_adapt_id *csi2_adapt_id);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| csi0_adapt_id、csi1_adapt_id、csi2_adapt_id | Three non-null result structures; `adapt_len` is the valid count, and `adapt_id` stores the matched type. | Output |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success. |
+| Non-`0` | Failure. See the error codes for the corresponding module. |
+
+**Requirements**
+
+- Header file: `mpi_sensor_api.h`
+- Library file: `libsensor.a`
+
+**Notes**
+
+To detect using a specified configuration, use `kd_mpi_sensor_adapt_get()` or `kd_mpi_sensor_adapt_get_ex()`.
+
+## Typical Usage Workflow
+
+```c
+// 1. Open the sensor
 k_s32 fd = kd_mpi_sensor_open("gc2093_csi2");
 if (fd < 0) {
     printf("Failed to open sensor\n");
     return -1;
 }
 
-// 2. 上电
+// 2. Power on
 kd_mpi_sensor_power_set(fd, K_TRUE);
 
-// 3. 初始化（配置模式）
+// 3. Initialize (configure mode)
 k_sensor_mode mode;
-// ... 配置 mode 结构体 ...
+// ... Configure the mode structure ...
 kd_mpi_sensor_init(fd, mode);
 
-// 4. 调整参数（可选）
+// 4. Adjust parameters (optional)
 kd_mpi_sensor_fps_set(fd, 30);
 kd_mpi_sensor_again_set(fd, gain);
 
-// 5. 使能数据流
+// 5. Enable the data stream
 kd_mpi_sensor_stream_enable(fd, 1);
 
-// ... 使用传感器 ...
+// ... Use the sensor ...
 
-// 6. 禁用数据流
+// 6. Disable the data stream
 kd_mpi_sensor_stream_enable(fd, 0);
 
-// 7. 断电
+// 7. Power off
 kd_mpi_sensor_power_set(fd, K_FALSE);
 
-// 8. 关闭设备
+// 8. Close the device
 kd_mpi_sensor_close(fd);
 ```
-
----
 
 ## Notes
 
 - **fd Management**: All operations depend on the fd returned by `kd_mpi_sensor_open()`. You must call `kd_mpi_sensor_close()` to close it after use.
 
-- **Call Sequence**: It is recommended to follow the order: Power on → Initialize → Configure → Enable stream.
+- **Call Order**: It is recommended to call the APIs in the order power on → initialize → configure → enable stream.
 
-- **Parameter Range**: Before setting parameters such as gain and exposure, it is recommended to call the corresponding `get_*_range()` interface to obtain the valid range.
+- **Parameter Ranges**: Before setting parameters such as gain and exposure, it is recommended to call the corresponding `get_*_range()` API to obtain the valid ranges.
 
-- **Sensor Differences**: Different sensors may support different functions and parameter ranges, with specific capabilities determined by the driver.
+- **Sensor Differences**: Different sensors may support different features and parameter ranges. Their specific capabilities are determined by the driver.
 
-- **Concurrent Access**: Avoid multiple threads operating on the same sensor fd simultaneously.
+- **Concurrent Access**: Avoid having multiple threads operate on the same sensor fd simultaneously.
 
-- **Error Handling**: All interfaces returning a non-zero value indicates failure. You should check the return value and handle it accordingly.
+- **Error Handling**: A non-0 return value from any API indicates failure. Check the return value and handle the error accordingly.

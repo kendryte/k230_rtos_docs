@@ -1,4 +1,4 @@
-# FreeType Example
+# FreeType Usage Example
 
 ## Introduction
 

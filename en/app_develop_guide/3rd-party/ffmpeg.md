@@ -1,4 +1,4 @@
-# FFmpeg
+# FFmpeg Examples
 
 ## Introduction
 
@@ -69,7 +69,7 @@ target_link_libraries(your_target
 
 ### Basic Usage Flow
 
-#### 1. Register all codecs and formats
+#### Register all codecs and formats
 
 ```c
 #include <libavcodec/avcodec.h>
@@ -78,7 +78,7 @@ target_link_libraries(your_target
 av_register_all();
 ```
 
-#### 2. Open input file
+#### Open input file
 
 ```c
 AVFormatContext *pFormatCtx = avformat_alloc_context();
@@ -86,7 +86,7 @@ avformat_open_input(&pFormatCtx, filename, NULL, NULL);
 avformat_find_stream_info(pFormatCtx, NULL);
 ```
 
-#### 3. Find video stream
+#### Find video stream
 
 ```c
 int video_index = -1;
@@ -98,7 +98,7 @@ for (int i = 0; i < pFormatCtx->nb_streams; i++) {
 }
 ```
 
-#### 4. Create decoder context
+#### Create decoder context
 
 ```c
 AVCodecParameters *codecPar = pFormatCtx->streams[video_index]->codecpar;
@@ -108,7 +108,7 @@ avcodec_parameters_to_context(pCodecCtx, codecPar);
 avcodec_open2(pCodecCtx, pCodec, NULL);
 ```
 
-#### 5. Read and decode video frames
+#### Read and decode video frames
 
 ```c
 AVPacket *packet = av_packet_alloc();
@@ -118,14 +118,14 @@ while (av_read_frame(pFormatCtx, packet) >= 0) {
     if (packet->stream_index == video_index) {
         avcodec_send_packet(pCodecCtx, packet);
         while (avcodec_receive_frame(pCodecCtx, frame) == 0) {
-            // 处理解码后的帧
+            // Handle the decoded frame
         }
     }
     av_packet_unref(packet);
 }
 ```
 
-#### 6. Release resources
+#### Release resources
 
 ```c
 av_frame_free(&frame);

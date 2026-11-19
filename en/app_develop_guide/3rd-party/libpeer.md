@@ -1,4 +1,4 @@
-# libpeer（WebRTC）Description
+# libpeer (WebRTC) Usage Guide
 
 ## Introduction
 

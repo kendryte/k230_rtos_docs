@@ -1,4 +1,4 @@
-# FFmpeg
+# FFmpeg 使用示例
 
 ## 简介
 
@@ -69,7 +69,7 @@ target_link_libraries(your_target
 
 ### 基本使用流程
 
-#### 1. 注册所有编解码器和格式
+#### 注册所有编解码器和格式
 
 ```c
 #include <libavcodec/avcodec.h>
@@ -78,7 +78,7 @@ target_link_libraries(your_target
 av_register_all();
 ```
 
-#### 2. 打开输入文件
+#### 打开输入文件
 
 ```c
 AVFormatContext *pFormatCtx = avformat_alloc_context();
@@ -86,7 +86,7 @@ avformat_open_input(&pFormatCtx, filename, NULL, NULL);
 avformat_find_stream_info(pFormatCtx, NULL);
 ```
 
-#### 3. 查找视频流
+#### 查找视频流
 
 ```c
 int video_index = -1;
@@ -98,7 +98,7 @@ for (int i = 0; i < pFormatCtx->nb_streams; i++) {
 }
 ```
 
-#### 4. 创建解码器上下文
+#### 创建解码器上下文
 
 ```c
 AVCodecParameters *codecPar = pFormatCtx->streams[video_index]->codecpar;
@@ -108,7 +108,7 @@ avcodec_parameters_to_context(pCodecCtx, codecPar);
 avcodec_open2(pCodecCtx, pCodec, NULL);
 ```
 
-#### 5. 读取并解码视频帧
+#### 读取并解码视频帧
 
 ```c
 AVPacket *packet = av_packet_alloc();
@@ -125,7 +125,7 @@ while (av_read_frame(pFormatCtx, packet) >= 0) {
 }
 ```
 
-#### 6. 释放资源
+#### 释放资源
 
 ```c
 av_frame_free(&frame);

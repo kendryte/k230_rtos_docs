@@ -1,4 +1,4 @@
-# LVGL Examples and VG-Lite Acceleration
+# LVGL and VG-Lite Acceleration Example
 
 ## Overview
 

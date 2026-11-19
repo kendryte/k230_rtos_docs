@@ -1,4 +1,4 @@
-# USB HID Examples and Test Instructions
+# USB HID Usage and Testing Guide
 
 ## Overview
 

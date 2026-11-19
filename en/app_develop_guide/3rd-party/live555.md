@@ -1,4 +1,4 @@
-# Live555
+# live555 Streaming Example
 
 ## Introduction
 
@@ -62,7 +62,7 @@ target_link_libraries(your_target
 
 ### RTSP Server Basic Flow
 
-#### 1. Create Usage Environment
+#### Create Usage Environment
 
 ```cpp
 #include <BasicUsageEnvironment.hh>
@@ -72,7 +72,7 @@ TaskScheduler* scheduler = BasicTaskScheduler::createNew();
 UsageEnvironment* env = BasicUsageEnvironment::createNew(*scheduler);
 ```
 
-#### 2. Create Server Media Session
+#### Create Server Media Session
 
 ```cpp
 #include <OnDemandServerMediaSubsession.hh>
@@ -85,7 +85,7 @@ if (rtspServer == NULL) {
 }
 ```
 
-#### 3. Add Media Subsession
+#### Add Media Subsession
 
 ```cpp
 char const* fileName = "test.264";
@@ -94,7 +94,7 @@ sms->addSubsession(H264VideoFileServerMediaSubsession::createNew(*env, fileName,
 rtspServer->addServerMediaSession(sms);
 ```
 
-#### 4. Start Event Loop
+#### Start Event Loop
 
 ```cpp
 env->taskScheduler().doEventLoop();
@@ -102,14 +102,14 @@ env->taskScheduler().doEventLoop();
 
 ### RTSP Client Basic Flow
 
-#### 1. Create the Usage Environment
+#### Create the Usage Environment
 
 ```cpp
 TaskScheduler* scheduler = BasicTaskScheduler::createNew();
 UsageEnvironment* env = BasicUsageEnvironment::createNew(*scheduler);
 ```
 
-#### 2. Create the RTSP Client
+#### Create the RTSP Client
 
 ```cpp
 #include <RTSPClient.hh>
@@ -121,7 +121,7 @@ if (rtspClient == NULL) {
 }
 ```
 
-#### 3. Send DESCRIBE Command
+#### Send DESCRIBE Command
 
 ```cpp
 MediaSession* session = MediaSession::createNew(*env, rtspClient->describeURL());
@@ -131,7 +131,7 @@ if (session == NULL) {
 }
 ```
 
-#### 4. Set Up RTP Reception
+#### Set Up RTP Reception
 
 ```cpp
 MediaSubsessionIterator* iter = session->setupSubsessionIterator();
@@ -147,7 +147,7 @@ while ((subsession = iter->next()) != NULL) {
 }
 ```
 
-#### 5. Start the Event Loop
+#### Start the Event Loop
 
 ```cpp
 env->taskScheduler().doEventLoop();

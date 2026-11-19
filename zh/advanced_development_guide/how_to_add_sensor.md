@@ -1,4 +1,4 @@
-# 如何增加 Sensor
+# 图像传感器驱动适配指南
 
 > 说明：本文是新增 Sensor 驱动接入的完整实战文档（配置、驱动、应用层、调试）。
 > 若只需使能 SDK 已有型号，请先看用户指南：[如何配置 Sensor](../userguide/how_to_configure_sensor.md)。

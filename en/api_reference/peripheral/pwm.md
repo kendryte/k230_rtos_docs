@@ -1,133 +1,215 @@
-# PWM HAL Interface Documentation
+# Pulse Width Modulation（PWM）API Reference
 
-## Hardware Introduction
+## Overview
 
 The K230 integrates a PWM controller internally, providing 2 PWM channels with a total of 6 Channels. Among them, Channel 0 ~ 2 belong to one PWM, and Channel 3 ~ 5 belong to another PWM. **Note that the same PWM can only use the same frequency, but the duty cycle can be different**.
 
----
+## API Reference
 
-## Function Interface Description
+### drv_pwm_init
 
-### `int drv_pwm_init(void);`
+**Description**
 
-**Function**: Initialize the PWM driver.
+Initializes the PWM driver.
 
-**Return Value**:
+**Syntax**
 
-- `0`: Success
-- `-1`: Failure
+```c
+int drv_pwm_init(void);
+```
 
----
+**Parameters**
 
-### `int drv_pwm_deinit(void);`
+None.
 
-**Function**: Deinitialize the PWM driver and close the device.
+**Return Value**
 
-**Return Value**:
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-- `0`: Success
+### drv_pwm_deinit
 
----
+**Description**
 
-### `int drv_pwm_set_freq(int channel, uint32_t freq);`
+Deinitialize the PWM driver and turn off the device.
 
-**Function**: Set the PWM frequency of the specified channel. The current duty cycle is preserved when setting the frequency.
+**Syntax**
 
-**Parameters**:
+```c
+int drv_pwm_deinit(void);
+```
 
-- `channel`: PWM channel number, range `[0, 5]`
-- `freq`: Frequency value (Hz), cannot be 0
+**Parameters**
 
-**Return Value**:
+None.
 
-- `0`: Success
-- `-1`: Failure
+**Return Value**
 
----
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
 
-### `int drv_pwm_get_freq(int channel, uint32_t* freq);`
+### drv_pwm_set_freq
 
-**Function**: Get the PWM frequency of the specified channel.
+**Description**
 
-**Parameters**:
+Sets the PWM frequency for the specified channel. The current duty cycle remains unchanged when setting the frequency.
 
-- `channel`: PWM channel number, range `[0, 5]`
-- `freq`: Pointer used to store the frequency value (Hz)
+**Syntax**
 
-**Return Value**:
+```c
+int drv_pwm_set_freq(int channel, uint32_t freq);
+```
 
-- `0`: Success
-- `-1`: Failure
+**Parameters**
 
----
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `channel` | PWM channel number, range `[0, 5]` | Input |
+| `freq` | Frequency value (Hz), not 0 | Input |
 
-### `int drv_pwm_set_duty(int channel, uint32_t duty);`
+**Return Value**
 
-**Function**: Set the PWM duty cycle of the specified channel.
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-**Parameters**:
+### drv_pwm_get_freq
 
-- `channel`: PWM channel number, range `[0, 5]`
-- `duty`: Duty cycle (%), range `[0, 100]`
+**Description**
 
-**Return Value**:
+Gets the PWM frequency for the specified channel.
 
-- `0`: Success
-- `-1`: Failure
+**Syntax**
 
----
+```c
+int drv_pwm_get_freq(int channel, uint32_t* freq);
+```
 
-### `int drv_pwm_get_duty(int channel, uint32_t* duty);`
+**Parameters**
 
-**Function**: Get the PWM duty cycle of the specified channel.
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| `channel` | PWM channel number, range `[0, 5]` | Input |
+| `freq` | Pointers for storing frequency values (Hz) | Output |
 
-**Parameters**:
+**Return Value**
 
-- `channel`: PWM channel number, range `[0, 5]`
-- `duty`: Pointer used to store the duty cycle value (%)
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
-**Return Value**:
+### drv_pwm_set_duty
 
-- `0`: Success
-- `-1`: Failure
+**Description**
 
----
+Sets the PWM selected cycle of the specified channel.
 
-### `int drv_pwm_enable(int channel);`
+**Syntax**
 
-**Function**: Enable the PWM output of the specified channel.
+```c
+int drv_pwm_set_duty(int channel, uint32_t duty);
+```
 
-**Parameters**:
+**Parameters**
 
-- `channel`: PWM channel number, range `[0, 5]`
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `channel` | PWM channel number, range `[0, 5]` | Input |
+| `duty` | duey cycle (%), range `[0, 100]` | Input |
 
-**Return Value**:
+**Return Value**
 
-- `0`: Success
-- `-1`: Failure
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
----
+### drv_pwm_get_duty
 
-### `int drv_pwm_disable(int channel);`
+**Description**
 
-**Function**: Disable the PWM output of the specified channel.
+Fetching PWM selected cycle from the specified channel.
 
-**Parameters**:
+**Syntax**
 
-- `channel`: PWM channel number, range `[0, 5]`
+```c
+int drv_pwm_get_duty(int channel, uint32_t* duty);
+```
 
-**Return Value**:
+**Parameters**
 
-- `0`: Success
-- `-1`: Failure
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| `channel` | PWM channel number, range `[0, 5]` | Input |
+| `duty` | The pointer used to store the duey cycle value (%) | Output |
 
----
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+### drv_pwm_enable
+
+**Description**
+
+Enables the PWM output of the specified channel.
+
+**Syntax**
+
+```c
+int drv_pwm_enable(int channel);
+```
+
+**Parameters**
+
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| `channel` | PWM channel number, range `[0, 5]` | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
+
+### drv_pwm_disable
+
+**Description**
+
+Disables the PWM output of the specified channel.
+
+**Syntax**
+
+```c
+int drv_pwm_disable(int channel);
+```
+
+**Parameters**
+
+| Parameter | Description | Input/Output |
+| --- | --- | --- |
+| `channel` | PWM channel number, range `[0, 5]` | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Success |
+| `-1` | Failure |
 
 ## Usage Example
 
 Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_pwm.c`
 
-**Notes**:
+**Notes**
 
 1. Before using PWM, the corresponding pin needs to be configured as PWM function through FPIOA.
 1. The same PWM channel can only use the same frequency, but the duty cycle can be different.

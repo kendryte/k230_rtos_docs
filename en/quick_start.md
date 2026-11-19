@@ -27,7 +27,7 @@ If using an external USB-to-serial module to connect to the board's UART, first 
 
 ## 15-Minute Onboarding Path
 
-### 1. Download the Source Code
+### Download the Source Code
 
 ```bash
 mkdir -p ~/rtos_k230 && cd ~/rtos_k230
@@ -35,13 +35,13 @@ repo init -u git@gitee.com:canmv-k230/manifest.git --repo-url=git@gitee.com:canm
 repo sync -j $(nproc)
 ```
 
-### 2. Download the Toolchain (First Time Only)
+### Download the Toolchain (First Time Only)
 
 ```bash
 make dl_toolchain
 ```
 
-### 3. Select the Board Configuration
+### Select the Board Configuration
 
 ```bash
 # View available configurations
@@ -53,7 +53,7 @@ make k230_rtos_01studio_defconfig
 
 If your board only has `k230_canmv_*_defconfig`, you can also select it first, then use `menuconfig` to disable CanMV and enable RTOS-side capabilities (see the section "How to Build an RTOS Image When Only CanMV defconfig Is Available" in [How to Build Firmware](./userguide/how_to_build.md)).
 
-### 4. Build the Image
+### Build the Image
 
 ```bash
 time make log
@@ -70,13 +70,13 @@ Common files:
 - `*.kdimg`: Recommended for K230BurningTool (USB)
 - `*.img`: Commonly used for SD card imaging or command-line flashing
 
-### 5. Flash and Boot
+### Flash and Boot
 
 It is recommended to first use K230BurningTool to flash `*.kdimg`. See [How to Flash Firmware](./userguide/how_to_flash.md) for the steps.
 
 After booting, use a serial port tool to connect to the development board (commonly 115200 baud rate) and enter the RT-Smart shell.
 
-### 6. Run the First Example
+### Run the First Example
 
 ```bash
 cd /sdcard/app/examples

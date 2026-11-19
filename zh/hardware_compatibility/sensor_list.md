@@ -3,7 +3,7 @@
 当前 SDK 中已内置了多种不同型号图像传感器的驱动支持，列表如下（Timing 以各 Sensor 的 `sensor_csi*_mode_list.c` 为准）：
 
 | 型号 | 支持 Timing List |
-| :--- | :--- |
+| :-- | :-- |
 | GC2093 | 1920x1080@30、1920x1080@60、1280x960@90、1280x720@90 |
 | OV5647 | 2592x1944@15、1920x1080@30、1280x960@45、1280x720@60、640x480@90、640x480@60 |
 | IMX290 | 1920x1080@30 |
@@ -16,12 +16,12 @@
 | BF3238 | 1920x1080@30、1280x960@30 |
 | OV13850 | 3840x2160@7（2-lane）；4-lane：3840x2160@27、1920x1080@30、1920x1080@60、2112x1568@30、2112x1568@60（需 `CSI0 LANE NUM=4LANE` 并打开 `Enable 4LANE Configure`） |
 
-> 注意：
->
-> - 支持列表会随着代码迭代持续更新；板端以 `list_sensor` 输出为准
-> - CSI0 默认 **2LANE**；选 **4LANE** 后可编入 CSI0 4-lane 模式。`Enable CSI1` 可继续编译，但运行时 CSI0 4LANE 与 CSI1 不能同时初始化（原厂接线仍共用 PHY）
-> - 同分辨率 2L/4L 运行时用 `sample_vicap_sensor -lane 2|4`（或 `-stype`）区分，详见 [如何配置 Sensor](../userguide/how_to_configure_sensor.md)
-> - 4K Sensor 限制：采集超过约 3072×2160 的 **YUV/RGB 预览**需 `VICAP_WORK_SW_TILE_MODE`，且通常仅一路 Sensor；`sample_vicap_sensor -ofmt 3`（RAW Dump）默认走 **ONLINE**（可用 `-tile 1` 强制 SW_TILE）。详见 [VICAP Sensor Demo](../app_develop_guide/media/vicap.md)。
+```{note}
+- 支持列表会随着代码迭代持续更新；板端以 `list_sensor` 输出为准
+- CSI0 默认 **2LANE**；选 **4LANE** 后可编入 CSI0 4-lane 模式。`Enable CSI1` 可继续编译，但运行时 CSI0 4LANE 与 CSI1 不能同时初始化（原厂接线仍共用 PHY）
+- 同分辨率 2L/4L 运行时用 `sample_vicap_sensor -lane 2|4`（或 `-stype`）区分，详见 [如何配置 Sensor](../userguide/how_to_configure_sensor.md)
+- 4K Sensor 限制：采集超过约 3072×2160 的 **YUV/RGB 预览**需 `VICAP_WORK_SW_TILE_MODE`，且通常仅一路 Sensor；`sample_vicap_sensor -ofmt 3`（RAW Dump）默认走 **ONLINE**（可用 `-tile 1` 强制 SW_TILE）。详见 [VICAP Sensor Demo](../app_develop_guide/media/vicap.md)。
+```
 
 ## 相关文档
 

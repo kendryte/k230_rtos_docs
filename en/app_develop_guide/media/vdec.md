@@ -1,4 +1,4 @@
-# Vdec_demo
+# Video Decoding Example
 
 ## Vdec_demo Introduction
 
@@ -18,10 +18,10 @@ None.
 
 Execute `./sample_vdec.elf -help`, you can see the configurable parameters and descriptions, the default values are shown in the table below:
 
-| Parameter | Description                                                                                | Default |
-| ------ | ----------------------------------------------------------------------------------- | ------ |
-| i      | Input file name, with suffixes of .264/.265/.jpg respectively                                          | -      |
-| type   | LCD(20), HDMI(101) | 0      |
+| Parameter | Description | Default |
+| --- | --- | --- |
+| i | Input file name, with suffixes of .264/.265/.jpg respectively | - |
+| type | LCD(20), HDMI(101) | 0 |
 
 Example:
 

@@ -1,4 +1,4 @@
-# Sensor ISP Calibration Process
+# Image Sensor ISP Calibration Guide
 
 > Note: This article is the operation manual for BLC/LSC/CC calibration.
 > To view the complete ISP tuning framework and the meaning of each module's parameters, please refer to: [`how_to_tune_isp.md`](./how_to_tune_isp.md).

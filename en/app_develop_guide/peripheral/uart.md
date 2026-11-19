@@ -1,4 +1,4 @@
-# UART Example
+# UART Usage Example
 
 ## Introduction
 

@@ -1,13 +1,13 @@
-# OpenCV 示例
+# OpenCV 使用示例
 
 ## OpenCV简介
 
 `OpenCV (Open Source Computer Vision Library)`，是一个跨平台的计算机视觉库，由英特尔公司发起并参与开发，以 `BSD` 许可证授权发行，可以在商业和研究领域中免费使用。`OpenCV` 可用于开发实时的图像处理、计算机视觉以及模式识别程序。`K230 RTOS SDK` 提供了针对 `K230` 优化的升级版 `OpenCV` 加速库，相比于原始版本 `OpenCV`，可大幅减少 `OpenCV` 算子的推理时间。比如：
 
-| 算子名称 |K230+原始版OpenCV | K230+升级版OpenCV |
-| ---    |  ---      | ---             |
-| 计算积分图(inter) |   34.5ms | 7.7ms |
-| 仿射变换 (warpaffine) |  391.1ms |34.7ms  |
+| 算子名称 | K230+原始版OpenCV | K230+升级版OpenCV |
+| --- | --- | --- |
+| 计算积分图(inter) | 34.5ms | 7.7ms |
+| 仿射变换 (warpaffine) | 391.1ms | 34.7ms |
 
 注意：
 >上述算子推理时间均在K230大核+1.6GHZ的条件下测试。
@@ -24,13 +24,13 @@
 
 该路径下的目录结构说明如下：
 
-``` shell
+```shell
 |-- opencv_calculate_hist               # 计算图像直方图
-|   |-- CMakeLists.txt 
+|   |-- CMakeLists.txt
 |   `-- opencv_calculate_hist.cpp
 |-- opencv_detect_features2d            # 特征点检测
 |   |-- CMakeLists.txt
-|   `-- opencv_detect_feature.cpp 
+|   `-- opencv_detect_feature.cpp
 |-- opencv_find_contours                # 轮廓检测
 |   |-- CMakeLists.txt
 |   `-- opencv_find_contours.cpp

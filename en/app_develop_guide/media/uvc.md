@@ -1,4 +1,4 @@
-# RTOS UVC Host Usage Instructions
+# UVC Host User Guide
 
 ## Overview
 
@@ -41,7 +41,7 @@ struct uvc_format {
 Field description:
 
 | Field | Description |
-|---|---|
+| --- | --- |
 | `width` | Expected or negotiated image width |
 | `height` | Expected or negotiated image height |
 | `fourcc` | Image format, using `USBH_VIDEO_FOURCC_*` |
@@ -69,7 +69,7 @@ struct uvc_frame {
 Field description:
 
 | Field | Description |
-|---|---|
+| --- | --- |
 | `index` | The UVC buffer index corresponding to the current frame |
 | `bytesused` | The actual valid data length of the current frame |
 | `userptr` | The user-space virtual address of the current frame |
@@ -371,7 +371,7 @@ Usage: ./sample_uvc_host [connector_type] [rotation] [fourcc] [width] [height] [
 Parameter description:
 
 | Parameter | Description |
-|---|---|
+| --- | --- |
 | `connector_type` | Screen type enum value |
 | `rotation` | Whether to rotate, `0` or `1` |
 | `fourcc` | Supports `YUY2` / `UYVY` / `NV12` / `I420` / `MJPEG`, also supports passing numeric values directly |

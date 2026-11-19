@@ -1,4 +1,4 @@
-# SPI ST7789 Example
+# SPI ST7789 Display Example
 
 ## Introduction
 

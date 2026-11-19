@@ -8,31 +8,31 @@
 
 ### CompileOptions
 
-【描述】
+**描述**
 
 CompileOptions类, 用于配置nncase编译选项，各属性说明如下：
 
-| 属性名称                    |         类型          | 是否必须 | 描述                                                                                                                   |
-| :-------------------------- | :-------------------: | :------: | ---------------------------------------------------------------------------------------------------------------------- |
-| target                      |        string         |    是    | 指定编译目标, 如'cpu', 'k230'                                                                                          |
-| dump_ir                     |         bool          |    否    | 指定是否dump IR, 默认为False                                                                                           |
-| dump_asm                    |         bool          |    否    | 指定是否dump asm汇编文件, 默认为False                                                                                  |
-| dump_dir                    |        string         |    否    | 前面指定dump_ir等开关后, 这里指定dump的目录, 默认为""                                                                  |
-| input_file                  |        string         |    否    | ONNX模型超过2GB时，用于指定参数文件路径，默认为""                                                                      |
-| preprocess                  |         bool          |    否    | 是否开启前处理，默认为False。以下参数仅在 `preprocess=True`时生效                                                      |
-| input_type                  |        string         |    否    | 开启前处理时指定输入数据类型，默认为"float"。当 `preprocess`为 `True`时，必须指定为"uint8"或者"float32"                |
-| input_shape                 |       list[int]       |    否    | 开启前处理时指定输入数据的shape，默认为[]。当 `preprocess`为 `True`时，必须指定                                        |
-| input_range                 |      list[float]      |    否    | 开启前处理时指定输入数据反量化后的浮点数范围，默认为[ ]。当 `preprocess`为 `True`且 `input_type`为 `uint8`时，必须指定 |
-| input_layout                |        string         |    否    | 指定输入数据的layout，默认为""                                                                                         |
-| swapRB                      |         bool          |    否    | 是否在 `channel`维度反转数据，默认为False                                                                              |
-| mean                        |      list[float]      |    否    | 前处理标准化参数均值，默认为[0,0,0]                                                                                    |
-| std                         |      list[float]      |    否    | 前处理标准化参数方差，默认为[1,1,1]                                                                                    |
-| letterbox_value             |         float         |    否    | 指定前处理letterbox的填充值，默认为0                                                                                   |
-| output_layout               |        string         |    否    | 指定输出数据的layout, 默认为""                                                                                         |
-| shape_bucket_enable         |         bool          |    是    | 是否开启ShapeBucket功能，默认为False。在 `dump_ir=True`时生效                                                          |
-| shape_bucket_range_info     | Dict[str, [int, int]] |    是    | 每个输入shape维度信息中的变量的范围，最小值必须大于等于1                                                               |
-| shape_bucket_segments_count |          int          |    是    | 输入变量的范围划分为几段                                                                                               |
-| shape_bucket_fix_var_map    |    Dict[str, int]     |    否    | 固定shape维度信息中的变量为特定的值                                                                                    |
+| 属性名称 | 类型 | 是否必须 | 描述 |
+| :-- | :-: | :-: | --- |
+| target | string | 是 | 指定编译目标, 如'cpu', 'k230' |
+| dump_ir | bool | 否 | 指定是否dump IR, 默认为False |
+| dump_asm | bool | 否 | 指定是否dump asm汇编文件, 默认为False |
+| dump_dir | string | 否 | 前面指定dump_ir等开关后, 这里指定dump的目录, 默认为"" |
+| input_file | string | 否 | ONNX模型超过2GB时，用于指定参数文件路径，默认为"" |
+| preprocess | bool | 否 | 是否开启前处理，默认为False。以下参数仅在 `preprocess=True`时生效 |
+| input_type | string | 否 | 开启前处理时指定输入数据类型，默认为"float"。当 `preprocess`为 `True`时，必须指定为"uint8"或者"float32" |
+| input_shape | list[int] | 否 | 开启前处理时指定输入数据的shape，默认为[]。当 `preprocess`为 `True`时，必须指定 |
+| input_range | list[float] | 否 | 开启前处理时指定输入数据反量化后的浮点数范围，默认为[ ]。当 `preprocess`为 `True`且 `input_type`为 `uint8`时，必须指定 |
+| input_layout | string | 否 | 指定输入数据的layout，默认为"" |
+| swapRB | bool | 否 | 是否在 `channel`维度反转数据，默认为False |
+| mean | list[float] | 否 | 前处理标准化参数均值，默认为[0,0,0] |
+| std | list[float] | 否 | 前处理标准化参数方差，默认为[1,1,1] |
+| letterbox_value | float | 否 | 指定前处理letterbox的填充值，默认为0 |
+| output_layout | string | 否 | 指定输出数据的layout, 默认为"" |
+| shape_bucket_enable | bool | 是 | 是否开启ShapeBucket功能，默认为False。在 `dump_ir=True`时生效 |
+| shape_bucket_range_info | Dict[str, [int, int]] | 是 | 每个输入shape维度信息中的变量的范围，最小值必须大于等于1 |
+| shape_bucket_segments_count | int | 是 | 输入变量的范围划分为几段 |
+| shape_bucket_fix_var_map | Dict[str, int] | 否 | 固定shape维度信息中的变量为特定的值 |
 
 <a id="preprocess"></a>
 
@@ -165,11 +165,11 @@ if compile_options.shape_bucket_enable:
 
 ### ImportOptions
 
-【描述】
+**描述**
 
 ImportOptions类, 用于配置nncase导入选项。
 
-【定义】
+**语法**
 
 ```python
 class ImportOptions:
@@ -177,7 +177,7 @@ class ImportOptions:
         pass
 ```
 
-【示例】
+**示例**
 
 实例化ImportOptions, 配置各属性的值。
 
@@ -188,25 +188,27 @@ import_options = nncase.ImportOptions()
 
 ### PTQTensorOptions
 
-【描述】
+**描述**
 
 PTQTensorOptions类, 用于配置nncase PTQ选项。
 
-| 名称                           | 类型   | 是否必须 | 描述 |
-| ------------------------------ | ------ | -------- | ---- |
-| samples_count                  | int    |    否    |  指定用于量化的校正集数量    |
-| calibrate_method               | string |    否    |  指定量化方法，可选'NoClip'、'Kld'，默认为'Kld'   |
-| finetune_weights_method        | string |    否    |  指定是否对权重进行微调，可选'NoFineTuneWeights'、'UseSquant'，默认为'NoFineTuneWeights'  |
-| quant_type                     | string |    否    |  指定数据量化类型，可选'uint8'，'int8'，'int16'，`quant_type`和`w_quant_type`两种类型不可同时为'int16'  |
-| w_quant_type                   | string |    否    |  指定权重量化类型，可选'uint8'，'int8'，'int16'，`quant_type`和`w_quant_type`两种类型不可同时为'int16' |
-| quant_scheme                   | string |    否    |  导入量化参数配置文件的路径 |
-| quant_scheme_strict_mode       | bool   |    否    |  是否严格按照quant_scheme执行量化  |
-| export_quant_scheme            | bool   |    否    |  是否导出量化参数配置文件  |
-| export_weight_range_by_channel | bool   |    否    |  是否导出 `bychannel`形式的weights量化参数，该参数建议设置为 `True`  |
+**属性**
+
+| 名称 | 类型 | 是否必须 | 描述 |
+| --- | --- | --- | --- |
+| samples_count | int | 否 | 指定用于量化的校正集数量 |
+| calibrate_method | string | 否 | 指定量化方法，可选'NoClip'、'Kld'，默认为'Kld' |
+| finetune_weights_method | string | 否 | 指定是否对权重进行微调，可选'NoFineTuneWeights'、'UseSquant'，默认为'NoFineTuneWeights' |
+| quant_type | string | 否 | 指定数据量化类型，可选'uint8'，'int8'，'int16'，`quant_type`和`w_quant_type`两种类型不可同时为'int16' |
+| w_quant_type | string | 否 | 指定权重量化类型，可选'uint8'，'int8'，'int16'，`quant_type`和`w_quant_type`两种类型不可同时为'int16' |
+| quant_scheme | string | 否 | 导入量化参数配置文件的路径 |
+| quant_scheme_strict_mode | bool | 否 | 是否严格按照quant_scheme执行量化 |
+| export_quant_scheme | bool | 否 | 是否导出量化参数配置文件 |
+| export_weight_range_by_channel | bool | 否 | 是否导出 `bychannel`形式的weights量化参数，该参数建议设置为 `True` |
 
 混合量化具体使用流程见 [MixQuant说明](https://github.com/kendryte/nncase/blob/release/2.0/docs/MixQuant.md)。
 
-【示例】
+**示例**
 
 ```python
 # ptq_options
@@ -227,11 +229,11 @@ compiler.use_ptq(ptq_options)
 
 ### set_tensor_data
 
-【描述】
+**描述**
 
 设置tensor数据，设置模型转换过程中的校准数据。
 
-【定义】
+**语法**
 
 ```python
     def set_tensor_data(self, data: List[List[np.ndarray]]) -> None:
@@ -240,17 +242,17 @@ compiler.use_ptq(ptq_options)
             d) for d in itertools.chain.from_iterable(reshape_data)]
 ```
 
-【参数】
+**参数**
 
-| 名称 | 类型                  | 描述           |
-| ---- | --------------------- | -------------- |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
 | data | List[List[np.ndarray]] | 读取的校准数据 |
 
-【返回值】
+**返回值**
 
 无。
 
-【示例】
+**示例**
 
 ```shell
 # ptq_options
@@ -262,11 +264,11 @@ compiler.use_ptq(ptq_options)
 
 ### Compiler
 
-【描述】
+**描述**
 
 Compiler类, 用于编译神经网络模型。
 
-【定义】
+**语法**
 
 ```python
 class Compiler:
@@ -280,11 +282,11 @@ class Compiler:
 
 ### import_tflite
 
-【描述】
+**描述**
 
 导入TFLite模型。
 
-【定义】
+**语法**
 
 ```python
 def import_tflite(self, model_content: bytes, options: ImportOptions) -> None:
@@ -292,18 +294,18 @@ def import_tflite(self, model_content: bytes, options: ImportOptions) -> None:
     self._import_module(model_content)
 ```
 
-【参数】
+**参数**
 
-| 名称           | 类型          | 描述           |
-| -------------- | ------------- | -------------- |
-| model_content  | byte\[\]      | 读取的模型内容 |
-| import_options | ImportOptions | 导入选项       |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| model_content | byte\[\] | 读取的模型内容 |
+| import_options | ImportOptions | 导入选项 |
 
-【返回值】
+**返回值**
 
 无。
 
-【示例】
+**示例**
 
 ```python
 model_content = read_model_file(model)
@@ -312,11 +314,11 @@ compiler.import_tflite(model_content, import_options)
 
 ### import_onnx
 
-【描述】
+**描述**
 
 导入ONNX模型。
 
-【定义】
+**语法**
 
 ```python
 def import_onnx(self, model_content: bytes, options: ImportOptions) -> None:
@@ -324,18 +326,18 @@ def import_onnx(self, model_content: bytes, options: ImportOptions) -> None:
     self._import_module(model_content)
 ```
 
-【参数】
+**参数**
 
-| 名称           | 类型          | 描述           |
-| -------------- | ------------- | -------------- |
-| model_content  | byte\[\]      | 读取的模型内容 |
-| import_options | ImportOptions | 导入选项       |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
+| model_content | byte\[\] | 读取的模型内容 |
+| import_options | ImportOptions | 导入选项 |
 
-【返回值】
+**返回值**
 
 无。
 
-【示例】
+**示例**
 
 ```python
 model_content = read_model_file(model)
@@ -344,71 +346,71 @@ compiler.import_onnx(model_content, import_options)
 
 ### use_ptq
 
-【描述】
+**描述**
 
 设置PTQ配置选项。
 
 - K230默认必须使用量化。
 
-【定义】
+**语法**
 
 `use_ptq(ptq_options)`
 
-【参数】
+**参数**
 
-| 名称        | 类型             | 描述        |
-| ----------- | ---------------- | ----------- |
+| 名称 | 类型 | 描述 |
+| --- | --- | --- |
 | ptq_options | PTQTensorOptions | PTQ配置选项 |
 
-【返回值】
+**返回值**
 
 无。
 
-【示例】
+**示例**
 
 `compiler.use_ptq(ptq_options)`
 
 ### compile
 
-【描述】
+**描述**
 
 编译神经网络模型。
 
-【定义】
+**语法**
 
 `compile()`
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 无。
 
-【示例】
+**示例**
 
 `compiler.compile()`
 
 ### gencode_tobytes
 
-【描述】
+**描述**
 
 生成kmodel字节流。
 
-【定义】
+**语法**
 
 `gencode_tobytes()`
 
-【参数】
+**参数**
 
 无。
 
-【返回值】
+**返回值**
 
 `bytes[]`
 
-【示例】
+**示例**
 
 ```python
 kmodel = compiler.gencode_tobytes()

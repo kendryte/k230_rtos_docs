@@ -1,4 +1,4 @@
-# MMZ Demo
+# Multimedia Memory (MMZ) Example
 
 ## Introduction
 

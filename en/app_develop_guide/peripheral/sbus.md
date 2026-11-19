@@ -1,4 +1,4 @@
-# SBUS Example
+# SBUS Usage Example
 
 ## Introduction
 

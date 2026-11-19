@@ -1,4 +1,4 @@
-# VICAP Sensor Demo
+# Video Capture (VICAP) Example
 
 ## Introduction
 
@@ -9,7 +9,7 @@ Pipeline:
 ```text
 Sensor → VICAP DEV0
      ├─ CHN0 → Dump（YUV / RGB888 / RGB888P / RAW）
-     └─ CHN1 → VO → Connector（preview, YUV420SP）
+     └─ CHN1 → VO → Connector（预览，YUV420SP）
 ```
 
 ## Function Description
@@ -26,7 +26,7 @@ Sensor → VICAP DEV0
 ## Supported Parameters
 
 | Parameter | Description | Default |
-|------|------|--------|
+| --- | --- | --- |
 | `-c` | Connector type (**required**) | None |
 | `-r` | Rotation (0 / 90 / 180 / 270) | 0 |
 | `-s` | CSI index (0–2) | 2 |
@@ -49,7 +49,7 @@ Sensor → VICAP DEV0
 Examples select `dev_attr.mode` according to the following rules:
 
 | Condition | Mode |
-|------|------|
+| --- | --- |
 | `-tile 1` | Force **SW_TILE** |
 | `-ofmt 3` (RAW Dump) | **ONLINE** (the RAW path does not use SW_TILE by default; `-tile 1` can still be used to force it) |
 | The capture width or height exceeds the VICAP limit (approximately 3072×2160, such as 4K YUV/RGB) | **SW_TILE** |
@@ -60,7 +60,7 @@ When `-ofmt 3` is used, DNR3 is also automatically disabled (to avoid unnecessar
 ### Interactive Commands
 
 | Command | Description |
-|------|------|
+| --- | --- |
 | `d` | Dump 1 frame (CHN0) |
 | `d <n>` | Dump n frames |
 | `q` | Exit |
@@ -85,20 +85,20 @@ In the SDK root directory, use `make menuconfig` to select the corresponding exa
 
 ```shell
 ./sample_vicap_sensor.elf -c 20
-# or specify CSI0
+# 或指定 CSI0
 ./sample_vicap_sensor.elf -c 20 -s 0
 ```
 
 #### Probe by Resolution / Specify lane
 
 ```shell
-# Default lane=ANY; in a tie, sorting favors 2LANE
+# 默认 lane=ANY；同分时排序偏向 2LANE
 ./sample_vicap_sensor.elf -c 20 -s 0 -width 2592 -height 1944 -fps 30
 
-# Explicitly select 4LANE (requires firmware CSI0 LANE NUM=4LANE and 4LANE Configure to be enabled)
+# 明确选 4LANE（需固件 CSI0 LANE NUM=4LANE 且已 Enable 4LANE Configure）
 ./sample_vicap_sensor.elf -c 20 -s 0 -width 2592 -height 1944 -fps 30 -lane 4
 
-# Force type (id is based on list_sensor)
+# 强制 type（id 以 list_sensor 为准）
 ./sample_vicap_sensor.elf -c 20 -s 0 -stype <id> -r 90
 ```
 
@@ -108,7 +108,7 @@ In the SDK root directory, use `make menuconfig` to select the corresponding exa
 ./sample_vicap_sensor.elf -c 20 -s 0 -ofmt 0          # YUV420SP
 ./sample_vicap_sensor.elf -c 20 -s 0 -ofmt 1          # RGB888
 ./sample_vicap_sensor.elf -c 20 -s 0 -ofmt 2          # RGB888P
-./sample_vicap_sensor.elf -c 20 -s 0 -ofmt 3 -dump 1  # RAW, ONLINE, automatically dump 1 frame and exit
+./sample_vicap_sensor.elf -c 20 -s 0 -ofmt 3 -dump 1  # RAW，ONLINE，自动 dump 1 帧退出
 ```
 
 #### Manual Exposure / Gain
@@ -124,7 +124,7 @@ In the SDK root directory, use `make menuconfig` to select the corresponding exa
 ./sample_vicap_sensor.elf -c 20 -dnr3 0
 ./sample_vicap_sensor.elf -c 20 -r 90
 ./sample_vicap_sensor.elf -c 20 -mirror 1 -flip 0
-./sample_vicap_sensor.elf -c 20 -tile 1              # Force SW_TILE (for debugging)
+./sample_vicap_sensor.elf -c 20 -tile 1              # 强制 SW_TILE（调试用）
 ./sample_vicap_sensor.elf -c 20 -scene_name day -scene_path /etc/vicap/day/
 ```
 
@@ -145,11 +145,11 @@ vicap_dev0_chn0_1920x1080_0000.raw10
 
 The program unpacks according to stride before writing the file, preventing image corruption caused by line padding.
 
-```{admonition} 提示
-- `-exp` / `-again` 须配合 `-ae 0`。
-- CHN0 Dump、CHN1 预览；预览宽高按屏幕比例适配，并按 ISP MI 16 / 偶数高对齐。
-- Connector / Sensor type 用 `list_connector`、`list_sensor` 查询。
-- 同分辨率 2L/4L 与 menuconfig（**CSI0 LANE NUM**）说明见 [如何配置 Sensor](../../userguide/how_to_configure_sensor.md)。
+```{admonition} Message
+- `-exp` / `-again` Need for cooperation `-ae 0`.
+- Preview of CHN0 Dump, CHN1; preview width corresponds to the size of the screen and is aligned to the ISP MI 16/ even number.
+- Contractor / Sensor type `list_connector`, `list_sensor` Query.
+- Same resolution 2L/4L and menuconfig(**CSI0 LANE NUM** See note. [How to Configure Sensor](../../userguide/how_to_configure_sensor.md)。
 ```
 
 ## Related Documentation

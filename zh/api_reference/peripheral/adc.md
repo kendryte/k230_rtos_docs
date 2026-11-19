@@ -1,64 +1,104 @@
-# ADC Hal 接口文档
+# 模数转换（ADC）API 参考
 
-## 硬件介绍
+## 概述
 
 K230内部集成了一路ADC转换器，共6个通道，分辨率12bit。
 
----
+## API 参考
 
-## 函数接口说明
+### drv_adc_init
 
-### `int drv_adc_init(void);`
+**描述**
 
-**功能**：初始化 ADC 驱动。
+初始化 ADC 驱动。
 
-**返回值**：
+**语法**
 
-* `0`：初始化成功
-* `-1`：打开设备失败
+```c
+int drv_adc_init(void);
+```
 
----
+**参数**
 
-### `int drv_adc_deinit(void);`
+无。
 
-**功能**：反初始化 ADC 驱动。
+**返回值**
 
-**返回值**：
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 初始化成功 |
+| `-1` | 打开设备失败 |
 
-* `0`：成功
+### drv_adc_deinit
 
----
+**描述**
 
-### `uint32_t drv_adc_read(int channel);`
+反初始化 ADC 驱动。
 
-**功能**：读取指定通道的 ADC 原始值（整数，12bit）。
+**语法**
 
-**参数**：
+```c
+int drv_adc_deinit(void);
+```
 
-* `channel`：ADC 通道编号，范围 `[0, DRV_ADC_MAX_CHANNEL - 1]`
+**参数**
 
-**返回值**：
+无。
 
-* 有效时：ADC 原始读数，范围 `0~4095`
-* 无效时：返回 `UINT32_MAX`
+**返回值**
 
----
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
 
-### `uint32_t drv_adc_read_uv(int channel, uint32_t ref_uv);`
+### drv_adc_read
 
-**功能**：读取指定通道的电压值（单位：μV）。
+**描述**
 
-**参数**：
+读取指定通道的 ADC 原始值（整数，12bit）。
 
-* `channel`：ADC 通道编号
-* `ref_uv`：参考电压值，单位为 μV（如使用默认 1.8V，则传 `DRV_ADC_DEFAULT_REF_UV`）
+**语法**
 
-**返回值**：
+```c
+uint32_t drv_adc_read(int channel);
+```
 
-* 转换后的电压值（μV）
+**参数**
 
----
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `channel` | ADC 通道编号，范围 `[0, DRV_ADC_MAX_CHANNEL - 1]` | 输入 |
 
-## 示例
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| 有效时 | ADC 原始读数，范围 `0~4095` |
+| 无效时 | 返回 `UINT32_MAX` |
+
+### drv_adc_read_uv
+
+**描述**
+
+读取指定通道的电压值（单位：μV）。
+
+**语法**
+
+```c
+uint32_t drv_adc_read_uv(int channel, uint32_t ref_uv);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `channel` | ADC 通道编号 | 输入 |
+| `ref_uv` | 参考电压值，单位为 μV（如使用默认 1.8V，则传 `DRV_ADC_DEFAULT_REF_UV`） | 输入 |
+
+**返回值**
+
+- 转换后的电压值（μV）
+
+## 使用示例
 
 请参考`src/rtsmart/libs/testcases/rtsmart_hal/test_adc.c`

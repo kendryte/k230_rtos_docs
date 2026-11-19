@@ -8,20 +8,20 @@ KPU runtime APIs are used to load kmodel on AI devices, set input data, execute 
 $ tree -L 3 riscv64/
 riscv64/
 ├── gsl
-│   └── gsl-lite.hpp
+│   └── gsl-lite.hpp
 ├── nncase
-│   ├── include
-│   │   └── nncase
-│   └── lib
-│       ├── cmake
-│       ├── libfunctional_k230.a
-│       ├── libnncase.rt_modules.k230.a
-│       └── libNncase.Runtime.Native.a
+│   ├── include
+│   │   └── nncase
+│   └── lib
+│       ├── cmake
+│       ├── libfunctional_k230.a
+│       ├── libnncase.rt_modules.k230.a
+│       └── libNncase.Runtime.Native.a
 └── rvvlib
     ├── include
-    │   ├── k230_math.h
-    │   ├── nms.h
-    │   └── rvv_math.h
+    │   ├── k230_math.h
+    │   ├── nms.h
+    │   └── rvv_math.h
     └── librvv.a
 
 8 directories, 8 files
@@ -31,11 +31,11 @@ riscv64/
 
 ### hrt::create
 
-【Description】
+**Description**
 
 Creates a runtime_tensor.
 
-【Definition】
+**Syntax**
 
 ```cpp
 (1) NNCASE_API result<runtime_tensor> create(typecode_t datatype, dims_t shape, memory_pool_t pool = pool_shared_first) noexcept;
@@ -44,22 +44,22 @@ Creates a runtime_tensor.
 (3)NNCASE_API result<runtime_tensor>create(typecode_t datatype, dims_t shape, strides_t strides, gsl::span<gsl::byte> data, bool copy, memory_pool_t pool = pool_shared_first, uintptr_t physical_address = 0) noexcept;
 ```
 
-【Parameters】
+**Parameters**
 
-| Name              | Type                    | Description                                              |
-| ----------------- | ----------------------- | -------------------------------------------------------- |
-| datatype          | typecode_t              | Data type, such as dt_float32, dt_uint8, etc.            |
-| shape             | dims_t                  | Shape of the tensor                                      |
-| data              | gsl::span\<gsl::byte\>  | User-space data buffer                                   |
-| copy              | bool                    | Whether to copy                                          |
-| pool              | memory_pool_t           | Memory pool type, default value is pool_shared_first     |
-| physical_address  | uintptr_t               | Physical address of the user-specified buffer            |
+| Name | Type | Description |
+| --- | --- | --- |
+| datatype | typecode_t | Data type, such as dt_float32, dt_uint8, etc. |
+| shape | dims_t | Shape of the tensor |
+| data | gsl::span\<gsl::byte\> | User-space data buffer |
+| copy | bool | Whether to copy |
+| pool | memory_pool_t | Memory pool type, default value is pool_shared_first |
+| physical_address | uintptr_t | Physical address of the user-specified buffer |
 
-【Return Value】
+**Return Value**
 
 `result<runtime_tensor>`
 
-【Example】
+**Example**
 
 ```cpp
 // create input tensor
@@ -70,30 +70,30 @@ auto input_tensor = host_runtime_tensor::create(input_desc.datatype, input_shape
 
 ### hrt::sync
 
-【Description】
+**Description**
 
 Synchronizes the cache of a tensor.
 
 - For user input data, you need to call the sync_write_back of this interface to ensure that the data has been flushed into ddr.
 - For the output data after gnne/ai2d computation, the gnne/ai2d runtime has done sync_invalidate processing by default.
 
-【Definition】
+**Syntax**
 
 `NNCASE_API result<void> sync(runtime_tensor &tensor, sync_op_t op, bool force = false) noexcept;`
 
-【Parameters】
+**Parameters**
 
-| Name   | Type            | Description                                                                                  |
-| ------ | --------------- | -------------------------------------------------------------------------------------------- |
-| tensor | runtime_tensor  | The tensor to operate on                                                                     |
-| op     | sync_op_t       | sync_invalidate (invalidates the tensor's cache) or sync_write_back (writes the tensor's cache to ddr) |
-| force  | bool            | Whether to force execution                                                                   |
+| Name | Type | Description |
+| --- | --- | --- |
+| tensor | runtime_tensor | The tensor to operate on |
+| op | sync_op_t | sync_invalidate (invalidates the tensor's cache) or sync_write_back (writes the tensor's cache to ddr) |
+| force | bool | Whether to force execution |
 
-【Return Value】
+**Return Value**
 
 `result<void>`
 
-【Example】
+**Example**
 
 ```cpp
 hrt::sync(input_tensor, sync_op_t::sync_write_back, true).expect("sync write_back failed");
@@ -101,25 +101,25 @@ hrt::sync(input_tensor, sync_op_t::sync_write_back, true).expect("sync write_bac
 
 ### interpreter::load_model
 
-【Description】
+**Description**
 
 Loads a kmodel.
 
-【Definition】
+**Syntax**
 
 `NNCASE_NODISCARD result<void> load_model(gsl::span<const gsl::byte> buffer) noexcept;`
 
-【Parameters】
+**Parameters**
 
-| Name   | Type                           | Description    |
-| ------ | ------------------------------ | -------------- |
-| buffer | gsl::span \<const gsl::byte\>  | kmodel buffer  |
+| Name | Type | Description |
+| --- | --- | --- |
+| buffer | gsl::span \<const gsl::byte\> | kmodel buffer |
 
-【Return Value】
+**Return Value**
 
 `result<void>`
 
-【Example】
+**Example**
 
 ```cpp
 interpreter interp;
@@ -129,124 +129,124 @@ interp.load_model({(const gsl::byte *)model.data(), model.size()}).expect("canno
 
 ### interpreter::inputs_size
 
-【Description】
+**Description**
 
 Gets the number of model inputs.
 
-【Definition】
+**Syntax**
 
 `size_t inputs_size() const noexcept;`
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 `size_t`
 
-【Example】
+**Example**
 
 `auto inputs_size = interp.inputs_size();`
 
 ### interpreter::outputs_size
 
-【Description】
+**Description**
 
 Gets the number of model outputs.
 
-【Definition】
+**Syntax**
 
 `size_t outputs_size() const noexcept;`
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 `size_t`
 
-【Example】
+**Example**
 
 `auto outputs_size = interp.outputs_size();`
 
 ### interpreter:: input_shape
 
-【Description】
+**Description**
 
 Gets the shape of the specified input of the model.
 
-【Definition】
+**Syntax**
 
 `const runtime_shape_t &input_shape(size_t index) const noexcept;`
 
-【Parameters】
+**Parameters**
 
-| Name  | Type     | Description        |
-| ----- | -------- | ------------------ |
-| index | size_t   | Index of the input |
+| Name | Type | Description |
+| --- | --- | --- |
+| index | size_t | Index of the input |
 
-【Return Value】
+**Return Value**
 
 `runtime_shape_t`
 
-【Example】
+**Example**
 
 `auto shape = interp.input_shape(0);`
 
 ### interpreter:: output_shape
 
-【Description】
+**Description**
 
 Gets the shape of the specified output of the model.
 
-【Definition】
+**Syntax**
 
 `const runtime_shape_t &output_shape(size_t index) const noexcept;`
 
-【Parameters】
+**Parameters**
 
-| Name  | Type     | Description         |
-| ----- | -------- | ------------------- |
-| index | size_t   | Index of the output |
+| Name | Type | Description |
+| --- | --- | --- |
+| index | size_t | Index of the output |
 
-【Return Value】
+**Return Value**
 
 `runtime_shape_t`
 
-【Example】
+**Example**
 
 `auto shape = interp.output_shape(0);`
 
 ### interpreter:: input_tensor
 
-【Description】
+**Description**
 
 Gets/sets the input tensor of the specified index.
 
-【Definition】
+**Syntax**
 
 ```cpp
 (1) result<runtime_tensor> input_tensor(size_t index) noexcept;
 (2) result<void> input_tensor(size_t index, runtime_tensor tensor) noexcept;
 ```
 
-【Parameters】
+**Parameters**
 
-| Name   | Type            | Description                          |
-| ------ | --------------- | ------------------------------------ |
-| index  | size_t          | Index of the input                   |
+| Name | Type | Description |
+| --- | --- | --- |
+| index | size_t | Index of the input |
 | tensor | runtime_tensor  | The runtime tensor corresponding to the input |
 
-【Return Value】
+**Return Value**
 
 ```cpp
 (1) result<runtime_tensor>
 (2) result<void>
 ```
 
-【Example】
+**Example**
 
 ```cpp
 // set input
@@ -255,32 +255,32 @@ interp.input_tensor(0, input_tensor).expect("cannot set input tensor");
 
 ### interpreter:: output_tensor
 
-【Description】
+**Description**
 
 Gets/sets the output tensor of the specified index.
 
-【Definition】
+**Syntax**
 
 ```cpp
 (1) result<runtime_tensor> output_tensor(size_t index) noexcept;
 (2) result<void> output_tensor(size_t index, runtime_tensor tensor) noexcept;
 ```
 
-【Parameters】
+**Parameters**
 
-| Name   | Type            | Description                          |
-| ------ | --------------- | ------------------------------------ |
-| index  | size_t          | Index of the output                  |
-| tensor | runtime_tensor  | The runtime tensor corresponding to the output |
+| Name | Type | Description |
+| --- | --- | --- |
+| index | size_t | Index of the output |
+| tensor | runtime_tensor | The runtime tensor corresponding to the output |
 
-【Return Value】
+**Return Value**
 
 ```cpp
 (1) result<runtime_tensor>
 (2) result<void>
 ```
 
-【Example】
+**Example**
 
 ```cpp
 // get output
@@ -289,23 +289,23 @@ auto output_tensor = interp.output_tensor(0).expect("cannot get output tensor");
 
 ### interpreter:: run
 
-【Description】
+**Description**
 
 Executes KPU computation.
 
-【Definition】
+**Syntax**
 
 `result<void> run() noexcept;`
 
-【Parameters】
+**Parameters**
 
 None.
 
-【Return Value】
+**Return Value**
 
 Returns result \<void\>.
 
-【Example】
+**Example**
 
 ```cpp
 // run
@@ -413,14 +413,14 @@ static int inference(const char *kmodel_file, const char *image_file, const char
 {
     // load kmodel
     interpreter interp;
-    
+
     // Load kmodel from memory
     auto kmodel = read_binary_file<unsigned char>(kmodel_file);
     interp.load_model({ (const gsl::byte *)kmodel.data(), kmodel.size() }).expect("cannot load kmodel.");
     // Load kmodel from file stream
     std::ifstream ifs(kmodel_file, std::ios::binary);
     interp.load_model(ifs).expect("cannot load kmodel");
-    
+
 
     // create input tensor
     auto input_desc = interp.input_desc(0);
@@ -497,4 +497,4 @@ int main(int argc, char *argv[])
 }
 ```
 
-The above code needs to be compiled into an `elf` executable using the compilation tools in the `k230 sdk` environment, and then copied to the development board to run.
+The above codes need to be compiled in a `k230 sdk` environment using a compilation tool to translate to the `elf` executable, and then copy to the development board.

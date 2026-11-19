@@ -106,7 +106,7 @@ k230_bin/
 
 源代码如下：
 
-```c++
+```cpp
 int main(int argc, char *argv[])
 {
     // 打印程序名称与编译时间
@@ -350,7 +350,7 @@ yolov8_run_camera
 
 源代码如下：
 
-```c++
+```cpp
 int camera_inference(char *argv[])
 {
     /************************************************************

@@ -1,4 +1,4 @@
-# Rtsp Demo
+# RTSP Streaming Example
 
 ## Introduction
 
@@ -33,11 +33,11 @@ This example describes how to use the RTSP protocol to stream the sensor image a
 #### Parameter Description
 
 | Parameter Name | Description | Parameter Range | Default Value |
-|:--|:--|:--|:--|
+| :-- | :-- | :-- | :-- |
 | H | Print command line parameter information | - | - |
 | t | Encoding type | h264、h265 | h265 |
 | w | Video encoding width | `[128, 1920]` | 1280 |
-| h | Video encoding height | `[64, 1080]` |720 |
+| h | Video encoding height | `[64, 1080]` | 720 |
 | b | Video encoding bitrate | - | 2000 |
 | L | MIPI lane preference during Sensor detection | 2 / 4 | ANY |
 
@@ -132,7 +132,7 @@ This example describes how to use the RTSP protocol as a client to obtain audio 
 #### Parameter Description
 
 | Parameter | Description | Parameter Range | Default Value |
-|:--|:--|:--|:--|
+| :-- | :-- | :-- | :-- |
 | H | Print command line parameter information | - | - |
 | rtsp_url | RTSP stream URL | - | - |
 | out_type | Output type | 1: HDMI, 2: LCD | 1 |
@@ -274,10 +274,10 @@ Please use `make menuconfig` to enable the `MPP_ENABLE_MIDDLEWARE_LIB_RTSP_PUSHE
 #### Parameter Description
 
 | Parameter | Description | Range | Default |
-|:--|:--|:--|:--|
+| :-- | :-- | :-- | :-- |
 | H | Print command line parameter information | - | - |
 | w | Video encoding width | `[128, 1920]` | 1280 |
-| h | Video encoding height | `[64, 1080]` |720 |
+| h | Video encoding height | `[64, 1080]` | 720 |
 | b | Video encoding bitrate | - | 2000 |
 | o | rtsp push URL | - | - |
 | L | MIPI lane preference during Sensor detection | 2 / 4 | ANY |

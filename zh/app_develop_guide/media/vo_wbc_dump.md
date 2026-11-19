@@ -1,105 +1,57 @@
-# VO WBC转存 Demo
+# 显示回写（WBC）采集示例
 
-## 简介
+## 概述
 
-本示例演示了如何使用K230的VO（Video Output）模块的WBC（White Balance Calibration，白平衡校准）转存功能。WBC用于校准显示白平衡，提高显示质量。
+本示例将摄像头图像绑定到显示视频图层，再通过 VO 的显示回写控制器（Write Back Controller，WBC）采集显示合成结果，保存为 NV12 格式的 YUV 文件。默认使用虚拟显示设备，无需连接实体屏幕。
 
-## 功能说明
+源码位置：`src/rtsmart/examples/mpp/sample_vo_wbc_dump/sample_vo_wbc.c`。
 
-### WBC功能
+## 编译与运行
 
-本示例展示了WBC转存的主要功能：
+参考[固件编译指南](../../userguide/how_to_build.md)启用并编译 `sample_vo_wbc_dump` 示例。编译产物为 `src/rtsmart/examples/elf/mpp/sample_vo_wbc_dump.elf`。
 
-- **白平衡校准**：自动校准显示白平衡
-- **WBC数据转存**：将WBC数据转存到文件
-- **WBC参数配置**：配置WBC校准参数
-- **质量评估**：评估白平衡校准效果
-
-### WBC特性
-
-- **自动校准**：支持自动白平衡校准
-- **手动校准**：支持手动设置白平衡参数
-- **温度补偿**：支持温度相关的白平衡补偿
-- **数据导出**：支持导出WBC校准数据
-
-### 应用场景
-
-- 显示质量优化
-- 白平衡校准
-- 显示效果测试
-- 生产线校准
-
-## 代码位置
-
-Demo 源码位置：`src/rtsmart/examples/mpp/sample_vo_wbc_dump`
-
-## 使用说明
-
-### 编译方法
-
-在 `K230 RTOS SDK` 根目录下使用 `make menuconfig` 配置编译选项，选择将VO WBC转存示例编译进固件，然后编译固件。
-
-### 运行示例
+将程序放到开发板后，在程序所在目录执行：
 
 ```shell
-./sample_vo_wbc_dump [options]
+./sample_vo_wbc_dump.elf -H
+./sample_vo_wbc_dump.elf -n 10
 ```
 
-### 参数说明
+运行前应连接可用的图像传感器，并确保 `/data` 目录可写。程序默认使用板级配置指定的 CSI 接口，按 1920×1080、30 fps 探测传感器。
 
-| 参数名 | 说明 | 默认值 |
-|--------|------|--------|
-| output_file | 输出文件名 | wbc_data.bin |
-| calibrate | 是否执行校准 | yes |
-| dump_data | 是否转存数据 | yes |
+### 命令行参数
 
-### 查看结果
+| 参数 | 说明 | 默认值 |
+| --- | --- | --- |
+| `-c, --connector <type>` | 显示连接器类型，实体屏幕的类型值可通过 `list_connector` 查询 | 虚拟显示设备 |
+| `-s, --csi <num>` | CSI 接口编号，范围为 0～2 | 板级配置 `CONFIG_MPP_SENSOR_DEFAULT_CSI` |
+| `-w, --width <pixels>` | 预览图像宽度，必须为 8 的整数倍；需与高度一起指定 | 实体屏幕按逻辑显示尺寸确定；虚拟显示为 1920 |
+| `-h, --height <pixels>` | 预览图像高度，必须为偶数；需与宽度一起指定 | 实体屏幕按逻辑显示尺寸确定；虚拟显示为 1080 |
+| `-r, --rotation <deg>` | 显示旋转角度，可选 0、90、180、270；虚拟显示仅支持 0 | 0 |
+| `-n, --frames <num>` | 保存的帧数，必须大于 0 | 10 |
+| `-L, --lane <2\|4>` | 指定 MIPI lane 偏好 | 自动选择 |
+| `-H, --help` | 显示帮助信息 | 无 |
 
-程序运行后会：
+## 运行结果
 
-1. 初始化VO模块
-1. 配置WBC功能
-1. 执行白平衡校准
-1. 转存WBC数据到文件
-1. 显示校准统计信息
+程序完成指定帧数的采集后自动退出，也可按 `Ctrl+C` 中止。输出文件固定为 `/data/wbc_dump_out.yuv`，每次运行会覆盖该文件。
 
-输出示例：
+文件按帧依次保存 Y 平面和交错 UV 平面，不包含文件头。每帧大小为 `宽度 × 高度 × 3 / 2` 字节；实际回写尺寸可从程序打印的 `Dumped frame` 信息中确认。
 
-```text
-VO WBC Dump Demo
-==================
+将文件复制到电脑后，可按实际尺寸播放。例如，默认虚拟显示尺寸为 1920×1080：
 
-Initializing VO module...
-VO initialized successfully
-
-Configuring WBC...
-WBC module configured
-
-Starting WBC calibration...
-Calibrating white balance...
-Channel R: Gain=1.2, Offset=10
-Channel G: Gain=1.1, Offset=5
-Channel B: Gain=1.15, Offset=8
-
-Calibration completed!
-
-Dumping WBC data...
-Data size: 1024 bytes
-Output file: wbc_data.bin
-
-Calibration statistics:
-R gain: 1.200
-G gain: 1.100
-B gain: 1.150
-R offset: 10
-G offset: 5
-B offset: 8
-Quality score: 95.5
-
-Dump completed!
-Press Ctrl+C to exit.
+```shell
+ffplay -f rawvideo -pixel_format nv12 -video_size 1920x1080 wbc_dump_out.yuv
 ```
 
-```{admonition} 提示
-WBC白平衡校准可以显著改善显示质量，建议定期进行校准。有关WBC模块的具体接口，请参考 [显示输出 API 文档](../../api_reference/mpp/display.md)。
-```
+程序还会打印首帧、中间帧和末帧的亮度范围、平均亮度与内容哈希，便于检查画面是否更新。
+
+## 接口调用流程
+
+1. 初始化视频缓冲区、图像采集和显示设备，将 VICAP 预览通道绑定到视频图层。
+1. 启动采集并等待首帧就绪。
+1. 调用 `kd_display_wbc_configure(3)` 和 `kd_display_wbc_enable()` 开启显示回写。
+1. 使用 `kd_display_wbc_dump_frame()` 取得帧，写入文件后调用 `kd_display_wbc_release_frame()` 释放。
+1. 关闭回写，解除绑定并释放采集与显示资源。
+
+接口参数和资源生命周期见[显示输出 API 手册](../../api_reference/mpp/display.md)。

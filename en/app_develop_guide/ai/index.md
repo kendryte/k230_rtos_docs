@@ -11,13 +11,12 @@ usage_ai2d.md
 usage_kpu.md
 single_model_example.md
 double_model_example.md
-triple_camera_ai_example.md
 uvc_face_detection.md
+triple_camera_ai_example.md
 yolo.md
 cloudplat_deploy.md
 aidemo.md
 multi_object_tracking.md
-
 ```
 
 The AI application examples for the RT-Smart SDK are located in the `src/rtsmart/examples/ai` directory. To help you progress from "running a demo" to "independent development," we have divided the examples into the following three major categories:

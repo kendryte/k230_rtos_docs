@@ -1,4 +1,4 @@
-# UVC Device Picture Demo
+# USB 视频图像输出（UVC Device）示例
 
 ## 简介
 

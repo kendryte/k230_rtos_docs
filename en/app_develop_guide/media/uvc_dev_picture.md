@@ -1,4 +1,4 @@
-# UVC Device Picture Demo
+# USB Video Image Output (UVC Device) Example
 
 ## Introduction
 
