@@ -1344,19 +1344,17 @@ Value at address 0x9000980C (00000000c00d280c): 0x0
 
 ##### 步骤 4：调整 MIPI PHY 频率
 
-MIPI CSI PHY 仅支持`VICAP_MIPI_PHY_800M`和`VICAP_MIPI_PHY_1200M`，若频率不匹配会导致数据传输失败，需在应用层配置中切换尝试：
+MIPI CSI PHY 频率必须和传感器 lane 速率落在同一档。档位和 `k_vicap_comm.h` 里的 `k_vicap_mipi_phy_freq` 一致。
 
 ```cpp
-/**
-* @brief Defines the MIPI CSI PHY freq
-**/
 typedef enum {
-
-   VICAP_MIPI_PHY_800M  = 1,
-
-   VICAP_MIPI_PHY_1200M = 2,
-
-   VICAP_MIPI_PHY_1600M = 3, // 不支持，需排除
-
+   VICAP_MIPI_PHY_800M  = 1, /* 旧表，hsfreqrange 0x14，约 300 Mbps，锁不住 891 Mbps */
+   VICAP_MIPI_PHY_891M  = 2, /* 850 Mbps 档，hsfreqrange 0x19 */
+   VICAP_MIPI_PHY_1200M = 3,
+   VICAP_MIPI_PHY_1500M = 4, /* 1460.625–1640.625 Mbps，1485 Mbps 用这一档 */
+   VICAP_MIPI_PHY_1600M = 5,
+   VICAP_MIPI_PHY_1800M = 6, /* 1698.125–1903.125 Mbps，1782 Mbps 用这一档 */
 } k_vicap_mipi_phy_freq;
 ```
+
+频率不匹配时链路锁不住，需要把 `k_vicap_sensor_info.phy_freq` 改到和 lane 速率对应的档位再试。IMX415 1080p HDR 使用 `VICAP_MIPI_PHY_1800M`。

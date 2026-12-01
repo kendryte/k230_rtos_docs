@@ -86,6 +86,12 @@ HDR 多曝光没有单独的开关函数。应用按传感器类型选中 DOL �
 
 - [HDR](#hdr)
 
+### IR-Cut
+
+- [IR-Cut 控制](#ir-cut-control)
+- [k_ircut_ctrl_type](#k_ircut_ctrl_type)
+- [k_sensor_ircut_caps](#k_sensor_ircut_caps)
+
 ## API 参考
 
 ### 设备生命周期管理
@@ -1292,7 +1298,7 @@ k_s32 kd_mpi_sensor_ircut_get(k_s32 fd, k_ircut_mode *mode);
 | 参数名称 | 描述 | 输入/输出 |
 | --- | --- | --- |
 | fd | 已打开的 Sensor 句柄。 | 输入 |
-| caps | 输出模组能力，`isSupport` 表示是否支持，`type` 表示控制方式。 | 输出 |
+| caps | 输出模组能力，类型为 [`k_sensor_ircut_caps`](#k_sensor_ircut_caps)。`isSupport` 表示是否支持，`type` 为 [`k_ircut_ctrl_type`](#k_ircut_ctrl_type)。 | 输出 |
 | mode | `K_IRCUT_MODE_COLOR`（彩色）或 `K_IRCUT_MODE_IR`（红外），设置时输入、读取时输出。 | 输入/输出 |
 
 **返回值**
@@ -1309,7 +1315,7 @@ k_s32 kd_mpi_sensor_ircut_get(k_s32 fd, k_ircut_mode *mode);
 
 **注意事项**
 
-先查询能力再使用。VICAP 应用也可调用 `kd_mpi_vicap_set_ircut()`；自动判断见 [ISP 接口](isp.md#day-night-detection)。
+先查询能力再使用。`type` 和 `level`、`pulse` 字段见 [k_ircut_ctrl_type](#k_ircut_ctrl_type)、[k_sensor_ircut_caps](#k_sensor_ircut_caps)。VICAP 应用也可调用 `kd_mpi_vicap_set_ircut()`；自动判断见 [ISP 接口](isp.md#day-night-detection)。
 
 ### 按 CSI 探测传感器
 
@@ -1536,6 +1542,77 @@ IMX335 2DOL / 3DOL 只根据下标 0 的长曝光计算其余帧：短曝光约�
 - HDR 模式下关闭 3DNR（`pipe_ctrl.bits.dnr3_enable = 0`）。`sample_vicap_sensor` 在 HDR 类型上会自动关掉 DNR3。
 - IMX415 HDR 的数字增益接口只记录 AE 下发的值，传感器侧不写数字增益寄存器。
 - 打开 AE 时由 AE 写各帧曝光和增益。应用若要固定曝光，保持 AE 关闭。
+
+## 数据类型
+
+### k_ircut_ctrl_type
+
+**描述**
+
+模组上滤光片的接法。由 sensor `probe` 按该 CSI 口的配置填写，应用只查询，不修改。
+
+**语法**
+
+```c
+typedef enum {
+    K_IRCUT_CTRL_NONE  = 0,
+    K_IRCUT_CTRL_LEVEL = 1,
+    K_IRCUT_CTRL_PULSE = 2,
+} k_ircut_ctrl_type;
+```
+
+**成员**
+
+| 成员名称 | 描述 |
+| --- | --- |
+| `K_IRCUT_CTRL_NONE` | `0`。没有滤光片。此时 `isSupport` 为 0，其余接法字段忽略 |
+| `K_IRCUT_CTRL_LEVEL` | `1`。一根 GPIO，电平保持。使用 `level.gpio`、`level.color_level` |
+| `K_IRCUT_CTRL_PULSE` | `2`。两根 GPIO，脉冲后松开。使用 `pulse.open_gpio`、`pulse.close_gpio`、`pulse.pulse_ms`、`pulse.idle_level` |
+
+### k_sensor_ircut_caps
+
+**描述**
+
+一块模组的滤光片能力。描述接法，不描述分辨率，也不写 ISP 数据库名。`type` 决定读 `level` 还是 `pulse`。两种接法共用这一块内存，另一组字段无效。
+
+**语法**
+
+```c
+typedef struct {
+    k_s32 isSupport;
+    k_ircut_ctrl_type type;
+    union {
+        struct {
+            k_s32 gpio;
+            k_u32 color_level;
+        } level;
+        struct {
+            k_s32 open_gpio;
+            k_s32 close_gpio;
+            k_u32 pulse_ms;
+            k_u32 idle_level;
+        } pulse;
+    };
+} k_sensor_ircut_caps;
+```
+
+**成员**
+
+| 成员名称 | 描述 |
+| --- | --- |
+| `isSupport` | 不为 0 表示这块模组有滤光片。为 0 时 `kd_mpi_sensor_ircut_set` / `kd_mpi_sensor_ircut_get` 失败，`kd_mpi_sensor_get_ircut_caps` 仍成功 |
+| `type` | 见 [`k_ircut_ctrl_type`](#k_ircut_ctrl_type) |
+| `level.gpio` | 电平保持型的唯一滤光片脚。板级 GPIO 号，须 `>= 0` |
+| `level.color_level` | 彩色时写到 `level.gpio` 的电平，取 0 或 1。红外写相反电平 |
+| `pulse.open_gpio` | 脉冲型里彩色时拉高的那根脚。板级 GPIO 号，须 `>= 0`，且不能等于 `pulse.close_gpio` |
+| `pulse.close_gpio` | 脉冲型里红外时拉高的那根脚。板级 GPIO 号，须 `>= 0`，且不能等于 `pulse.open_gpio` |
+| `pulse.pulse_ms` | 线圈通电时间，单位毫秒。取 `0` 或正数。`0` 使用模块默认 200 ms |
+| `pulse.idle_level` | 脉冲结束后两根脚回到的电平，通常为 0 |
+
+**注意事项**
+
+- 脉冲型在 `kd_mpi_sensor_ircut_set` 里阻塞 `pulse.pulse_ms`。不要在帧中断里调用。
+- 两根脉冲脚不能是同一个号。
 
 ## 典型使用流程
 

@@ -1344,19 +1344,17 @@ Value at address 0x9000980C (00000000c00d280c): 0x0
 
 ##### Step 4: Adjust MIPI PHY Frequency
 
-MIPI CSI PHY only supports `VICAP_MIPI_PHY_800M` and `VICAP_MIPI_PHY_1200M`. If the frequency does not match, data transmission will fail. Switch and try in the application layer configuration:
+The MIPI CSI PHY frequency must fall within the same tier as the sensor lane rate. The tiers are consistent with `k_vicap_mipi_phy_freq` in `k_vicap_comm.h`.
 
 ```cpp
-/**
-* @brief Defines the MIPI CSI PHY freq
-**/
 typedef enum {
-
-   VICAP_MIPI_PHY_800M  = 1,
-
-   VICAP_MIPI_PHY_1200M = 2,
-
-   VICAP_MIPI_PHY_1600M = 3, // Not supported, must be excluded
-
+   VICAP_MIPI_PHY_800M  = 1, /* Old table, hsfreqrange 0x14, approximately 300 Mbps, cannot lock 891 Mbps */
+   VICAP_MIPI_PHY_891M  = 2, /* 850 Mbps tier, hsfreqrange 0x19 */
+   VICAP_MIPI_PHY_1200M = 3,
+   VICAP_MIPI_PHY_1500M = 4, /* 1460.625–1640.625 Mbps, use this tier for 1485 Mbps */
+   VICAP_MIPI_PHY_1600M = 5,
+   VICAP_MIPI_PHY_1800M = 6, /* 1698.125–1903.125 Mbps, use this tier for 1782 Mbps */
 } k_vicap_mipi_phy_freq;
 ```
+
+When the frequencies do not match, the link cannot lock. Change `k_vicap_sensor_info.phy_freq` to the tier corresponding to the lane rate and try again. IMX415 1080p HDR uses `VICAP_MIPI_PHY_1800M`.

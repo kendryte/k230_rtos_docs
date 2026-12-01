@@ -86,6 +86,12 @@ The current API header is located at `src/rtsmart/mpp/userapps/api/mpi_sensor_ap
 
 - [HDR](#hdr)
 
+### IR-Cut
+
+- [IR-Cut Control](#ir-cut-control)
+- [k_ircut_ctrl_type](#k_ircut_ctrl_type)
+- [k_sensor_ircut_caps](#k_sensor_ircut_caps)
+
 ## API Reference
 
 ### Device Lifecycle Management
@@ -1292,7 +1298,7 @@ k_s32 kd_mpi_sensor_ircut_get(k_s32 fd, k_ircut_mode *mode);
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | fd | An opened sensor handle. | Input |
-| caps | Outputs module capabilities; `isSupport` indicates whether it is supported, and `type` indicates the control method. | Output |
+| caps | Outputs module capabilities. The type is [`k_sensor_ircut_caps`](#k_sensor_ircut_caps). `isSupport` indicates whether it is supported, and `type` is [`k_ircut_ctrl_type`](#k_ircut_ctrl_type). | Output |
 | mode | `K_IRCUT_MODE_COLOR` (color) or `K_IRCUT_MODE_IR` (infrared); input when setting and output when reading. | Input/Output |
 
 **Return Value**
@@ -1309,7 +1315,7 @@ k_s32 kd_mpi_sensor_ircut_get(k_s32 fd, k_ircut_mode *mode);
 
 **Notes**
 
-Query the capabilities before use. VICAP applications can also call `kd_mpi_vicap_set_ircut()`; for automatic determination, see [ISP Interface](isp.md#day-night-detection).
+Query the capabilities before use. For the `type`, `level`, and `pulse` fields, see [k_ircut_ctrl_type](#k_ircut_ctrl_type) and [k_sensor_ircut_caps](#k_sensor_ircut_caps). VICAP applications can also call `kd_mpi_vicap_set_ircut()`; for automatic determination, see [ISP Interface](isp.md#day-night-detection).
 
 ### Detecting Sensors by CSI
 
@@ -1536,6 +1542,77 @@ The return values of the interfaces listed above are consistent with their respe
 - Disable 3DNR in HDR mode (`pipe_ctrl.bits.dnr3_enable = 0`). `sample_vicap_sensor` automatically disables DNR3 for HDR types.
 - The digital gain interface for IMX415 HDR only records the value issued by AE; it does not write the digital gain register on the sensor side.
 - When AE is enabled, AE writes the exposure and gain for each frame. If the application requires a fixed exposure, keep AE disabled.
+
+## Data Types
+
+### k_ircut_ctrl_type
+
+**Description**
+
+The wiring method for the filter on the module. It is filled in according to the configuration of the CSI port by the sensor `probe`. The application only queries it and does not modify it.
+
+**Syntax**
+
+```c
+typedef enum {
+    K_IRCUT_CTRL_NONE  = 0,
+    K_IRCUT_CTRL_LEVEL = 1,
+    K_IRCUT_CTRL_PULSE = 2,
+} k_ircut_ctrl_type;
+```
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `K_IRCUT_CTRL_NONE` | `0`. No filter. In this case, `isSupport` is 0, and the other wiring method fields are ignored |
+| `K_IRCUT_CTRL_LEVEL` | `1`. One GPIO, held at a constant level. Uses `level.gpio` and `level.color_level` |
+| `K_IRCUT_CTRL_PULSE` | `2`. Two GPIOs, released after the pulse. Uses `pulse.open_gpio`, `pulse.close_gpio`, `pulse.pulse_ms`, and `pulse.idle_level` |
+
+### k_sensor_ircut_caps
+
+**Description**
+
+The IR-cut filter capabilities of a module. Describes the wiring method, but not the resolution or the ISP database name. `type` determines whether `level` or `pulse` is read. Both wiring methods share this memory block, and the fields in the other group are invalid.
+
+**Syntax**
+
+```c
+typedef struct {
+    k_s32 isSupport;
+    k_ircut_ctrl_type type;
+    union {
+        struct {
+            k_s32 gpio;
+            k_u32 color_level;
+        } level;
+        struct {
+            k_s32 open_gpio;
+            k_s32 close_gpio;
+            k_u32 pulse_ms;
+            k_u32 idle_level;
+        } pulse;
+    };
+} k_sensor_ircut_caps;
+```
+
+**Members**
+
+| Member | Description |
+| --- | --- |
+| `isSupport` | A nonzero value indicates that the module has an IR-cut filter. When it is 0, `kd_mpi_sensor_ircut_set` / `kd_mpi_sensor_ircut_get` fail, while `kd_mpi_sensor_get_ircut_caps` still succeeds |
+| `type` | See [`k_ircut_ctrl_type`](#k_ircut_ctrl_type) |
+| `level.gpio` | The sole IR-cut filter pin for level control. Board-level GPIO number; must be `>= 0` |
+| `level.color_level` | The level written to `level.gpio` in color mode; either 0 or 1. The opposite level is used for infrared mode |
+| `pulse.open_gpio` | The pin pulled high for color mode in pulse mode. Board-level GPIO number; must be `>= 0` and cannot equal `pulse.close_gpio` |
+| `pulse.close_gpio` | The pin pulled high for infrared mode in pulse mode. Board-level GPIO number; must be `>= 0` and cannot equal `pulse.open_gpio` |
+| `pulse.pulse_ms` | Coil energization duration, in milliseconds. Either `0` or a positive value. `0` uses the module default of 200 ms |
+| `pulse.idle_level` | The level to which both pins return after the pulse ends, typically 0 |
+
+**Notes**
+
+- Pulse mode blocks for `pulse.pulse_ms` in `kd_mpi_sensor_ircut_set`. Do not call it in a frame interrupt.
+- The two pulse pins cannot have the same number.
 
 ## Typical Usage Workflow
 
