@@ -50,7 +50,8 @@ Supported operating systems include Ubuntu 18.04/Ubuntu 20.04/Windows 10/Windows
 
 | No. | Software | Version |
 | --- | --- | --- |
-| 1 | python | 3.6/3.6/3.8/3.9/3.10 | 2 | pip | \>=20.3 |
+| 1 | python | 3.6/3.7/3.8/3.9/3.10 |
+| 2 | pip | \>=20.3 |
 | 3 | numpy | 1.19.5 |
 | 4 | onnx | 1.9.0 |
 | 5 | onnx-simplifier | 0.3.6 |

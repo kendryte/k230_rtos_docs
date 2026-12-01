@@ -2,11 +2,11 @@
 
 ## Overview
 
-`AI2D` APIs used in AI device configuration when running `AI2D` parameter to generate the relevant register configuration, execute `AI2D` Pre-treatment calculations. The API provided in this document is used by local PCs to run on `k230` using `C++` for the code to be translated into executable files and copied on `k230`.
+The AI2D runtime APIs generate the register configuration from the supplied parameters and run hardware-accelerated preprocessing. Build the C++ application on your host PC, then copy the executable to the K230 and run it there.
 
 > Note:
 >
-> 1. The functions of Afine and Resize are mutually exclusive and cannot be opened simultaneously;
+> 1. Affine and Resize are mutually exclusive and cannot both be enabled;
 > 2. The input format for the Shift function can only be Raw16;
 > 3. Pad value is configured by channel and corresponds to the number of list elements equal to the number of Channels;
 > 4. In the current version, when only one function of AI2D is required, other parameters will need to be configured, with flag as false, and no other field will be configured;
@@ -462,4 +462,4 @@ static void test_pad_mini_test(const char *gmodel_file, const char *expect_file)
 }
 ```
 
-The above codes need to be compiled in a `k230 sdk` environment using a compilation tool to translate to the `elf` executable, and then copy to the development board.
+Build this example with the K230 SDK toolchain. Copy the resulting ELF executable to the development board and run it there.

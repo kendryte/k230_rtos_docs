@@ -39,11 +39,16 @@ When using `AI2D`, please be sure to pay attention to the following points.
 The `Resize` method is a widely used operation in image preprocessing, primarily used to change the size of an image. Whether enlarging or reducing an image, this method can accomplish it. The source code is located in the `src/rtsmart/examples/ai/usage_ai2d/test_resize` directory. The process for implementing `Resize` is as follows:
 
 <div class="mermaid">
-graph TD;
-    ReadData("read Data") <br> (from pictures/camera) - >SetInput("Initiating AI2D inputtensor") - >SetOutput("based on pre-processedshape) <br> Initializing AI2D output tansor -- >SetParam("Configure Resize Arguments) <br> ai2d_resize_param_t "--"InitBuilder" ai2d_builder Example <br> Execution build_schedule "------Run("The pre-processing method to call the invoke interface to run configurations"-->GetOutput("Get output data from the configured AI2D output tensor");
+graph TD
+    ReadData["Read data from an image or camera"] --> SetInput["Initialize the AI2D input tensor"]
+    SetInput --> SetOutput["Initialize the output tensor with the target shape"]
+    SetOutput --> SetParam["Configure Resize parameters: ai2d_resize_param_t"]
+    SetParam --> InitBuilder["Create an ai2d_builder and call build_schedule"]
+    InitBuilder --> Run["Call invoke to run preprocessing"]
+    Run --> GetOutput["Read the result from the output tensor"]
 </div>
 
-Here's the use. `AI2D` Achieved `Resize` process to achieve the image to be read `resize` Okay. `640*320` A resolution image.
+This example uses AI2D to resize an input image to 640 x 320 pixels.
 
 ```cpp
 int main(int argc, char *argv[])
@@ -134,8 +139,13 @@ The comparison between the original image and the preprocessed image after execu
 The `Crop` method is an operation used to extract (crop) a region of interest (ROI) from an original image. It can select a portion of the image as a new image based on specified coordinates and dimensions. The source code is located in `src/rtsmart/examples/ai/usage_ai2d/test_crop`. The process for implementing `Crop` is as follows:
 
 <div class="mermaid">
-graph TD;
-    ReadData("read Data") <br> (from pictures/camera) - >SetInput("Initiating AI2D inputtensor") - >SetOutput("based on pre-processedshape) <br> Initializing AI2D outputtensor -- >SetParam("Configure Crop Arguments) <br> ai2d_crop_param_t "--"InitBuilder" ai2d_builder Example <br> Execution build_schedule "------Run("The pre-processing method to call the invoke interface to run configurations"-->GetOutput("Get output data from the configured AI2D output tensor");
+graph TD
+    ReadData["Read data from an image or camera"] --> SetInput["Initialize the AI2D input tensor"]
+    SetInput --> SetOutput["Initialize the output tensor with the target shape"]
+    SetOutput --> SetParam["Configure Crop parameters: ai2d_crop_param_t"]
+    SetParam --> InitBuilder["Create an ai2d_builder and call build_schedule"]
+    InitBuilder --> Run["Call invoke to run preprocessing"]
+    Run --> GetOutput["Read the result from the output tensor"]
 </div>
 
 Here is example code that uses AI2D to implement the `Crop` process, cropping the read image at position `[10,10]` to a resolution of `[400,400]`.
@@ -230,8 +240,13 @@ The comparison between the original image and the preprocessed image after execu
 The `Pad` (padding) method is a technique used in the image preprocessing stage to pad the edges of an image. It changes the size of the image by adding pixel values around the image (top, bottom, left, right). These added pixel values can be customized. The source code is located in `src/rtsmart/examples/ai/usage_ai2d/test_pad`. The process for implementing `Pad` is as follows:
 
 <div class="mermaid">
-graph TD;
-    ReadData("read Data") <br> (from pictures/camera) - >SetInput("Initiating AI2D inputtensor") - >SetOutput("based on pre-processedshape) <br> Initializing AI2D output tansor -- >SetParam("ConfigurePad Arguments) <br> ai2d_pad_param_t "--"InitBuilder" ai2d_builder Example <br> Execution build_schedule "------Run("The pre-processing method to call the invoke interface to run configurations"-->GetOutput("Get output data from the configured AI2D output tensor");
+graph TD
+    ReadData["Read data from an image or camera"] --> SetInput["Initialize the AI2D input tensor"]
+    SetInput --> SetOutput["Initialize the output tensor with the target shape"]
+    SetOutput --> SetParam["Configure Pad parameters: ai2d_pad_param_t"]
+    SetParam --> InitBuilder["Create an ai2d_builder and call build_schedule"]
+    InitBuilder --> Run["Call invoke to run preprocessing"]
+    Run --> GetOutput["Read the result from the output tensor"]
 </div>
 
 Here is example code that uses AI2D to implement the `Pad` process, padding the read image with 100, 100, 200, 200 pixels at top, bottom, left, and right respectively.
@@ -330,11 +345,16 @@ The comparison between the original image and the preprocessed image after execu
 The `Affine` (affine transformation) method is a technique used in image preprocessing to perform geometric transformations on an image. It can implement various geometric transformation operations such as rotation, translation, and scaling of an image, while maintaining the image's "straightness" (i.e., straight lines remain straight after transformation) and "parallelism" (i.e., parallel lines remain parallel after transformation). The source code is located in `src/rtsmart/examples/ai/usage_ai2d/test_affine`. The process for implementing `Affine` is as follows:
 
 <div class="mermaid">
-graph TD;
-    ReadData("read Data") <br> (from pictures/camera) - >SetInput("Initiating AI2D inputtensor") - >SetOutput("based on pre-processedshape) <br> Initializing AI2D output tensor -- >SetParam("Configure Afferine Arguments) <br> ai2d_affine_param_t "--"InitBuilder" ai2d_builder Example <br> Execution build_schedule "------Run("The pre-processing method to call the invoke interface to run configurations"-->GetOutput("Get output data from the configured AI2D output tensor");
+graph TD
+    ReadData["Read data from an image or camera"] --> SetInput["Initialize the AI2D input tensor"]
+    SetInput --> SetOutput["Initialize the output tensor with the target shape"]
+    SetOutput --> SetParam["Configure Affine parameters: ai2d_affine_param_t"]
+    SetParam --> InitBuilder["Create an ai2d_builder and call build_schedule"]
+    InitBuilder --> Run["Call invoke to run preprocessing"]
+    Run --> GetOutput["Read the result from the output tensor"]
 </div>
 
-This gives an example code using AI2D to achieve the `Affine` process, achieves 0.5 times the size of the picture read and moves 200 pixels in x, y, respectively.
+This example uses AI2D to scale the input image by a factor of 0.5 and translate it by 200 pixels along each axis.
 
 ```cpp
 int main(int argc, char *argv[])
@@ -427,11 +447,16 @@ The comparison between the original image and the preprocessed image after execu
 The `Shift` method is a bitwise right-shift method in data preprocessing; each right shift by one bit makes the original data become 1/2 of its original value. Please note that the input data format for `Shift` must be `RAW16`. The source code is located in `src/rtsmart/examples/ai/usage_ai2d/test_shift`. The process for implementing `Affine` is as follows:
 
 <div class="mermaid">
-graph TD;
-    ReadData("read Data") <br> (from pictures/camera) - >SetInput("Initiating AI2D inputtensor") - >SetOutput("based on pre-processedshape) <br> Initializing AI2D outputtensor -- >SetParam("ConfigureShift Arguments) <br> ai2d_shift_param_t "--"InitBuilder" ai2d_builder Example <br> Execution build_schedule "------Run("The pre-processing method to call the invoke interface to run configurations"-->GetOutput("Get output data from the configured AI2D output tensor");
+graph TD
+    ReadData["Read data from an image or camera"] --> SetInput["Initialize the AI2D input tensor"]
+    SetInput --> SetOutput["Initialize the output tensor with the target shape"]
+    SetOutput --> SetParam["Configure Shift parameters: ai2d_shift_param_t"]
+    SetParam --> InitBuilder["Create an ai2d_builder and call build_schedule"]
+    InitBuilder --> Run["Call invoke to run preprocessing"]
+    Run --> GetOutput["Read the result from the output tensor"]
 </div>
 
-This gives an example code for using AI2D to achieve `Shift`, which creates a data set of 240, moves one by one by `Shift`, turning all data into 120.
+This example uses AI2D to shift each input value one bit to the right, changing every value from 240 to 120.
 
 ```cpp
 int main(int argc, char *argv[])

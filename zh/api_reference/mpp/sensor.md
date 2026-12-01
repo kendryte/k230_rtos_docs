@@ -4,6 +4,8 @@
 
 Sensor API 用于完成图像传感器设备的打开、上电、初始化、模式切换、寄存器读写以及运行期参数调节。这组接口主要对应传感器驱动控制面，通常与 VICAP、ISP 一起使用。
 
+HDR 多曝光没有单独的开关函数。应用按传感器类型选中 DOL 模式后，曝光和增益仍调用现有接口，用数组下标区分长帧、短帧和极短帧。详见 [HDR](#hdr)。
+
 当前 API 头文件位于 `src/rtsmart/mpp/userapps/api/mpi_sensor_api.h`，相关数据类型定义位于 `k_sensor_comm.h` 和 `k_vicap_comm.h`。
 
 ## 代码位置
@@ -79,6 +81,10 @@ Sensor API 用于完成图像传感器设备的打开、上电、初始化、模
 - [kd_mpi_sensor_get_exposure_time_range](#kd_mpi_sensor_get_exposure_time_range)
 - [kd_mpi_sensor_get_gain_range](#kd_mpi_sensor_get_gain_range)
 - [kd_mpi_sensor_get_focus_caps](#kd_mpi_sensor_get_focus_caps)
+
+### HDR
+
+- [HDR](#hdr)
 
 ## API 参考
 
@@ -583,12 +589,13 @@ k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain);
 
 - 增益值必须在传感器支持范围内
 - 建议先调用 `kd_mpi_sensor_get_gain_range()` 获取范围
+- 线性模式写 `gain.gain[SENSOR_LINEAR_PARAS]`。HDR 各曝光帧的下标见 [HDR](#hdr)
 
 **示例**
 
 ```c
-k_sensor_gain gain;
-gain.gain[0] = 2.0f;  // 设置增益为 2.0
+k_sensor_gain gain = {0};
+gain.gain[SENSOR_LINEAR_PARAS] = 2.0f;
 k_s32 ret = kd_mpi_sensor_again_set(fd, gain);
 ```
 
@@ -698,14 +705,15 @@ k_s32 kd_mpi_sensor_intg_time_set(k_s32 fd, k_sensor_intg_time time);
 
 **注意事项**
 
-- 积分时间必须在传感器支持范围内
+- 积分时间必须在传感器支持范围内，单位是秒
 - 建议先调用 `kd_mpi_sensor_get_exposure_time_range()` 获取范围
+- 线性模式写 `time.intg_time[SENSOR_LINEAR_PARAS]`。HDR 各曝光帧的下标见 [HDR](#hdr)
 
 **示例**
 
 ```c
-k_sensor_intg_time time;
-time.intg_time[0] = 0.01f;  // 10ms
+k_sensor_intg_time time = {0};
+time.intg_time[SENSOR_LINEAR_PARAS] = 0.01f;  // 10ms
 k_s32 ret = kd_mpi_sensor_intg_time_set(fd, time);
 ```
 
@@ -1337,6 +1345,198 @@ k_s32 kd_mpi_adapt_sensor_get(k_vicap_adapt_id *csi0_adapt_id, k_vicap_adapt_id 
 
 按指定配置探测可使用 `kd_mpi_sensor_adapt_get()` 或 `kd_mpi_sensor_adapt_get_ex()`。
 
+<a id="hdr"></a>
+
+### HDR
+
+**描述**
+
+HDR 让传感器同时输出多档曝光，由 ISP stitching 合成一张动态范围更大的图像。当前驱动使用虚拟通道（VC）DOL：长曝光走 VC0，短曝光走 VC1，3DOL 的极短曝光走 VC2。
+
+应用侧按 `k_vicap_sensor_type` 选中 HDR 模式。`kd_mpi_vicap_init()` 看到 2 帧或 3 帧 VC 的 HDR 类型后会打开 ISP stitching，不必再把 `pipe_ctrl.bits.ahdr_enable` 置 1。曝光和增益继续调用下面这些已有接口，用数组下标区分各曝光帧：
+
+```c
+k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain);
+k_s32 kd_mpi_sensor_again_get(k_s32 fd, k_sensor_gain *gain);
+k_s32 kd_mpi_sensor_dgain_set(k_s32 fd, k_sensor_gain gain);
+k_s32 kd_mpi_sensor_dgain_get(k_s32 fd, k_sensor_gain *gain);
+k_s32 kd_mpi_sensor_intg_time_set(k_s32 fd, k_sensor_intg_time time);
+k_s32 kd_mpi_sensor_intg_time_get(k_s32 fd, k_sensor_intg_time *time);
+k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode);
+k_s32 kd_mpi_vicap_get_sensor_info(k_vicap_sensor_type sensor_type, k_vicap_sensor_info *sensor_info);
+```
+
+`kd_mpi_vicap_get_sensor_info()` 声明在 `mpi_vicap_api.h`，实现位于 Sensor 模块，用来按类型取出含 `hdr_mode` 的 `k_vicap_sensor_info`。
+
+**当前支持的模式**
+
+| 传感器类型 | 分辨率 / 帧率 | Lane | 输出 | VICAP `hdr_mode` | `stitching_mode` |
+| --- | --- | --- | --- | --- | --- |
+| `IMX415_MIPI_CSI{0,1,2}_2LANE_1920X1080_30FPS_12BIT_HDR2` | 1920x1080@30 | 2-lane，CSI0/1/2 | RAW12，VC0 长 / VC1 短 | `VICAP_VCID_HDR_2FRAME` | `SENSOR_STITCHING_L_AND_S` |
+| `IMX335_MIPI_CSI0_4LANE_2592X1944_25FPS_10BIT_2DOL` | 2592x1944@25 | 4-lane，仅 CSI0 | RAW10，VC0 长 / VC1 短 | `VICAP_VCID_HDR_2FRAME` | `SENSOR_STITCHING_L_AND_S` |
+| `IMX335_MIPI_CSI0_4LANE_2592X1944_7P5FPS_10BIT_3DOL` | 2592x1944@7.5 | 4-lane，仅 CSI0 | RAW10，VC0 长 / VC1 短 / VC2 极短 | `VICAP_VCID_HDR_3FRAME` | `SENSOR_STITCHING_3DOL` |
+
+类型号随 menuconfig 变化，以板端 `list_sensor` 为准。IMX335 的 4-lane 与 HDR 需要 `CSI0 LANE NUM=4LANE`，并打开 `Enable 4LANE Configure`。3DOL 在 `k_vicap_sensor_info.fps` 里记为 7。
+
+#### k_sensor_hdr_mode
+
+**描述**
+
+传感器侧 HDR 工作方式，保存在 `k_sensor_mode.hdr_mode`。
+
+**语法**
+
+```c
+typedef enum {
+    SENSOR_MODE_LINEAR,
+    SENSOR_MODE_HDR_STITCH,
+    SENSOR_MODE_HDR_NATIVE,
+} k_sensor_hdr_mode;
+```
+
+**成员**
+
+| 成员名称 | 描述 |
+| --- | --- |
+| `SENSOR_MODE_LINEAR` | 线性模式，单次曝光 |
+| `SENSOR_MODE_HDR_STITCH` | 多曝光经虚拟通道输出，由 ISP stitching 合成。当前 IMX415、IMX335 HDR 模式使用该值 |
+| `SENSOR_MODE_HDR_NATIVE` | 传感器内部合成 HDR。当前驱动未使用 |
+
+#### k_sensor_stitching_mode
+
+**描述**
+
+`SENSOR_MODE_HDR_STITCH` 下的拼接方式，保存在 `k_sensor_mode.stitching_mode`。
+
+**语法**
+
+```c
+typedef enum {
+    SENSOR_STITCHING_DUAL_DCG        = 0, /**< dual DCG mode 3x12-bit */
+    SENSOR_STITCHING_3DOL            = 1, /**< dol3 frame 3x12-bit */
+    SENSOR_STITCHING_LINEBYLINE      = 2, /**< 3x12-bit line by line without waiting */
+    SENSOR_STITCHING_16BIT_COMPRESS  = 3, /**< 16-bit compressed data + 12-bit RAW */
+    SENSOR_STITCHING_DUAL_DCG_NOWAIT = 4, /**< 2x12-bit dual DCG without waiting */
+    SENSOR_STITCHING_2DOL            = 5, /**< dol2 frame or 1 CG+VS sx12-bit RAW */
+    SENSOR_STITCHING_L_AND_S         = 6, /**< L+S 2x12-bit RAW */
+    SENSOR_STITCHING_4DOL            = 7, /**< dol4 frame 3x12-bit */
+    SENSOR_STITCHING_MAX
+} k_sensor_stitching_mode;
+```
+
+**成员**
+
+| 成员名称 | 描述 |
+| --- | --- |
+| `SENSOR_STITCHING_L_AND_S` | 长帧 + 短帧。IMX415 1080p 2DOL 和 IMX335 2DOL 使用该值 |
+| `SENSOR_STITCHING_3DOL` | 长帧 + 短帧 + 极短帧。IMX335 3DOL 使用该值 |
+| 其余枚举 | 头文件保留的拼接方式，当前 IMX415 / IMX335 HDR 模式不使用 |
+
+#### k_vicap_hdr_mode
+
+**描述**
+
+VICAP 收到的 HDR 帧组织方式，保存在 `k_vicap_sensor_info.hdr_mode`。
+
+**语法**
+
+```c
+typedef enum {
+    VICAP_VCID_HDR_2FRAME = 0,
+    VICAP_VCID_HDR_3FRAME = 1,
+    VICAP_SONY_HDR_3FRAME = 2,
+    VICAP_SONY_HDR_2FRAME = 3,
+    VICAP_LINERA_MODE     = 4,
+} k_vicap_hdr_mode;
+```
+
+**成员**
+
+| 成员名称 | 描述 |
+| --- | --- |
+| `VICAP_VCID_HDR_2FRAME` | 两帧虚拟通道 HDR。VC0 为长曝光，VC1 为短曝光 |
+| `VICAP_VCID_HDR_3FRAME` | 三帧虚拟通道 HDR。VC0 / VC1 / VC2 分别为长、短、极短曝光 |
+| `VICAP_SONY_HDR_3FRAME` | Sony 行信息 3 帧 HDR。当前传感器模式未使用 |
+| `VICAP_SONY_HDR_2FRAME` | Sony 行信息 2 帧 HDR。当前传感器模式未使用 |
+| `VICAP_LINERA_MODE` | 线性模式 |
+
+#### 曝光帧下标
+
+`k_sensor_gain.gain[4]` 和 `k_sensor_intg_time.intg_time[4]` 用同一组下标。宏定义在 `k_sensor_comm.h`。
+
+| 宏 | 值 | 含义 |
+| --- | --- | --- |
+| `SENSOR_LINEAR_PARAS` | 0 | 线性模式 |
+| `SENSOR_DUAL_EXP_L_PARAS` | 0 | 2 帧 HDR 长曝光 |
+| `SENSOR_DUAL_EXP_S_PARAS` | 1 | 2 帧 HDR 短曝光 |
+| `SENSOR_TRI_EXP_L_PARAS` | 0 | 3 帧 HDR 长曝光 |
+| `SENSOR_TRI_EXP_S_PARAS` | 1 | 3 帧 HDR 短曝光 |
+| `SENSOR_TRI_EXP_VS_PARAS` | 2 | 3 帧 HDR 极短曝光 |
+
+读回时，`k_sensor_ae_info` 的 `cur_long_*` 对应下标 0，`cur_*` 对应下标 1，`cur_vs_*` 对应下标 2。
+
+**选择 HDR 模式**
+
+`kd_mpi_sensor_adapt_get()` 和 `kd_mpi_sensor_adapt_get_ex()` 只在 `VICAP_LINERA_MODE` 里按分辨率、帧率和 lane 匹配。同分辨率的 HDR 条目不会被这两支探测接口选中。
+
+按类型取 HDR 配置：
+
+```c
+k_vicap_sensor_info info;
+
+k_s32 ret = kd_mpi_vicap_get_sensor_info(
+    IMX415_MIPI_CSI0_2LANE_1920X1080_30FPS_12BIT_HDR2, &info);
+if (ret == 0) {
+    /* info.hdr_mode == VICAP_VCID_HDR_2FRAME
+     * info.width / info.height / info.fps / info.sensor_type 填入 k_vicap_dev_attr.sensor_info
+     */
+}
+```
+
+板端也可以先执行 `list_sensor` 得到类型号，再用 `sample_vicap_sensor -c 20 -s 0 -stype <id>` 启动。`-stype` 会忽略 `-width`、`-height`、`-fps` 和 `-lane`。
+
+**设置曝光和增益**
+
+手动调节前关闭 AE（`pipe_ctrl.bits.ae_enable = 0`）。积分时间单位是秒，驱动会按当前模式的行时间和 DOL 约束把超出范围的值夹到合法行数。
+
+IMX415 2DOL 的长曝光和短曝光、长增益和短增益分别写入。设置之后 `ae_info.hdr_ratio` 更新为四舍五入后的 `(长曝光 × 长增益) / (短曝光 × 短增益)`。
+
+```c
+k_sensor_intg_time time = {0};
+k_sensor_gain gain = {0};
+
+time.intg_time[SENSOR_DUAL_EXP_L_PARAS] = 0.010f;     /* 长曝光 10 ms */
+time.intg_time[SENSOR_DUAL_EXP_S_PARAS] = 0.000625f;  /* 短曝光 0.625 ms */
+kd_mpi_sensor_intg_time_set(fd, time);
+
+gain.gain[SENSOR_DUAL_EXP_L_PARAS] = 4.0f;
+gain.gain[SENSOR_DUAL_EXP_S_PARAS] = 4.0f;
+kd_mpi_sensor_again_set(fd, gain);
+
+kd_mpi_sensor_intg_time_get(fd, &time);
+kd_mpi_sensor_again_get(fd, &gain);
+```
+
+IMX335 2DOL / 3DOL 只根据下标 0 的长曝光计算其余帧：短曝光约为长曝光的 1/16，3DOL 的极短曝光再约为短曝光的 1/16。模拟增益只有一组寄存器，短帧和极短帧跟随长帧。下标 1、2 的写入值不单独生效，读回仍按上表的下标返回各帧结果。
+
+各帧上下限在 `kd_mpi_sensor_mode_get()` 返回的 `ae_info` 里：长帧用 `min_long_integraion_time` / `max_long_integraion_time`，短帧用 `min_integraion_time` / `max_integraion_time`，极短帧用 `min_vs_integraion_time` / `max_vs_integraion_time`。`kd_mpi_sensor_get_exposure_time_range()` 只返回短帧那一组，单位是微秒。
+
+**返回值**
+
+上列接口的返回值与各自原条目一致：`0` 为成功，非 `0` 为失败。当前模式不是该传感器驱动支持的 HDR 拼接方式时，曝光和增益接口返回失败。
+
+**需求**
+
+- 头文件：`mpi_sensor_api.h`、`k_sensor_comm.h`、`k_vicap_comm.h`；按类型查询时还包括 `mpi_vicap_api.h`
+- 库文件：`libsensor.a`
+
+**注意事项**
+
+- HDR 传感器必须绑定到 DVP 端口 0。默认端口 0 对应 CSI0。CSI1 / CSI2 上的 IMX415 HDR 需要先改端口映射，见 [VICAP](vicap.md) 中 `k_vicap_vi_dvp_port` 的说明。
+- HDR 模式下关闭 3DNR（`pipe_ctrl.bits.dnr3_enable = 0`）。`sample_vicap_sensor` 在 HDR 类型上会自动关掉 DNR3。
+- IMX415 HDR 的数字增益接口只记录 AE 下发的值，传感器侧不写数字增益寄存器。
+- 打开 AE 时由 AE 写各帧曝光和增益。应用若要固定曝光，保持 AE 关闭。
+
 ## 典型使用流程
 
 ```c
@@ -1380,7 +1580,9 @@ kd_mpi_sensor_close(fd);
 
 - **调用顺序**：建议按照 上电 → 初始化 → 配置 → 使能流 的顺序调用。
 
-- **参数范围**：设置增益、曝光等参数前，建议先调用对应的 `get_*_range()` 接口获取有效范围。
+- **参数范围**：设置增益、曝光等参数前，建议先调用对应的 `get_*_range()` 接口获取有效范围。HDR 各帧的上下限见 [HDR](#hdr)。
+
+- **HDR**：同分辨率的 HDR 模式不会被 `kd_mpi_sensor_adapt_get()` 自动选中，需要按传感器类型指定。曝光和增益用数组下标区分长帧、短帧和极短帧。
 
 - **传感器差异**：不同传感器支持的功能和参数范围可能不同，具体能力由驱动决定。
 

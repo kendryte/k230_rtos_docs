@@ -7,14 +7,16 @@ The current SDK includes built-in driver support for multiple image sensor model
 | GC2093 | 1920x1080@30、1920x1080@60、1280x960@90、1280x720@90 |
 | OV5647 | 2592x1944@15、1920x1080@30、1280x960@45、1280x720@60、640x480@90、640x480@60 |
 | IMX290 | 1920x1080@30 |
-| IMX335 | 1920x1080@30（2-lane）、2592x1944@30（2-lane / 4-lane；4-lane requires `CSI0 LANE NUM=4LANE` and enabling `Enable 4LANE Configure`） |
-| IMX415 | 3840x2160@30（4-lane only；requires `CSI0 LANE NUM=4LANE`） |
+| IMX335 | 1920x1080@30（2-lane）、2592x1944@30（2-lane / 4-lane）；4-lane HDR: 2592x1944 2DOL@25、3DOL@7.5. 4-lane and HDR are CSI0 only; requires `CSI0 LANE NUM=4LANE` and enabling `Enable 4LANE Configure` |
+| IMX415 | 2-lane: 3840x2160@15、3840x2160@25、3840x2160@30、1920x1080@30、1280x720@30、1920x1080@30 HDR 2DOL (RAW12); 4-lane: 3840x2160@30 (CSI0 only; requires `CSI0 LANE NUM=4LANE` and enabling `Enable 4LANE Configure`) |
 | IMX675 | 2592x1944@30 |
 | SC130GS | 1280x1024@90（MONO） |
 | SC132GS | 1080x1280@120、640x480@240（MONO） |
 | XS9950 | 1280x720@25（YUV422） |
 | BF3238 | 1920x1080@30、1280x960@30 |
 | OV13850 | 3840x2160@7（2-lane）；4-lane: 3840x2160@27、1920x1080@30、1920x1080@60、2112x1568@30、2112x1568@60（requires `CSI0 LANE NUM=4LANE` and enabling `Enable 4LANE Configure`） |
+| OV9732 | 1280x720@30（1-lane RAW10, IR). Visible only in the menuconfig of `BOARD_K230_EVB` / `BOARD_K230D_EVB` |
+| OV9286 | 1280x720@30、1280x720@60（2-lane RAW10, MONO). Visible only in the menuconfig of `BOARD_K230_EVB` / `BOARD_K230D_EVB` |
 
 ```{note}
 - Support list will be continuously updated as code overlaps; on-device based on `list_sensor` output

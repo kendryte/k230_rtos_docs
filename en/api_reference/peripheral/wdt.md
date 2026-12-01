@@ -2,7 +2,7 @@
 
 ## Overview
 
-The K230 integrates an internal Watchdog Timer used to monitor system running status. When the system experiences an abnormality and fails to "feed the dog" in time, the watchdog will trigger a system reset to prevent system crashes. The watchdog timeout duration is configurable, supporting start, stop, and feed operations.
+The K230 has a hardware watchdog timer (WDT). Once started, it resets the system if the software does not feed it before the configured timeout expires. The API provides operations to configure, start, stop, and feed the watchdog.
 
 ## API Reference
 
@@ -10,7 +10,7 @@ The K230 integrates an internal Watchdog Timer used to monitor system running st
 
 **Description**
 
-Set the guard dog timeout.
+Set the watchdog timeout.
 
 **Syntax**
 
@@ -35,7 +35,7 @@ int wdt_set_timeout(uint32_t timeout_sec);
 
 **Description**
 
-Get the current guard dog timeout settings.
+Get the current watchdog timeout.
 
 **Syntax**
 
@@ -58,7 +58,7 @@ None.
 
 **Description**
 
-Starts the door dog. The dog needs to be fed regularly after the start, otherwise the system will be reset after the time.
+Start the watchdog. Call `wdt_feed()` before each timeout expires to avoid a system reset.
 
 **Syntax**
 
@@ -104,7 +104,7 @@ None.
 
 **Description**
 
-Feeding dogs, refreshing door dog timers, preventing system resets.
+Feed the watchdog to restart its countdown and prevent a timeout reset.
 
 **Syntax**
 

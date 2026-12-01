@@ -285,7 +285,7 @@ The trained model needs to be converted into an onnx model or tflite model, prep
 
 After training, we obtain an ONNX model file. However, this model cannot be run directly on K230 using the KPU, because the KPU only supports the Kmodel format.
 
-So we're going to use a compiler called ncase to "transform" the ONNX model to Kmodel so KPU can understand and run it.
+Use the nncase compiler to convert the ONNX model to a `kmodel` for inference on the K230.
 
 Let's briefly get to know this key tool — nncase!
 
@@ -1900,7 +1900,7 @@ Which specific preprocessing methods to use should be configured to match the **
 
 #### Introduction to the ai2d Module
 
-In RT-Smart programs, common image pre-processing operations usually pass `Nncese. ai2d_builder` The module is accelerated by hardware. It supports five major pre-treatment methods, including:
+In RT-Smart applications, nncase's `ai2d_builder` configures hardware-accelerated image preprocessing. It supports five operations:
 
 - **Resize**
 - **Crop**
@@ -2539,11 +2539,11 @@ Next, you can boldly try the deployment process, feel the running effect of K230
 
 #### yolo compilation
 
-Navigate to the `src/rtsmart/examples/ai/yolo` directory and execute `build_app.sh`. The compiled firmware is in the `k230_bin` directory.
+Run `build_app.sh` in `src/rtsmart/examples/ai/yolo`. The build places the YOLO executable in `k230_bin`.
 
 #### Model File Copy
 
-Virtual U-disk can be found on disks after burning the fire. `CanMV`, Disk is divided `/sdcard` and `/data` Two subsectors. They'll be converted. `kmodel` and compilation and translation `elf file` and test pictures, tag files (txt formatting, with each line indicating a class) to be copied to a directory on development board.
+After flashing the firmware and powering on the board, look for the virtual USB drive named `CanMV`. It exposes the board's `/sdcard` and `/data` partitions. Copy the converted `kmodel`, compiled ELF executable, test images, and labels text file (one class per line) to a directory on the board.
 
 #### Image Recognition Command
 
@@ -2661,11 +2661,11 @@ cd ../../
 
 ##### yolo Compilation
 
-Enter the `src/rtsmart/examples/ai/yolo` directory, execute `build_app.sh`, and the compiled firmware is generated in the `k230_bin` directory.
+Run `build_app.sh` in `src/rtsmart/examples/ai/yolo`. The build places the YOLO executable in `k230_bin`.
 
 ##### Model File Copy
 
-Virtual U-disk can be found on disks after burning the fire. `CanMV`, Disk is divided `/sdcard` and `/data` Two subsectors. They'll be converted. `kmodel` and compilation and translation `elf file` and test pictures, tag files (txt formatting, with each line indicating a class) to be copied to a directory on development board.
+After flashing the firmware and powering on the board, look for the virtual USB drive named `CanMV`. It exposes the board's `/sdcard` and `/data` partitions. Copy the converted `kmodel`, compiled ELF executable, test images, and labels text file (one class per line) to a directory on the board.
 
 ##### YOLO Module
 
@@ -2815,11 +2815,11 @@ cd ../../
 
 ##### yolo Compilation
 
-Go to the `src/rtsmart/examples/ai/yolo` directory and execute `build_app.sh`. The compiled firmware is generated in the `k230_bin` directory.
+Run `build_app.sh` in `src/rtsmart/examples/ai/yolo`. The build places the YOLO executable in `k230_bin`.
 
 ##### Model File Copy
 
-Virtual U-disk can be found on disks after burning the fire. `CanMV`, Disk is divided `/sdcard` and `/data` Two subsectors. They'll be converted. `kmodel` and compilation and translation `elf file` and test pictures, tag files (txt formatting, with each line indicating a class) to be copied to a directory on development board.
+After flashing the firmware and powering on the board, look for the virtual USB drive named `CanMV`. It exposes the board's `/sdcard` and `/data` partitions. Copy the converted `kmodel`, compiled ELF executable, test images, and labels text file (one class per line) to a directory on the board.
 
 ##### YOLO Module
 
@@ -2965,11 +2965,11 @@ cd ../../
 
 ##### YOLO Compilation
 
-Enter the `src/rtsmart/examples/ai/yolo` directory and execute `build_app.sh`. The compiled firmware is in the `k230_bin` directory.
+Run `build_app.sh` in `src/rtsmart/examples/ai/yolo`. The build places the YOLO executable in `k230_bin`.
 
 ##### Copying Model Files
 
-Virtual U-disk can be found on disks after burning the fire. `CanMV`, Disk is divided `/sdcard` and `/data` Two subsectors. They'll be converted. `kmodel` and compilation and translation `elf file` and test pictures, tag files (txt formatting, with each line indicating a class) to be copied to a directory on development board.
+After flashing the firmware and powering on the board, look for the virtual USB drive named `CanMV`. It exposes the board's `/sdcard` and `/data` partitions. Copy the converted `kmodel`, compiled ELF executable, test images, and labels text file (one class per line) to a directory on the board.
 
 ##### YOLO Module
 
@@ -3115,11 +3115,11 @@ cd ../../
 
 ##### yolo Compilation
 
-Enter the `src/rtsmart/examples/ai/yolo` directory and execute `build_app.sh`. The compiled firmware is generated in the `k230_bin` directory.
+Run `build_app.sh` in `src/rtsmart/examples/ai/yolo`. The build places the YOLO executable in `k230_bin`.
 
 ##### Model File Copy
 
-Virtual U-disk can be found on disks after burning the fire. `CanMV`, Disk is divided `/sdcard` and `/data` Two subsectors. They'll be converted. `kmodel` and compilation and translation `elf file` and test pictures, tag files (txt formatting, with each line indicating a class) to be copied to a directory on development board.
+After flashing the firmware and powering on the board, look for the virtual USB drive named `CanMV`. It exposes the board's `/sdcard` and `/data` partitions. Copy the converted `kmodel`, compiled ELF executable, test images, and labels text file (one class per line) to a directory on the board.
 
 ##### YOLO Module
 
@@ -3278,7 +3278,7 @@ The compilation product is in the `k230_bin` directory.
 
 **On-board Deployment**:
 
-You'll get it.`elf file`,  Font files and mapping training platform received `kmodel`, `deploy_config.json` and a copy of the test picture to a directory on the development board, run the command:
+Copy the compiled ELF executable, font files, the `kmodel` and `deploy_config.json` from the online training platform, and the test image to a directory on the board. Then run the command for your task:
 
 ```shell
 # Classification-video inference; press `q` and Enter to exit video inference
@@ -3402,7 +3402,7 @@ AI Cube contains 5 function pages. The "Project" page mainly implements project 
 
 ##### Creating a Dataset
 
-Organises the data set according to the different data set formats of the task.`Project Page` Click on the new item to view, and we provide examples of data sets for different tasks under the `example_dataset` directory; and use these examples to create examples under the `example_projects` directory.
+Organize your dataset in the format required by the task. On the Project page, select New Project to view the requirements. The `example_dataset` directory contains sample datasets for each task, and `example_projects` contains projects created from those datasets.
 
 The corresponding relationships between the example datasets of different tasks and the example tasks are as follows:
 
@@ -3417,17 +3417,17 @@ The corresponding relationships between the example datasets of different tasks 
 | multilabel2000 | Multi-label Classification | Natural scenery multi-label classification scenario |
 | bottle | Anomaly Detection | Bottle mouth anomaly detection scenario |
 
-You can use the sample data set we're providing, or you can use it yourself.`New Project Interface` The corresponding task format organises your datasets. Most of the problems encountered by AICube are data problems. We have only checked the catalogue structure of the datasets, not the label information inside the data. Please process the data carefully.
+Use a sample dataset or organize your own according to the format shown for your task in the New Project dialog. AICube checks the dataset directory structure but does not validate the annotations.
 
 ##### Creating a Project
 
-Enter `Project Page` And...------- click.`New Item` buttons - - >Select Task Type - >Import Datasets - >Set Items' Storage Path - >Name of Add Items - > Created Item.
+On the Project page, select New Project. Choose the task type, import the dataset, select a location for the project, enter its name, and create the project.
 
 The new project interface is shown in the figure below:
 
 ![New Project](https://www.kendryte.com/api/post/attachment?id=621)
 
-Once the new project is finished, it will jump to `Image Page`, You can see the details of your dataset.`Split Pages`, You can split the data sets according to a custom scale and see the statistical information about the splits.
+After you create the project, AICube opens the Image page, where you can inspect the dataset. On the Split page, you can set your own split ratios and view statistics for each split.
 
 ##### Starting Training
 
@@ -3557,7 +3557,7 @@ The compiled artifacts are in the `k230_bin` directory.
 
 **On-board Deployment**:
 
-You'll get it.`elf file`,  Font files and AICube training projects `kmodel`, `deploy_config.json` and a copy of the test picture to a directory on the development board, run the command:
+Copy the compiled ELF executable, font files, the `kmodel` and `deploy_config.json` from the AICube project, and the test image to a directory on the board. Then run the command for your task:
 
 ```shell
 # Classification - video inference; press `q` and Enter to exit video inference

@@ -22,7 +22,7 @@ If you want to see the full instructions, please go to the user guide:
 - Available network (for `repo sync` and toolchain download)
 
 ```{warning}
-If using an external USB-to-serial module to connect to the board's UART, first read [Serial Levels and Interface Module Safety](./app_develop_guide/peripheral/uart.md). The board's I/O voltage level must match either 1.8 V or 3.3 V. Using 5 V signals and inferior CH340G modules shown in the images in the document is prohibited.
+Before connecting an external USB-to-serial adapter to the board's UART, read the [UART wiring and safety guidance](./app_develop_guide/peripheral/uart.md). The adapter's TX/RX logic levels must match the board's UART I/O voltage (1.8 V or 3.3 V, depending on the board and pins). Do not connect 5 V signals or use the specific CH340G module pictured in that guide.
 ```
 
 ## 15-Minute Onboarding Path

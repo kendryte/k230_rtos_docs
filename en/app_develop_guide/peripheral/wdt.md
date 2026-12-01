@@ -12,7 +12,7 @@ Source location: `src/rtsmart/examples/peripheral/wdt/test_wdt.c`
 - Start WDT and periodically call `wdt_feed()`
 - On Ctrl+C exit:
   - By default, execute `wdt_stop()`
-  - If `--no-stop` is passed, only feed the dog before exit without stopping
+  - If `--no-stop` is passed, feed the watchdog once before exiting and leave it running
 
 ## Key Interfaces
 

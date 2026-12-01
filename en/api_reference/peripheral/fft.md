@@ -61,7 +61,7 @@ int drv_fft_open(drv_fft_inst_t **inst);
 
 **Notes**
 
-- On success, `drv_fft_close()` must be called in pairs to release the instance.
+- Pair each successful `drv_fft_open()` call with a call to `drv_fft_close()` to release the instance.
 - Opening fails if `/dev/fft` does not exist or the driver has not been initialized.
 - The current implementation preallocates the input/output MMZ buffers during opening, with both defaulting to the capacity required for the maximum FFT scenario.
 

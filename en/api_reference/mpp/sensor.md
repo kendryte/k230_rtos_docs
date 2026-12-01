@@ -4,6 +4,8 @@
 
 The Sensor API is used to open, power on, initialize, switch modes, read and write registers, and adjust runtime parameters for image sensor devices. This group of interfaces primarily corresponds to the sensor driver control plane and is typically used together with VICAP and ISP.
 
+HDR multi-exposure has no separate switch function. After the application selects DOL mode based on the sensor type, exposure and gain still call the existing interfaces, using array indices to distinguish long, short, and ultra-short frames. See [HDR](#hdr).
+
 The current API header is located at `src/rtsmart/mpp/userapps/api/mpi_sensor_api.h`, and the related data type definitions are located in `k_sensor_comm.h` and `k_vicap_comm.h`.
 
 ## Code Location
@@ -79,6 +81,10 @@ The current API header is located at `src/rtsmart/mpp/userapps/api/mpi_sensor_ap
 - [kd_mpi_sensor_get_exposure_time_range](#kd_mpi_sensor_get_exposure_time_range)
 - [kd_mpi_sensor_get_gain_range](#kd_mpi_sensor_get_gain_range)
 - [kd_mpi_sensor_get_focus_caps](#kd_mpi_sensor_get_focus_caps)
+
+### HDR
+
+- [HDR](#hdr)
 
 ## API Reference
 
@@ -583,12 +589,13 @@ k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain);
 
 - The gain value must be within the range supported by the sensor
 - It is recommended to first call `kd_mpi_sensor_get_gain_range()` to obtain the range
+- In linear mode, write `gain.gain[SENSOR_LINEAR_PARAS]`. For the indices of each exposure frame in HDR, see [HDR](#hdr)
 
 **Example**
 
 ```c
-k_sensor_gain gain;
-gain.gain[0] = 2.0f;  // Set the gain to 2.0
+k_sensor_gain gain = {0};
+gain.gain[SENSOR_LINEAR_PARAS] = 2.0f;
 k_s32 ret = kd_mpi_sensor_again_set(fd, gain);
 ```
 
@@ -698,14 +705,15 @@ k_s32 kd_mpi_sensor_intg_time_set(k_s32 fd, k_sensor_intg_time time);
 
 **Notes**
 
-- The integration time must be within the range supported by the sensor
+- The integration time must be within the range supported by the sensor, in seconds
 - It is recommended to first call `kd_mpi_sensor_get_exposure_time_range()` to obtain the range
+- In linear mode, write `time.intg_time[SENSOR_LINEAR_PARAS]`. For the indices of the exposure frames in HDR, see [HDR](#hdr)
 
 **Example**
 
 ```c
-k_sensor_intg_time time;
-time.intg_time[0] = 0.01f;  // 10ms
+k_sensor_intg_time time = {0};
+time.intg_time[SENSOR_LINEAR_PARAS] = 0.01f;  // 10ms
 k_s32 ret = kd_mpi_sensor_intg_time_set(fd, time);
 ```
 
@@ -1337,6 +1345,198 @@ k_s32 kd_mpi_adapt_sensor_get(k_vicap_adapt_id *csi0_adapt_id, k_vicap_adapt_id 
 
 To detect using a specified configuration, use `kd_mpi_sensor_adapt_get()` or `kd_mpi_sensor_adapt_get_ex()`.
 
+<a id="hdr"></a>
+
+### HDR
+
+**Description**
+
+HDR enables the sensor to output multiple exposures simultaneously, with ISP stitching combining them into an image with a wider dynamic range. The current driver uses virtual channel (VC) DOL: long exposure uses VC0, short exposure uses VC1, and the ultra-short exposure of 3DOL uses VC2.
+
+The application side selects the HDR mode according to `k_vicap_sensor_type`. After `kd_mpi_vicap_init()` encounters an HDR type with 2-frame or 3-frame VC, it enables ISP stitching, and `pipe_ctrl.bits.ahdr_enable` no longer needs to be set to 1. Exposure and gain continue to use the existing interfaces below, with array indices distinguishing the exposure frames:
+
+```c
+k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain);
+k_s32 kd_mpi_sensor_again_get(k_s32 fd, k_sensor_gain *gain);
+k_s32 kd_mpi_sensor_dgain_set(k_s32 fd, k_sensor_gain gain);
+k_s32 kd_mpi_sensor_dgain_get(k_s32 fd, k_sensor_gain *gain);
+k_s32 kd_mpi_sensor_intg_time_set(k_s32 fd, k_sensor_intg_time time);
+k_s32 kd_mpi_sensor_intg_time_get(k_s32 fd, k_sensor_intg_time *time);
+k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode);
+k_s32 kd_mpi_vicap_get_sensor_info(k_vicap_sensor_type sensor_type, k_vicap_sensor_info *sensor_info);
+```
+
+`kd_mpi_vicap_get_sensor_info()` is declared in `mpi_vicap_api.h` and implemented in the Sensor module. It retrieves a `k_vicap_sensor_info` containing `hdr_mode` by type.
+
+**Currently Supported Modes**
+
+| Sensor Type | Resolution / Frame Rate | Lane | Output | VICAP `hdr_mode` | `stitching_mode` |
+| --- | --- | --- | --- | --- | --- |
+| `IMX415_MIPI_CSI{0,1,2}_2LANE_1920X1080_30FPS_12BIT_HDR2` | 1920x1080@30 | 2-lane, CSI0/1/2 | RAW12, VC0 long / VC1 short | `VICAP_VCID_HDR_2FRAME` | `SENSOR_STITCHING_L_AND_S` |
+| `IMX335_MIPI_CSI0_4LANE_2592X1944_25FPS_10BIT_2DOL` | 2592x1944@25 | 4-lane, CSI0 only | RAW10, VC0 long / VC1 short | `VICAP_VCID_HDR_2FRAME` | `SENSOR_STITCHING_L_AND_S` |
+| `IMX335_MIPI_CSI0_4LANE_2592X1944_7P5FPS_10BIT_3DOL` | 2592x1944@7.5 | 4-lane, CSI0 only | RAW10, VC0 long / VC1 short / VC2 ultra-short | `VICAP_VCID_HDR_3FRAME` | `SENSOR_STITCHING_3DOL` |
+
+The type number varies with menuconfig. Use the board-side `list_sensor` as the authoritative source. The 4-lane and HDR configurations for IMX335 require `CSI0 LANE NUM=4LANE` and enabling `Enable 4LANE Configure`. 3DOL is recorded as 7 in `k_vicap_sensor_info.fps`.
+
+#### k_sensor_hdr_mode
+
+**Description**
+
+The sensor-side HDR operating mode, stored in `k_sensor_mode.hdr_mode`.
+
+**Syntax**
+
+```c
+typedef enum {
+    SENSOR_MODE_LINEAR,
+    SENSOR_MODE_HDR_STITCH,
+    SENSOR_MODE_HDR_NATIVE,
+} k_sensor_hdr_mode;
+```
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `SENSOR_MODE_LINEAR` | Linear mode with a single exposure |
+| `SENSOR_MODE_HDR_STITCH` | Multiple exposures are output through virtual channels and composited by ISP stitching. The current HDR modes of IMX415 and IMX335 use this value |
+| `SENSOR_MODE_HDR_NATIVE` | HDR composited internally by the sensor. Not currently used by the driver |
+
+#### k_sensor_stitching_mode
+
+**Description**
+
+The stitching mode under `SENSOR_MODE_HDR_STITCH`, stored in `k_sensor_mode.stitching_mode`.
+
+**Syntax**
+
+```c
+typedef enum {
+    SENSOR_STITCHING_DUAL_DCG        = 0, /**< dual DCG mode 3x12-bit */
+    SENSOR_STITCHING_3DOL            = 1, /**< dol3 frame 3x12-bit */
+    SENSOR_STITCHING_LINEBYLINE      = 2, /**< 3x12-bit line by line without waiting */
+    SENSOR_STITCHING_16BIT_COMPRESS  = 3, /**< 16-bit compressed data + 12-bit RAW */
+    SENSOR_STITCHING_DUAL_DCG_NOWAIT = 4, /**< 2x12-bit dual DCG without waiting */
+    SENSOR_STITCHING_2DOL            = 5, /**< dol2 frame or 1 CG+VS sx12-bit RAW */
+    SENSOR_STITCHING_L_AND_S         = 6, /**< L+S 2x12-bit RAW */
+    SENSOR_STITCHING_4DOL            = 7, /**< dol4 frame 3x12-bit */
+    SENSOR_STITCHING_MAX
+} k_sensor_stitching_mode;
+```
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `SENSOR_STITCHING_L_AND_S` | Long frame + short frame. IMX415 1080p 2DOL and IMX335 2DOL use this value |
+| `SENSOR_STITCHING_3DOL` | Long frame + short frame + ultra-short frame. IMX335 3DOL uses this value |
+| Other enumerations | Stitching modes reserved in the header, currently unused by the IMX415 / IMX335 HDR modes |
+
+#### k_vicap_hdr_mode
+
+**Description**
+
+The HDR frame organization received by VICAP, stored in `k_vicap_sensor_info.hdr_mode`.
+
+**Syntax**
+
+```c
+typedef enum {
+    VICAP_VCID_HDR_2FRAME = 0,
+    VICAP_VCID_HDR_3FRAME = 1,
+    VICAP_SONY_HDR_3FRAME = 2,
+    VICAP_SONY_HDR_2FRAME = 3,
+    VICAP_LINERA_MODE     = 4,
+} k_vicap_hdr_mode;
+```
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| `VICAP_VCID_HDR_2FRAME` | Two-frame virtual channel HDR. VC0 is the long exposure and VC1 is the short exposure |
+| `VICAP_VCID_HDR_3FRAME` | Three-frame virtual channel HDR. VC0 / VC1 / VC2 are the long, short, and ultra-short exposures, respectively |
+| `VICAP_SONY_HDR_3FRAME` | Sony line information 3-frame HDR. Not used in the current sensor mode |
+| `VICAP_SONY_HDR_2FRAME` | Sony line information 2-frame HDR. Not used in the current sensor mode |
+| `VICAP_LINERA_MODE` | Linear mode |
+
+#### Exposure frame indices
+
+`k_sensor_gain.gain[4]` and `k_sensor_intg_time.intg_time[4]` use the same set of indices. The macros are defined in `k_sensor_comm.h`.
+
+| Macro | Value | Meaning |
+| --- | --- | --- |
+| `SENSOR_LINEAR_PARAS` | 0 | Linear mode |
+| `SENSOR_DUAL_EXP_L_PARAS` | 0 | 2-frame HDR long exposure |
+| `SENSOR_DUAL_EXP_S_PARAS` | 1 | 2-frame HDR short exposure |
+| `SENSOR_TRI_EXP_L_PARAS` | 0 | 3-frame HDR long exposure |
+| `SENSOR_TRI_EXP_S_PARAS` | 1 | 3-frame HDR short exposure |
+| `SENSOR_TRI_EXP_VS_PARAS` | 2 | 3-frame HDR very short exposure |
+
+When read back, `cur_long_*` in `k_sensor_ae_info` corresponds to index 0, `cur_*` corresponds to index 1, and `cur_vs_*` corresponds to index 2.
+
+**Selecting an HDR mode**
+
+`kd_mpi_sensor_adapt_get()` and `kd_mpi_sensor_adapt_get_ex()` match only by resolution, frame rate, and lane within `VICAP_LINERA_MODE`. HDR entries with the same resolution will not be selected by these two detection interfaces.
+
+Obtain the HDR configuration by type:
+
+```c
+k_vicap_sensor_info info;
+
+k_s32 ret = kd_mpi_vicap_get_sensor_info(
+    IMX415_MIPI_CSI0_2LANE_1920X1080_30FPS_12BIT_HDR2, &info);
+if (ret == 0) {
+    /* info.hdr_mode == VICAP_VCID_HDR_2FRAME
+     * Fill info.width / info.height / info.fps / info.sensor_type into k_vicap_dev_attr.sensor_info
+     */
+}
+```
+
+On the board, you can also run `list_sensor` first to obtain the type number, then start it using `sample_vicap_sensor -c 20 -s 0 -stype <id>`. `-stype` ignores `-width`, `-height`, `-fps`, and `-lane`.
+
+**Setting exposure and gain**
+
+Disable AE (`pipe_ctrl.bits.ae_enable = 0`) before manual adjustment. The integration time is measured in seconds, and the driver clamps values outside the range to valid line counts based on the line time and DOL constraints of the current mode.
+
+For IMX415 2DOL, the long exposure and short exposure, as well as the long gain and short gain, are written separately. After setting, `ae_info.hdr_ratio` is updated to the rounded value of `(long exposure × long gain) / (short exposure × short gain)`.
+
+```c
+k_sensor_intg_time time = {0};
+k_sensor_gain gain = {0};
+
+time.intg_time[SENSOR_DUAL_EXP_L_PARAS] = 0.010f;     /* Long exposure 10 ms */
+time.intg_time[SENSOR_DUAL_EXP_S_PARAS] = 0.000625f;  /* Short exposure 0.625 ms */
+kd_mpi_sensor_intg_time_set(fd, time);
+
+gain.gain[SENSOR_DUAL_EXP_L_PARAS] = 4.0f;
+gain.gain[SENSOR_DUAL_EXP_S_PARAS] = 4.0f;
+kd_mpi_sensor_again_set(fd, gain);
+
+kd_mpi_sensor_intg_time_get(fd, &time);
+kd_mpi_sensor_again_get(fd, &gain);
+```
+
+For IMX335 2DOL / 3DOL, the remaining frames are calculated only from the long exposure at index 0: the short exposure is approximately 1/16 of the long exposure, and the very short exposure in 3DOL is approximately 1/16 of the short exposure. There is only one set of analog gain registers, and the short and very short frames follow the long frame. Values written to indices 1 and 2 do not take effect individually, and readback still returns the result for each frame using the indices shown in the table above.
+
+The upper and lower limits for each frame are available in the `ae_info` returned by `kd_mpi_sensor_mode_get()`: `min_long_integraion_time` / `max_long_integraion_time` for the long frame, `min_integraion_time` / `max_integraion_time` for the short frame, and `min_vs_integraion_time` / `max_vs_integraion_time` for the very short frame. `kd_mpi_sensor_get_exposure_time_range()` returns only the short-frame set, in microseconds.
+
+**Return values**
+
+The return values of the interfaces listed above are consistent with their respective original entries: `0` indicates success, and a non-`0` value indicates failure. If the current mode is not an HDR stitching method supported by the sensor driver, the exposure and gain interfaces return a failure.
+
+**Requirements**
+
+- Header files: `mpi_sensor_api.h`, `k_sensor_comm.h`, `k_vicap_comm.h`; `mpi_vicap_api.h` is also required when querying by type
+- Library file: `libsensor.a`
+
+**Notes**
+
+- An HDR sensor must be bound to DVP port 0. Port 0 corresponds to CSI0 by default. IMX415 HDR on CSI1 / CSI2 requires the port mapping to be changed first. See the description of `k_vicap_vi_dvp_port` in [VICAP](vicap.md).
+- Disable 3DNR in HDR mode (`pipe_ctrl.bits.dnr3_enable = 0`). `sample_vicap_sensor` automatically disables DNR3 for HDR types.
+- The digital gain interface for IMX415 HDR only records the value issued by AE; it does not write the digital gain register on the sensor side.
+- When AE is enabled, AE writes the exposure and gain for each frame. If the application requires a fixed exposure, keep AE disabled.
+
 ## Typical Usage Workflow
 
 ```c
@@ -1380,7 +1580,9 @@ kd_mpi_sensor_close(fd);
 
 - **Call Order**: It is recommended to call the APIs in the order power on → initialize → configure → enable stream.
 
-- **Parameter Ranges**: Before setting parameters such as gain and exposure, it is recommended to call the corresponding `get_*_range()` API to obtain the valid ranges.
+- **Parameter Ranges**: Before setting parameters such as gain and exposure, it is recommended to call the corresponding `get_*_range()` API to obtain the valid ranges. For the upper and lower limits of each HDR frame, see [HDR](#hdr).
+
+- **HDR**: HDR modes with the same resolution are not automatically selected by `kd_mpi_sensor_adapt_get()`; they must be specified according to sensor type. Exposure and gain use array indices to distinguish long, short, and ultra-short frames.
 
 - **Sensor Differences**: Different sensors may support different features and parameter ranges. Their specific capabilities are determined by the driver.
 

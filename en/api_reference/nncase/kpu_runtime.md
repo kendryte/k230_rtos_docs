@@ -497,4 +497,4 @@ int main(int argc, char *argv[])
 }
 ```
 
-The above codes need to be compiled in a `k230 sdk` environment using a compilation tool to translate to the `elf` executable, and then copy to the development board.
+Build this example with the K230 SDK toolchain. Copy the resulting ELF executable to the development board and run it there.
