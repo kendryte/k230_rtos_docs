@@ -86,24 +86,29 @@ make
 
 ---
 
-### Q8：OTA 如何快速使用（简要）？
+### Q8：OTA v2 如何快速使用（简要）？
 
-可按下面最小流程上手：
+K230 OTA v2 支持 eMMC、SD 卡、SPI NOR 和 SPI NAND 四种介质，内置掉电安全乒乓元数据、PUFS 硬件验签、`WDT0` 试启动保护与自动回滚。可按下面最小流程上手：
 
-1. 在 PC 端构建得到 `*.kdimg` 升级包（位于 `output/<defconfig>/images/`）。
-1. 将 `*.kdimg` 传到设备文件系统（例如 `/data/update.kdimg`）。
-1. 在板端应用中调用 OTA 接口执行升级（示例测试命令）：
+1. 在 PC 端构建得到 `*_ota.kota` 升级包（位于 `output/<defconfig>/`），或通过 `tools/gen_ota_pkg.py` 打包签名。
+1. 将 `*.kota` 传到设备文件系统（例如 `/sdcard/update.kota`），或托管到 HTTP(S) 服务器配合 `ota_client.elf` 下载。
+1. 在板端执行升级并重启（本地 CLI 示例）：
 
 ```bash
-test_ota /data/update.kdimg
+/sdcard/app/examples/peripheral/ota.elf flash /sdcard/update.kota
+/sdcard/app/examples/peripheral/ota.elf reboot
 ```
 
-1. 看到升级成功日志后重启，确认是否正常进入新版本。
+1. 重启进入新槽位试启动（`TRIAL`）后，在 `CONFIG_OTA_CONFIRM_TIMEOUT_SEC`（默认 120 秒）内确认启动，否则 3 次未确认将自动回滚：
+
+```bash
+ota_confirm
+```
 
 **注意**：
 
-- OTA 依赖 `*.kdimg`，不是 `*.img`。
-- 生产场景建议在应用层增加升级包签名/来源校验、断电恢复与回滚策略。
+- OTA v2 推荐使用 `*_ota.kota` 签名升级包（同时向后兼容旧版 `*.kdimg`，不支持 `*.img`）。
+- 生产环境建议通过 `CONFIG_OTA_PUBKEY_FILE` 与 `CONFIG_OTA_REQUIRE_SIGNATURE=y` 强制启用 PUFS 签名校验和防回滚索引。
 
 完整机制与接口说明见：[`advanced_development_guide/how_to_use_k230_ota.md`](./advanced_development_guide/how_to_use_k230_ota.md)
 

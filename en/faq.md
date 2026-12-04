@@ -86,24 +86,29 @@ Reference: [`userguide/how_to_flash.md`](./userguide/how_to_flash.md)
 
 ---
 
-### Q8: How to quickly get started with OTA (brief)?
+### Q8: How to quickly use OTA v2 (brief)?
 
-You can get started with the following minimal process:
+K230 OTA v2 supports four media types: eMMC, SD card, SPI NOR, and SPI NAND. It features power-loss-safe ping-pong metadata, PUFS hardware signature verification, `WDT0` trial-boot protection, and automatic rollback. You can get started with the following minimal workflow:
 
-1. Build the `*.kdimg` upgrade package on the PC (located in `output/<defconfig>/images/`).
-1. Transfer `*.kdimg` to the device file system (e.g., `/data/update.kdimg`).
-1. Call the OTA interface in the on-board application to perform the upgrade (sample test command):
+1. Build the `*_ota.kota` upgrade package on the PC (located in `output/<defconfig>/`), or package and sign one with `tools/gen_ota_pkg.py`.
+1. Transfer the `*.kota` file to the device filesystem (e.g., `/sdcard/update.kota`), or host it on an HTTP(S) server for `ota_client.elf` to download.
+1. Flash and reboot on the board (local CLI example):
 
 ```bash
-test_ota /data/update.kdimg
+/sdcard/app/examples/peripheral/ota.elf flash /sdcard/update.kota
+/sdcard/app/examples/peripheral/ota.elf reboot
 ```
 
-1. After seeing the upgrade success log, restart and confirm whether the new version boots normally.
+1. After rebooting into the new slot for trial boot (`TRIAL`), confirm the boot within `CONFIG_OTA_CONFIRM_TIMEOUT_SEC` (default 120 seconds); otherwise, it will automatically roll back after 3 unconfirmed attempts:
+
+```bash
+ota_confirm
+```
 
 **Note**:
 
-- OTA depends on `*.kdimg`, not `*.img`.
-- For production scenarios, it is recommended to add upgrade package signature/source verification, power-loss recovery, and rollback strategies at the application layer.
+- OTA v2 recommends using signed `*_ota.kota` upgrade packages (while remaining backward compatible with legacy `*.kdimg`; `*.img` is not supported).
+- In production environments, it is recommended to enforce PUFS signature verification and the anti-rollback index through `CONFIG_OTA_PUBKEY_FILE` and `CONFIG_OTA_REQUIRE_SIGNATURE=y`.
 
 For the full mechanism and interface description, see: [`advanced_development_guide/how_to_use_k230_ota.md`](./advanced_development_guide/how_to_use_k230_ota.md)
 
