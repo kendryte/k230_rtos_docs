@@ -528,4 +528,4 @@ int drv_fpioa_get_pin_ie(int pin);
 
 ## 使用示例
 
-请参考`src/rtsmart/libs/testcases/rtsmart_hal/test_fpioa.c`
+请参考`src/rtsmart/examples/peripheral/fpioa/test_fpioa.c`

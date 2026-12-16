@@ -19,7 +19,7 @@ The K230 AI Demo integrates modules such as face, human body, hand, license plat
 The source code path is located at `src/rtsmart/examples/ai/ai_demo`, and the directory structure is as follows:
 
 ```shell
-# AI Demo子目录（eg：bytetrack、face_detection等）中有详细的Demo说明文档README.md
+# See README.md in each AI demo directory, such as bytetrack or face_detection.
 .
 ├── anomaly_det
 ├── bytetrack
@@ -83,14 +83,14 @@ The files in the `common_files` directory are shared by all Demos. The directory
 
 ```shell
 .
-├── ai_base.cc        # 模型推理封装类实现，封装了nncase的基本操作，包括kmodel加载，设置输入，获取输出，后续应用开发只需关注模型前后处理
-├── ai_base.h         # 模型推理封装类头文件，定义了模型推理的基本接口
-├── ai_utils.cc       # 工具方法和工具类，提供获取颜色盘、保存图片、不同预处理方法的实现
-├── ai_utils.h        # 工具方法和工具类头文件，定义了工具方法和工具类的接口
-├── scoped_timing.h   # 时间测量类，用于测量代码执行时间
-├── setting.h         # 配置头文件，主要实现设置不同屏幕显示时的配置参数和AI推理出图分辨率
-├── video_pipeline.cc # 单摄双通道视频流封装实现，实现了摄像头、显示设备初始化、获取视频帧、显示OSD结果等功能
-└── video_pipeline.h  # 单摄双通道视频流封装头文件，定义了视频流的基本接口
+├── ai_base.cc        # nncase wrapper for model loading, input setup and output retrieval
+├── ai_base.h         # Model inference interface
+├── ai_utils.cc       # Color palettes, image saving and preprocessing utilities
+├── ai_utils.h        # Utility interfaces
+├── scoped_timing.h   # Execution timer
+├── setting.h         # Display and inference resolution settings
+├── video_pipeline.cc # Single-camera, dual-channel capture, display and OSD pipeline
+└── video_pipeline.h  # Single-camera, dual-channel video interface
 ```
 
 The kmodel, image, and related dependency paths are located at `src/rtsmart/libs/kmodel/ai_poc`, which provides the kmodel, test images, and other necessary files required for ai_demo to run. During the ai_demo compilation process, the `build_app.sh` script will automatically copy them to the product directory according to the demo name.
@@ -172,20 +172,20 @@ cd ~
 mkdir rtos_k230_sdk
 cd rtos_k230_sdk
 
-# 生成ssh密钥并将其添加到github或者gitee
+# Generate an SSH key and register it with GitHub or Gitee.
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 cat ~/.ssh/id_rsa.pub
 
-# 使用github
+# Use GitHub.
 repo init -u https://github.com/canmv-k230/manifest -b master --repo-url=https://github.com/canmv-k230/git-repo.git
 
-# 使用gitee
+# Use Gitee.
 repo init -u https://gitee.com/canmv-k230/manifest -b master --repo-url=https://gitee.com/canmv-k230/git-repo.git
 
 repo sync
-# 下载工具链
+# Download the toolchain.
 make dl_toolchain
-# 列出可用的配置选项
+# List available configurations.
 make list-def
 ```
 
@@ -204,10 +204,10 @@ After execution, the compiled image will be generated in the `output` directory.
 After the code modifications described in the above sections are completed, enter the `src/rtsmart/examples/ai/ai_demo` directory and execute:
 
 ```bash
-# 只编译人脸检测
+# Build only the face detection example.
 ./build_app.sh face_detection
 
-#编译所有的AIDemo
+#Build all AI demos.
 ./build_app.sh
 ```
 
@@ -242,9 +242,9 @@ You can see a virtual disk `CanMV` at the drive letter. Copy the compiled elf fi
 Then use a serial port tool to connect to the development board, and execute the `***_isp.sh` or `***_image.sh` script corresponding to the Demo in the command line. For example:
 
 ```shell
-#进入开发板大核sharefs目录
+#Enter the sharefs directory on the board's main core.
 cd /sdcard/face_detection
-#执行相应脚本即可运行人脸检测
-#详细人脸检测说明可以参考 src/rtsmart/examples/ai/face_detection 目录下的源码与脚本
+#Run the face detection script.
+#See the sources and scripts in src/rtsmart/examples/ai/face_detection for details.
 ./face_detect_isp.sh
 ```

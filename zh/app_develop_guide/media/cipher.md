@@ -1,41 +1,22 @@
-# 加密与哈希示例
+# PUFS 安全引擎测试
 
-## 简介
+`src/rtsmart/examples/peripheral/pufs/Makefile` 将 `test_pufs.c`、`test_otp_cipher.c`、`test_hmac_long_key.c` 和 `test_pkc_hw.c` 链接为同一个测试程序 `pufs.elf`。
 
-本章节对应 `sample_cipher` 目录下的安全能力示例，主要覆盖 AES、Hash、硬件 Hash 以及 PUF 相关能力。
+## 编译与运行
 
-## 代码位置
-
-- `src/rtsmart/examples/mpp/sample_cipher/sample_aes`
-- `src/rtsmart/examples/mpp/sample_cipher/sample_hash`
-- `src/rtsmart/examples/mpp/sample_cipher/sample_hwhash`
-- `src/rtsmart/examples/mpp/sample_cipher/sample_pufs`
-
-## 编译方法
-
-在 `make menuconfig` 中使能：
+在 `make menuconfig` 中依次启用以下选项：
 
 - `RT-Smart UserSpace Examples Configuration`
-- `Enable MPP examples`
-- `Enable Build sample_cipher`
+- `Enable build peripheral examples`
+- `Enable Build pufs`
 
-然后执行固件编译。
-
-## 运行示例
-
-编译后会生成多个可执行文件（按子目录名命名）：
+重新编译并烧录固件。确认开发板提供 `/dev/pufs` 后，在板端运行默认测试集：
 
 ```shell
-cd /sdcard/app/examples/mpp
-./sample_aes.elf
-./sample_hash.elf
-./sample_hwhash.elf
-./sample_pufs.elf
+cd /sdcard/app/examples/peripheral
+./pufs.elf
 ```
 
-## 说明
+要单独运行长密钥 HMAC 测试，执行 `./pufs.elf --hmac-long-keys`。测试入口与其他可选参数见 `test_pufs.c` 中的 `main()`。
 
-- `sample_aes` 主要验证 `/dev/aes` 相关流程。
-- `sample_hash` 演示软件 hash 流程。
-- `sample_hwhash` 演示硬件 hash 流程。
-- `sample_pufs` 演示 PUF 加解密/签名相关流程。
+参见 [PUFS HAL 接口](../../api_reference/peripheral/pufs.md)。

@@ -230,7 +230,7 @@ libwebsockets 采用 CMake 构建方式，SDK 的 Makefile 将上游源码归档
 - 禁用插件与 CGI 支持
 
 ```{admonition} 提示
-libwebsockets 内部使用 `lws_service()` 事件循环驱动所有 I/O 操作，应用中需要在主循环中周期性调用该函数。有关 libwebsockets 的详细 API 与高级特性，请参考 [libwebsockets 官方文档](https://libwebsockets.org/)。
+libwebsockets 内部使用 `lws_service()` 事件循环驱动所有 I/O 操作，应用中需要在主循环中周期性调用该函数。有关 API 详情和高级特性的示例，请参阅 [libwebsockets GitHub 仓库](https://github.com/warmcat/libwebsockets)。
 ```
 
 ```{admonition} 提示

@@ -69,7 +69,7 @@ void drv_uart_inst_destroy(drv_uart_inst_t** inst);
 **语法**
 
 ```c
-size_t drv_uart_read(drv_uart_inst_t* inst, const uint8_t* buffer, size_t size);
+ssize_t drv_uart_read(drv_uart_inst_t* inst, uint8_t* buffer, size_t size);
 ```
 
 **参数**
@@ -85,8 +85,7 @@ size_t drv_uart_read(drv_uart_inst_t* inst, const uint8_t* buffer, size_t size);
 | 返回值 | 描述 |
 | --- | --- |
 | 成功时 | 实际读取的字节数 |
-| `-1` | 参数无效 |
-| `-2` | 读取错误 |
+| 负值 | 错误码 |
 
 ### drv_uart_write
 
@@ -97,7 +96,7 @@ size_t drv_uart_read(drv_uart_inst_t* inst, const uint8_t* buffer, size_t size);
 **语法**
 
 ```c
-size_t drv_uart_write(drv_uart_inst_t* inst, uint8_t* buffer, size_t size);
+ssize_t drv_uart_write(drv_uart_inst_t* inst, const uint8_t* buffer, size_t size);
 ```
 
 **参数**
@@ -113,8 +112,7 @@ size_t drv_uart_write(drv_uart_inst_t* inst, uint8_t* buffer, size_t size);
 | 返回值 | 描述 |
 | --- | --- |
 | 成功时 | 实际写入的字节数 |
-| `-1` | 参数无效 |
-| `-2` | 写入错误 |
+| 负值 | 错误码 |
 
 ### drv_uart_poll
 
@@ -154,7 +152,7 @@ int drv_uart_poll(drv_uart_inst_t* inst, int timeout_ms);
 **语法**
 
 ```c
-size_t drv_uart_recv_available(drv_uart_inst_t* inst);
+ssize_t drv_uart_recv_available(drv_uart_inst_t* inst);
 ```
 
 **参数**
@@ -168,7 +166,33 @@ size_t drv_uart_recv_available(drv_uart_inst_t* inst);
 | 返回值 | 描述 |
 | --- | --- |
 | 成功时 | 可读取的字节数 |
-| `-1` | 参数无效 |
+| 负值 | 错误码 |
+
+### drv_uart_is_dtr_asserted
+
+**描述**
+
+对于有效的硬件 UART 实例，此函数固定返回 `1`，不读取 DTR 引脚。对于其他有效实例，通过驱动查询 DTR（数据终端就绪）状态。
+
+**语法**
+
+```c
+int drv_uart_is_dtr_asserted(drv_uart_inst_t* inst);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `inst` | UART 实例 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `1` | DTR 有效。有效的硬件 UART 实例固定返回 `1`。 |
+| `0` | DTR 无效 |
+| `-1` | 实例无效：`inst == NULL` 或 `inst->fd == -1` |
 | `-2` | IOCTL 错误 |
 
 ### drv_uart_send_break
@@ -359,7 +383,7 @@ UART 配置结构体，包含以下成员：
 
 ## 使用示例
 
-请参考`src/rtsmart/libs/testcases/rtsmart_hal/test_uart.c`
+请参考`src/rtsmart/examples/peripheral/uart/test_uart.c`
 
 ## 注意事项
 

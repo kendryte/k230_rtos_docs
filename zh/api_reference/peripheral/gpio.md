@@ -369,4 +369,4 @@ GPIO 实例结构体，包含引脚配置和状态信息。
 
 ## 使用示例
 
-请参考`src/rtsmart/libs/testcases/rtsmart_hal/test_gpio.c`
+请参考`src/rtsmart/examples/peripheral/gpio/test_gpio.c`

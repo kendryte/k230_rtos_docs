@@ -7,11 +7,11 @@ interfaces to access external networks through the uplink interface selected by
 the system. TCP, UDP, and ICMP Echo are currently supported. A typical scenario
 
 ```text
-SoftAP 客户端
+SoftAP client
     |
-    | 192.168.169.0/24（默认）
+    | 192.168.169.0/24 (default)
     v
-K230 SoftAP（内部接口） -> IPv4 NAPT -> 默认上行（WLAN STA 或 LAN）
+K230 SoftAP (internal) -> IPv4 NAPT -> default uplink (WLAN STA or LAN)
 ```
 
 NAT uses the actual routing result to select the external interface and rewrites
@@ -109,10 +109,10 @@ err_t result;
 
 result = ip_nat_set_enabled(internal_netif, 1);
 if (result != ERR_OK) {
-    /* 参数无效或内部接口槽位已满。 */
+    /* Invalid parameters or no free internal interface slots. */
 }
 
-/* 接口停止或注销前关闭 NAT，并清理相关会话。 */
+/* Disable NAT and clear sessions before stopping or unregistering the interface. */
 ip_nat_set_enabled(internal_netif, 0);
 ```
 

@@ -229,7 +229,7 @@ SBUS 设备句柄类型。
 
 ## 使用示例
 
-请参考`src/rtsmart/libs/testcases/rtsmart_hal/test_sbus.c`
+请参考`src/rtsmart/examples/peripheral/sbus/test_sbus.c`
 
 **注意事项**
 

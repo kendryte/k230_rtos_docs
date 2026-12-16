@@ -1790,57 +1790,7 @@ if (ret == 0) {
 
 #### kd_mpi_vicap_again_get
 
-**描述**
-
-获取指定 VICAP 设备所连接传感器的当前模拟增益，通过 `gain` 指针返回结果。
-
-**语法**
-
-```c
-k_s32 kd_mpi_vicap_again_get(k_vicap_dev dev_num, k_sensor_gain *gain);
-```
-
-**参数**
-
-| 参数名称 | 描述 | 输入/输出 |
-| --- | --- | --- |
-| `dev_num` | VICAP 设备号 | 输入 |
-| `gain` | 指向 [k_sensor_gain](#k_sensor_gain) 的指针，用于接收模拟增益，不能为 `NULL` | 输出 |
-
-**返回值**
-
-| 返回值 | 描述 |
-| --- | --- |
-| `0` | 成功，`gain` 中包含当前模拟增益 |
-| `K_ERR_VICAP_INVALID_DEVID` | VICAP 设备号无效或设备上下文不存在 |
-| `K_ERR_VICAP_NULL_PTR` | `gain` 为 `NULL` |
-| 其他非 `0` | 底层 Sensor 接口读取失败，错误码原样返回 |
-
-**需求**
-
-- 头文件：`mpi_vicap_api.h`
-- 库文件：`libvicap.a`
-
-**注意事项**
-
-- 调用前应完成 VICAP 设备与传感器的初始化。
-- 接口通过设备上下文取得 Sensor 句柄，再调用 `kd_mpi_sensor_again_get()`；应用可直接使用 VICAP 设备号查询。
-- 线性模式下读取 `gain.gain[SENSOR_LINEAR_PARAS]`，HDR 模式下按对应曝光帧索引访问。
-
-**示例**
-
-```c
-k_sensor_gain gain = {0};
-k_s32 ret = kd_mpi_vicap_again_get(VICAP_DEV_ID_0, &gain);
-if (ret == 0) {
-    printf("Analog gain: %.2f\n", gain.gain[SENSOR_LINEAR_PARAS]);
-}
-```
-
-**相关主题**
-
-- [kd_mpi_vicap_again_set](#kd_mpi_vicap_again_set)
-- [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get) - 使用 Sensor 文件描述符读取模拟增益
+`mpi_vicap.c` 中实现了该函数，但公共头文件 `mpi_vicap_api.h` 未声明它。应用程序应使用 `mpi_sensor_api.h` 中声明的 [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get) 读取模拟增益。该接口需要已打开的传感器文件描述符，不能传入 VICAP 设备号。
 
 #### kd_mpi_vicap_intg_time_set
 
@@ -2043,7 +1993,7 @@ k_s32 kd_mpi_vicap_tuning_helper(k_vicap_dev dev_num, void *data);
 
 **注意事项**
 
-时钟辅助接口封装 `kd_mpi_vicap_set_mclk()`。普通采集无需调用 `tuning_helper()`。读取模拟增益可直接调用 [`kd_mpi_vicap_again_get()`](#kd_mpi_vicap_again_get)。本页描述当前 MPI 接口，旧版 MAPI 不属于此头文件。
+时钟辅助接口封装 `kd_mpi_vicap_set_mclk()`。普通采集无需调用 `tuning_helper()`。请使用传感器文件描述符调用 [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get) 读取模拟增益。本页描述当前 MPI 接口，旧版 MAPI 不属于此头文件。
 
 ## 数据类型
 

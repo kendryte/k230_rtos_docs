@@ -2,111 +2,111 @@
 
 ## Overview
 
-The audio module is a highly integrated module designed to meet the multimedia business requirements of the k230 platform. It consists of multiple collaborating submodules, including audio input (AI), audio output (AO), audio encoding (AENC), and audio decoding (ADEC), with a built-in audio codec. A loosely coupled architectural design is used between submodules to enable efficient and stable data stream transmission.
+The audio module is a highly integrated module designed to meet the multimedia business requirements of the k230 platform. It consists of multiple collaborating submodules, including audio input (AI), audio output (AO), audio encoding (AENC), and audio decoding (ADEC), with a built-in audio codec. A loosely coupled architectural design is used between the submodules to enable efficient and stable data stream transmission.
 
 ### Detailed Submodule Functions
 
-- **Audio Input Module (AI)**: This module offers flexible interface compatibility and supports both I2S (Inter-IC Sound) and PDM (Pulse Density Modulation) interface standards. In terms of data processing, it uses PDMA (Peripheral Direct Memory Access) technology for fast memory copying, ensuring efficient audio data transmission. It can process input signals from different types of audio sources, including digital microphones using PDM or I2S interfaces and analog microphones connected through the I2S interface.
+- **Audio Input Module (AI)**: This module offers flexible interface compatibility and supports two interface standards: I2S (Inter-IC Sound) and PDM (Pulse Density Modulation). In terms of data processing, it uses PDMA (Peripheral Direct Memory Access) technology for fast memory copying to ensure efficient audio data transmission. It can process input signals from different types of audio sources, including digital microphones using PDM or I2S interfaces and analog microphones connected through the I2S interface.
 
-- **Built-in Audio Codec**: The module integrates one audio codec that not only performs basic audio signal conversion but also includes the software-implemented audio3a algorithm. The algorithm covers functions such as acoustic echo cancellation (AEC), automatic noise reduction (ANR), and automatic gain control (AGC), effectively improving audio quality and providing users with a clear, clean audio experience.
+- **Built-in Audio Codec**: The module integrates one audio codec that not only performs basic audio signal conversion but also incorporates the software-implemented audio3a algorithm. The algorithm covers functions such as acoustic echo cancellation (AEC), automatic noise reduction (ANR), and automatic gain control (AGC), effectively improving audio quality and providing users with a clear, clean audio experience.
 
-- **Audio Output Module (AO)**: Supports the I2S interface and also uses PDMA for memory copying. This module has broad device connectivity capabilities. It can connect to external digital speakers and directly output digital audio signals; it can also use the audio codec to convert digital audio signals into analog signals for output, thereby accommodating different types of audio playback devices.
+- **Audio Output Module (AO)**: It supports the I2S interface and likewise uses PDMA for memory copy operations. This module has broad device connectivity capabilities. It can connect to external digital speakers and directly output digital audio signals; it can also use the audio codec to convert digital audio signals into analog signals for output, thereby accommodating different types of audio playback devices.
 
-- **Audio Encoding and Decoding Modules (AENC and ADEC)**: The audio codec modules (AENC/ADEC) provide standardized encoding and decoding capabilities for audio data processing. They natively support two mainstream audio formats, G711 and Opus, meeting audio encoding and decoding requirements in different scenarios while offering flexible extensibility to accommodate a wide range of business application scenarios.
-G711 is a classic general-purpose audio coding standard in the industry. It uses pulse code modulation (PCM) compression, featuring simple encoding and decoding algorithms, low processing latency, and extremely strong compatibility. It is widely suitable for various basic audio communication, acquisition, and playback scenarios, provides highly stable operation, and enables rapid integration and use without complex configuration;
-Opus is a new-generation, open-source, efficient audio coding format that balances low latency with a high compression ratio. It supports audio encoding from narrowband to full frequency band, maintains excellent audio quality even at low bitrates, and is suitable for mid- to high-end application scenarios with demanding latency and audio quality requirements, such as real-time voice calls and audio streaming, offering outstanding flexibility and practicality.
-The module design follows a scalable architecture and provides standardized open extension interfaces. It supports users in registering custom external codecs according to business requirements, rapidly expanding encoding and decoding capabilities to support more audio formats, breaking the limitations of native formats, fully meeting diverse and customized audio processing requirements, and adapting to a broader range of industry application scenarios.
+- **Audio Encoding and Decoding Modules (AENC and ADEC)**: The audio codec modules (AENC/ADEC) provide standardized encoding and decoding capabilities for audio data processing. They natively support two mainstream audio formats, G711 and Opus, meeting audio encoding and decoding requirements in different scenarios while providing flexible extensibility to accommodate a diverse range of business application scenarios.
+G711 is a classic general-purpose audio coding standard in the industry. It uses pulse-code modulation (PCM) for compression, featuring simple encoding and decoding algorithms, low processing latency, and strong compatibility. It is widely suitable for various basic audio communication, acquisition, and playback scenarios, offers high operational stability, and can be quickly integrated and used without complex configuration;
+Opus is a new-generation open-source, high-efficiency audio coding format that balances low latency with a high compression ratio. It supports audio encoding from narrowband to full frequency band and maintains excellent audio quality even at low bitrates. It is also suitable for mid- to high-end application scenarios, such as real-time voice calls and audio stream transmission, that impose requirements on both latency and audio quality, offering outstanding flexibility and practicality.
+The module design follows a scalable architecture and provides standardized, open extension interfaces. It supports users in registering custom external codecs according to business requirements, rapidly expanding codec capabilities to support more audio formats, breaking the limitations of native formats, fully meeting various differentiated and customized audio processing requirements, and adapting to a wider range of industry application scenarios.
 
 ### Application Scenarios
 
-For example, in a voice call scenario, the audio module submodules work collaboratively to form a complete audio processing and transmission chain. The specific process is as follows:
+For example, in voice call scenarios, the audio module submodules work collaboratively to form a complete audio processing and transmission chain. The specific process is as follows:
 
-1. **Audio Input Module (AI)**: This module is responsible for collecting local audio data. Signals from digital microphones or analog audio codecs can be accurately captured. The audio input module also supports 3A processing (automatic gain control, acoustic echo cancellation, and noise suppression) to improve audio quality and ensure that the output audio signal is clear and clean.
-1. **Audio Encoding Module (AENC)**: Encodes the collected audio data in the G711 format to reduce the data volume and facilitate efficient transmission over the network.
+1. **Audio Input Module (AI)**: This module is responsible for collecting local audio data. Signals from either digital microphones or analog audio codecs can be accurately captured. The audio input module also supports 3A processing (automatic gain control, acoustic echo cancellation, and noise suppression) to improve audio quality and ensure that the output audio signal is clear and clean.
+1. **Audio Encoding Module (AENC)**: The collected audio data is encoded in the G711 format to reduce the data volume and facilitate efficient transmission over the network.
 1. **Network Transmission**: The encoded audio data is sent over the network to the remote device.
-1. **Audio Decoding Module (ADEC)**: After the remote device receives the encoded audio data, it transmits it to the audio decoding module, which decodes the encoded data and restores the original audio signal.
+1. **Audio Decoding Module (ADEC)**: After the remote device receives the encoded audio data, it transmits the data to the audio decoding module, which decodes the data and restores the original audio signal.
 1. **Audio Output Module (AO)**: The decoded audio signal is played through the audio output module, enabling clear reproduction of the remote audio.
 
-Through this operating model, the audio module enables efficient and stable audio data processing and transmission in voice call services, providing users with a high-quality voice communication experience.
+Through the operating mode described above, the audio module enables efficient and stable audio data processing and transmission in voice call services, providing users with a high-quality voice communication experience.
 
 ![img](https://download.kendryte.com/developer/pictures/b96e2ea6fe9536e76af33afe46b2069e.png)
 
-### Functional Description
+### Feature Description
 
 #### Audio Input Module (AI)
 
-The core function of the audio input module (AI) is to configure and enable audio input devices and obtain audio frame data from them. This module supports both I2S and PDM protocol interfaces to meet different audio acquisition requirements.
+The core function of the audio input module (AI) is to configure and enable audio input devices and obtain audio frame data from them. This module supports two protocol interfaces, I2S and PDM, to meet different audio acquisition requirements.
 
 ##### I2S Audio Interface
 
-- **Number of Channels**: Supports simultaneous acquisition of up to 2 channels of dual-channel audio, enabling high-quality stereo audio acquisition.
+- **Number of Channels**: Supports simultaneous acquisition of up to 2 stereo audio channels, enabling high-quality stereo audio acquisition.
 - **Sampling Parameters**:
   - **Sampling Rate**: Supports 8kHz, 12kHz, 16kHz, 24kHz, 32kHz, 44.1kHz, 48kHz, 96kHz, and 192kHz. Users can select an appropriate sampling rate based on the actual application scenario.
   - **Sampling Precision**: Provides three options: 16bit, 24bit, and 32bit, suitable for scenarios with different audio quality requirements.
-- **IO Configuration and Operating Modes**:
+- **IO Configuration and Operating Mode**:
   - **IO Configuration**: Supports 2 groups of configurable input/output IO pins for transmitting I2S audio data.
-  - **Operating Mode**: Supports full-duplex mode, enabling simultaneous audio data input and output operations.
+  - **Operating Mode**: Supports full-duplex mode, allowing audio data input and output operations to be performed simultaneously.
 
 ##### PDM Audio Interface
 
-- **Number of Channels**: Supports simultaneous acquisition of up to 8 channels of mono audio, suitable for scenarios involving acquisition from multiple audio sources.
+- **Number of Channels**: Supports simultaneous acquisition of up to 8 mono audio channels, suitable for scenarios involving acquisition from multiple audio sources.
 - **Sampling Parameters**:
-  - **Bit Width and Sampling Clock Frequency**: Supports PDM audio input with a 1bit bit width. The sampling clock frequencies are 0.256MHz, 0.384MHz, 0.512MHz, 0.768MHz, 1.024MHz, 1.4112MHz, 1.536MHz, 2.048MHz, 2.8224MHz, 3.072MHz, 4.096MHz, 5.6448MHz, 6.144MHz, 12.288MHz, and 24.576MHz. The input PCM audio sampling rates are 8kHz, 12kHz, 16kHz, 24kHz, 32kHz, 44.1kHz, 48kHz, 96kHz, and 192kHz.
+  - **Bit Width and Sampling Clock Frequency**: Supports PDM audio input with a 1bit bit width and sampling clock frequencies of 0.256MHz, 0.384MHz, 0.512MHz, 0.768MHz, 1.024MHz, 1.4112MHz, 1.536MHz, 2.048MHz, 2.8224MHz, 3.072MHz, 4.096MHz, 5.6448MHz, 6.144MHz, 12.288MHz, and 24.576MHz. The supported PCM audio input sampling rates are 8kHz, 12kHz, 16kHz, 24kHz, 32kHz, 44.1kHz, 48kHz, 96kHz, and 192kHz.
   - **PCM Audio Sampling Rate**: Supports 8kHz, 12kHz, 16kHz, 24kHz, 32kHz, 44.1kHz, 48kHz, 96kHz, and 192kHz.
   - **Sampling Precision**: Supports three sampling precisions: 16bit, 24bit, and 32bit.
-  - **Oversampling Ratio**: Supports 128x, 64x, and 32x oversampling, improving audio resolution and signal-to-noise ratio.
-- **IO Configuration and Channel Modes**:
+  - **Oversampling Ratio**: Supports 128x, 64x, and 32x oversampling to improve audio resolution and signal-to-noise ratio.
+- **IO Configuration and Channel Mode**:
   - **Number of IOs**: Supports 1 - 4 IO pins for inputting PDM audio data.
-  - **Channel Modes**: Supports 1 - 8 PDM channels, as well as PDM left/right mono mode and dual-channel mode.
+  - **Channel Mode**: Supports 1 - 8 PDM channels, including PDM left/right single-channel mode and dual-channel mode.
 
 #### Audio Output Module (AO)
 
-The primary function of the Audio Output Module (AO) is to enable audio output devices and send audio frame data to the corresponding output channels. This module supports only the I2S protocol interface.
+The main function of the Audio Output Module (AO) is to enable audio output devices and send audio frame data to the corresponding output channels. This module supports only the I2S protocol interface.
 
 ##### I2S Audio Interface
 
-- **Number of Channels**: Supports simultaneous output of up to 2 dual-channel audio streams, enabling high-quality stereo audio output.
+- **Number of Channels**: Supports simultaneous output of up to 2 stereo audio streams, enabling high-quality stereo audio output.
 - **Sampling Parameters**:
-  - **Sampling Rate**: Supports 8kHz, 12kHz, 16kHz, 24kHz, 32kHz, 44.1kHz, 48kHz, 96kHz, and 192kHz, ensuring sampling rate compatibility between input and output audio data.
+  - **Sampling Rate**: Supports 8kHz, 12kHz, 16kHz, 24kHz, 32kHz, 44.1kHz, 48kHz, 96kHz, and 192kHz, ensuring compatibility between the sampling rates of input and output audio data.
   - **Sampling Precision**: Supports three sampling precisions: 16bit, 24bit, and 32bit, ensuring the integrity and consistency of audio data.
 - **IO Configuration and Operating Modes**:
   - **IO Configuration**: Supports 2 groups of configurable input/output IO pins for transmitting I2S audio data.
-  - **Operating Mode**: Supports full-duplex mode, allowing simultaneous input and output operations for audio data.
+  - **Operating Mode**: Supports full-duplex mode, allowing audio data input and output operations to be performed simultaneously.
 
-#### Audio Signal Chain
+#### Audio Link
 
-##### Basics of Audio Signal Conversion
+##### Audio Signal Conversion Fundamentals
 
-The audio codec (Codec) plays a key role in the audio signal chain, and the K230 has a built-in audio codec (Codec). After an analog microphone receives an audio signal, the audio Codec converts these analog signals into pulse-code modulation (PCM) data conforming to the I2S format and then inputs the data to the audio module's I2S interface. Conversely, when the I2S interface outputs PCM data, the audio Codec converts it back into an analog signal and outputs it. In this mode, data transmission always uses the I2S sdi0 and sdo0 interfaces, without using the digital IO interface.
+The audio codec plays a key role in the audio link, and the K230 has one built-in audio codec. After an analog microphone receives an audio signal, the audio codec converts these analog signals into pulse-code modulation (PCM) data in I2S format and then inputs them to the audio module's I2S interface. Conversely, when the I2S interface outputs PCM data, the audio codec converts it back into an analog signal and outputs it. In this mode, data transmission always uses the I2S sdi0 and sdo0 interfaces, without using the digital IO interface.
 
 ##### I2S Interface Connection Methods
 
-The I2S interface is highly flexible. It can connect directly to an off-chip digital microphone for audio signal acquisition, or connect to a power amplifier (PA) to amplify and output the processed audio signal. The I2S interface provides two selectable groups: sdi0, sdo0 and sdi1, sdo1. Users can select the appropriate interface group based on the actual hardware connection requirements and system design plan.
+The I2S interface is highly flexible. It can connect directly to an off-chip digital microphone for audio signal acquisition, or connect to a power amplifier (PA) to amplify and output the processed audio signal. The I2S interface provides two groups of options: sdi0 and sdo0, and sdi1 and sdo1. Users can select the appropriate interface group according to actual hardware connection requirements and the system design plan.
 
 ##### PDM Microphone Input Method
 
-For off-chip pulse density modulation (PDM) microphones, the audio module provides up to 4 input data interfaces and can simultaneously input up to 8 channels of PDM data, meeting the needs of multichannel audio acquisition.
+For off-chip pulse density modulation (PDM) microphones, the audio module provides up to 4 input data interfaces and can simultaneously input up to 8 channels of PDM data, meeting the requirements for multichannel audio acquisition.
 
-##### Available Audio Signal Chain Options
+##### Available Audio Link Options
 
-To meet the needs of different users, the system provides multiple audio signal chain options:
+To meet the needs of different users, the system provides several audio link options:
 
 - **Option 1: 3 PDM input groups + 1 I2S input group + 2 I2S output groups**
-  - The 3 PDM input channels can connect to multiple PDM microphones for audio acquisition.
-  - The 1 I2S input channel can use the built-in audio Codec or connect to an off-chip I2S device.
-  - The 2 I2S output channels are used to output the processed audio signal.
+  - 3 PDM input channels can connect to multiple PDM microphones for audio acquisition.
+  - 1 I2S input channel can use the built-in audio codec or connect to an off-chip I2S device.
+  - 2 I2S output channels are used to output the processed audio signal.
 
 - **Option 2: 4 PDM input groups + 2 I2S output groups**
-  - The 4 PDM input channels can connect to more PDM microphones for audio acquisition.
-  - The 2 I2S output channels are used to output the processed audio signal.
+  - 4 PDM input channels can connect to more PDM microphones for audio acquisition.
+  - 2 I2S output channels are used to output the processed audio signal.
 
 - **Option 3: 2 I2S input groups + 2 PDM input groups + 2 I2S output groups**
-  - The 2 I2S input channels and 2 PDM input channels can simultaneously connect to different types of audio input devices.
-  - The 2 I2S output channels are used to output the processed audio signal.
+  - 2 I2S input channels and 2 PDM input channels can simultaneously connect to different types of audio input devices.
+  - 2 I2S output channels are used to output the processed audio signal.
 
 ##### Hardware Usage Instructions
 
-The K230 board is equipped with an onboard microphone and a 3.5mm headphone interface. Users can use the built-in audio Codec to test the input and output functions of one group of I2S audio, as well as the related functions of the audio codec. If richer audio input and output functions are required, such as the input and output of 2 groups of I2S audio and the input of 4 groups of PDM audio, users need to design and build an audio daughterboard themselves.
+The K230 board is equipped with an onboard microphone and a 3.5mm headphone jack. Users can use the built-in audio codec to test the input and output functions of one group of I2S audio and the related audio codec functions. If richer audio input and output functions are needed, such as input and output for 2 groups of I2S audio and input for 4 groups of PDM audio, users must independently design and build an audio daughterboard.
 
 ## API Reference
 
@@ -129,7 +129,7 @@ This functional module provides the following APIs:
 
 **Description**
 
-Sets the AI device attributes.
+Sets the attributes of the AI device.
 
 **Syntax**
 
@@ -149,7 +149,7 @@ k_s32 kd_mpi_ai_set_pub_attr(k_audio_dev ai_dev, const k_aio_dev_attr *attr);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. For the value, see the error codes |
+| Non-0 | Failure. For the value, refer to the error codes |
 
 **Requirements**
 
@@ -190,7 +190,7 @@ return K_FAILED;
 
 **Description**
 
-Gets the AI device attributes.
+Gets the attributes of the AI device.
 
 **Syntax**
 
@@ -210,7 +210,7 @@ k_s32 kd_mpi_ai_get_pub_attr(k_audio_dev ai_dev, k_aio_dev_attr *attr);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. For the value, see the error codes |
+| Non-0 | Failure. For the value, refer to the error codes |
 
 **Requirements**
 
@@ -240,7 +240,7 @@ k_s32 kd_mpi_ai_enable(k_audio_dev ai_dev);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. For the value, see the error codes |
+| Non-0 | Failure. For the value, refer to the error codes |
 
 **Requirements**
 
@@ -270,7 +270,7 @@ k_s32 kd_mpi_ai_disable(k_audio_dev ai_dev);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. For the value, see the error codes |
+| Non-0 | Failure. For the value, refer to the error codes |
 
 **Requirements**
 
@@ -301,7 +301,7 @@ k_s32 kd_mpi_ai_enable_chn(k_audio_dev ai_dev, k_ai_chn ai_chn);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. For the value, see the error codes |
+| Non-0 | Failure. For the value, refer to the error codes |
 
 **Requirements**
 
@@ -332,7 +332,7 @@ k_s32 kd_mpi_ai_disable_chn(k_audio_dev ai_dev, k_ai_chn ai_chn);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. For the value, see the error codes |
+| Non-0 | Failure. For the value, refer to the error codes |
 
 **Requirements**
 
@@ -358,14 +358,14 @@ k_s32 kd_mpi_ai_get_frame(k_audio_dev ai_dev, k_ai_chn ai_chn, k_audio_frame *fr
 | ai_dev | Audio device number. | Input |
 | ai_chn | Audio channel number. | Input |
 | frame | Audio frame data. | Output |
-| milli_sec | Timeout for obtaining data. -1 indicates blocking mode, which waits continuously when there is no data;  0 indicates non-blocking mode, which returns an error when there is no data;  >0 indicates blocking for milli_sec milliseconds, and returns a timeout error if no data is available. | Input |
+| milli_sec | Timeout for obtaining data. -1 indicates blocking mode, where the call waits continuously when there is no data; 0 indicates non-blocking mode, where an error is returned when there is no data; >0 indicates blocking for milli_sec milliseconds, with an error returned on timeout. | Input |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. For the value, see the error codes |
+| Non-0 | Failure. For the value, refer to the error codes |
 
 **Requirements**
 
@@ -374,7 +374,9 @@ k_s32 kd_mpi_ai_get_frame(k_audio_dev ai_dev, k_ai_chn ai_chn, k_audio_frame *fr
 
 **Notes**
 
-- The value of milli_sec must be greater than or equal to -1. When it equals -1, data is obtained in blocking mode. When it equals 0, data is obtained in non-blocking mode. When it is greater than 0, the call blocks for milli_sec milliseconds and returns a timeout error if no data is available.
+- The value of milli_sec must be greater than or equal to -1. When it equals -1, data is obtained in blocking mode; when it equals 0, data is obtained in non
+
+blocking mode; when it is greater than 0, the call blocks for milli_sec milliseconds and returns a timeout error if no data is available.
 
 - Before obtaining audio frame data, the corresponding AI channel must be enabled.
 
@@ -422,7 +424,7 @@ k_s32 kd_mpi_ai_release_frame(k_audio_dev ai_dev, k_ai_chn ai_chn, const k_audio
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. For the value, see the error codes |
+| Non-0 | Failure. For the value, refer to the error codes |
 
 **Requirements**
 
@@ -433,7 +435,7 @@ k_s32 kd_mpi_ai_release_frame(k_audio_dev ai_dev, k_ai_chn ai_chn, const k_audio
 
 **Description**
 
-Sets the attributes related to the Voice Quality Enhancement feature of the AI.
+Sets the attributes related to the voice quality enhancement feature of the AI.
 
 **Syntax**
 
@@ -447,14 +449,14 @@ k_s32 kd_mpi_ai_set_vqe_attr(k_audio_dev ai_dev, k_ai_chn ai_chn, const k_ai_vqe
 | --- | --- | --- |
 | ai_dev | Audio device number. | Input |
 | ai_chn | Audio channel number. | Input |
-| vqe_enable | Voice Quality Enhancement enable flag. | Input |
+| vqe_enable | Voice quality enhancement enable flag. | Input |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. For the value, see the error codes |
+| Non-0 | Failure. For the value, refer to the error codes |
 
 **Requirements**
 
@@ -470,7 +472,7 @@ The sampling precision supported by audio 3a is 16bit, and agc supports only 8k/
 
 **Description**
 
-Gets the attributes related to the Voice Quality Enhancement feature of the AI.
+Gets the attributes related to the voice quality enhancement feature of the AI.
 
 **Syntax**
 
@@ -484,14 +486,14 @@ k_s32 kd_mpi_ai_get_vqe_attr(k_audio_dev ai_dev, k_ai_chn ai_chn, k_ai_vqe_enabl
 | --- | --- | --- |
 | ai_dev | Audio device number. | Input |
 | ai_chn | Audio channel number. | Input |
-| vqe_enable | Pointer to the Voice Quality Enhancement enable flag. | Output |
+| vqe_enable | Pointer to the voice quality enhancement enable flag. | Output |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. For the value, see the error codes |
+| Non-0 | Failure. For the value, refer to the error codes |
 
 **Requirements**
 
@@ -502,7 +504,7 @@ k_s32 kd_mpi_ai_get_vqe_attr(k_audio_dev ai_dev, k_ai_chn ai_chn, k_ai_vqe_enabl
 
 **Description**
 
-Sets/reads AI channel parameters, obtains file descriptors, provides far-end echo reference frames, and controls pitch shifting.
+Sets/reads AI channel parameters, obtains file descriptors, and provides echo reference frames and pitch shifting control.
 
 **Syntax**
 
@@ -524,14 +526,14 @@ k_s32 kd_mpi_ai_get_pitch_shift_attr(k_audio_dev ai_dev, k_ai_chn ai_chn,
 
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
-| ai_dev、ai_chn | Audio device number and channel number. | Input |
-| chn_param | Channel parameters. `usr_frame_depth` is the user frame depth; it is input when setting and output when reading. | Input/Output |
-| frame、milli_sec | Far-end reference audio frame and wait time in milliseconds. | Input |
-| param | Pitch shift parameters. `semitones` is the number of semitones, with a range of `[-12, 12]`. | Input/Output |
+| ai_dev, ai_chn | Audio device number and channel number. | Input |
+| chn_param | Channel parameters. `usr_frame_depth` specifies the user frame depth; it is an input when setting and an output when reading. | Input/Output |
+| frame, milli_sec | Far-end reference audio frame and wait time in milliseconds. | Input |
+| param | Pitch shift parameters. `semitones` specifies the number of semitones, with a range of `[-12, 12]`. | Input/Output |
 
 **Return Value**
 
-`get_fd()` returns a non-negative file descriptor on success and a negative value on failure. Other interfaces return `0` on success and non-`0` on failure.
+`get_fd()` returns a non-negative file descriptor on success and a negative value on failure; the other APIs return `0` on success and non-`0` on failure.
 
 **Requirements**
 
@@ -549,6 +551,7 @@ This functional module provides the following APIs:
 - [kd_mpi_ao_enable_chn](#kd_mpi_ao_enable_chn)
 - [kd_mpi_ao_disable_chn](#kd_mpi_ao_disable_chn)
 - [kd_mpi_ao_send_frame](#kd_mpi_ao_send_frame)
+- [kd_mpi_ao_get_play_pts](#kd_mpi_ao_get_play_pts)
 
 #### kd_mpi_ao_set_pub_attr
 
@@ -574,7 +577,7 @@ k_s32 kd_mpi_ao_set_pub_attr(k_audio_dev ao_dev, const k_aio_dev_attr *attr);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; see error codes for its value |
+| Non-zero | Failure. For the value, see the error codes. |
 
 **Requirements**
 
@@ -637,7 +640,7 @@ k_s32 kd_mpi_ao_get_pub_attr(k_audio_dev ao_dev, k_aio_dev_attr *attr);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; see error codes for its value |
+| Non-zero | Failure. For the value, see the error codes. |
 
 **Requirements**
 
@@ -667,7 +670,7 @@ k_s32 kd_mpi_ao_enable(k_audio_dev ao_dev);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; see error codes for its value |
+| Non-zero | Failure. For the value, see the error codes. |
 
 **Requirements**
 
@@ -697,7 +700,7 @@ k_s32 kd_mpi_ao_disable(k_audio_dev ao_dev);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; see error codes for its value |
+| Non-zero | Failure. For the value, see the error codes. |
 
 **Requirements**
 
@@ -728,7 +731,7 @@ k_s32 kd_mpi_ao_enable_chn(k_audio_dev ao_dev, k_ao_chn ao_chn);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; see error codes for its value |
+| Non-zero | Failure. For the value, see the error codes. |
 
 **Requirements**
 
@@ -759,7 +762,7 @@ k_s32 kd_mpi_ao_disable_chn(k_audio_dev ao_dev, k_ao_chn ao_chn);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; see error codes for its value |
+| Non-zero | Failure. For the value, see the error codes. |
 
 **Requirements**
 
@@ -785,14 +788,14 @@ k_s32 kd_mpi_ao_send_frame(k_audio_dev ao_dev, k_ao_chn ao_chn, const k_audio_fr
 | ao_dev | Audio device number. | Input |
 | ao_chn | Audio channel number. | Input |
 | frame | Pointer to the audio frame data. | Input |
-| milli_sec | Timeout for sending data. -1 indicates blocking mode and waits indefinitely when there is no data;  0 indicates non-blocking mode and returns an error when there is no data;  >0 indicates blocking for milli_sec milliseconds and returns an error on timeout. | Input |
+| milli_sec | Timeout for sending data. -1 indicates blocking mode and waits continuously when there is no data; 0 indicates non-blocking mode and returns an error when there is no data; >0 indicates blocking for milli_sec milliseconds and returns a timeout error if no data is available. | Input |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; see error codes for its value |
+| Non-zero | Failure. For the value, see the error codes. |
 
 **Requirements**
 
@@ -801,9 +804,7 @@ k_s32 kd_mpi_ao_send_frame(k_audio_dev ao_dev, k_ao_chn ao_chn, const k_audio_fr
 
 **Notes**
 
-- The value of milli_sec must be greater than or equal to -1. When it equals -1, data is obtained in blocking mode. When it equals 0, data is obtained in non-
-
-blocking mode. When it is greater than 0, it blocks for milli_sec milliseconds and returns a timeout error if no data is available.
+- The value of milli_sec must be greater than or equal to -1. When it equals -1, blocking mode is used to obtain data; when it equals 0, non-blocking mode is used to obtain data; when it is greater than 0, it blocks for milli_sec milliseconds and returns a timeout error if no data is available.
 
 - Before sending audio frame data, the corresponding AO channel must be enabled.
 
@@ -832,9 +833,40 @@ kd_mpi_ai_release_frame(0, 0, &audio_frame);
 }
 ```
 
+#### kd_mpi_ao_get_play_pts
+
+**Description**
+
+Gets the AO playback clock (microseconds) without specifying a channel. `avsync` is enabled when setting the output device attributes. When submitting an audio frame, set a non-zero `seq` and fill in `time_stamp` with the millisecond timestamp. The playback clock becomes valid only after the hardware starts playing a frame with a timestamp.
+
+**Syntax**
+
+```c
+k_s32 kd_mpi_ao_get_play_pts(k_u64 *pts);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `pts` | Pointer for storing the playback PTS (unit: microseconds). | Output |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| 0 | Success |
+| `K_ERR_AO_NOTREADY` | The pointer is null, the device is unavailable, or the playback clock is not yet ready |
+| Other non-zero values | Failure. For the specific value, see the error codes. |
+
+**Dependencies**
+
+- Header file: `mpi_ao_api.h`
+- Library file: `libao.a`
+
 ### Audio Encoding
 
-Audio encoding mainly provides functions for creating encoding channels, sending audio frames for encoding, and obtaining encoded streams. The audio encoding module provides g711a/u and opus encoding, and currently supports only 16-bit sampling precision.
+Audio encoding primarily provides functions for creating encoding channels, sending audio frames for encoding, and obtaining encoded bitstreams. The audio encoding module provides g711a/u and opus encoding and currently supports only 16-bit sampling precision.
 
 This functional module provides the following APIs:
 
@@ -843,8 +875,8 @@ This functional module provides the following APIs:
 - [kd_mpi_aenc_create_chn](#kd_mpi_aenc_create_chn): Create an encoding channel
 - [kd_mpi_aenc_destroy_chn](#kd_mpi_aenc_destroy_chn): Destroy an encoding channel
 - [kd_mpi_aenc_send_frame](#kd_mpi_aenc_send_frame): Send an audio frame for encoding
-- [kd_mpi_aenc_get_stream](#kd_mpi_aenc_get_stream): Obtain the encoded audio stream
-- [kd_mpi_aenc_release_stream](#kd_mpi_aenc_release_stream): Release the encoded audio stream
+- [kd_mpi_aenc_get_stream](#kd_mpi_aenc_get_stream): Obtain the encoded bitstream
+- [kd_mpi_aenc_release_stream](#kd_mpi_aenc_release_stream): Release the encoded bitstream
 
 #### kd_mpi_aenc_register_encoder
 
@@ -863,24 +895,22 @@ k_s32 kd_mpi_aenc_register_encoder(k_s32 \*handle, const [k_aenc_encoder](#k_aen
 | handle | Registration handle. | Output |
 | encoder | Encoder attribute structure. | Input |
 
-- 【Notes】
+- 【Description】
 
-The user registers an encoder with the AENC module by passing an encoder attribute structure, and a registration
+The user passes an encoder attribute structure to register an encoder with the AENC module, and a registration
 
-handle is returned. The user can finally unregister the encoder through the registration handle.
+handle is returned. The user can ultimately use the registration handle to unregister the encoder.
 
-The AENC module can register a maximum of 20 encoders, and has already registered the G711.a, G711.u, and opus encoders.
+The AENC module supports registering a maximum of 20 encoders and has already registered the G711.a, G711.u, and opus encoders.
 
-Registering encoders of the same encoding protocol is not allowed. For example, if a G711 encoder has already been registered, registering another
-
-G711 encoder is not allowed
+Registering encoders of the same encoding protocol is not allowed. For example, if a G711 encoder has already been registered, registering another G711 encoder is not allowed.
 
 - 【Return Value】
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; for the value, refer to the error codes |
+| Non-zero | Failure. See the error codes for details. |
 
 **Requirements**
 
@@ -908,7 +938,7 @@ k_s32 kd_mpi_aenc_unregister_encoder(k_s32 handle);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; for the value, refer to the error codes |
+| Non-zero | Failure. See the error codes for details. |
 
 **Requirements**
 
@@ -928,18 +958,18 @@ k_s32 kd_mpi_aenc_create_chn([k_aenc_chn](#k_aenc_chn) aenc_chn, const [k_aenc_c
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | aenc_chn | Channel number. Value range: [0, [AENC_MAX_CHN_NUM](#aenc_max_chn_nums)). | Input |
-| attr | Audio encoding channel attribute pointer. | Input |
+| attr | Pointer to the audio encoding channel attributes. | Input |
 
-- 【Notes】
+- 【Description】
 
-The buffer size is measured in frames. The value range is [2, [K_MAX_AUDIO_FRAME_NUM](#k_max_audio_frame_num)), and a value greater than 10 is recommended. An excessively small buffer configuration may cause frame loss and other exceptions. Each encoding channel configures its queue size according to the buffer size to cache encoded frame data.
+The buffer size is measured in frames. Its value range is [2, [K_MAX_AUDIO_FRAME_NUM](#k_max_audio_frame_num)], and a value of 10 or more is recommended. A buffer configuration that is too small may cause frame loss and other abnormalities. Each encoding channel configures its queue size according to the buffer size to cache encoded frame data.
 
 - 【Return Value】
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; for the value, refer to the error codes |
+| Non-zero | Failure. See the error codes for details. |
 
 **Requirements**
 
@@ -960,7 +990,7 @@ k_s32 kd_mpi_aenc_destroy_chn([k_aenc_chn](#k_aenc_chn) aenc_chn);
 | --- | --- | --- |
 | aenc_chn | Channel number. Value range: [0, [AENC_MAX_CHN_NUM](#aenc_max_chn_nums)). | Input |
 
-- 【Notes】
+- 【Description】
 
 None
 
@@ -969,7 +999,7 @@ None
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; for the value, refer to the error codes |
+| Non-zero | Failure. See the error codes for details. |
 
 **Requirements**
 
@@ -980,7 +1010,7 @@ None
 
 - 【Description】
 
-Send an audio encoding frame.
+Send an audio frame for encoding.
 
 - 【Syntax】
 
@@ -991,18 +1021,18 @@ k_s32 kd_mpi_aenc_send_frame([k_aenc_chn](#k_aenc_chn) aenc_chn,const [k_audio_f
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | aenc_chn | Channel number. Value range: [0, AENC_MAX_CHN_NUM). Input | Input |
-| frame | Audio frame structure pointer. | Input |
+| frame | Pointer to the audio frame structure. | Input |
 
-- 【Notes】
+- 【Description】
 
-The audio encoding stream sending interface is non-blocking. If the audio stream buffer is full, failure is returned directly. This interface is used for the user to actively send audio frames for encoding. If the AENC channel has already been bound to AI through the system binding interface, there is no need to call this interface, and doing so is not recommended. When this interface is used to send an audio frame for encoding, the corresponding encoding channel must be created first.
+The audio encoding bitstream sending interface is non-blocking. If the audio bitstream buffer is full, failure is returned immediately. This interface is used to actively send audio frames for encoding by the user. If the AENC channel has already been bound to AI through the system binding interface, this interface does not need to be called and is not recommended. Before sending an audio frame for encoding through this interface, the corresponding encoding channel must be created.
 
 - 【Return Value】
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; for the value, refer to the error codes |
+| Non-zero | Failure. See the error codes for details. |
 
 **Requirements**
 
@@ -1013,7 +1043,7 @@ The audio encoding stream sending interface is non-blocking. If the audio stream
 
 - 【Description】
 
-Obtain the encoded audio stream.
+Obtain the encoded audio bitstream.
 
 - 【Syntax】
 
@@ -1024,27 +1054,23 @@ k_s32 kd_mpi_aenc_get_stream([k_aenc_chn](#k_aenc_chn) aenc_chn, [k_audio_stream
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | aenc_chn | Channel number. Value range: [0, AENC_MAX_CHN_NUM). | Input |
-| stream | Obtained audio stream. | Output |
-| milli_sec | Data retrieval timeout. -1 indicates blocking mode, waiting continuously when there is no data; 0 indicates non-blocking mode, returning an error when there is no data; \>0 indicates blocking for s32MilliSec milliseconds and returning a timeout error if there is no data. | Input |
+| stream | Obtained audio bitstream. | Output |
+| milli_sec | Data acquisition timeout. -1 indicates blocking mode and waits continuously when there is no data; 0 indicates non-blocking mode and returns an error when there is no data; \>0 indicates blocking for s32MilliSec milliseconds and returns an error upon timeout. | Input |
 
-- 【Notes】
+- 【Description】
 
-The stream can only be obtained after the channel has been created; otherwise, failure is returned directly. If the channel is
+A channel must be created before the bitstream can be obtained. Otherwise, failure is returned directly. If the channel is destroyed while the bitstream is being obtained, failure is returned immediately.
 
-destroyed while the stream is being obtained, failure is returned immediately.
+The value of s32MilliSec must be greater than or equal to -1. A value of -1 indicates blocking mode for data acquisition, and a value of
 
-The value of s32MilliSec must be greater than or equal to -1. When it equals -1, data is obtained in blocking mode. When it equals 0,
-
-data is obtained in non-blocking mode. When it is greater than 0, the call blocks for s32MilliSec milliseconds, and if there is no data, a timeout
-
-is returned along with an error.
+0 indicates non-blocking mode for data acquisition. When the value is greater than 0, the call blocks for s32MilliSec milliseconds and returns a timeout error if no data is available.
 
 - 【Return Value】
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; for the value, refer to the error codes |
+| Non-zero | Failure. See the error codes for details. |
 
 **Requirements**
 
@@ -1055,7 +1081,7 @@ is returned along with an error.
 
 - 【Description】
 
-Release the encoded audio stream.
+Release the encoded audio bitstream.
 
 - 【Syntax】
 
@@ -1066,9 +1092,9 @@ k_s32 kd_mpi_aenc_release_stream([k_aenc_chn](#k_aenc_chn) aenc_chn, const [k_au
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | aenc_chn | Channel number. Value range: [0, AENC_MAX_CHN_NUM). | Input |
-| stream | Obtained audio stream. | Output |
+| stream | Obtained audio bitstream. | Output |
 
-- 【Notes】
+- 【Description】
 
 None
 
@@ -1077,7 +1103,7 @@ None
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; for the value, refer to the error codes |
+| Non-zero | Failure. See the error codes for details. |
 
 **Requirements**
 
@@ -1086,9 +1112,9 @@ None
 
 ### Audio Decoding
 
-Audio decoding mainly provides functions such as creating decoding channels, sending audio streams for decoding, and obtaining decoded audio frames.
+Audio decoding mainly implements the creation of decoding channels, sending audio streams for decoding, and obtaining decoded audio frames.
 
-The audio codec module provides G711a/u and opus decoding and currently supports a sampling precision of 16 bits.
+The audio codec module provides g711a/u and opus decoding, and currently supports 16-bit sampling precision.
 
 This functional module provides the following APIs:
 
@@ -1096,8 +1122,8 @@ This functional module provides the following APIs:
 - [kd_mpi_adec_unregister_decoder](#kd_mpi_adec_unregister_decoder): Unregister a decoder
 - [kd_mpi_adec_create_chn](#kd_mpi_adec_create_chn): Create an audio decoding channel
 - [kd_mpi_adec_destroy_chn](#kd_mpi_adec_destroy_chn): Destroy an audio decoding channel
-- [kd_mpi_adec_send_stream](#kd_mpi_adec_send_stream): Send an audio stream to the audio decoding channel
-- [kd_mpi_adec_clr_chn_buf](#kd_mpi_adec_clr_chn_buf): Clear the current audio data buffer in the ADEC channel.
+- [kd_mpi_adec_send_stream](#kd_mpi_adec_send_stream): Send an audio stream to an audio decoding channel
+- [kd_mpi_adec_clr_chn_buf](#kd_mpi_adec_clr_chn_buf): Clear the current audio data buffer in an ADEC channel.
 - [kd_mpi_adec_get_frame](#kd_mpi_adec_get_frame): Obtain audio decoding frame data
 - [kd_mpi_adec_release_frame](#kd_mpi_adec_release_frame): Release audio decoding frame data
 
@@ -1105,7 +1131,7 @@ This functional module provides the following APIs:
 
 - 【Description】
 
-Registers a decoder.
+Register a decoder.
 
 - 【Syntax】
 
@@ -1120,14 +1146,14 @@ k_s32 kd_mpi_adec_register_decoder(k_s32 \*handle, const [k_adec_decoder](#k_ade
 
 - 【Notes】
 
-The user registers a decoder with the ADEC module by passing in a decoder attribute structure, and the registration handle is returned. The user can finally unregister the decoder through the registration handle. The ADEC module can register a maximum of 20 decoders and has already registered the G711a, G711u, and opus decoders. Duplicate decoder registration for the same decoding protocol is not allowed. For example, if a G711 decoder has already been registered, registering another G711 decoder is not allowed.
+The user registers a decoder with the ADEC module by passing in a decoder attribute structure and receives a registration handle. The user can finally unregister the decoder through the registration handle. The ADEC module can register a maximum of 20 decoders and has already registered the G711a, G711u, and opus decoders. Registering decoders of the same decoding protocol is not allowed. For example, if a G711 decoder has already been registered, registering another G711 decoder is not allowed.
 
 - 【Return Value】
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Nonzero | Failure. For the value, see the error codes |
+| Non-zero | Failure. For the value, see the error codes |
 
 **Requirements**
 
@@ -1139,7 +1165,7 @@ Library file: libadec.a
 
 - 【Description】
 
-Unregisters a decoder.
+Unregister a decoder.
 
 - 【Syntax】
 
@@ -1156,7 +1182,7 @@ k_s32 kd_mpi_adec_unregister_decoder(k_s32 handle);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Nonzero | Failure. For the value, see the error codes |
+| Non-zero | Failure. For the value, see the error codes |
 
 - 【Requirements】
 - Header file: mpi_adec_api.h
@@ -1166,7 +1192,7 @@ k_s32 kd_mpi_adec_unregister_decoder(k_s32 handle);
 
 - 【Description】
 
-Creates an audio decoding channel.
+Create an audio decoding channel.
 
 - 【Syntax】
 
@@ -1181,14 +1207,14 @@ k_s32 kd_mpi_adec_create_chn([k_adec_chn](#k_adec_chn) adec_chn, const [k_adec_c
 
 - 【Notes】
 
-The protocol type specifies the decoding protocol for the channel. Currently, G711 and opus are supported. Some audio decoding attributes must match the output device attributes, such as the sampling rate and frame length (number of sampling points per frame). The buffer size is measured in frames, with a value range of [2, [K_MAX_AUDIO_FRAME_NUM](#k_max_audio_frame_num). It is recommended to configure a value greater than 10. An excessively small buffer configuration may cause anomalies such as frame loss. This interface can only be used before the channel is created (or after it is destroyed). If the channel has already been created, it returns the error indicating that the channel has already been created.
+The protocol type specifies the decoding protocol for the channel. Currently, G711 and opus are supported. Some audio decoding attributes must match the output device attributes, such as the sampling rate, frame length (number of sampling points per frame), etc. The buffer size is measured in frames. The value range is [2, [K_MAX_AUDIO_FRAME_NUM](#k_max_audio_frame_num)). It is recommended to configure it to 10 or more, because an excessively small buffer configuration may cause frame loss and other exceptions. This interface can only be used before the channel is created (or after it is destroyed). If the channel has already been created, it returns the error indicating that the channel has already been created.
 
 - 【Return Value】
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Nonzero | Failure. For the value, see the error codes |
+| Non-zero | Failure. For the value, see the error codes |
 
 **Requirements**
 
@@ -1200,7 +1226,7 @@ Library file: libadec.a
 
 - 【Description】
 
-Destroys an audio decoding channel.
+Destroy an audio decoding channel.
 
 - 【Syntax】
 
@@ -1221,7 +1247,7 @@ None
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Nonzero | Failure. For the value, see the error codes |
+| Non-zero | Failure. For the value, see the error codes |
 
 - 【Requirements】
 - Header file: mpi_adec_api.h
@@ -1231,7 +1257,7 @@ None
 
 - 【Description】
 
-Sends an audio stream to the audio decoding channel.
+Send an audio stream to an audio decoding channel.
 
 - 【Syntax】
 
@@ -1243,18 +1269,18 @@ k_s32 kd_mpi_adec_send_stream(k_adec_chn adec_chn,const k_audio_stream \*stream,
 | --- | --- | --- |
 | adec_chn | Channel number. Value range: [0, [ADEC_MAX_CHN_NUM](#adec_max_chn_nums)). | Input |
 | stream | Audio stream. | Input |
-| block | Blocking flag. HI_TRUE: blocking. HI_FALSE: nonblocking. | Input |
+| block | Blocking flag. HI_TRUE: Blocking. HI_FALSE: Non-blocking. | Input |
 
 - 【Notes】
 
-When sending data, the channel must have been created; otherwise, failure is returned directly. If the channel is destroyed while data is being sent, failure is returned immediately. Streams can be sent in either blocking or nonblocking mode. When a stream is sent in blocking mode, if the Buffer used to cache decoded audio frames becomes full, this interface call is blocked until the decoded audio frame data is removed or the ADEC channel is destroyed.
+When sending data, the channel must have been created. Otherwise, failure is returned directly. If the channel is destroyed while data is being sent, failure is returned immediately. Streams can be sent in either blocking or non-blocking mode. When sending a stream in blocking mode, if the Buffer used to cache decoded audio frames is full, this interface call is blocked until the decoded audio frame data is removed or the ADEC channel is destroyed.
 
 - 【Return Value】
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Nonzero | Failure. For the value, see the error codes |
+| Non-zero | Failure. For the value, see the error codes |
 
 - 【Requirements】
 
@@ -1266,7 +1292,7 @@ Library file: libadec.a
 
 - 【Description】
 
-Clears the current audio data buffer in the ADEC channel.
+Clear the current audio data buffer in the ADEC channel.
 
 - 【Syntax】
 
@@ -1287,7 +1313,7 @@ The decoding channel must have been created. If the channel has not been created
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Nonzero | Failure. For the value, see the error codes |
+| Non-zero | Failure. For the value, see the error codes |
 
 - 【Requirements】
 
@@ -1299,7 +1325,7 @@ Library file: libadec.a
 
 - 【Description】
 
-Obtains audio decoding frame data.
+Obtain audio decoding frame data.
 
 - 【Syntax】
 
@@ -1310,7 +1336,7 @@ k_s32 kd_mpi_adec_get_frame([k_adec_chn](#k_adec_chn) adec_chn, [k_audio_frame](
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | adec_chn | Audio decoding channel. | Input |
-| frame_info | Audio frame data structure Output | Output |
+| frame_info | Audio frame data structure  Output | Output |
 | block | Whether to obtain in blocking mode | Input |
 
 - 【Return Value】
@@ -1318,7 +1344,7 @@ k_s32 kd_mpi_adec_get_frame([k_adec_chn](#k_adec_chn) adec_chn, [k_audio_frame](
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Nonzero | Failure. For the value, see the error codes |
+| Non-zero | Failure. For the value, see the error codes |
 
 - 【Requirements】
 
@@ -1330,7 +1356,7 @@ Library file: libadec.a
 
 - 【Description】
 
-Releases the obtained audio decoding frame data.
+Release the obtained audio decoding frame data.
 
 - 【Syntax】
 
@@ -1341,14 +1367,14 @@ k_s32 kd_mpi_adec_release_frame([k_adec_chn](#k_aenc_chn) adec_chn, const [k_aud
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | adec_chn | Audio decoding channel. | Input |
-| frame_info | Audio frame data structure Output | Input |
+| frame_info | Audio frame data structure  Output | Input |
 
 - 【Return Value】
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Nonzero | Failure. For the value, see the error codes |
+| Non-zero | Failure. For the value, see the error codes |
 
 - 【Requirements】
 
@@ -1358,39 +1384,39 @@ Library file: libadec.a
 
 ### Built-in Audio Codec
 
-The built-in Audio Codec primarily provides operations on hardware devices through ioctl. Among the provided ioctl commands, some
+The built-in Audio Codec primarily provides operations on hardware devices through ioctl. Among the provided ioctl cmds, some
 
-commands do not need to be called by the user, and the default values used when loading the module can be used directly. The ioctl calls implement reads and writes to the built-in Audio Codec registers.
+cmds do not need to be called by the user and can directly use the default values from when the module is loaded. The ioctl calls implement reading from and writing to the built-in Audio Codec registers.
 
-In the current version, control operations for the audio codec mainly include: ADC digital and analog volume, DAC digital/analog volume, and ADC/DAC mute control. Control operations such as sampling rate, sampling precision, and I2S alignment mode are automatically completed by the kernel when the user calls the ai and ao API interfaces (the kernel code automatically implements operations on the codec hardware device), and ioctl interfaces are no longer provided for control.
+In the current version, control operations for the audio codec mainly include: adc digital and analog volume, dac digital/analog volume, and adc/dac mute control. Operations such as the sampling rate, sampling precision, and i2s alignment mode are automatically completed by the kernel through the ai and ao API calls (the kernel code automatically implements operations on the codec hardware device), and ioctl interfaces are no longer provided for control.
 
 Built-in Audio Codec standard function cmds:
 
-- [k_acodec_set_gain_micl](#k_acodec_set_gain_micl)：Left-channel input analog gain control
-- [k_acodec_set_gain_micr](#k_acodec_set_gain_micr)：Right-channel input analog gain control
-- [k_acodec_set_adcl_volume](#k_acodec_set_adcl_volume)：Left-channel input digital volume control
-- [k_acodec_set_adcr_volume](#k_acodec_set_adcr_volume)：Right-channel input digital volume control
-- [k_acodec_set_alc_gain_micl](#k_acodec_set_alc_gain_micl)：ALC left-channel input analog gain control
-- [k_acodec_set_alc_gain_micr](#k_acodec_set_alc_gain_micr)：ALC right-channel input analog gain control
-- [k_acodec_set_gain_hpoutl](#k_acodec_set_gain_hpoutl)：Left-channel output analog volume control
-- [k_acodec_set_gain_hpoutr](#k_acodec_set_gain_hpoutr)：Right-channel output analog volume control
-- [k_acodec_set_dacl_volume](#k_acodec_set_dacl_volume)：Left-channel output digital volume control
-- [k_acodec_set_dacr_volume](#k_acodec_set_dacr_volume)：Right-channel output digital volume control
-- [k_acodec_set_micl_mute](#k_acodec_set_micl_mute)：Left-channel input mute control
-- [k_acodec_set_micr_mute](#k_acodec_set_micr_mute)：Right-channel input mute control
-- [k_acodec_set_dacl_mute](#k_acodec_set_dacl_mute)：Left-channel output mute control
-- [k_acodec_set_dacr_mute](#k_acodec_set_dacr_mute)：Right-channel output mute control
-- [k_acodec_get_gain_micl](#k_acodec_get_gain_micl)：Obtain the left-channel input analog gain value
-- [k_acodec_get_gain_micr](#k_acodec_get_gain_micr)：Obtain the right-channel input analog gain value
-- [k_acodec_get_adcl_volume](#k_acodec_get_adcl_volume)：Obtain the left-channel input digital volume value
-- [k_acodec_get_adcr_volume](#k_acodec_get_adcr_volume)：Obtain the right-channel input digital volume value
-- [k_acodec_get_alc_gain_micl](#k_acodec_get_alc_gain_micl)：Obtain the ALC left-channel input analog gain value
-- [k_acodec_get_alc_gain_micr](#k_acodec_get_alc_gain_micr)：Obtain the ALC right-channel input analog gain value
-- [k_acodec_get_gain_hpoutl](#k_acodec_get_gain_hpoutl)：Obtain the left-channel output analog volume value
-- [k_acodec_get_gain_hpoutr](#k_acodec_get_gain_hpoutr)：Obtain the right-channel output analog volume value
-- [k_acodec_get_dacl_volume](#k_acodec_get_dacl_volume)：Obtain the left-channel output digital volume value
-- [k_acodec_get_dacr_volume](#k_acodec_get_dacr_volume)：Obtain the right-channel output digital volume value
-- [k_acodec_reset](#k_acodec_reset)：Volume reset
+- [k_acodec_set_gain_micl](#k_acodec_set_gain_micl): Left-channel input analog gain control
+- [k_acodec_set_gain_micr](#k_acodec_set_gain_micr): Right-channel input analog gain control
+- [k_acodec_set_adcl_volume](#k_acodec_set_adcl_volume): Left-channel input digital volume control
+- [k_acodec_set_adcr_volume](#k_acodec_set_adcr_volume): Right-channel input digital volume control
+- [k_acodec_set_alc_gain_micl](#k_acodec_set_alc_gain_micl): alc left-channel input analog gain control
+- [k_acodec_set_alc_gain_micr](#k_acodec_set_alc_gain_micr): alc right-channel input analog gain control
+- [k_acodec_set_gain_hpoutl](#k_acodec_set_gain_hpoutl): Left-channel output analog volume control
+- [k_acodec_set_gain_hpoutr](#k_acodec_set_gain_hpoutr): Right-channel output analog volume control
+- [k_acodec_set_dacl_volume](#k_acodec_set_dacl_volume): Left-channel output digital volume control
+- [k_acodec_set_dacr_volume](#k_acodec_set_dacr_volume): Right-channel output digital volume control
+- [k_acodec_set_micl_mute](#k_acodec_set_micl_mute): Left-channel input mute control
+- [k_acodec_set_micr_mute](#k_acodec_set_micr_mute): Right-channel input mute control
+- [k_acodec_set_dacl_mute](#k_acodec_set_dacl_mute): Left-channel output mute control
+- [k_acodec_set_dacr_mute](#k_acodec_set_dacr_mute): Right-channel output mute control
+- [k_acodec_get_gain_micl](#k_acodec_get_gain_micl): Obtains the left-channel input analog gain value
+- [k_acodec_get_gain_micr](#k_acodec_get_gain_micr): Obtains the right-channel input analog gain value
+- [k_acodec_get_adcl_volume](#k_acodec_get_adcl_volume): Obtains the left-channel input digital volume value
+- [k_acodec_get_adcr_volume](#k_acodec_get_adcr_volume): Obtains the right-channel input digital volume value
+- [k_acodec_get_alc_gain_micl](#k_acodec_get_alc_gain_micl): Obtains the alc left-channel input analog gain value
+- [k_acodec_get_alc_gain_micr](#k_acodec_get_alc_gain_micr): Obtains the alc right-channel input analog gain value
+- [k_acodec_get_gain_hpoutl](#k_acodec_get_gain_hpoutl): Obtains the left-channel output analog volume value
+- [k_acodec_get_gain_hpoutr](#k_acodec_get_gain_hpoutr): Obtains the right-channel output analog volume value
+- [k_acodec_get_dacl_volume](#k_acodec_get_dacl_volume): Obtains the left-channel output digital volume value
+- [k_acodec_get_dacr_volume](#k_acodec_get_dacr_volume): Obtains the right-channel output digital volume value
+- [k_acodec_reset](#k_acodec_reset): Volume reset
 
 #### k_acodec_set_gain_micl
 
@@ -1415,7 +1441,7 @@ int ioctl (int fd, k_acodec_set_gain_micl, k_u32 \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1425,7 +1451,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is 0db, 6db, 20db, 30db.
+The analog gain range is 0db,6db,20db,30db.
 
 #### k_acodec_set_gain_micr
 
@@ -1450,7 +1476,7 @@ int ioctl (int fd, k_acodec_set_gain_micr, k_u32 \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1460,7 +1486,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is 0db, 6db, 20db, 30db.
+The analog gain range is 0db,6db,20db,30db.
 
 #### k_acodec_set_adcl_volume
 
@@ -1485,7 +1511,7 @@ int ioctl (int fd, k_acodec_set_adcl_volume, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1495,7 +1521,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-97,30]`. The larger the value, the greater the volume, increasing in increments of 0.5db.
+The analog gain range is `[-97,30]`. The larger the assigned value, the larger the volume, in increments of 0.5db.
 
 #### k_acodec_set_adcr_volume
 
@@ -1520,7 +1546,7 @@ int ioctl (int fd, k_acodec_set_adcr_volume, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1530,13 +1556,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-97,30]`. The larger the value, the greater the volume, increasing in increments of 0.5db.
+The analog gain range is `[-97,30]`. The larger the assigned value, the larger the volume, in increments of 0.5db.
 
 #### k_acodec_set_alc_gain_micl
 
 - 【Description】
 
-Left-channel ALC input analog gain control.
+Left-channel alc input analog gain control.
 
 - 【Syntax】
 
@@ -1555,7 +1581,7 @@ int ioctl (int fd, k_acodec_set_alc_gain_micl, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1565,13 +1591,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-18,28.5]`. The larger the value, the greater the volume, increasing in increments of 1.5db.
+The analog gain range is `[-18,28.5]`. The larger the assigned value, the larger the volume, in increments of 1.5db.
 
 #### k_acodec_set_alc_gain_micr
 
 - 【Description】
 
-Right-channel ALC input analog gain control.
+Right-channel alc input analog gain control.
 
 - 【Syntax】
 
@@ -1590,7 +1616,7 @@ int ioctl (int fd, k_acodec_set_alc_gain_micr, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1600,7 +1626,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-18,28.5]`. The larger the value, the greater the volume, increasing in increments of 1.5db.
+The analog gain range is `[-18,28.5]`. The larger the assigned value, the larger the volume, in increments of 1.5db.
 
 #### k_acodec_set_gain_hpoutl
 
@@ -1625,7 +1651,7 @@ int ioctl (int fd, k_acodec_set_gain_hpoutl, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1635,7 +1661,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-39,6]`. The larger the value, the greater the volume, increasing in increments of 1.5db.
+The analog gain range is `[-39,6]`. The larger the assigned value, the larger the volume, in increments of 1.5db.
 
 #### k_acodec_set_gain_hpoutr
 
@@ -1660,7 +1686,7 @@ int ioctl (int fd, k_acodec_set_gain_hpoutr, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1670,7 +1696,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-39,6]`. The larger the value, the greater the volume, increasing in increments of 1.5db.
+The analog gain range is `[-39,6]`. The larger the assigned value, the larger the volume, in increments of 1.5db.
 
 #### k_acodec_set_dacl_volume
 
@@ -1695,7 +1721,7 @@ int ioctl (int fd, k_acodec_set_dacl_volume, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1705,7 +1731,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-120,7]`. The larger the value, the greater the volume, increasing in increments of 0.5db.
+The analog gain range is `[-120,7]`. The larger the assigned value, the larger the volume, in increments of 0.5db.
 
 #### k_acodec_set_dacr_volume
 
@@ -1730,7 +1756,7 @@ int ioctl (int fd, k_acodec_set_dacr_volume, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1740,7 +1766,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-120,7]`. The larger the value, the greater the volume, increasing in increments of 0.5db.
+The analog gain range is `[-120,7]`. The larger the assigned value, the larger the volume, in increments of 0.5db.
 
 #### k_acodec_set_micl_mute
 
@@ -1765,7 +1791,7 @@ int ioctl (int fd, k_acodec_set_micl_mute, k_bool \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1775,7 +1801,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-Value range: K_TRUE mutes, and K_FALSE unmutes.
+Value range: K_TRUE for mute and K_FALSE for unmute.
 
 #### k_acodec_set_micr_mute
 
@@ -1800,7 +1826,7 @@ int ioctl (int fd, k_acodec_set_micr_mute, k_bool \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1810,7 +1836,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-Value range: K_TRUE mutes, and K_FALSE unmutes.
+Value range: K_TRUE for mute and K_FALSE for unmute.
 
 #### k_acodec_set_dacl_mute
 
@@ -1835,7 +1861,7 @@ int ioctl (int fd, k_acodec_set_dacl_mute, k_bool \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1845,7 +1871,7 @@ Library file: libacodec.a
 
 - 【Notes】
 
-Value range: K_TRUE mutes, and K_FALSE unmutes.
+Value range: K_TRUE for mute and K_FALSE for unmute.
 
 #### k_acodec_set_dacr_mute
 
@@ -1870,7 +1896,7 @@ int ioctl (int fd, k_acodec_set_dacr_mute, k_bool \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1880,13 +1906,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-Value range: K_TRUE mutes, and K_FALSE unmutes.
+Value range: K_TRUE for mute and K_FALSE for unmute.
 
 #### k_acodec_get_gain_micl
 
 - 【Description】
 
-Obtain the left-channel input analog gain value.
+Obtains the left-channel input analog gain value.
 
 - 【Syntax】
 
@@ -1905,7 +1931,7 @@ int ioctl (int fd, k_acodec_get_gain_micl, k_u32 \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1915,13 +1941,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The obtained analog gain range is 0db, 6db, 20db, 30db.
+The obtained analog gain range is 0db,6db,20db,30db.
 
 #### k_acodec_get_gain_micr
 
 - 【Description】
 
-Obtain the right-channel input analog gain value.
+Obtains the right-channel input analog gain value.
 
 - 【Syntax】
 
@@ -1940,7 +1966,7 @@ int ioctl (int fd, k_acodec_get_gain_micr, k_u32 \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1950,13 +1976,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The obtained analog gain range is 0db, 6db, 20db, 30db.
+The obtained analog gain range is 0db,6db,20db,30db.
 
 #### k_acodec_get_adcl_volume
 
 - 【Description】
 
-Obtain the left-channel input digital volume value
+Obtains the left-channel input digital volume value
 
 - 【Syntax】
 
@@ -1975,7 +2001,7 @@ int ioctl (int fd, k_acodec_get_adcl_volume, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -1985,13 +2011,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-97,30]`. The larger the value, the greater the volume, increasing in increments of 0.5db.
+The analog gain range is `[-97,30]`. The larger the assigned value, the larger the volume, in increments of 0.5db.
 
 #### k_acodec_get_adcr_volume
 
 - 【Description】
 
-Obtain the right-channel input digital gain control value.
+Obtains the right-channel input digital gain control value.
 
 - 【Syntax】
 
@@ -2010,7 +2036,7 @@ int ioctl (int fd, k_acodec_get_adcr_volume, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -2020,13 +2046,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-97,30]`. The larger the value, the greater the volume, increasing in increments of 0.5db.
+The analog gain range is `[-97,30]`. The larger the assigned value, the larger the volume, in increments of 0.5db.
 
 #### k_acodec_get_alc_gain_micl
 
 - 【Description】
 
-Obtain the left-channel ALC input analog gain value.
+Obtains the left-channel alc input analog gain value.
 
 - 【Syntax】
 
@@ -2045,7 +2071,7 @@ int ioctl (int fd, k_acodec_set_alc_gain_micl, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -2055,13 +2081,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-18,28.5]`. The larger the value, the greater the volume, increasing in increments of 1.5db.
+The analog gain range is `[-18,28.5]`. The larger the assigned value, the larger the volume, in increments of 1.5db.
 
 #### k_acodec_get_alc_gain_micr
 
 - 【Description】
 
-Obtain the right-channel ALC input analog gain value.
+Obtains the right-channel alc input analog gain value.
 
 - 【Syntax】
 
@@ -2080,7 +2106,7 @@ int ioctl (int fd, k_acodec_get_alc_gain_micr, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -2090,13 +2116,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-18,28.5]`. The larger the value, the greater the volume, increasing in increments of 1.5db.
+The analog gain range is `[-18,28.5]`. The larger the assigned value, the larger the volume, in increments of 1.5db.
 
 #### k_acodec_get_gain_hpoutl
 
 - 【Description】
 
-Obtain the left-channel output analog gain value.
+Obtains the left-channel output analog gain value.
 
 - 【Syntax】
 
@@ -2115,7 +2141,7 @@ int ioctl (int fd, k_acodec_get_gain_hpoutl, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -2125,13 +2151,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-39,6]`. The larger the value, the greater the volume, increasing in increments of 1.5db.
+The analog gain range is `[-39,6]`. The larger the assigned value, the larger the volume, in increments of 1.5db.
 
 #### k_acodec_get_gain_hpoutr
 
 - 【Description】
 
-Obtain the right-channel output analog gain control.
+Obtains the right-channel output analog gain control.
 
 - 【Syntax】
 
@@ -2150,7 +2176,7 @@ int ioctl (int fd, k_acodec_get_gain_hpoutr, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -2160,13 +2186,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-39,6]`. The larger the value, the greater the volume, increasing in increments of 1.5db.
+The analog gain range is `[-39,6]`. The larger the assigned value, the larger the volume, in increments of 1.5db.
 
 #### k_acodec_get_dacl_volume
 
 - 【Description】
 
-Obtain the left-channel output digital gain value.
+Obtains the left-channel output digital gain value.
 
 - 【Syntax】
 
@@ -2185,7 +2211,7 @@ int ioctl (int fd, k_acodec_get_dacl_volume, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -2195,13 +2221,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-120,7]`. The larger the value, the greater the volume, increasing in increments of 0.5db.
+The analog gain range is `[-120,7]`. The larger the assigned value, the larger the volume, in increments of 0.5db.
 
 #### k_acodec_get_dacr_volume
 
 - 【Description】
 
-Obtain the right-channel output digital gain value.
+Obtains the right-channel output digital gain value.
 
 - 【Syntax】
 
@@ -2220,7 +2246,7 @@ int ioctl (int fd, k_acodec_get_dacr_volume, float \*arg);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -2230,13 +2256,13 @@ Library file: libacodec.a
 
 - 【Notes】
 
-The analog gain range is `[-120,7]`. The larger the value, the greater the volume, increasing in increments of 0.5db.
+The analog gain range is `[-120,7]`. The larger the assigned value, the larger the volume, in increments of 0.5db.
 
 #### k_acodec_reset
 
 - 【Description】
 
-Volume reset: includes ADC, DAC, and ALC digital and analog gains.
+Volume reset: includes adc, dac, and alc digital and analog gains.
 
 - 【Syntax】
 
@@ -2254,7 +2280,7 @@ int ioctl (int fd, k_acodec_reset, ...);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure; refer to the error codes for its value |
+| Non-0 | Failure; for the value, see the error codes |
 
 - 【Requirements】
 
@@ -2264,33 +2290,33 @@ Library file: libacodec.a
 
 - ## Data Types
 
-### Audio Input and Output
+### 音频输入输出
 
 The data types and data structures related to audio input and output are defined as follows:
 
-- [k_audio_type](#k_audio_type):Defines the audio input and output type.
-- [k_audio_dev](#k_audio_dev):Defines an audio device.
-- [k_ai_chn](#k_ai_chn):Defines an AI channel.
-- [k_ao_chn](#k_ao_chn):Defines an AO channel.
-- [K_MAX_AUDIO_FRAME_NUM](#k_max_audio_frame_num):Defines the maximum number of audio decoding cache frames.
-- [k_audio_bit_width](#k_audio_bit_width):Defines the audio sampling precision.
-- [k_audio_snd_mode](#k_audio_snd_mode):Defines the audio channel mode.
-- [k_audio_pdm_oversample](#k_audio_pdm_oversample):Defines PDM oversampling.
-- [k_aio_dev_attr](#k_aio_dev_attr):Defines the audio input and output device attribute structure.
-- [k_audio_pdm_attr](#k_audio_pdm_attr):Defines the PDM audio input attributes.
-- [k_i2s_work_mode](#k_i2s_work_mode):Defines the I2S working mode.
-- [k_audio_i2s_attr](#k_audio_i2s_attr):Defines the I2S audio input attributes.
-- [k_aio_i2s_type](#k_aio_i2s_type):Defines the I2S connected device type.
-- [k_audio_frame](#k_audio_frame):Defines the audio frame structure.
-- [k_ai_vqe_enable](#k_ai_vqe_enable):Defines the audio input voice quality enhancement configuration information structure.
+- [k_audio_type](#k_audio_type): Defines the audio input and output type.
+- [k_audio_dev](#k_audio_dev)：Defines an audio device.
+- [k_ai_chn](#k_ai_chn)：Defines an AI channel.
+- [k_ao_chn](#k_ao_chn)：Defines an AO channel.
+- [K_MAX_AUDIO_FRAME_NUM](#k_max_audio_frame_num)：Defines the maximum number of audio decoding cache frames.
+- [k_audio_bit_width](#k_audio_bit_width)：Defines the audio sampling precision.
+- [k_audio_snd_mode](#k_audio_snd_mode)：Defines the audio channel mode.
+- [k_audio_pdm_oversample](#k_audio_pdm_oversample): Defines PDM oversampling.
+- [k_aio_dev_attr](#k_aio_dev_attr): Defines the audio input and output device attribute structure.
+- [k_audio_pdm_attr](#k_audio_pdm_attr): Defines the PDM audio input attributes.
+- [k_i2s_work_mode](#k_i2s_work_mode): Defines the I2S operating mode.
+- [k_audio_i2s_attr](#k_audio_i2s_attr): Defines the I2S audio input attributes.
+- [k_aio_i2s_type](#k_aio_i2s_type): Defines the type of device connected to I2S.
+- [k_audio_frame](#k_audio_frame): Defines the audio frame structure.
+- [k_ai_vqe_enable](#k_ai_vqe_enable)：Defines the audio input sound quality enhancement configuration information structure.
 
 #### k_audio_type
 
-**Description**
+**描述**
 
 Defines the audio input and output type.
 
-**Syntax**
+**语法**
 
 ```c
 typedef enum {
@@ -2300,69 +2326,69 @@ KD_AUDIO_OUTPUT_TYPE_I2S = 2,//i2s out
 } k_audio_type;
 ```
 
-**Notes**
+**注意事项**
 
-Audio input includes two types, i2s and pdm, while audio output supports only i2s.
+Audio input includes two types, i2s and pdm, while audio output only supports i2s.
 
 #### k_audio_dev
 
-**Description**
+**描述**
 
 Defines an audio device.
 
-**Syntax**
+**语法**
 
 ```c
 typedef k_u32 k_audio_dev;
 ```
 
-**Notes**
+**注意事项**
 
-In the ai module, the values of k_audio_dev are 0 and 1, where 0 indicates i2s audio input and 1 indicates pdm audio input.
+In the ai module, k_audio_dev takes values of 0 and 1, where 0 indicates i2s audio input and 1 indicates pdm audio input.
 
 In the ao module, the value of k_audio_dev is fixed at 0, indicating i2s audio output.
 
 #### k_ai_chn
 
-**Description**
+**描述**
 
-Defines an AI audio channel.
+Defines an ai audio channel.
 
-**Syntax**
+**语法**
 
 ```c
 typedef k_u32 k_ai_chn;
 ```
 
-**Notes**
+**注意事项**
 
-There are two groups of I2s audio input channels, with values ranging from `[0,1]`.
+There are 2 groups of I2s audio input, with values ranging from`[0,1]`.
 
-There are four groups of pdm audio input channels, with values ranging from `[0,3]`.
+There are 4 groups of pdm audio input, with values ranging from`[0,3]`.
 
 #### k_ao_chn
 
-**Description**
+**描述**
 
-Defines an AO audio channel.
+Defines an ao audio channel.
 
-**Syntax**
+**语法**
 
 ```c
 typedef k_u32 k_ao_chn;
 ```
 
-**Notes**
+**注意事项**
 
-There are two groups of I2s audio output channels, with values ranging from `[0,1]`.
+There are 2 groups of I2s audio output, with values ranging from`[0,1]`.
 
 #### K_MAX_AUDIO_FRAME_NUM
 
-**Description**
+**描述**
 
 Defines the maximum number of audio decoding cache frames.
 
-**Syntax**
+**语法**
 
 ```c
 #define K_MAX_AUDIO_FRAME_NUM 50
@@ -2370,11 +2396,11 @@ Defines the maximum number of audio decoding cache frames.
 
 #### k_audio_bit_width
 
-**Description**
+**描述**
 
 - Defines the audio sampling precision.
 
-**Syntax**
+**语法**
 
 ```c
 typedef enum {
@@ -2386,11 +2412,11 @@ KD_AUDIO_BIT_WIDTH_32 = 2, /* 32bit width */
 
 #### k_audio_snd_mode
 
-**Description**
+**描述**
 
 - Defines the channel mode.
 
-**Syntax**
+**语法**
 
 ```c
 typedef enum {
@@ -2401,11 +2427,11 @@ KD_AUDIO_SOUND_MODE_STEREO = 1, /* stereo */
 
 #### k_audio_pdm_oversample
 
-**Description**
+**描述**
 
 Defines PDM oversampling.
 
-**Syntax**
+**语法**
 
 ```c
 typedef enum
@@ -2418,11 +2444,11 @@ KD_AUDIO_PDM_INPUT_OVERSAMPLE_128 ,
 
 #### k_audio_pdm_attr
 
-**Description**
+**描述**
 
 Defines the PDM audio input attributes.
 
-**Syntax**
+**语法**
 
 ```c
 typedef struct {
@@ -2436,25 +2462,25 @@ k_u32 point_num_per_frame;
 } k_audio_pdm_attr;
 ```
 
-**Members**
+**成员**
 
-| Member Name | Description |
+| 成员名称 | 描述 |
 | --- | --- |
-| chn_cnt | Number of supported channels. Supports 1-4 channels, which must be enabled consecutively. |
+| chn_cnt | Number of supported channels. Supports 1-4 channels, and enabled channels must be contiguous. |
 | sample_rate | Sampling rate: supports 8k\~192k |
 | bit_width | Sampling precision: supports 16/24/32 |
 | snd_mode | Audio channel mode. Supports mono and stereo. |
-| pdm_oversample | Oversampling: supports 32x, 64x, and 128x oversampling. |
-| frame_num | Number of cache frames `[2,K_MAX_AUDIO_FRAME_NUM]`. |
+| pdm_oversample | Oversampling: supports 32×, 64×, and 128× oversampling. |
+| frame_num | Number of cache frames`[2,K_MAX_AUDIO_FRAME_NUM]`. |
 | point_num_per_frame | Number of sampling points per frame. |
 
 #### k_audio_i2s_attr
 
-**Description**
+**描述**
 
 Defines the I2S audio input attributes.
 
-**Syntax**
+**语法**
 
 ```c
 typedef struct
@@ -2471,37 +2497,41 @@ k_aio_i2s_type type;
 } k_audio_i2s_attr;
 ```
 
-**Members**
+**成员**
 
-| Member Name | Description |
+| 成员名称 | 描述 |
 | --- | --- |
 | chn_cnt | Number of supported channels. Supports 1-2 channels. |
 | sample_rate | Sampling rate: supports 8k~192k |
 | bit_width | Sampling precision: supports 16/24/32 |
 | snd_mode | Audio channel mode. Supports mono and stereo. |
-| mono_channel | Mono source selection. 0:mic input,  1:headphone input |
-| I2s_mode | I2S working mode: supports Philips mode, left-aligned mode, and right-aligned mode. |
-| frame_num | Number of cache frames `[2,K_MAX_AUDIO_FRAME_NUM]`. |
-| point_num_per_frame | Number of sampling points per frame `[sample_rate/100,sample_rate]`. |
-| i2s_type | I2S connected device type: built-in codec or external device. |
+| mono_channel | Mono source selection. 0: mic input,  1: headphone input |
+| I2s_mode | I2S operating mode: supports Philips standard mode, left-aligned mode, and right-aligned mode. |
+| frame_num | Number of cache frames`[2,K_MAX_AUDIO_FRAME_NUM]`. |
+| point_num_per_frame | Number of sampling points per frame`[sample_rate/100,sample_rate]`. |
+| i2s_type | Type of device connected to I2S: built-in codec or external device. |
 
-**Notes**
+**注意事项**
 
-The values of point_num_per_frame, the number of sampling points per frame, and sample_rate, the sampling rate, determine
+The values of the number of sampling points per frame, point_num_per_frame, and the sampling
 
-the hardware interrupt frequency. An excessively high frequency affects system performance and may also affect other
+rate, sample_rate, determine the frequency at which the hardware generates
 
-services. It is recommended that the values of these two parameters satisfy the formula: (point_num_per_frame *1000)/ sample_rate >=10 (100 interrupts), for example, when the sampling
+interrupts. An excessively high frequency affects system performance and may also
 
-rate is 16000Hz, it is recommended to set the number of sampling points greater than or equal to 160.
+affect other services. It is recommended that the values of these two parameters
+
+satisfy the formula: (point_num_per_frame *1000)/ sample_rate >=10 (100 interrupts). For example, when the sampling
+
+rate is 16000Hz, it is recommended to set the number of sampling points to greater than or equal to 160.
 
 #### k_i2s_work_mode
 
-**Description**
+**描述**
 
-Defines the I2S working mode.
+Defines the I2S operating mode.
 
-**Syntax**
+**语法**
 
 ```c
 typedef enum
@@ -2514,11 +2544,11 @@ K_LEFT_JUSTIFYING_MODE = 4
 
 #### k_aio_dev_attr
 
-**Description**
+**描述**
 
 Defines the audio input and output device attribute structure.
 
-**Syntax**
+**语法**
 
 ```c
 typedef struct {
@@ -2531,20 +2561,20 @@ k_audio_i2s_attr i2s_attr;
 } k_aio_dev_attr;
 ```
 
-**Members**
+**成员**
 
-| Member Name | Description |
+| 成员名称 | 描述 |
 | --- | --- |
 | audio_type | Audio type. |
 | kd_audio_attr | Audio attribute settings |
 
 #### k_aio_i2s_type
 
-**Description**
+**描述**
 
-Defines the I2S connected device type.
+Defines the type of device connected to I2S.
 
-**Syntax**
+**语法**
 
 ```c
 typedef enum
@@ -2554,17 +2584,17 @@ K_AIO_I2STYPE_EXTERN,/* AIO I2S connect extern hardware */
 } k_aio_i2s_type;
 ```
 
-**Notes**
+**注意事项**
 
-The built-in audio codec always uses the first I2S path, while the second I2S path still uses an external codec.
+The built-in audio codec always uses the first group of i2s channels, while the second group of i2s channels continues to use an external codec.
 
 #### k_audio_frame
 
-**Description**
+**描述**
 
 Defines the audio frame structure.
 
-**Syntax**
+**语法**
 
 ```c
 typedef struct {
@@ -2579,9 +2609,9 @@ k_u32 pool_id;
 } k_audio_frame;
 ```
 
-**Members**
+**成员**
 
-| Member Name | Description |
+| 成员名称 | 描述 |
 | --- | --- |
 | bit_width | Sampling precision. |
 | snd_mode | Audio channel mode. |
@@ -2594,11 +2624,11 @@ k_u32 pool_id;
 
 #### k_ai_vqe_enable
 
-**Description**
+**描述**
 
-Defines the audio input voice quality enhancement configuration information structure.
+Defines the audio input sound quality enhancement configuration information structure.
 
-**Syntax**
+**语法**
 
 ```c
 typedef struct
@@ -2610,22 +2640,22 @@ typedef struct
 }k_ai_vqe_enable;
 ```
 
-**Members**
+**成员**
 
-| Member Name | Description |
+| 成员名称 | 描述 |
 | --- | --- |
 | aec_enable | Echo suppression enable. |
-| aec_echo_delay_ms | Length of the echo cancellation filter, recommended to be 100-500ms. This is also the time difference from speaker playback to mic recording. The specific value of this parameter requires fine-tuning, and poor adjustment directly affects the echo cancellation effect. |
+| aec_echo_delay_ms | Length of the echo cancellation filter, recommended at 100-500ms. This is also the time difference from speaker playback to mic recording. The specific value of this parameter requires fine-tuning, as improper adjustment directly affects the echo cancellation effect. |
 | agc_enable | Automatic gain enable. |
-| ans_enable | Audio noise reduction enable. |
+| ans_enable | Audio noise suppression enable. |
 
 #### k_i2s_in_mono_channel
 
-**Description**
+**描述**
 
 - Mono source.
 
-**Syntax**
+**语法**
 
 ```c
 typedef enum
@@ -2637,7 +2667,7 @@ typedef enum
 
 ### Audio Encoding and Decoding
 
-The data types and data structures related to audio encoding and decoding are defined as follows:
+The audio encoding and decoding-related data types and data structures are defined as follows:
 
 [k_payload_type](#k_payload_type)
 
@@ -2803,8 +2833,8 @@ k_u32 buf_size; // buf size[2,K_MAX_AUDIO_FRAME_NUM]
 | Member Name | Description |
 | --- | --- |
 | type | Audio encoding protocol type. |
-| point_num_per_frame | Frame length corresponding to the audio encoding protocol (audio frames received during encoding whose length is less than or equal to this frame length can be encoded). |
-| buf_size | Audio encoding buffer size. Value range: `[2, K_MAX_AUDIO_FRAME_NUM]`, in frames. |
+| point_num_per_frame | Frame length corresponding to the audio encoding protocol (when encoding, audio frames received with a length less than or  equal to this frame length can all be encoded). |
+| buf_size | Audio encoding cache size.  Value range: `[2, K_MAX_AUDIO_FRAME_NUM]`, in  frames. |
 
 #### AENC_MAX_CHN_NUMS
 
@@ -2822,7 +2852,7 @@ Defines the maximum number of encoding channels.
 
 **Description**
 
-Defines the maximum length of an audio encoder name.
+Defines the maximum length of the audio encoder name.
 
 **Syntax**
 
@@ -2892,11 +2922,11 @@ k_u32 buf_size; /* buf size[2~K_MAX_AUDIO_FRAME_NUM] */
 | --- | --- |
 | type | Audio decoding protocol type. |
 | point_num_per_frame | Frame length corresponding to the audio decoding protocol |
-| buf_size | Audio encoding buffer size. Value range: `[2, K_MAX_AUDIO_FRAME_NUM]`, in frames. |
+| buf_size | Audio encoding cache size.  Value range: `[2, K_MAX_AUDIO_FRAME_NUM]`, in  frames. |
 
 **Notes**
 
-Some audio decoding attributes must match the output device attributes, such as the sampling rate and frame length (the number of sampling
+Some audio decoding attributes need to match the output device attributes, such as the sampling rate and frame length (number of sampling
 
 points per frame).
 
@@ -2929,13 +2959,13 @@ k_s32 (*func_reset_decoder)(void *decoder);
 | func_open_decoder | Function pointer for opening the decoder. |
 | func_get_frame_info | Function pointer for obtaining audio frame information. |
 | func_close_decoder | Function pointer for closing the decoder. |
-| func_reset_decoder | Function pointer for clearing the buffer and resetting the decoder. |
+| func_reset_decoder | Function pointer for clearing the cache buffer and resetting the decoder. |
 
 #### K_MAX_DECODER_NAME_LEN
 
 **Description**
 
-Defines the maximum length of an audio decoder name.
+Defines the maximum length of the audio decoder name.
 
 **Syntax**
 
@@ -2975,15 +3005,15 @@ typedef k_u32 k_adec_chn;
 | --- | --- | --- |
 | 0xA0158001 | K_ERR_AI_INVALID_DEVID | Invalid audio input device ID |
 | 0xA0158002 | K_ERR_AI_INVALID_CHNID | Invalid audio input channel ID |
-| 0xA0158003 | K_ERR_AI_ILLEGAL_PARAM | Invalid audio input parameter configuration |
-| 0xA0158004 | K_ERR_AI_NOT_ENABLED | The audio input device or channel is not enabled |
-| 0xA0158005 | K_ERR_AI_NULL_PTR | Null pointer error in input parameters |
-| 0xA0158006 | K_ERR_AI_NOT_CFG | Audio input device properties have not been configured |
-| 0xA0158007 | K_ERR_AI_NOT_SUPPORT | The operation is not supported |
-| 0xA0158008 | K_ERR_AI_NOT_PERM | The operation is not permitted |
+| 0xA0158003 | K_ERR_AI_ILLEGAL_PARAM | Invalid audio input parameter settings |
+| 0xA0158004 | K_ERR_AI_NOT_ENABLED | Audio input device or channel is not enabled |
+| 0xA0158005 | K_ERR_AI_NULL_PTR | Null pointer error for input parameters |
+| 0xA0158006 | K_ERR_AI_NOT_CFG | Audio input device attributes have not been set |
+| 0xA0158007 | K_ERR_AI_NOT_SUPPORT | Operation is not supported |
+| 0xA0158008 | K_ERR_AI_NOT_PERM | Operation is not permitted |
 | 0xA0158009 | K_ERR_AI_NO_MEM | Failed to allocate memory |
-| 0xA015800A | K_ERR_AI_NO_BUF | Insufficient audio input buffer space |
-| 0xA015800B | K_ERR_AI_BUF_EMPTY | The audio input buffer is empty |
-| 0xA015800C | K_ERR_AI_BUF_FULL | The audio input buffer is full |
-| 0xA015800D | K_ERR_AI_NOT_READY | The audio input system has not been initialized |
-| 0xA015800E | K_ERR_AI_BUSY | The audio input system is busy |
+| 0xA015800A | K_ERR_AI_NO_BUF | Insufficient audio input buffer |
+| 0xA015800B | K_ERR_AI_BUF_EMPTY | Audio input buffer is empty |
+| 0xA015800C | K_ERR_AI_BUF_FULL | Audio input buffer is full |
+| 0xA015800D | K_ERR_AI_NOT_READY | Audio input system is not initialized |
+| 0xA015800E | K_ERR_AI_BUSY | Audio input system is busy |

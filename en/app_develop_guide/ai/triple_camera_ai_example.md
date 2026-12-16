@@ -31,26 +31,26 @@ The example code is located in the `src/rtsmart/examples/ai/triple_camera_ai` di
 triple_camera_ai
 ├── cmake
 ├── src
-│    ├── ai_base.cc         # 模型推理封装实现
-│    ├── ai_base.h          # 模型推理头文件
-│    ├── ai_utils.cc        # 模型推理工具方法
-│    ├── ai_utils.h         # 模型推理工具方法头文件
-│    ├── anchors_320.cc     # 320输入人脸检测模型使用的anchor
-│    ├── face_detection.cc  # 人脸检测任务场景实现，包括适应该场景模型的前处理、推理、后处理、结果绘制等
-│    ├── hand_detection.cc  # 手掌检测任务场景实现，包括适应该场景模型的前处理、推理、后处理、结果绘制等
-│    ├── hand_detection.h   # 手掌检测任务场景头文件
-│    ├── yolov8_detect.cc   # YOLO 80类别检测任务场景实现，包括适应该场景模型的前处理、推理、后处理、结果绘制等
-│    ├── yolov8_detect.h    # YOLO 80类别检测任务场景头文件
-│    ├── main.cc            # 主函数实现，基于三个任务头文件提供的接口实现具体的AI应用场景
-│    ├── scoped_timing.h    # 提供计时工具，帮助开发调试
-│    ├── setting.h          # 提供配置参数的宏定义，实现显示设备配置和AI推理图像分辨率的配置
-│    ├── video_pipeline.cc  # 三路摄像头配置流程实现，包括摄像头初始化、显示设备初始化、dump一帧AI推理图像、插入一帧显示图像等
-│    ├── video_pipeline.h   # 三路摄像头配置流程头文件
-│    └── CMakeLists.txt     # 三路摄像头配置流程的CMakeLists.txt
-├── utils                   # 可以直接使用的kmodel和脚本
-├── CMakeLists.txt          # CMakeLists.txt，用于构建整个应用（方式一）
-├── build_app.sh            # 编译脚本
-└── Makefile                # Makefile，用于构建整个应用（方式二）
+│    ├── ai_base.cc         # Model inference wrapper
+│    ├── ai_base.h          # Model inference interface
+│    ├── ai_utils.cc        # Inference utilities
+│    ├── ai_utils.h         # Inference utility declarations
+│    ├── anchors_320.cc     # Anchors for the 320-pixel face detection model
+│    ├── face_detection.cc  # Face detection preprocessing, inference, postprocessing and drawing
+│    ├── hand_detection.cc  # Palm detection preprocessing, inference, postprocessing and drawing
+│    ├── hand_detection.h   # Palm detection interface
+│    ├── yolov8_detect.cc   # Preprocessing, inference, postprocessing and drawing for 80-class YOLO detection
+│    ├── yolov8_detect.h    # 80-class YOLO detection interface
+│    ├── main.cc            # Entry point for the three inference tasks
+│    ├── scoped_timing.h    # Timing utilities for debugging
+│    ├── setting.h          # Display settings and inference image dimensions
+│    ├── video_pipeline.cc  # Three-camera capture, inference frame retrieval and display
+│    ├── video_pipeline.h   # Three-camera pipeline interface
+│    └── CMakeLists.txt     # CMake configuration for the three-camera pipeline
+├── utils                   # Ready-to-use kmodel and scripts
+├── CMakeLists.txt          # Top-level CMake build (method 1)
+├── build_app.sh            # Build script
+└── Makefile                # Top-level Makefile (method 2)
 ```
 
 ### Code Function Introduction
@@ -157,29 +157,29 @@ This is the OSD drawing result channel configuration information, and its resolu
 
 ```cpp
 /**
- * @brief AI基类，封装nncase相关操作
- * 主要封装了nncase的加载、设置输入、运行、获取输出操作，后续开发demo只需要关注模型的前处理、后处理即可
+ * @brief Base class for nncase inference
+ * Handles loading, input setup, inference and output retrieval. Demos provide preprocessing and postprocessing.
  */
 class AIBase
 {
 public:
     /**
-     * @brief AI基类构造函数，加载kmodel,并初始化kmodel输入、输出
-     * @param kmodel_file kmodel文件路径
-     * @param debug_mode  0（不调试）、 1（只显示时间）、2（显示所有打印信息）
+     * @brief Load the kmodel and initialize inputs and outputs
+     * @param kmodel_file Path to the kmodel file
+     * @param debug_mode  0: off, 1: timing only, 2: verbose
      * @return None
      */
     AIBase(const char *kmodel_file,const string model_name, const int debug_mode = 1);
 
     /**
-     * @brief AI基类析构函数
+     * @brief Destroy the AI base object
      * @return None
      */
     ~AIBase();
 
     /**
-     * @brief 根据索引获取kmodel输入tensor
-     * @param idx 输入数据指针
+     * @brief Get the kmodel input tensor by index
+     * @param idx Input tensor index
      * @return None
      */
     runtime_tensor get_input_tensor(size_t idx);
@@ -187,13 +187,13 @@ public:
     void set_input_tensor(size_t idx,runtime_tensor &input_tensor);
 
     /**
-     * @brief 推理kmodel
+     * @brief Run kmodel inference
      * @return None
      */
     void run();
 
     /**
-     * @brief 获取kmodel输出，结果保存在对应的类属性中
+     * @brief Save kmodel outputs in the corresponding class members
      * @return None
      */
     void get_output();
@@ -202,26 +202,26 @@ public:
 
 
 protected:
-    string model_name_;                    // 模型名字
-    int debug_mode_;                       // 调试模型，0（不打印），1（打印时间），2（打印所有）
-    vector<float *> p_outputs_;            // kmodel输出对应的指针列表
+    string model_name_;                    // Model name
+    int debug_mode_;                       // Debug level: 0 off, 1 timing, 2 verbose
+    vector<float *> p_outputs_;            // Pointers to kmodel outputs
     vector<vector<int>> input_shapes_;     //{{N,C,H,W},{N,C,H,W}...}
-    vector<vector<int>> output_shapes_;    //{{N,C,H,W},{N,C,H,W}...}} 或 {{N,C},{N,C}...}}等
+    vector<vector<int>> output_shapes_;    //Shapes such as {{N,C,H,W},{N,C,H,W}} or {{N,C},{N,C}}
 private:
     /**
-     * @brief 首次初始化kmodel输入，并获取输入shape
+     * @brief Initialize input tensors and read their shapes
      * @return None
      */
     void set_input_init();
 
     /**
-     * @brief 首次初始化kmodel输出，并获取输出shape
+     * @brief Initialize output tensors and read their shapes
      * @return None
      */
     void set_output_init();
 
-    interpreter kmodel_interp_;        // kmodel解释器，从kmodel文件构建，负责模型的加载、输入输出设置和推理
-    vector<unsigned char> kmodel_vec_; // 通过读取kmodel文件得到整个kmodel数据，用于传给kmodel解释器加载kmodel
+    interpreter kmodel_interp_;        // Interpreter for loading the model, binding tensors and running inference
+    vector<unsigned char> kmodel_vec_; // Model file contents passed to the interpreter
 };
 ```
 
@@ -374,34 +374,34 @@ int main(int argc, char *argv[])
 
     int debug_mode = atoi(argv[5]);
 
-    // 1. 创建视频管线（三路传感器均按 2LANE 探测）
+    // 1. Create the video pipeline and probe all three sensors in 2-lane mode.
     PipeLine pl(debug_mode);
     if (pl.Create() != 0) {
         cout << "PipeLine Create failed, exit" << endl;
         return -1;
     }
 
-    // 2. 摄像头模式
+    // 2. Camera mode
     std::thread t0(face_det_video_proc, std::ref(pl),argv, 0, 4);
 
     std::thread t1(hand_det_video_proc, std::ref(pl),argv, 1, 5);
 
     std::thread t2(yolov8_det_video_proc, std::ref(pl),argv, 2, 6);
 
-    // 主线程等待退出指令
+    // Wait for the quit command on the main thread.
     while (getchar() != 'q')
     {
         usleep(10000);
     }
 
-    // 通知线程退出
+    // Signal the worker thread to exit.
     face_det_isp_stop.store(true);
     t0.join();
     person_det_isp_stop.store(true);
     t1.join();
     hand_det_isp_stop.store(true);
     t2.join();
-    // 3. 销毁管线
+    // 3. Destroy the pipeline.
     pl.Destroy();
     cout << "exit success" << endl;
     return 0;

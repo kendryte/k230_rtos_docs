@@ -230,7 +230,7 @@ Current build configuration:
 - Disable plugin and CGI support
 
 ```{admonition} Tip
-libwebsockets internally uses the `lws_service()` event loop to drive all I/O operations, and applications need to call this function periodically in the main loop. For detailed libwebsockets APIs and advanced features, see the [official libwebsockets documentation](https://libwebsockets.org/).
+libwebsockets internally uses the `lws_service()` event loop to drive all I/O operations, and applications need to call this function periodically in the main loop. For API details and examples of advanced features, see the [libwebsockets GitHub repository](https://github.com/warmcat/libwebsockets).
 ```
 
 ```{admonition} Tip

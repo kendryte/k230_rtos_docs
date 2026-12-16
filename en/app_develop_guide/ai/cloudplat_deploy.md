@@ -6,7 +6,7 @@ The development logic of this example code is implemented using a single camera 
 
 ## Overview
 
-`cloudplat_deploy_code` encapsulates the code for deploying models from the Kanzhi online training platform. Users need to compile executable files under `rtos_sdk` to deploy the models obtained from the training platform. For the compilation process, see: [How to Build Firmware](https://www.kendryte.com/k230_rtos/zh/main/userguide/how_to_build.html)
+`cloudplat_deploy_code` encapsulates the code for deploying models from the Kanzhi online training platform. Users need to compile executable files under `rtos_sdk` to deploy the models obtained from the training platform. For the compilation process, see: [How to Build Firmware](../../userguide/how_to_build.md)
 
 ## Source Code Description
 

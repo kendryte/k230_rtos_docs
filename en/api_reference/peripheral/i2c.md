@@ -340,7 +340,7 @@ I2C slave instance structure.
 
 ## Usage Example
 
-Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_i2c_ssd1306.c`
+Please refer to `src/rtsmart/examples/peripheral/i2c_ssd1306/test_i2c_ssd1306.c`
 
 **Notes**
 

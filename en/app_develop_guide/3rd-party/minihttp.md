@@ -43,21 +43,21 @@ An event-based HTTP client example:
 #### Basic API
 
 ```cpp
-// 简单的文件下载
+// Download a file.
 char* minihttp::Download(const char* url);
 ```
 
 #### Advanced API
 
 ```cpp
-// 初始化网络
+// Initialize networking.
 void minihttp::InitNetwork();
 void minihttp::StopNetwork();
 
-// 检查SSL支持
+// Check SSL support.
 bool minihttp::HasSSL();
 
-// HTTP Socket类
+// HTTP socket class
 class HttpSocket {
 public:
     virtual bool Download(const char* url);

@@ -2,42 +2,36 @@
 
 ## Introduction
 
-This example demonstrates the basic watchdog flow: setting timeout, starting, periodic feeding, and stopping or keeping running on exit.
+This example demonstrates how to set the timeout, start the watchdog, feed it periodically, and return the watchdog-feeding task to the kernel upon exit.
 
 Source location: `src/rtsmart/examples/peripheral/wdt/test_wdt.c`
 
 ## Example Behavior
 
-- Set timeout duration (1~60 seconds)
-- Start WDT and periodically call `wdt_feed()`
-- On Ctrl+C exit:
-  - By default, execute `wdt_stop()`
-  - If `--no-stop` is passed, feed the watchdog once before exiting and leave it running
+- Set a timeout of 1 to 60 seconds and start the watchdog. The actual timeout may be rounded due to hardware limitations.
+- In the default mode, the application calls `wdt_feed()` periodically. After specifying `--no-feed`, the application stops feeding the watchdog from the moment the watchdog is started.
+- In either mode, pressing Ctrl+C before timeout calls `wdt_close()` to release the userspace handle and return feeding to the kernel. This does not stop the watchdog.
 
 ## Key Interfaces
 
 - `wdt_set_timeout()` / `wdt_get_timeout()`
-- `wdt_start()` / `wdt_stop()`
+- `wdt_start()`
 - `wdt_feed()`
+- `wdt_close()`
 
 ## Build and Run
 
+In `make menuconfig`, select `RT-Smart UserSpace Examples Configuration`, `Enable build peripheral examples` and `Enable Build wdt`. Rebuild and flash the firmware, then run on the board:
+
 ```shell
-cd src/rtsmart/examples/peripheral/wdt
-make
+cd /sdcard/app/examples/peripheral
+./wdt.elf 5
 ```
 
-Run:
+> **Timeout test:** Run this only when the board can be rebooted. Unless interrupted with Ctrl+C before the timeout, this command causes a reboot.
 
 ```shell
-./test_wdt <timeout_sec> [--no-stop]
-```
-
-Example:
-
-```shell
-./test_wdt 5
-./test_wdt 10 --no-stop
+./wdt.elf 5 --no-feed
 ```
 
 ```{admonition} Tip

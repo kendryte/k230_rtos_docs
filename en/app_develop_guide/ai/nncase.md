@@ -390,11 +390,11 @@ The calibration data used in the quantization process is set through the `set_te
 The ImportOptions class is used to configure nncase import options and configure the model to be converted by the compiler. It can be configured for `tflite/onnx`. The usage example is as follows:
 
 ```python
-# 读取并导入tflite模型
+# Read and import the TFLite model.
 model_content = read_model_file(model)
 compiler.import_tflite(model_content, import_options)
 
-# 读取并导入onnx模型
+# Read and import the ONNX model.
 model_content = read_model_file(model)
 compiler.import_onnx(model_content, import_options)
 ```

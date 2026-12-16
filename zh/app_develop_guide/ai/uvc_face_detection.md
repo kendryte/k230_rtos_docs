@@ -33,7 +33,6 @@ UVC摄像头采集到的视频流数据首先通过vdec模块解码为YUV420数�
 
 ```shell
 uvc_face_detection
-├── cmake
 ├── src
 │    ├── ai_base.cc         # 模型推理封装实现
 │    ├── ai_base.h          # 模型推理头文件
@@ -47,12 +46,9 @@ uvc_face_detection
 │    ├── scoped_timing.h    # 提供计时工具，帮助开发调试
 │    ├── setting.h          # 提供配置参数的宏定义，实现显示设备配置和AI推理图像分辨率的配置
 │    ├── uvc_pipeline.cc    # UVC摄像头配置流程实现，包括JPEG帧数据、显示设备、解码器、格式转换noai_2d和dump一帧AI推理图像、插入一帧显示图像等
-│    ├── uvc_pipeline.h     # UVC摄像头配置流程头文件
-│    └── CMakeLists.txt     # UVC摄像头配置流程的CMakeLists.txt
+│    └── uvc_pipeline.h     # UVC摄像头配置流程头文件
 ├── utils                   # 可以直接使用的kmodel和脚本
-├── CMakeLists.txt          # CMakeLists.txt，用于构建整个应用（方式一）
-├── build_app.sh            # 编译脚本
-└── Makefile                # Makefile，用于构建整个应用（方式二）
+└── Makefile                # Makefile，用于构建整个应用
 ```
 
 ### 代码功能介绍
@@ -394,38 +390,6 @@ pl.Destroy();
 
 通过单独开一个线程运行视频流推理过程，如果用户输入`q`，将变量`isp_stop`置为`True`，实现退出功能。
 
-#### 构建文件`CMakeLists.txt`和编译脚本`build_app.sh`
-
-对于源码目录中的`src/CMakeLists.txt`，需要修改添加需要编译的子目录，这里将源码拆分成了两个`CMakeLists.txt`，也可以合成一个，对这部分不熟悉的用户可以忽略：
-
-```cmake
-add_subdirectory(src)
-```
-
-对于人脸检测任务子目录内的 `uvc_face_detection/src/CMakeLists.txt`，需要修改待编译的文件和生成的可执行文件elf名称：
-
-```cmake
-set(src main.cc face_detection.cc anchors_320.cc anchors_640.cc ai_base.cc ai_utils.cc uvc_pipeline.cc)
-set(bin uvc_face_detection.elf)
-```
-
-编译脚本文件`uvc_face_detection/build_app.h`定义了编译使用的环境变量，同时需要修改elf文件拷贝路径：
-
-```shell
-# 将生成的elf和kmodel等文件拷贝到k230_bin目录
-collect_outputs() {
-    local elf_file="${BUILD_DIR}/bin/uvc_face_detection.elf"
-
-    if [ -f "${elf_file}" ]; then
-        echo "[INFO] Collecting ELF and utility files to ${K230_BIN_DIR}..."
-        cp -u "${elf_file}" "${K230_BIN_DIR}/"
-        cp -u utils/* "${K230_BIN_DIR}/" 2>/dev/null || true
-    else
-        echo "[WARN] ELF file not found: ${elf_file}"
-    fi
-}
-```
-
 ### 编译代码
 
 #### 切换开发板并编译应用
@@ -444,45 +408,39 @@ make ***_defconfig
 make -j
 ```
 
-执行结束后，在`output`目录下会生成编译的镜像。我们希望用户可以将应用代码放到`src/rtsmart/examples/ai`目录下，您可以参照该目录下的`uvc_face_detection`实现。
+执行结束后，在`output`目录下会生成编译的镜像。
 
-- **编译方法一**
-
-上面章节讲述的代码修改完成后，进入到`build_app.sh`的同级目录下，执行：
-
-```bash
-build_app.sh
-```
-
-脚本执行完成后，编译中间产物位于`build`目录下，部署汇总文件位于`k230_bin`目录下。
-
-- **编译方法二**
+- **通过 menuconfig 编译**
 
 在`RTOS SDK`根目录下执行`make menuconfig`，选择`RT-Smart UserSpace Examples Configuration`->`Enable build ai examples`->`Enable Build UVC+AI Programs`，保存并退出。如下图：
 
 ![rtos_uvc_facedet_menuconfig](https://www.kendryte.com/api/post/attachment?id=842)
 
-因为附带提供了`Makefile文件`，直接执行
+然后执行`make -j`重新编译固件。示例将在编译过程中被打包到固件的`/sdcard/app/examples/ai/uvc_face_detection`目录下。
+
+- **直接在示例目录编译**
+
+也可以进入示例目录直接编译：
 
 ```bash
+cd src/rtsmart/examples/ai/uvc_face_detection
 make -j
 ```
 
-这样部署汇总文件会在编译过程中直接编译到固件中的`/sdcard/app/examples/ai/uvc_face_detection`目录下。也可以**直接进入到对应的目录下**执行：
-
-```bash
-make -j
-```
-
-该命令也可实现编译，编译产物将生成在`k230_bin` 目录下。编译过程实现了增量编译。
+此命令仅更新 SDK 中的 `src/rtsmart/examples/elf/ai/uvc_face_detection/` 目录，其中包含 `uvc_face_detection.elf` 和 `utils/` 中的资源。它不会更新固件镜像。
 
 ### 开发板部署
 
-烧录固件上电，固件烧录参考文档：[how_to_flash](../../userguide/how_to_flash.md)。
+如果通过 menuconfig 启用示例，请[烧录重新编译的固件](../../userguide/how_to_flash.md)。如果单独编译，请将整个 `uvc_face_detection` 输出目录复制到开发板的 `/sdcard/app/examples/ai/` 下。
 
-在盘符处可以看到一个虚拟磁盘`CanMV`,将`k230_bin`下编译的elf文件、kmodel文件以及其他使用的文件比如测试图片等拷贝到`CanMV/sdcard`目录下。
+在开发板串口终端执行：
 
-然后使用串口工具连接开发板，在命令行执行`uvc_face_detect_isp.sh`，注意参数要和代码中的位置和类型相符。
+```bash
+cd /sdcard/app/examples/ai/uvc_face_detection
+./uvc_face_detect_isp.sh
+```
+
+注意参数要和代码中的位置和类型相符。
 
 部署效果如下图所示：
 

@@ -81,12 +81,34 @@ int wdt_start();
 
 **描述**
 
-停止看门狗。
+> **已弃用：** `wdt_stop()` 是一个**空操作**，仅为向后兼容而保留。它返回 `0` 但不会实际停止看门狗。请使用 `wdt_close()` 来释放用户空间句柄并将喂狗操作交还给内核。
 
 **语法**
 
 ```c
-int wdt_stop();
+int wdt_stop(void);
+```
+
+**参数**
+
+无。
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 始终返回成功（但不会停止看门狗） |
+
+### wdt_close
+
+**描述**
+
+关闭操作会释放用户空间句柄，并将喂狗操作交还给内核。这是释放看门狗资源的正确方式。调用 `wdt_close()` 后，看门狗将再次由内核管理。
+
+**语法**
+
+```c
+int wdt_close(void);
 ```
 
 **参数**
@@ -125,4 +147,4 @@ int wdt_feed();
 
 ## 使用示例
 
-请参考`src/rtsmart/libs/testcases/rtsmart_hal/test_wdt.c`
+请参考`src/rtsmart/examples/peripheral/wdt/test_wdt.c`

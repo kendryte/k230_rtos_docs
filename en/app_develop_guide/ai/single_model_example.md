@@ -43,7 +43,7 @@ The reason we adopt this "dual-channel processing + layer overlay" approach is t
 If the traditional flow is followed:
 
 ```shell
-获取摄像头图像 → 创建 tensor → 输入预处理 → 模型推理 → 输出后处理 → 绘制推理结果 → 屏幕显示
+Capture frame -> Create tensor -> Preprocess -> Run inference -> Postprocess -> Draw results -> Display
 ```
 
 If **the model inference itself is time-consuming**, the entire flow will cause image lag, especially when using complex models or handling complex tasks, and the experience will be significantly degraded.
@@ -62,24 +62,24 @@ Taking face detection single-model inference as an example, the following is the
 face_detection
 ├── cmake
 ├── src
-│    ├── ai_base.cc         # 模型推理封装实现
-│    ├── ai_base.h          # 模型推理头文件
-│    ├── ai_utils.cc        # 模型推理工具方法
-│    ├── ai_utils.h         # 模型推理工具方法头文件
-│    ├── anchors_320.cc     # 320输入人脸检测模型使用的anchor
-│    ├── anchors_640.cc     # 640输入人脸检测模型使用的anchor
-│    ├── face_detection.cc  # 人脸检测任务场景实现，包括适应该场景模型的前处理、推理、后处理、结果绘制等
-│    ├── face_detection.h   # 人脸检测任务场景头文件
-│    ├── main.cc            # 主函数实现，基于face_detection.h提供的接口实现具体的AI应用场景
-│    ├── scoped_timing.h    # 提供计时工具，帮助开发调试
-│    ├── setting.h          # 提供配置参数的宏定义，实现显示设备配置和AI推理图像分辨率的配置
-│    ├── video_pipeline.cc  # 单摄双通道开发流程实现，包括摄像头、显示设备、OSD层叠加的初始化和dump一帧AI推理图像、插入一帧OSD图像等
-│    ├── video_pipeline.h   # 单摄双通道开发流程头文件
-│    └── CMakeLists.txt     # 单摄双通道开发流程的CMakeLists.txt
-├── utils                   # 可以直接使用的kmodel和脚本
-├── CMakeLists.txt          # CMakeLists.txt，用于构建整个应用（方式一）
-├── build_app.sh            # 编译脚本
-└── Makefile                # Makefile，用于构建整个应用（方式二）
+│    ├── ai_base.cc         # Model inference wrapper
+│    ├── ai_base.h          # Model inference interface
+│    ├── ai_utils.cc        # Inference utilities
+│    ├── ai_utils.h         # Inference utility declarations
+│    ├── anchors_320.cc     # Anchors for the 320-pixel face detection model
+│    ├── anchors_640.cc     # Anchors for the 640-pixel face detection model
+│    ├── face_detection.cc  # Face detection preprocessing, inference, postprocessing and drawing
+│    ├── face_detection.h   # Face detection interface
+│    ├── main.cc            # Application entry point using face_detection.h
+│    ├── scoped_timing.h    # Timing utilities for debugging
+│    ├── setting.h          # Display settings and inference image dimensions
+│    ├── video_pipeline.cc  # Single-camera pipeline: capture, display and OSD composition
+│    ├── video_pipeline.h   # Single-camera pipeline interface
+│    └── CMakeLists.txt     # CMake configuration for the single-camera pipeline
+├── utils                   # Ready-to-use kmodel and scripts
+├── CMakeLists.txt          # Top-level CMake build (method 1)
+├── build_app.sh            # Build script
+└── Makefile                # Top-level Makefile (method 2)
 ```
 
 #### Code Function Introduction
@@ -183,29 +183,29 @@ This is the OSD drawing result channel configuration information, and its resolu
 
 ```cpp
 /**
- * @brief AI基类，封装nncase相关操作
- * 主要封装了nncase的加载、设置输入、运行、获取输出操作，后续开发demo只需要关注模型的前处理、后处理即可
+ * @brief Base class for nncase inference
+ * Handles loading, input setup, inference and output retrieval. Demos provide preprocessing and postprocessing.
  */
 class AIBase
 {
 public:
     /**
-     * @brief AI基类构造函数，加载kmodel,并初始化kmodel输入、输出
-     * @param kmodel_file kmodel文件路径
-     * @param debug_mode  0（不调试）、 1（只显示时间）、2（显示所有打印信息）
+     * @brief Load the kmodel and initialize inputs and outputs
+     * @param kmodel_file Path to the kmodel file
+     * @param debug_mode  0: off, 1: timing only, 2: verbose
      * @return None
      */
     AIBase(const char *kmodel_file,const string model_name, const int debug_mode = 1);
 
     /**
-     * @brief AI基类析构函数
+     * @brief Destroy the AI base object
      * @return None
      */
     ~AIBase();
 
     /**
-     * @brief 根据索引获取kmodel输入tensor
-     * @param idx 输入数据指针
+     * @brief Get the kmodel input tensor by index
+     * @param idx Input tensor index
      * @return None
      */
     runtime_tensor get_input_tensor(size_t idx);
@@ -213,13 +213,13 @@ public:
     void set_input_tensor(size_t idx,runtime_tensor &input_tensor);
 
     /**
-     * @brief 推理kmodel
+     * @brief Run kmodel inference
      * @return None
      */
     void run();
 
     /**
-     * @brief 获取kmodel输出，结果保存在对应的类属性中
+     * @brief Save kmodel outputs in the corresponding class members
      * @return None
      */
     void get_output();
@@ -228,26 +228,26 @@ public:
 
 
 protected:
-    string model_name_;                    // 模型名字
-    int debug_mode_;                       // 调试模型，0（不打印），1（打印时间），2（打印所有）
-    vector<float *> p_outputs_;            // kmodel输出对应的指针列表
+    string model_name_;                    // Model name
+    int debug_mode_;                       // Debug level: 0 off, 1 timing, 2 verbose
+    vector<float *> p_outputs_;            // Pointers to kmodel outputs
     vector<vector<int>> input_shapes_;     //{{N,C,H,W},{N,C,H,W}...}
-    vector<vector<int>> output_shapes_;    //{{N,C,H,W},{N,C,H,W}...}} 或 {{N,C},{N,C}...}}等
+    vector<vector<int>> output_shapes_;    //Shapes such as {{N,C,H,W},{N,C,H,W}} or {{N,C},{N,C}}
 private:
     /**
-     * @brief 首次初始化kmodel输入，并获取输入shape
+     * @brief Initialize input tensors and read their shapes
      * @return None
      */
     void set_input_init();
 
     /**
-     * @brief 首次初始化kmodel输出，并获取输出shape
+     * @brief Initialize output tensors and read their shapes
      * @return None
      */
     void set_output_init();
 
-    interpreter kmodel_interp_;        // kmodel解释器，从kmodel文件构建，负责模型的加载、输入输出设置和推理
-    vector<unsigned char> kmodel_vec_; // 通过读取kmodel文件得到整个kmodel数据，用于传给kmodel解释器加载kmodel
+    interpreter kmodel_interp_;        // Interpreter for loading the model, binding tensors and running inference
+    vector<unsigned char> kmodel_vec_; // Model file contents passed to the interpreter
 };
 ```
 
@@ -388,40 +388,40 @@ The video inference code in `main.cc` is shown below. You need to imitate this p
 
 ```cpp
 FrameCHWSize image_size={AI_FRAME_CHANNEL,AI_FRAME_HEIGHT, AI_FRAME_WIDTH};
-// 创建一个空的Mat对象，用于存储绘制的帧
+// Create an empty Mat for drawing.
 cv::Mat draw_frame(OSD_HEIGHT, OSD_WIDTH, CV_8UC4, cv::Scalar(0, 0, 0, 0));
-// 创建一个空的runtime_tensor对象，用于存储输入数据
+// Create an empty input tensor.
 runtime_tensor input_tensor;
 dims_t in_shape { 1, AI_FRAME_CHANNEL, AI_FRAME_HEIGHT, AI_FRAME_WIDTH };
-// 创建一个PipeLine对象，用于处理视频流
+// Create the video pipeline.
 PipeLine pl(debug_mode);
-// 初始化PipeLine对象
+// Initialize the pipeline.
 pl.Create();
-// 创建一个DumpRes对象，用于存储帧数据
+// Create a DumpRes object to hold frame data.
 DumpRes dump_res;
-// 初始化任务场景类实例，并初始化后处理结果存储容器
+// Initialize the model and output container.
 MyApp my_app(argv[1], atof(argv[2]),atof(argv[3]), image_size, atoi(argv[5]));
 vector<ExampleResults> results;
 
-// 进如while循环，不断地dump图片
+// Capture frames in a loop.
 while (!isp_stop)
 {
-    // 创建一个ScopedTiming对象，用于计算总时间
+    // Measure total processing time.
     ScopedTiming st("total time", 1);
-    // 从PipeLine中获取一帧数据，并创建tensor
+    // Get a frame from the pipeline and create its tensor.
     pl.GetFrame(dump_res);
     input_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, in_shape, { (gsl::byte *)dump_res.virt_addr, compute_size(in_shape) },false, hrt::pool_shared, dump_res.phy_addr).expect("cannot create input tensor");
     hrt::sync(input_tensor, sync_op_t::sync_write_back, true).expect("sync write_back failed");
-    //前处理，推理，后处理
+    //Preprocess, run inference and postprocess.
     my_app.pre_process(input_tensor);
     my_app.inference();
     my_app.post_process(image_size,results);
-    // 清空上一帧绘制的结果
+    // Clear the previous overlay.
     draw_frame.setTo(cv::Scalar(0, 0, 0, 0));
     my_app.draw_result(draw_frame,results);
-    // 将绘制的帧插入到PipeLine的显示视频流中
+    // Submit the annotated frame to the display pipeline.
     pl.InsertFrame(draw_frame.data);
-    // 释放当前帧数据
+    // Release the current frame.
     pl.ReleaseFrame();
 }
 pl.Destroy();
@@ -436,11 +436,11 @@ There is image inference code in `main.cc`, modified as follows:
 ```cpp
 
 int debug_mode = atoi(argv[5]);
-// 读取图片
+// Read the image.
 cv::Mat ori_img = cv::imread(argv[4]);
-//使用图片初始化image_size
+//Set image_size from the image dimensions.
 FrameCHWSize image_size={ori_img.channels(),ori_img.rows,ori_img.cols};
-// 创建一个空的向量，用于存储chw图像数据,将读入的hwc数据转换成chw数据
+// Convert the HWC image to CHW data in a vector.
 std::vector<uint8_t> chw_vec;
 std::vector<cv::Mat> bgrChannels(3);
 cv::split(ori_img, bgrChannels);
@@ -449,21 +449,21 @@ for (auto i = 2; i > -1; i--)
     std::vector<uint8_t> data = std::vector<uint8_t>(bgrChannels[i].reshape(1, 1));
     chw_vec.insert(chw_vec.end(), data.begin(), data.end());
 }
-// 创建输入tensor
+// Create the input tensor.
 dims_t in_shape { 1, 3, ori_img.rows, ori_img.cols };
 runtime_tensor input_tensor = host_runtime_tensor::create(typecode_t::dt_uint8, in_shape, hrt::pool_shared).expect("cannot create input tensor");
 auto input_buf = input_tensor.impl()->to_host().unwrap()->buffer().as_host().unwrap().map(map_access_::map_write).unwrap().buffer();
 memcpy(reinterpret_cast<char *>(input_buf.data()), chw_vec.data(), chw_vec.size());
 hrt::sync(input_tensor, sync_op_t::sync_write_back, true).expect("write back input failed");
 
-// 初始化任务场景类实例，并初始化后处理结果存储容器
+// Initialize the model and output container.
 MyApp my_app(argv[1], atof(argv[2]),atof(argv[3]), image_size, atoi(argv[5]));
 vector<ExampleResults> results;
-//前处理，推理，后处理
+//Preprocess, run inference and postprocess.
 my_app.pre_process(input_tensor);
 my_app.inference();
 my_app.post_process(image_size,results);
-// 直接在原图上绘制
+// Draw directly on the source image.
 my_app.draw_result(ori_img,results);
 cv::imwrite("result.jpg", ori_img);
 ```
@@ -475,17 +475,17 @@ void print_usage(const char *name)
 {
     cout << "Usage: " << name << "<kmodel_det> <obj_thres> <nms_thres> <input_mode> <debug_mode>" << endl
          << "Options:" << endl
-         << "  kmodel_det      人脸检测kmodel路径\n"
-         << "  other_params    其它参数，如阈值\n"
-         << "  input_mode      本地图片(图片路径)/ 摄像头(None) \n"
-         << "  debug_mode      是否需要调试，0、1、2分别表示不调试、简单调试、详细调试\n"
+         << "  kmodel_det      Path to the face detection kmodel\n"
+         << "  other_params    Other parameters, such as thresholds\n"
+         << "  input_mode      Image path or None for camera input\n"
+         << "  debug_mode      0: off, 1: basic, 2: verbose\n"
          << "\n"
          << endl;
 }
 ```
 
 ```cpp
-// 传入参数个数校验
+// Check the argument count.
 std::cout << "case " << argv[0] << " built at " << __DATE__ << " " << __TIME__ << std::endl;
 if (argc != 5)
 {
@@ -606,7 +606,7 @@ For demos where the overall runtime is obviously abnormal, you can add statement
 {
     ScopedTiming st("test", 1);
     /*
-    * 这里写测试代码
+    * Add test code here.
     */
 }
 ```

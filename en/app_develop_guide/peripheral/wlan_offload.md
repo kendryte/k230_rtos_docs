@@ -84,8 +84,8 @@ The commands are described as follows:
 On drivers with automatic STA enabled, `probe` is an idempotent diagnostic operation. `monitor` runs continuously and is terminated with `Ctrl+C`.
 
 ```{note}
-控制设备是独占打开的。同一时间只能由一个进程持有；运行 `monitor` 时，其他
-诊断程序或用户态 supplicant 无法打开同一个 `/dev/wlanctlN`。
+Only one process can open a control device at a time. While `monitor` is running, other
+diagnostic tools and userspace supplicants cannot open the same `/dev/wlanctlN`.
 ```
 
 ## Client API

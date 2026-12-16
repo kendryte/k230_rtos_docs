@@ -151,19 +151,19 @@ This example supports the following command line parameters:
 ### Usage Examples
 
 ```shell
-# 默认参数运行全部测试
+# Run all tests with default settings.
 ./spi_w25qxx.elf
 
-# 指定 QSPI0、CS14、5MHz，运行所有测试
+# Run all tests on QSPI0 with CS14 at 5 MHz.
 ./spi_w25qxx.elf -i 1 -c 14 -b 5
 
-# 仅跑性能测试，地址 0x100000，大小 64KB
+# Run only the performance test at address 0x100000 with a size of 64 KB.
 ./spi_w25qxx.elf -t perf -a 0x100000 -s 64
 
-# 运行设备信息测试，指定 OSPI 控制器
+# Run the device information test on the OSPI controller.
 ./spi_w25qxx.elf -i 0 -t info
 
-# 运行基础功能测试，使用 QSPI0，波特率 20MHz
+# Run basic tests on QSPI0 at 20 MHz.
 ./spi_w25qxx.elf -i 1 -t basic -b 20
 ```
 

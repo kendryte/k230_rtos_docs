@@ -9,7 +9,7 @@ Pipeline:
 ```text
 Sensor → VICAP DEV0
      ├─ CHN0 → Dump（YUV / RGB888 / RGB888P / RAW）
-     └─ CHN1 → VO → Connector（预览，YUV420SP）
+     └─ CHN1 → VO → Connector (preview, YUV420SP)
 ```
 
 ## Function Description
@@ -85,20 +85,20 @@ In the SDK root directory, use `make menuconfig` to select the corresponding exa
 
 ```shell
 ./sample_vicap_sensor.elf -c 20
-# 或指定 CSI0
+# or specify CSI0
 ./sample_vicap_sensor.elf -c 20 -s 0
 ```
 
 #### Probe by Resolution / Specify lane
 
 ```shell
-# 默认 lane=ANY；同分时排序偏向 2LANE
+# Default lane=ANY; prefer 2LANE in a tie.
 ./sample_vicap_sensor.elf -c 20 -s 0 -width 2592 -height 1944 -fps 30
 
-# 明确选 4LANE（需固件 CSI0 LANE NUM=4LANE 且已 Enable 4LANE Configure）
+# Select 4LANE explicitly (requires CSI0 LANE NUM=4LANE and Enable 4LANE Configure).
 ./sample_vicap_sensor.elf -c 20 -s 0 -width 2592 -height 1944 -fps 30 -lane 4
 
-# 强制 type（id 以 list_sensor 为准）
+# Force a sensor type using the ID from list_sensor.
 ./sample_vicap_sensor.elf -c 20 -s 0 -stype <id> -r 90
 ```
 
@@ -108,7 +108,7 @@ In the SDK root directory, use `make menuconfig` to select the corresponding exa
 ./sample_vicap_sensor.elf -c 20 -s 0 -ofmt 0          # YUV420SP
 ./sample_vicap_sensor.elf -c 20 -s 0 -ofmt 1          # RGB888
 ./sample_vicap_sensor.elf -c 20 -s 0 -ofmt 2          # RGB888P
-./sample_vicap_sensor.elf -c 20 -s 0 -ofmt 3 -dump 1  # RAW，ONLINE，自动 dump 1 帧退出
+./sample_vicap_sensor.elf -c 20 -s 0 -ofmt 3 -dump 1  # RAW, ONLINE: capture one frame and exit.
 ```
 
 #### Manual Exposure / Gain
@@ -124,7 +124,7 @@ In the SDK root directory, use `make menuconfig` to select the corresponding exa
 ./sample_vicap_sensor.elf -c 20 -dnr3 0
 ./sample_vicap_sensor.elf -c 20 -r 90
 ./sample_vicap_sensor.elf -c 20 -mirror 1 -flip 0
-./sample_vicap_sensor.elf -c 20 -tile 1              # 强制 SW_TILE（调试用）
+./sample_vicap_sensor.elf -c 20 -tile 1              # Force SW_TILE for debugging.
 ./sample_vicap_sensor.elf -c 20 -scene_name day -scene_path /etc/vicap/day/
 ```
 

@@ -34,12 +34,12 @@ This example demonstrates the usage of VB:
 ### Main Interfaces
 
 - `kd_mpi_vb_init()` - Initialize the VB module
-- `kd_mpi_vb_deinit()` - Deinitialize the VB module
+- `kd_mpi_vb_exit()` - Exit the VB module
 - `kd_mpi_vb_set_config()` - Configure VB parameters
 - `kd_mpi_vb_create_pool()` - Create a VB pool
 - `kd_mpi_vb_get_block()` - Get a VB block
 - `kd_mpi_vb_release_block()` - Release a VB block
-- `kd_mpi_vb_get_supplement_addr()` - Get the supplement address
+- `kd_mpi_vb_get_supplement_attr()` - Get the supplementary attributes
 
 ## Code Location
 

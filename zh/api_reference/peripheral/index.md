@@ -15,6 +15,8 @@ timer.md
 pwm.md
 wdt.md
 adc.md
+pdm_array.md
+pufs.md
 tsensor.md
 touch.md
 usb_hid.md

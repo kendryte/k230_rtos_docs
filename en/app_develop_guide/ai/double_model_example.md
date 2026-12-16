@@ -600,7 +600,7 @@ At the `RTOS SDK` root directory, execute `make menuconfig`, select `RT-Smart Us
 
 ![rtos_facerec_menuconfig](https://www.kendryte.com/api/post/attachment?id=839)
 
-Because a `Makefile文件` is provided, directly execute
+Build with the supplied `Makefile`:
 
 ```bash
 make -j

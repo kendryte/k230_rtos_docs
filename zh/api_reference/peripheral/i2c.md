@@ -340,7 +340,7 @@ I2C 从机实例结构体。
 
 ## 使用示例
 
-请参考`src/rtsmart/libs/testcases/rtsmart_hal/test_i2c_ssd1306.c`
+请参考`src/rtsmart/examples/peripheral/i2c_ssd1306/test_i2c_ssd1306.c`
 
 **注意事项**
 

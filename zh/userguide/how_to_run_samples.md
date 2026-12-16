@@ -77,22 +77,23 @@ make clean && make                      # 清理并重新编译
 
 ### 通过镜像自动部署
 
-若使用 `make` 整体编译，RT-Smart 示例会默认打包到镜像的 `/sdcard/app/examples/` 目录。通过串口登录开发板后，可直接执行：
+整体编译固件时，已启用的示例会打包到镜像的 `/sdcard/app/examples/` 目录。以 Smart IPC 为例，通过串口登录后，在模型所在目录运行：
 
 ```bash
-cd /sdcard/app/examples
+cd /sdcard/app/examples/integrated_poc/smart_ipc
 
-# 运行示例（示例）
-./integrated_poc/smart_ipc.elf
+# 运行示例
+./smart_ipc.elf
 ```
 
 ### 手动部署单独编译的示例
 
-1. 将生成的 ELF 文件（如 `integrated_poc.elf`）通过读卡器或者 mtp 拷贝到开发板：
+1. 通过读卡器或 MTP 将 SDK 中的整个 `src/rtsmart/examples/elf/integrated_poc/smart_ipc/` 目录复制到开发板的 `/sdcard/app/examples/integrated_poc/` 下，保持 `smart_ipc.elf` 和 `face_detection_320.kmodel` 在同一目录中。
 1. 通过串口终端运行：
 
    ```bash
-   /sdcard/app/examples/integrated_poc.elf
+   cd /sdcard/app/examples/integrated_poc/smart_ipc
+   ./smart_ipc.elf
    ```
 
 ![run smart ipc](https://www.kendryte.com/api/post/attachment?id=534)

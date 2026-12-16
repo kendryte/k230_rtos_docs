@@ -99,6 +99,33 @@ uint32_t drv_adc_read_uv(int channel, uint32_t ref_uv);
 
 - 转换后的电压值（μV）
 
+### drv_adc_raw_to_uv
+
+**描述**
+
+将 ADC 原始读数转换为微伏（μV）电压值。
+
+**语法**
+
+```c
+int drv_adc_raw_to_uv(uint32_t raw, uint32_t ref_uv, uint32_t* uv);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `raw` | ADC 原始读数（12 位 ADC 范围为 0-4095） | 输入 |
+| `ref_uv` | 参考电压（μV），使用默认 1.8V 时传 `DRV_ADC_DEFAULT_REF_UV` | 输入 |
+| `uv` | 输出指针——接收转换后的微伏电压值 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `<0` | 错误 |
+
 ## 使用示例
 
-请参考`src/rtsmart/libs/testcases/rtsmart_hal/test_adc.c`
+请参考`src/rtsmart/examples/peripheral/adc/test_adc.c`

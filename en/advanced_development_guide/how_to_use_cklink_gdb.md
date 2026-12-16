@@ -43,16 +43,16 @@ Refer to the documentation for the specific development board for the serial por
 The following JTAG signals generally need to be connected:
 
 ```text
-CKLINK        K230 开发板
+CKLINK        K230 board
 ------        ----------
-VTREF/VREF -> 目标板 IO 电平参考
+VTREF/VREF -> Target I/O voltage reference
 GND        -> GND
 TCK        -> JTAG_TCK
 TMS        -> JTAG_TMS
 TDI        -> JTAG_TDI
 TDO        -> JTAG_TDO
 nTRST      -> JTAG_TRST
-nSRST      -> RESET，可选
+nSRST      -> RESET (optional)
 ```
 
 Precautions:
@@ -91,8 +91,8 @@ The figure below shows the state after DebugServer starts. When subsequently con
 In the subsequent commands:
 
 ```text
-<DEBUGSERVER_IP> 表示运行 DebugServer 的 PC 的 IP 地址，例如：172.23.176.1
-<GDB_PORT>       表示 DebugServer 显示的 GDB 端口，例如：1030，以实际显示为准
+<DEBUGSERVER_IP> is the IP address of the PC running DebugServer, e.g. 172.23.176.1.
+<GDB_PORT>       is the GDB port reported by DebugServer, e.g. 1030. Use the port shown on your PC.
 ```
 
 ## Preparing Symbol Files

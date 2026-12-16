@@ -2,42 +2,36 @@
 
 ## 简介
 
-本示例演示看门狗基础流程：设置超时、启动、周期喂狗，以及退出时停止或保持运行。
+本示例演示如何设置超时、启动看门狗、周期喂狗，并在退出时将喂狗任务交还给内核。
 
 源码位置：`src/rtsmart/examples/peripheral/wdt/test_wdt.c`
 
 ## 示例行为
 
-- 设置超时时间（1~60 秒）
-- 启动 WDT 并周期调用 `wdt_feed()`
-- Ctrl+C 退出时：
-  - 默认执行 `wdt_stop()`
-  - 若传入 `--no-stop`，则退出前仅喂狗不停止
+- 设置超时时间（1 至 60 秒），启动看门狗。实际超时时间可能因硬件限制而取整。
+- 默认模式下，应用周期调用 `wdt_feed()`。指定 `--no-feed` 后，应用从启动看门狗起就不再喂狗。
+- 两种模式下，超时前按 Ctrl+C 均会调用 `wdt_close()` 释放用户态句柄，由内核接管喂狗。此操作不会停止看门狗。
 
 ## 关键接口
 
 - `wdt_set_timeout()` / `wdt_get_timeout()`
-- `wdt_start()` / `wdt_stop()`
+- `wdt_start()`
 - `wdt_feed()`
+- `wdt_close()`
 
 ## 编译与运行
 
+在 `make menuconfig` 的 `RT-Smart UserSpace Examples Configuration` 下启用 `Enable build peripheral examples` 和 `Enable Build wdt`。重新编译并烧录固件后，在开发板上运行：
+
 ```shell
-cd src/rtsmart/examples/peripheral/wdt
-make
+cd /sdcard/app/examples/peripheral
+./wdt.elf 5
 ```
 
-运行：
+> **超时复位测试：** 仅在允许开发板重启时执行以下命令。如果未及时按 Ctrl+C，超时后开发板将重启。
 
 ```shell
-./test_wdt <timeout_sec> [--no-stop]
-```
-
-示例：
-
-```shell
-./test_wdt 5
-./test_wdt 10 --no-stop
+./wdt.elf 5 --no-feed
 ```
 
 ```{admonition} 提示

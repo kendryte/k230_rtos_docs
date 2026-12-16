@@ -551,6 +551,7 @@ k_s32 kd_mpi_ai_get_pitch_shift_attr(k_audio_dev ai_dev, k_ai_chn ai_chn,
 - [kd_mpi_ao_enable_chn](#kd_mpi_ao_enable_chn)
 - [kd_mpi_ao_disable_chn](#kd_mpi_ao_disable_chn)
 - [kd_mpi_ao_send_frame](#kd_mpi_ao_send_frame)
+- [kd_mpi_ao_get_play_pts](#kd_mpi_ao_get_play_pts)
 
 #### kd_mpi_ao_set_pub_attr
 
@@ -833,6 +834,37 @@ printf("=======kd_mpi_ao_send_frame failed\n");
 kd_mpi_ai_release_frame(0, 0, &audio_frame);
 }
 ```
+
+#### kd_mpi_ao_get_play_pts
+
+**描述**
+
+获取 AO 的播放时钟（微秒），不指定通道。设置输出设备属性时启用 `avsync`。提交音频帧时，设置非零 `seq` 并在 `time_stamp` 中填写毫秒时间戳。硬件开始播放带时间戳的帧后，播放时钟才有效。
+
+**语法**
+
+```c
+k_s32 kd_mpi_ao_get_play_pts(k_u64 *pts);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `pts` | 存储播放 PTS 的指针（单位：微秒）。 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| 0 | 成功 |
+| `K_ERR_AO_NOTREADY` | 指针为空、设备不可用或播放时钟尚未就绪 |
+| 其他非零值 | 失败；具体值参见错误码 |
+
+**依赖**
+
+- 头文件：`mpi_ao_api.h`
+- 库文件：`libao.a`
 
 ### 音频编码
 

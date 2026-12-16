@@ -22,7 +22,7 @@ Use the pre-configured [k230-builder](https://github.com/huangzhenming/k230-buil
 
     ```bash
     sudo usermod -aG docker $USER
-    newgrp docker   # 或直接重新登录终端
+    newgrp docker   # Alternatively, log out and back in.
     ```
 
 - **Configure Gitee SSH Key** (required for code download)
@@ -47,44 +47,44 @@ After installation, run `k230 pull` to pull the Docker image (the first time dep
 ### Quick Start
 
 ```bash
-# 1) 创建工作目录
+# 1) Create a working directory.
 mkdir -p ~/rtos_k230 && cd ~/rtos_k230
 
-# 2) 拉取 docker 镜像
+# 2) Pull the Docker image.
 k230 pull
 
-# 3) 下载工具链（仅需首次执行一次）
+# 3) Download the toolchain once.
 k230 download-toolchains TC1 TC3
 
-# 4) 下载代码（容器内置 repo，自动挂载宿主 SSH 密钥）
+# 4) Download the code. The container includes repo and mounts the host SSH keys.
 k230 repo init -u git@gitee.com:canmv-k230/manifest.git --repo-url=git@gitee.com:canmv-k230/git-repo.git
 
-# 从 GitHub 下载（国际）
+# Download from GitHub.
 # k230 repo init -u https://github.com/canmv-k230/manifest --repo-url=https://github.com/canmv-k230/git-repo.git
 
 k230 repo sync -j$(nproc)
 
-# 5) 选择您所需要的板级配置, 此处以 k230_rtos_01studio_defconfig 举例
-k230 make list-def             # 查看所有板级配置
+# 5) Select a board configuration, here k230_rtos_01studio_defconfig.
+k230 make list-def             # List board configurations.
 k230 make k230_rtos_01studio_defconfig
 
-# 6) 编译
+# 6) Build.
 k230 make
 
-# 7) 查看输出镜像
+# 7) Check the output images.
 ls -lh output/k230_rtos_01studio_defconfig/images/
 ```
 
 ### Common Commands
 
 ```bash
-k230 list-toolchains                  # 查看可用工具链列表
-k230 make                             # 编译（增量构建）
-k230 make list-def                    # 查看所有板级配置
-k230 make menuconfig                  # 交互式配置
-k230 bash                             # 进入容器终端
-k230 repo sync -j$(nproc)            # 更新代码
-k230 pull                             # 更新 k230-builder 镜像
+k230 list-toolchains                  # List available toolchains.
+k230 make                             # Run an incremental build.
+k230 make list-def                    # List board configurations.
+k230 make menuconfig                  # Configure interactively.
+k230 bash                             # Open a shell in the container.
+k230 repo sync -j$(nproc)            # Update the source tree.
+k230 pull                             # Update the k230-builder image.
 ```
 
 ### Git and SSH
@@ -148,18 +148,18 @@ source ~/.bashrc
 ```bash
 mkdir -p ~/rtos_k230 && cd ~/rtos_k230
 
-# 从 Gitee 下载（国内，需 SSH 密钥）
+# Download from Gitee (requires an SSH key).
 repo init -u git@gitee.com:canmv-k230/manifest.git --repo-url=git@gitee.com:canmv-k230/git-repo.git
 
-# 从 GitHub 下载（国际）
+# Download from GitHub.
 # repo init -u https://github.com/canmv-k230/manifest --repo-url=https://github.com/canmv-k230/git-repo.git
 
 repo sync -j $(nproc)
 
-# 下载工具链（首次一次）
+# Download the toolchain once.
 make dl_toolchain
 
-# 选择板级配置并编译
+# Select a board configuration and build.
 make k230_rtos_01studio_defconfig
 time make
 ```
@@ -191,7 +191,7 @@ To save as a new defconfig:
 
 ```bash
 make savedefconfig
-# 将生成的配置保存到 configs/，便于团队复用
+# Save the configuration in configs/ for the team to reuse.
 ```
 
 ---
@@ -209,16 +209,16 @@ The generated firmware images are located in `output/<defconfig>/images/`, commo
 
 ```text
 rtos_k230/
-├── boards/          # 板级支持包（BSP），电源、引脚、DDR 等配置
-├── configs/         # defconfig 配置入口
-├── output/          # 编译输出（按 defconfig 分目录）
+├── boards/          # Board support package: power, pin assignments, DDR and other settings
+├── configs/         # Default board configurations
+├── output/          # Build output grouped by defconfig
 ├── src/
-│   ├── applications # 用户自定义应用
-│   ├── opensbi/     # OpenSBI（二级引导）
-│   ├── rtsmart/     # RT-Smart 内核、驱动、MPP、示例
+│   ├── applications # User applications
+│   ├── opensbi/     # OpenSBI (second-stage bootloader)
+│   ├── rtsmart/     # RT-Smart kernel, drivers, MPP and examples
 │   ├── uboot/       # U-Boot
-│   └── canmv/       # CanMV 组件
-└── tools/           # 构建脚本、kconfig、工具链管理
+│   └── canmv/       # CanMV components
+└── tools/           # Build scripts, Kconfig and toolchain management
 ```
 
 ### Key Directories
@@ -250,8 +250,8 @@ Run `source ~/.bashrc` or re-login to the terminal. Verify that `~/.local/bin` i
 The toolchains are stored in the Docker Volume `k230_toolchains`. The initial download is large, and you can download in batches when the network is unstable:
 
 ```bash
-k230 download-toolchains TC1     # 先下 TC1
-k230 download-toolchains TC3     # 再下 TC3
+k230 download-toolchains TC1     # Download TC1 first.
+k230 download-toolchains TC3     # Then download TC3.
 ```
 
 ### Docker permission denied

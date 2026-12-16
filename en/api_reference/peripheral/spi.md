@@ -236,7 +236,7 @@ QSPI extended message structure, inherited from `rt_spi_message`.
 
 ## Usage Examples
 
-Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_spi_st7789.c` and `src/rtsmart/libs/testcases/rtsmart_hal/test_spi_wq128.c`
+Please refer to `src/rtsmart/examples/peripheral/spi_st7789/test_spi_st7789.c` and `src/rtsmart/examples/peripheral/spi_w25qxx/test_spi_wq128.c`
 
 **Notes**
 

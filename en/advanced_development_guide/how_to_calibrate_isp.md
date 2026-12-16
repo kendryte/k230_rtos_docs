@@ -328,34 +328,34 @@ XML file (imx219-1920x1080.xml):
      <LSC_Yo index="1" type="double" size="[1 1]">[ 15]</LSC_Yo>
 
      <LSC_SECT_SIZE_X index="1" type="double" size="[1 32]">
-        [42 43 47 49 51 54 58 61 62 64 66 69 71 74 73 73 74 76 72 73 69 68 66 63 59 57 55 51 50 46 45 39] <!-- 根据生成的数据修改 -->
+        [42 43 47 49 51 54 58 61 62 64 66 69 71 74 73 73 74 76 72 73 69 68 66 63 59 57 55 51 50 46 45 39] <!-- Replace with the generated data -->
      </LSC_SECT_SIZE_X>
 
      <LSC_SECT_SIZE_Y index="1" type="double" size="[1 16]">
-         [30 31 32 32 32 33 33 34 34 35 34 36 36 37 36 35]<!-- 根据生成的数据修改 -->
+         [30 31 32 32 32 33 33 34 34 35 34 36 36 37 36 35]<!-- Replace with the generated data -->
      </LSC_SECT_SIZE_Y>
 
      <vignetting index="1" type="double" size="[1 1]">[ 100]</vignetting>
 
      <LSC_SAMPLES_red index="1" type="double" size="[33 33]">
          [2190  2035  ...]
-     </LSC_SAMPLES_red>  <!-- 根据生成的数据修改 -->
+     </LSC_SAMPLES_red>  <!-- Replace with the generated data -->
 
      <LSC_SAMPLES_greenR index="1" type="double" size="[33 33]">
          [1776  1654  ...]
-     </LSC_SAMPLES_greenR>  <!-- 根据生成的数据修改 -->
+     </LSC_SAMPLES_greenR>  <!-- Replace with the generated data -->
 
      <LSC_SAMPLES_greenB index="1" type="double" size="[33 33]">
          [1729  1671  ...]
-     </LSC_SAMPLES_greenB>  <!-- 根据生成的数据修改 -->
+     </LSC_SAMPLES_greenB>  <!-- Replace with the generated data -->
 
      <LSC_SAMPLES_blue index="1" type="double" size="[33 33]">
         [1624  1560  ...]
-     </LSC_SAMPLES_blue>  <!-- 根据生成的数据修改 -->
+     </LSC_SAMPLES_blue>  <!-- Replace with the generated data -->
 
   </cell>
 
-  <!-- 其他光源（U30/F12、TL84/F11、D50、D65）配置类似，依次添加cell节点 -->
+  <!-- Add one cell per remaining illuminant (U30/F12, TL84/F11, D50 and D65) -->
 
 </LSC>
 ```
@@ -371,18 +371,18 @@ Select the parameters close to natural light sources (any one of TL84, D50, D65)
 
 "matrix": [
 
- [2063, 1934, 1885, ...],  <!-- 根据生成的数据修改 -->
+ [2063, 1934, 1885, ...],  <!-- Replace with the generated data -->
 
- [1673, 1633, 1564, ...],  <!-- 根据生成的数据修改 -->
+ [1673, 1633, 1564, ...],  <!-- Replace with the generated data -->
 
- [1653, 1607, 1554, ...],  <!-- 根据生成的数据修改 -->
+ [1653, 1607, 1554, ...],  <!-- Replace with the generated data -->
 
- [1611, 1536, 1538, ...]   <!-- 根据生成的数据修改 -->
+ [1611, 1536, 1538, ...]   <!-- Replace with the generated data -->
 ],
 
-"x_size": [41, 45, 46, 51, 51, 54, 58, 59, 63, 63, 68, 68, 70, 73, 73, 73, 73, 74, 74, 72, 70, 67, 66, 63, 61, 57, 54, 52, 49, 46, 45, 41],<!-- 根据生成的数据修改 -->
+"x_size": [41, 45, 46, 51, 51, 54, 58, 59, 63, 63, 68, 68, 70, 73, 73, 73, 73, 74, 74, 72, 70, 67, 66, 63, 61, 57, 54, 52, 49, 46, 45, 41],<!-- Replace with the generated data -->
 
-"y_size": [30, 32, 32, 32, 33, 33, 33, 34, 34, 35, 35, 35, 35, 36, 36, 35]<!-- 根据生成的数据修改 -->
+"y_size": [30, 32, 32, 32, 33, 33, 33, 34, 34, 35, 35, 35, 35, 36, 36, 35]<!-- Replace with the generated data -->
 ```
 
 ## Color Correction (CC) Calibration

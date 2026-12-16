@@ -16,6 +16,7 @@ timer.md
 pwm.md
 wdt.md
 adc.md
+pdm_array.md
 tsensor.md
 touch.md
 rotary_encoder.md

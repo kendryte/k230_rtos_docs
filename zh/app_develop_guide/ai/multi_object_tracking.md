@@ -142,45 +142,36 @@ make -j
 
 执行结束后，在`output`目录下会生成编译的镜像。
 
-* **编译方法一**
+### 随固件部署
 
-上面章节讲述的代码修改完成后，进入到`src/rtsmart/examples/ai/multi_object_tracking`的同级目录下的某一个算法目录中，执行：
+在 SDK 根目录运行 `make menuconfig`，依次启用以下选项：
 
-```bash
-build_app.sh
-```
-
-脚本执行完成后，编译中间产物位于`build`目录下，部署汇总文件位于`k230_bin`目录下。
-
-* **编译方法二**
-
-在`RTOS SDK`根目录下执行`make menuconfig`，选择`RT-Smart UserSpace Examples Configuration`->`Enable build ai examples`->`Enable Build MOT(Multi-Object Tracking) Programs`->`Botsort tracking algorithm`，保存并退出。如下图：
+`RT-Smart UserSpace Examples Configuration` → `Enable build ai examples` → `Enable Build MOT(Multi-Object Tracking) Programs` → `Botsort tracking algorithm`
 
 ![rtos_facedet_menuconfig](https://www.kendryte.com/api/post/attachment?id=849)
 
-因为附带提供了`Makefile文件`，直接执行
+保存配置，执行 `make -j`，然后[烧录固件](../../userguide/how_to_flash.md)。在开发板串口终端执行：
 
-```bash
-make -j
+```shell
+cd /sdcard/app/examples/ai/multi_object_tracking/botsort_track_app
+./run.sh
 ```
 
-这样部署汇总文件会在编译过程中直接编译到固件中的`/sdcard/app/examples/ai/multi_object_tracking/botsort_track_app`目录下。
+### 单独编译与部署
 
-也可以**直接进入到对应的目录下**执行：
+也可以在已配置的 SDK 根目录下执行：
 
 ```bash
-make -j
+cd src/rtsmart/examples/ai/multi_object_tracking/botsort_track_app
+./build_app.sh
 ```
 
-该命令也可实现编译，编译产物将生成在`k230_bin` 目录下。编译过程实现了增量编译。
+将生成的整个 `k230_bin` 目录复制到开发板的 `/sdcard/` 下。脚本通过相对路径加载文件，请在串口终端进入该目录后执行：
 
-## 开发板部署
-
-烧录固件上电，固件烧录参考文档：[how_to_flash](../../userguide/how_to_flash.md)。
-
-在盘符处可以看到一个虚拟磁盘`CanMV`,将`k230_bin`下编译的elf文件、kmodel文件以及其他使用的文件比如测试图片等拷贝到`CanMV/sdcard`目录下。
-
-然后使用串口工具连接开发板，在命令行执行`run.sh`命令。
+```shell
+cd /sdcard/k230_bin
+./run.sh
+```
 
 程序启动后，你应该可以在屏幕上看到视频输出。部署结果如下图所示：
 

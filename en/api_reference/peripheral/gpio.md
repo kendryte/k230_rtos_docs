@@ -369,4 +369,4 @@ GPIO instance structure containing pin configuration and status information.
 
 ## Usage Example
 
-Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_gpio.c`
+Please refer to `src/rtsmart/examples/peripheral/gpio/test_gpio.c`

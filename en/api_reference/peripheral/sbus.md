@@ -229,7 +229,7 @@ SBUS device handle type.
 
 ## Usage Example
 
-Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_sbus.c`
+Please refer to `src/rtsmart/examples/peripheral/sbus/test_sbus.c`
 
 **Notes**
 

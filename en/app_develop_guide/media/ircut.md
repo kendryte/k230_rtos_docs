@@ -52,9 +52,9 @@ There are two filter circuits, and both applications call `kd_mpi_vicap_set_ircu
 Color and infrared use two separate configurations. Color uses the `database_name` in the sensor mode table. Infrared uses a separate configuration whose name has `-ir` appended. A sensor without this infrared configuration cannot perform IR-Cut switching. When initialization requests infrared mode, it returns unsupported and does not actuate the filter. IMX415 3840×2160 has both:
 
 ```text
-彩色  /bin/imx415-3840x2160_manual.json
+Color     /bin/imx415-3840x2160_manual.json
       /bin/imx415-3840x2160_auto.json
-红外  /bin/imx415-3840x2160-ir_manual.json
+Infrared  /bin/imx415-3840x2160-ir_manual.json
       /bin/imx415-3840x2160-ir_auto.json
 ```
 
@@ -69,8 +69,8 @@ The ISP returns one recommendation per call and does not move the filter. `sampl
 Day/night detection uses the exposure ratio rather than image brightness. Once AE settles, brightness stays near the target, so bright and dark scenes can look alike. As the scene gets darker, the integration time or gain approaches the current mode's limit and `exposure_index` approaches 1.
 
 ```text
-exposure_index = (积分时间_秒 × again × dgain)
-               / (积分时间上限_秒 × 增益上限)
+exposure_index = (integration_time_sec * again * dgain)
+               / (max_integration_time_sec * max_gain)
 ```
 
 The result is limited to `0..1`. The limits are the maximum integration time for channel 0 of the sensor and the maximum analog gain multiplied by the maximum digital gain. The integration time interface returns microseconds, so convert it to seconds before calculation.
@@ -198,7 +198,7 @@ Call it once before `kd_mpi_vicap_init`. The device and channel attributes must 
 ```c
 kd_mpi_vicap_set_dev_attr(dev, dev_attr);
 kd_mpi_vicap_set_chn_attr(dev, chn, chn_attr);
-kd_mpi_vicap_set_ircut(dev, K_IRCUT_MODE_COLOR);   /* 或 K_IRCUT_MODE_IR */
+kd_mpi_vicap_set_ircut(dev, K_IRCUT_MODE_COLOR);   /* or K_IRCUT_MODE_IR */
 kd_mpi_vicap_init(dev);
 kd_mpi_vicap_start_stream(dev);
 ```

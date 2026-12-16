@@ -77,22 +77,23 @@ make clean && make                      # Clean and rebuild
 
 ### Automatic Deployment via Image
 
-If you use `make` for the overall compilation, RT-Smart examples will be packaged by default into the `/sdcard/app/examples/` directory of the image. After logging into the development board via serial port, you can directly execute:
+When building the firmware as a whole, enabled examples are packaged under `/sdcard/app/examples/` in the image. Taking Smart IPC as an example, after logging in via the serial console, run the following in the directory containing the model:
 
 ```bash
-cd /sdcard/app/examples
+cd /sdcard/app/examples/integrated_poc/smart_ipc
 
-# Run example (example)
-./integrated_poc/smart_ipc.elf
+# Run example
+./smart_ipc.elf
 ```
 
 ### Manually Deploying Individually Compiled Examples
 
-1. Copy the generated ELF file (such as `integrated_poc.elf`) to the development board via a card reader or mtp:
+1. Use a card reader or MTP to copy the entire `src/rtsmart/examples/elf/integrated_poc/smart_ipc/` directory from the SDK into `/sdcard/app/examples/integrated_poc/` on the development board. Keep `smart_ipc.elf` and `face_detection_320.kmodel` in the same directory.
 1. Run via serial port terminal:
 
    ```bash
-   /sdcard/app/examples/integrated_poc.elf
+   cd /sdcard/app/examples/integrated_poc/smart_ipc
+   ./smart_ipc.elf
    ```
 
 ![run smart ipc](https://www.kendryte.com/api/post/attachment?id=534)

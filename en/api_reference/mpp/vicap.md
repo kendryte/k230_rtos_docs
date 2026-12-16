@@ -1790,57 +1790,7 @@ if (ret == 0) {
 
 #### kd_mpi_vicap_again_get
 
-**Description**
-
-Gets the current analog gain of the sensor connected to the specified VICAP device and returns the result through the `gain` pointer.
-
-**Syntax**
-
-```c
-k_s32 kd_mpi_vicap_again_get(k_vicap_dev dev_num, k_sensor_gain *gain);
-```
-
-**Parameters**
-
-| Parameter Name | Description | Input/Output |
-| --- | --- | --- |
-| `dev_num` | VICAP device number | Input |
-| `gain` | Pointer to [k_sensor_gain](#k_sensor_gain), used to receive the analog gain; cannot be `NULL` | Output |
-
-**Return Value**
-
-| Return Value | Description |
-| --- | --- |
-| `0` | Success, `gain` contains the current analog gain |
-| `K_ERR_VICAP_INVALID_DEVID` | Invalid VICAP device number or nonexistent device context |
-| `K_ERR_VICAP_NULL_PTR` | `gain` is `NULL` |
-| Other non-`0` | The underlying Sensor interface failed to read, and the error code is returned unchanged |
-
-**Requirements**
-
-- Header file: `mpi_vicap_api.h`
-- Library file: `libvicap.a`
-
-**Notes**
-
-- The VICAP device and sensor should be initialized before calling this function.
-- The interface obtains the Sensor handle through the device context and then calls `kd_mpi_sensor_again_get()`; applications can use the VICAP device number directly for queries.
-- In linear mode, `gain.gain[SENSOR_LINEAR_PARAS]` is read; in HDR mode, access it using the corresponding exposure frame index.
-
-**Example**
-
-```c
-k_sensor_gain gain = {0};
-k_s32 ret = kd_mpi_vicap_again_get(VICAP_DEV_ID_0, &gain);
-if (ret == 0) {
-    printf("Analog gain: %.2f\n", gain.gain[SENSOR_LINEAR_PARAS]);
-}
-```
-
-**Related Topics**
-
-- [kd_mpi_vicap_again_set](#kd_mpi_vicap_again_set)
-- [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get) - Use a sensor file descriptor to read the analog gain
+This function is implemented in `mpi_vicap.c` but is not declared in the public header `mpi_vicap_api.h`. To read analog gain, use [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get) from `mpi_sensor_api.h`. It takes an open sensor file descriptor, not a VICAP device number.
 
 #### kd_mpi_vicap_intg_time_set
 
@@ -2043,7 +1993,7 @@ k_s32 kd_mpi_vicap_tuning_helper(k_vicap_dev dev_num, void *data);
 
 **Notes**
 
-The clock helper interface wraps `kd_mpi_vicap_set_mclk()`. There is no need to call `tuning_helper()` for normal capture. To read the analog gain, you can directly call [`kd_mpi_vicap_again_get()`](#kd_mpi_vicap_again_get). This page describes the current MPI interface; the legacy MAPI is not included in this header file.
+The clock helper interface wraps `kd_mpi_vicap_set_mclk()`. There is no need to call `tuning_helper()` for normal capture. To read analog gain with a sensor file descriptor, use [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get). This page describes the current MPI interface; the legacy MAPI is not included in this header file.
 
 ## Data Types
 

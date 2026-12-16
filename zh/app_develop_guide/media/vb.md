@@ -34,12 +34,12 @@
 ### 主要接口
 
 - `kd_mpi_vb_init()` - 初始化VB模块
-- `kd_mpi_vb_deinit()` - 反初始化VB模块
-- `kd_mpi_vb_set_config()` - 配置VB参数
-- `kd_mpi_vb_create_pool()` - 创建VB池
-- `kd_mpi_vb_get_block()` - 获取VB块
-- `kd_mpi_vb_release_block()` - 释放VB块
-- `kd_mpi_vb_get_supplement_addr()` - 获取补充地址
+- `kd_mpi_vb_exit()` - 退出 VB 模块
+- `kd_mpi_vb_set_config()` - 配置 VB 参数
+- `kd_mpi_vb_create_pool()` - 创建 VB 池
+- `kd_mpi_vb_get_block()` - 获取 VB 块
+- `kd_mpi_vb_release_block()` - 释放 VB 块
+- `kd_mpi_vb_get_supplement_attr()` - 获取补充属性
 
 ## 代码位置
 

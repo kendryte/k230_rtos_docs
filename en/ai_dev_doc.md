@@ -363,7 +363,7 @@ Install the `nncase` library. Main program `nncase` can be installed via pip onl
 
 ```bash
 pip install nncase
-# 请将 `2.x.x` 替换为实际下载版本号。
+# Replace `2.x.x` with the version you downloaded.
 pip install nncase_kpu-2.x.x-py2.py3-none-win_amd64.whl
 ```
 
@@ -705,7 +705,7 @@ To execute the simulator inference script, you need to add the nncase plugin env
 - **linux**：
 
 ```shell
-# 下述命令中的路径为安装 nncase 的 Python 环境的路径，请按照您的环境适配修改
+# Adjust the path below to match the Python environment where nncase is installed.
 export NNCASE_PLUGIN_PATH=$NNCASE_PLUGIN_PATH:/usr/local/lib/python3.9/site-packages/
 export PATH=$PATH:/usr/local/lib/python3.9/site-packages/
 source /etc/profile
@@ -726,85 +726,85 @@ import nncase
 import math
 
 def get_onnx_input(img_path,mean,std,model_input_size):
-    # 读取图片，图片数据一般是RGB三通道，颜色范围为[0, 255.0]
+    # Read a three-channel image with values in the range [0, 255].
     image_fp32=cv2.imread(img_path)
-    # 如果模型输入要求是RGB的，则转换为RGB格式，如果要求是BGR的，则不需要转换
+    # Convert to RGB only if required by the model; otherwise keep BGR.
     image_fp32=cv2.cvtColor(image_fp32, cv2.COLOR_BGR2RGB)
-    # 缩放成模型输入大小
+    # Resize to the model input dimensions.
     image_fp32 = cv2.resize(image_fp32, (model_input_size[0], model_input_size[1]))
-    # 数据类型为float32,
+    # Use float32.
     image_fp32 = np.asarray(image_fp32, dtype=np.float32)
-    # 数据标准化,先归一化到[0,1]范围内，然后减均值除方差
+    # Scale to [0, 1], subtract the mean and divide by the standard deviation.
     image_fp32/=255.0
     for i in range(3):
         image_fp32[:, :, i] -= mean[i]
         image_fp32[:, :, i] /= std[i]
-    # 按照模型输入要求处理成NCHW排布或者NHWC排布
+    # Arrange the data in NCHW or NHWC order as required by the model.
     image_fp32 = np.transpose(image_fp32, (2, 0, 1))
     return image_fp32.copy()
 
 def get_kmodel_input(img_path,mean,std,model_input_size):
-    # 读取图片，图片数据一般是RGB三通道，颜色范围为[0, 255.0]
+    # Read a three-channel image with values in the range [0, 255].
     image_uint8=cv2.imread(img_path)
-    # 如果模型输入要求是RGB的，则转换为RGB格式，如果要求是BGR的，则不需要转换
+    # Convert to RGB only if required by the model; otherwise keep BGR.
     image_uint8=cv2.cvtColor(image_uint8, cv2.COLOR_BGR2RGB)
-    # 缩放成模型输入大小
+    # Resize to the model input dimensions.
     image_uint8 = cv2.resize(image_uint8, (model_input_size[0], model_input_size[1]))
-    # 数据类型为uint8,因为转换kmodel的时候开启了预处理，并且设定了标准化参数，因此这里的输入就不需要实现标准化了
+    # Keep uint8 input. The kmodel already includes normalization.
     image_uint8 = np.asarray(image_uint8, dtype=np.uint8)
-    # 按照模型输入要求处理成NCHW排布或者NHWC排布
+    # Arrange the data in NCHW or NHWC order as required by the model.
     image_uint8 = np.transpose(image_uint8, (2, 0, 1))
     return image_uint8.copy()
 
 def onnx_inference(onnx_path,onnx_input_data):
-    # 创建 ONNX 推理会话（加载模型）
+    # Create an ONNX inference session and load the model.
     ort_session = ort.InferenceSession(onnx_path)
-    # 获取模型输出名称列表，用于后续调用推理
+    # Get output names for inference.
     output_names = []
     model_outputs = ort_session.get_outputs()
     for i in range(len(model_outputs)):
         output_names.append(model_outputs[i].name)
 
-    # 获取模型的输入信息
-    model_input = ort_session.get_inputs()[0]             # 第一个输入（通常只有一个）
-    model_input_name = model_input.name                   # 输入的名称（键）
-    model_input_type = np.float32                         # 输入数据类型，这里假设是 float32
-    model_input_shape = model_input.shape                 # 输入张量的形状（维度）
+    # Inspect model inputs.
+    model_input = ort_session.get_inputs()[0]             # Select the first input.
+    model_input_name = model_input.name                   # Input name used as the key
+    model_input_type = np.float32                         # Assume float32 input.
+    model_input_shape = model_input.shape                 # Input tensor dimensions
 
-    # 处理输入数据,需确保和模型输入形状一致
+    # Match the input data to the model shape.
     model_input_data = onnx_input_data.astype(model_input_type).reshape(model_input_shape)
 
-    # 执行推理，传入输入名称和数据，返回所有输出结果
+    # Run inference with the named input and return all outputs.
     onnx_results = ort_session.run(output_names, { model_input_name : model_input_data })
     return onnx_results
 
 def kmodel_inference(kmodel_path,kmodel_input_data,model_input_size):
-    # 初始化nncase 模拟器
+    # Initialize the nncase simulator.
     sim = nncase.Simulator()
-    # 读取kmodel
+    # Read the kmodel file.
     with open(kmodel_path, 'rb') as f:
         kmodel = f.read()
-    # 加载kmodel
+    # Load the kmodel.
     sim.load_model(kmodel)
-    # 读取输入数据
+    # Read input data.
     input_shape = [1, 3, model_input_size[1], model_input_size[0]]
     dtype = sim.get_input_desc(0).dtype
-    # 处理输入数据,需确保和模型输入形状一致
+    # Match the input data to the model shape.
     kmodel_input = kmodel_input_data.astype(dtype).reshape(input_shape)
-    # 设置模拟器输入tensor,此处为单输入
+    # Set the single input tensor.
     sim.set_input_tensor(0, nncase.RuntimeTensor.from_numpy(kmodel_input))
-    # 模拟器推理kmodel模型
+    # Run the kmodel in the simulator.
     sim.run()
-    # 获取推理输出
+    # Get inference results.
     kmodel_results = []
     for i in range(sim.outputs_size):
-        kmodel_result = sim.get_output_tensor(i).to_numpy()  # 转换为numpy数组
-        kmodel_results.append(kmodel_result)  # 保存到列表中
+        kmodel_result = sim.get_output_tensor(i).to_numpy()  # Convert to a NumPy array.
+        kmodel_results.append(kmodel_result)  # Append to the list.
     return kmodel_results
 
 def cosine_similarity(onnx_results,kmodel_results):
     output_size=len(kmodel_results)
-    # 将每个输出展成一维，然后计算余弦相似度
+    # Flatten each output and compute cosine similarity.
     for i in range(output_size):
         onnx_i=np.reshape(onnx_results[i], (-1))
         kmodel_i=np.reshape(kmodel_results[i], (-1))
@@ -817,19 +817,19 @@ if __name__ == '__main__':
     mean=[0,0,0]
     std=[1,1,1]
     model_input_size=[320,320]
-    # ONNX 模型文件
+    # ONNX model file
     onnx_model = "best.onnx"
-    # kmodel 模型文件
+    # kmodel file
     kmodel_path="best.kmodel"
-    # 生成onnx模型输入数据
+    # Prepare the ONNX input.
     onnx_input_data = get_onnx_input(img_path,mean,std,model_input_size)
-    # 生成kmodel模型输入数据
+    # Prepare the kmodel input.
     kmodel_input_data = get_kmodel_input(img_path,mean,std,model_input_size)
-    # onnx模型推理
+    # Run ONNX inference.
     onnx_results = onnx_inference(onnx_model,onnx_input_data)
-    # kmodel模型推理
+    # Run kmodel inference.
     nncase_results = kmodel_inference(kmodel_path,kmodel_input_data,model_input_size)
-    # 计算输出相似度
+    # Compare the outputs.
     cosine_similarity(onnx_results,nncase_results)
 ```
 
@@ -867,33 +867,33 @@ The following is example code for data preprocessing:
 
 ```python
 def get_onnx_input(img_path,mean,std,model_input_size):
-    # 读取图片，图片数据一般是RGB三通道，颜色范围为[0, 255.0]
+    # Read a three-channel image with values in the range [0, 255].
     image_fp32=cv2.imread(img_path)
-    # 如果模型输入要求是RGB的，则转换为RGB格式，如果要求是BGR的，则不需要转换
+    # Convert to RGB only if required by the model; otherwise keep BGR.
     image_fp32=cv2.cvtColor(image_fp32, cv2.COLOR_BGR2RGB)
-    # 缩放成模型输入大小
+    # Resize to the model input dimensions.
     image_fp32 = cv2.resize(image_fp32, (model_input_size[0], model_input_size[1]))
-    # 数据类型为float32,
+    # Use float32.
     image_fp32 = np.asarray(image_fp32, dtype=np.float32)
-    # 数据标准化,先归一化到[0,1]范围内，然后减均值除方差
+    # Scale to [0, 1], subtract the mean and divide by the standard deviation.
     image_fp32/=255.0
     for i in range(3):
         image_fp32[:, :, i] -= mean[i]
         image_fp32[:, :, i] /= std[i]
-    # 按照模型输入要求处理成NCHW排布或者NHWC排布
+    # Arrange the data in NCHW or NHWC order as required by the model.
     image_fp32 = np.transpose(image_fp32, (2, 0, 1))
     return image_fp32.copy()
 
 def get_kmodel_input(img_path,mean,std,model_input_size):
-    # 读取图片，图片数据一般是RGB三通道，颜色范围为[0, 255.0]
+    # Read a three-channel image with values in the range [0, 255].
     image_uint8=cv2.imread(img_path)
-    # 如果模型输入要求是RGB的，则转换为RGB格式，如果要求是BGR的，则不需要转换
+    # Convert to RGB only if required by the model; otherwise keep BGR.
     image_uint8=cv2.cvtColor(image_uint8, cv2.COLOR_BGR2RGB)
-    # 缩放成模型输入大小
+    # Resize to the model input dimensions.
     image_uint8 = cv2.resize(image_uint8, (model_input_size[0], model_input_size[1]))
-    # 数据类型为uint8,因为转换kmodel的时候开启了预处理，并且设定了标准化参数，因此这里的输入就不需要实现标准化了
+    # Keep uint8 input. The kmodel already includes normalization.
     image_uint8 = np.asarray(image_uint8, dtype=np.uint8)
-    # 按照模型输入要求处理成NCHW排布或者NHWC排布
+    # Arrange the data in NCHW or NHWC order as required by the model.
     image_uint8 = np.transpose(image_uint8, (2, 0, 1))
     return image_uint8.copy()
 ```
@@ -909,7 +909,7 @@ When performing inference with the ONNX model and KModel, there are several key 
 In summary, the external preprocessing required for the ONNX model is equal to the KModel's external preprocessing **plus** the KModel's internal preprocessing. The relationship between them can be expressed as follows:
 
 ```shell
-ONNX 模型外部预处理 = KModel 外部预处理 + KModel 内部预处理
+External ONNX preprocessing = external kmodel preprocessing + preprocessing inside the kmodel
 ```
 
 #### Loading the ONNX Model and Running Inference
@@ -918,24 +918,24 @@ First, use the ONNX model to perform inference and obtain the inference results 
 
 ```python
 def onnx_inference(onnx_path,onnx_input_data):
-    # 创建 ONNX 推理会话（加载模型）
+    # Create an ONNX inference session and load the model.
     ort_session = ort.InferenceSession(onnx_path)
-    # 获取模型输出名称列表，用于后续调用推理
+    # Get output names for inference.
     output_names = []
     model_outputs = ort_session.get_outputs()
     for i in range(len(model_outputs)):
         output_names.append(model_outputs[i].name)
 
-    # 获取模型的输入信息
-    model_input = ort_session.get_inputs()[0]             # 第一个输入（通常只有一个）
-    model_input_name = model_input.name                   # 输入的名称（键）
-    model_input_type = np.float32                         # 输入数据类型，这里假设是 float32
-    model_input_shape = model_input.shape                 # 输入张量的形状（维度）
+    # Inspect model inputs.
+    model_input = ort_session.get_inputs()[0]             # Select the first input.
+    model_input_name = model_input.name                   # Input name used as the key
+    model_input_type = np.float32                         # Assume float32 input.
+    model_input_shape = model_input.shape                 # Input tensor dimensions
 
-    # 处理输入数据,需确保和模型输入形状一致
+    # Match the input data to the model shape.
     model_input_data = onnx_input_data.astype(model_input_type).reshape(model_input_shape)
 
-    # 执行推理，传入输入名称和数据，返回所有输出结果
+    # Run inference with the named input and return all outputs.
     onnx_results = ort_session.run(output_names, { model_input_name : model_input_data })
     return onnx_results
 ```
@@ -946,27 +946,27 @@ Then use the successfully converted kmodel to perform inference and obtain the i
 
 ```python
 def kmodel_inference(kmodel_path,kmodel_input_data,model_input_size):
-    # 初始化nncase 模拟器
+    # Initialize the nncase simulator.
     sim = nncase.Simulator()
-    # 读取kmodel
+    # Read the kmodel file.
     with open(kmodel_path, 'rb') as f:
         kmodel = f.read()
-    # 加载kmodel
+    # Load the kmodel.
     sim.load_model(kmodel)
-    # 读取输入数据
+    # Read input data.
     input_shape = [1, 3, model_input_size[1], model_input_size[0]]
     dtype = sim.get_input_desc(0).dtype
-    # 处理输入数据,需确保和模型输入形状一致
+    # Match the input data to the model shape.
     kmodel_input = kmodel_input_data.astype(dtype).reshape(input_shape)
-    # 设置模拟器输入tensor,此处为单输入
+    # Set the single input tensor.
     sim.set_input_tensor(0, nncase.RuntimeTensor.from_numpy(kmodel_input))
-    # 模拟器推理kmodel模型
+    # Run the kmodel in the simulator.
     sim.run()
-    # 获取推理输出
+    # Get inference results.
     kmodel_results = []
     for i in range(sim.outputs_size):
-        kmodel_result = sim.get_output_tensor(i).to_numpy()  # 转换为numpy数组
-        kmodel_results.append(kmodel_result)  # 保存到列表中
+        kmodel_result = sim.get_output_tensor(i).to_numpy()  # Convert to a NumPy array.
+        kmodel_results.append(kmodel_result)  # Append to the list.
     return kmodel_results
 ```
 
@@ -977,7 +977,7 @@ After obtaining the inference results of both the ONNX model and the kmodel, cal
 ```python
 def cosine_similarity(onnx_results,kmodel_results):
     output_size=len(kmodel_results)
-    # 将每个输出展成一维，然后计算余弦相似度
+    # Flatten each output and compute cosine similarity.
     for i in range(output_size):
         onnx_i=np.reshape(onnx_results[i], (-1))
         kmodel_i=np.reshape(kmodel_results[i], (-1))
@@ -2669,12 +2669,12 @@ After flashing the firmware and powering on the board, look for the virtual USB 
 
 ##### YOLO Module
 
-`YOLO` module based on `YOLO系列模型` The deployment code developed and the deployment of such models was achieved, supported by the following:
+The `YOLO` module supports the following deployment options for YOLO models:
 
 - Four models have been incorporated into `YOLOv5、YOLOv8、YOLO11、YOLO26`;
 - Support four categories of tasks, of which `YOLOv5` The three categories are supported by categories (classify), detection, division, and so on. `YOLOv8、YOLO11、YOLO26` Support classification (classify), detection, partition, rotation target detection (obb), critical point detection of five tasks;
 - Supports two inference modes, including image and video stream;
-- Supports three display modes, including `LT9611 (hdmi,1920×1080)`,`ST7701 (lcd屏幕,800×480)`,`HX8377 (lcd屏幕,1920×1080)`；
+- Three display modes: `LT9611 (HDMI, 1920×1080)`, `ST7701 (LCD, 800×480)` and `HX8377 (LCD, 1920×1080)`.
 
 - **Parameter Description**
 
@@ -3511,7 +3511,7 @@ After training ends, the deployment artifacts for the corresponding training tas
 
 ✅ **Firmware Selection**: Please follow the steps in the document below to set up the compilation environment and compile the firmware to ensure that the **latest features** are supported! See the tutorial: [Firmware Compilation](./userguide/how_to_build.md).
 
-✅ **Firmware Flashing**: Flash the firmware according to the development board type, refer to: [Firmware Flashing](https://www.kendryte.com/k230_rtos/zh/main/userguide/how_to_flash.html).
+✅ **Firmware Flashing**: Flash the firmware according to the development board type, refer to: [Firmware Flashing](./userguide/how_to_flash.md).
 
 ✅ **Deployment Code**: The deployment code is located at `rtos_sdk/src/rtsmart/examples/ai/cloudplat_deploy_code` in the compilation environment. You need to enter this directory and execute `./build_app.sh` to complete the compilation. The compiled artifacts are located in the `k230_bin` directory. For usage instructions, refer to the `README.md` in this directory.
 
@@ -3664,7 +3664,7 @@ Windows: Please refer to the official Microsoft website.
 
 ### API
 
-For the K230 RT-Smart API documentation, see the link: [API Documentation](https://www.kendryte.com/k230_rtos/zh/main/api_reference/index.html)
+For the K230 RT-Smart API documentation, see the link: [API Documentation](./api_reference/index.md)
 
 ### KTS
 

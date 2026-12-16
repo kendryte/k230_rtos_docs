@@ -373,7 +373,7 @@ Meanwhile, when programs such as `sample_vicap_sensor` do not call this interfac
 - Modify and replace the files on the device, for example:
 
    ```bash
-   # 主机侧推送（路径以实际文件系统为准）
+   # Push from the host and adjust the path to match the target filesystem.
    adb push imx335-2592x1944.xml /bin/
    adb push imx335-2592x1944_auto.json /bin/
    adb push imx335-2592x1944_manual.json /bin/

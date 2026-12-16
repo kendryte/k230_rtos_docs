@@ -428,7 +428,7 @@ static void test_pad_mini_test(const char *gmodel_file, const char *expect_file)
     dims_t out_shape { 1, 100, 160, 3 };
     auto out_tensor = host_runtime_tensor::create(dt_uint8, out_shape, hrt::pool_shared).expect("cannot create output tensor");
 
-    // config ai2d，这里配置的是padding预处理
+    // Configure AI2D padding.
     ai2d_datatype_t ai2d_dtype { ai2d_format::RGB_packed, ai2d_format::RGB_packed, dt_uint8, dt_uint8 };
     ai2d_crop_param_t crop_param { false, 0, 0, 0, 0 };
     ai2d_shift_param_t shift_param { false, 0 };

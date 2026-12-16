@@ -2,7 +2,7 @@
 
 ## Overview
 
-The K230 has a hardware watchdog timer (WDT). Once started, it resets the system if the software does not feed it before the configured timeout expires. The API provides operations to configure, start, stop, and feed the watchdog.
+K230 integrates a watchdog timer (Watchdog Timer) for monitoring the system operating status. When the system encounters an abnormality and cannot "feed the watchdog" in a timely manner, the watchdog triggers a system reset to prevent the system from hanging. The watchdog timeout period is configurable and supports start, stop, and feed operations.
 
 ## API Reference
 
@@ -10,7 +10,7 @@ The K230 has a hardware watchdog timer (WDT). Once started, it resets the system
 
 **Description**
 
-Set the watchdog timeout.
+Sets the watchdog timeout period.
 
 **Syntax**
 
@@ -22,7 +22,7 @@ int wdt_set_timeout(uint32_t timeout_sec);
 
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
-| `timeout_sec` | Timeout (seconds) | Input |
+| `timeout_sec` | Timeout period (seconds) | Input |
 
 **Return Value**
 
@@ -35,7 +35,7 @@ int wdt_set_timeout(uint32_t timeout_sec);
 
 **Description**
 
-Get the current watchdog timeout.
+Gets the current watchdog timeout setting.
 
 **Syntax**
 
@@ -51,14 +51,14 @@ None.
 
 | Return Value | Description |
 | --- | --- |
-| `>=0` | Current timeout (seconds) |
+| `>=0` | Current timeout period (seconds) |
 | `-1` | Failure |
 
 ### wdt_start
 
 **Description**
 
-Start the watchdog. Call `wdt_feed()` before each timeout expires to avoid a system reset.
+Starts the watchdog. After startup, the watchdog must be fed regularly; otherwise, the system will reset after the timeout expires.
 
 **Syntax**
 
@@ -68,7 +68,7 @@ int wdt_start();
 
 **Parameters**
 
-None
+None.
 
 **Return Value**
 
@@ -81,12 +81,34 @@ None
 
 **Description**
 
-Stop the watchdog.
+> **Deprecated:** `wdt_stop()` is a **no-op** and is retained only for backward compatibility. It returns `0` but does not actually stop the watchdog. Use `wdt_close()` to release the user-space handle and return watchdog feeding to the kernel.
 
 **Syntax**
 
 ```c
-int wdt_stop();
+int wdt_stop(void);
+```
+
+**Parameters**
+
+None.
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `0` | Always returns success (but does not stop the watchdog) |
+
+### wdt_close
+
+**Description**
+
+The close operation releases the user-space handle and returns watchdog feeding to the kernel. This is the correct way to release watchdog resources. After `wdt_close()` is called, the watchdog will once again be managed by the kernel.
+
+**Syntax**
+
+```c
+int wdt_close(void);
 ```
 
 **Parameters**
@@ -104,7 +126,7 @@ None.
 
 **Description**
 
-Feed the watchdog to restart its countdown and prevent a timeout reset.
+Feeds the watchdog and refreshes the watchdog timer to prevent a system reset.
 
 **Syntax**
 
@@ -125,4 +147,4 @@ None.
 
 ## Usage Example
 
-Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_wdt.c`
+Please refer to `src/rtsmart/examples/peripheral/wdt/test_wdt.c`

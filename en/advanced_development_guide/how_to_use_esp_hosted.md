@@ -56,8 +56,8 @@ mode also requires D2 and D3. Half-Duplex can use the DR interrupt, or DR can be
 status register polled.
 
 ```{warning}
-SPI 模式、频率、校验和、总线宽度、HS/DR 有效电平及所有引脚必须与 ESP 从机
-固件一致。量产硬件建议连接 Reset；否则主机与从机应同时复位。
+Match the SPI mode, frequency, checksum, bus width, HS/DR polarity and pin assignments to the ESP peripheral firmware.
+For production boards, connect Reset. Otherwise, reset the host and peripheral together.
 ```
 
 ## Configuring FG/NG

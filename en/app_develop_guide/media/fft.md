@@ -36,7 +36,7 @@ After building the firmware in the SDK root directory, the example ELF will be g
 After starting the development board, enter the `/sdcard/app/examples/mpp` directory and run:
 
 ```shell
-./sample_fft_display.elf -c <connector_type> [选项]
+./sample_fft_display.elf -c <connector_type> [options]
 ```
 
 For example, a 01Studio 480x800 screen can use:

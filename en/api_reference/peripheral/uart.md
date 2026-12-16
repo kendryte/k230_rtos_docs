@@ -2,10 +2,10 @@
 
 ## Overview
 
-The K230 integrates five UART (Universal Asynchronous Receiver/Transmitter) hardware modules. The rtsmart system occupies one serial port (serial port 0 by default), while the other serial ports are available for users.
+K230 integrates five UART (Universal Asynchronous Receiver/Transmitter) hardware modules. The rtsmart system occupies one serial port (serial port 0 by default), while the other serial ports are available to users.
 
 ```{warning}
-Before physically connecting UART pins, you must confirm whether the development board's corresponding I/O domain uses **1.8 V** or **3.3 V**, ensure that the external device voltage levels match, and prohibit connecting 5 V UART signals. Do not use the low-quality CH340G modules shown in the documentation. For wiring requirements, images of modules to avoid, and voltage inspection methods, see [Serial Port Levels and Adapter Module Safety](../../app_develop_guide/peripheral/uart.md).
+Before physically connecting UART pins, you must confirm whether the development board's corresponding I/O domain uses **1.8 V** or **3.3 V**, ensuring that the external device voltage levels match. Connecting 5 V UART signals is prohibited. Do not use the low-quality CH340G module shown in the documentation. For wiring requirements, module disablement images, and voltage inspection methods, see [Serial Port Levels and Adapter Module Safety](../../app_develop_guide/peripheral/uart.md).
 ```
 
 ## API Reference
@@ -54,7 +54,7 @@ void drv_uart_inst_destroy(drv_uart_inst_t** inst);
 
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
-| `inst` | Double pointer pointing to the instance to destroy | Input/Output |
+| `inst` | Double pointer pointing to the instance to be destroyed | Input/Output |
 
 **Return Value**
 
@@ -69,7 +69,7 @@ Reads data from the UART.
 **Syntax**
 
 ```c
-size_t drv_uart_read(drv_uart_inst_t* inst, const uint8_t* buffer, size_t size);
+ssize_t drv_uart_read(drv_uart_inst_t* inst, uint8_t* buffer, size_t size);
 ```
 
 **Parameters**
@@ -77,7 +77,7 @@ size_t drv_uart_read(drv_uart_inst_t* inst, const uint8_t* buffer, size_t size);
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | `inst` | UART instance | Input |
-| `buffer` | Buffer used to store the data read | Output |
+| `buffer` | Buffer for storing the data read | Output |
 | `size` | Number of bytes to read | Input |
 
 **Return Value**
@@ -85,8 +85,7 @@ size_t drv_uart_read(drv_uart_inst_t* inst, const uint8_t* buffer, size_t size);
 | Return Value | Description |
 | --- | --- |
 | On success | Number of bytes actually read |
-| `-1` | Invalid parameter |
-| `-2` | Read error |
+| Negative value | Error code |
 
 ### drv_uart_write
 
@@ -97,7 +96,7 @@ Writes data to the UART.
 **Syntax**
 
 ```c
-size_t drv_uart_write(drv_uart_inst_t* inst, uint8_t* buffer, size_t size);
+ssize_t drv_uart_write(drv_uart_inst_t* inst, const uint8_t* buffer, size_t size);
 ```
 
 **Parameters**
@@ -113,14 +112,13 @@ size_t drv_uart_write(drv_uart_inst_t* inst, uint8_t* buffer, size_t size);
 | Return Value | Description |
 | --- | --- |
 | On success | Number of bytes actually written |
-| `-1` | Invalid parameter |
-| `-2` | Write error |
+| Negative value | Error code |
 
 ### drv_uart_poll
 
 **Description**
 
-Polls the UART for read availability.
+Polls UART read availability.
 
 **Syntax**
 
@@ -133,7 +131,7 @@ int drv_uart_poll(drv_uart_inst_t* inst, int timeout_ms);
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | `inst` | UART instance | Input |
-| `timeout_ms` | Timeout (milliseconds), where `-1` means wait indefinitely and `0` means non-blocking | Input |
+| `timeout_ms` | Timeout (milliseconds); `-1` means wait indefinitely, and `0` means non-blocking | Input |
 
 **Return Value**
 
@@ -154,7 +152,7 @@ Checks the number of bytes available to read.
 **Syntax**
 
 ```c
-size_t drv_uart_recv_available(drv_uart_inst_t* inst);
+ssize_t drv_uart_recv_available(drv_uart_inst_t* inst);
 ```
 
 **Parameters**
@@ -168,14 +166,40 @@ size_t drv_uart_recv_available(drv_uart_inst_t* inst);
 | Return Value | Description |
 | --- | --- |
 | On success | Number of bytes available to read |
-| `-1` | Invalid parameter |
+| Negative value | Error code |
+
+### drv_uart_is_dtr_asserted
+
+**Description**
+
+For a valid hardware UART instance, this function always returns `1` and does not read the DTR pin. For other valid instances, the DTR (Data Terminal Ready) status is queried through the driver.
+
+**Syntax**
+
+```c
+int drv_uart_is_dtr_asserted(drv_uart_inst_t* inst);
+```
+
+**Parameters**
+
+| Parameter Name | Description | Input/Output |
+| --- | --- | --- |
+| `inst` | UART instance | Input |
+
+**Return Value**
+
+| Return Value | Description |
+| --- | --- |
+| `1` | DTR is asserted. A valid hardware UART instance always returns `1`. |
+| `0` | DTR is not asserted |
+| `-1` | Invalid instance: `inst == NULL` or `inst->fd == -1` |
 | `-2` | IOCTL error |
 
 ### drv_uart_send_break
 
 **Description**
 
-Sends a break signal on the UART TX line. The TX line is forced low for a period of time to signal special events, such as LIN synchronization, attention requests, and soft resets.
+Sends a break signal on the UART TX line. The TX line is forced low for a period of time to generate special event signals (such as LIN synchronization, attention requests, soft resets, etc.).
 
 **Syntax**
 
@@ -194,7 +218,7 @@ int drv_uart_send_break(drv_uart_inst_t* inst);
 | Return Value | Description |
 | --- | --- |
 | `0` | Success |
-| `-1` | Invalid or unopened instance |
+| `-1` | Invalid instance or not opened |
 | `-2` | IOCTL call failed |
 
 ### drv_uart_set_config
@@ -271,7 +295,7 @@ int drv_uart_configure_buffer_size(int id, uint16_t size);
 
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
-| `id` | UART device ID (e.g., 0 indicates UART0, 1 indicates UART1, etc.) | Input |
+| `id` | UART device ID (e.g., 0 for UART0, 1 for UART1, etc.) | Input |
 | `size` | Buffer size to set | Input |
 
 **Return Value**
@@ -279,7 +303,7 @@ int drv_uart_configure_buffer_size(int id, uint16_t size);
 | Return Value | Description |
 | --- | --- |
 | `0` | Success |
-| `-1` | Invalid UART ID or incorrect state |
+| `-1` | Invalid UART ID or invalid state |
 | `-2` | Device not found or configuration failed |
 
 **Notes**
@@ -350,21 +374,21 @@ UART configuration structure containing the following members:
 | --- | --- |
 | `baud_rate` | Baud rate |
 | `data_bits` | Number of data bits (5–9) |
-| `stop_bits` | Stop bits (0–3 corresponding to 1–4 stop bits) |
+| `stop_bits` | Stop bits (0–3 corresponds to 1–4 stop bits) |
 | `parity` | Parity (0: no parity, 1: odd parity, 2: even parity) |
 | `bit_order` | Bit order (0: LSB first, 1: MSB first) |
 | `invert` | Signal inversion (0: normal mode, 1: inverted mode) |
 | `bufsz` | Buffer size |
 | `reserved` | Reserved field |
 
-## Usage Example
+## Usage Examples
 
-Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_uart.c`
+Please refer to `src/rtsmart/examples/peripheral/uart/test_uart.c`
 
 ## Notes
 
-1. The `bufsz` field of `struct uart_configure` can only be modified through the `drv_uart_configure_buffer_size` interface; using `drv_uart_set_config` cannot modify `bufsz`. The usual approach is to first call `drv_uart_get_config` to obtain the current configuration, modify the other parameters except `bufsz`, and then call `drv_uart_set_config`.
+1. The `bufsz` field of `struct uart_configure` can only be modified through the `drv_uart_configure_buffer_size` interface. It cannot be modified using `drv_uart_set_config`. The usual approach is to first call `drv_uart_get_config` to obtain the current configuration, modify the other parameters except `bufsz`, and then call `drv_uart_set_config`.
 
-1. `drv_uart_configure_buffer_size` must be called before creating the instance.
+1. `drv_uart_configure_buffer_size` must be called before creating an instance.
 
 1. The invert field is not supported on K230.

@@ -109,8 +109,8 @@ If you need to output the image through HDMI, please connect the HDMI output por
 
 ```sh
 cd /sdcard/app/examples/integrated_poc/smart_ipc
-./smart_ipc.elf -C 0 -D 0 # HDMI输出，rtsp传输原始画面
-./smart_ipc.elf -C 1 -D 1 # LCD输出，rtsp传输带AI分析结果的合成画面
+./smart_ipc.elf -C 0 -D 0 # HDMI output; stream the original video over RTSP.
+./smart_ipc.elf -C 1 -D 1 # LCD output; stream the composited video with AI results over RTSP.
 ```
 
 At the same time, check the serial port output, there will be a prompt "Play this stream using the URL `rtsp://<IP>:8554/test`". Open this URL using VLC player on the PC to receive the real-time image through the network.

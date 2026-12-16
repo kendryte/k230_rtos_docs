@@ -528,4 +528,4 @@ Pin configuration structure containing the following configuration bits:
 
 ## Usage Example
 
-Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_fpioa.c`
+Please refer to `src/rtsmart/examples/peripheral/fpioa/test_fpioa.c`

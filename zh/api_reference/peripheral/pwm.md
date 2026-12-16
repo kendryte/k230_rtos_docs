@@ -155,6 +155,110 @@ int drv_pwm_get_duty(int channel, uint32_t* duty);
 | `0` | 成功 |
 | `-1` | 失败 |
 
+### drv_pwm_set_duty_u16
+
+**描述**
+
+使用 16 位值（0-65535）设置指定 PWM 通道的占空比。
+
+**语法**
+
+```c
+int drv_pwm_set_duty_u16(int channel, uint16_t duty_u16);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `channel` | PWM 通道号，范围 `[0, 5]` | 输入 |
+| `duty_u16` | 占空比值，范围 `[0, 65535]` | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
+
+### drv_pwm_get_duty_u16
+
+**描述**
+
+以 16 位值获取指定 PWM 通道的占空比。
+
+**语法**
+
+```c
+int drv_pwm_get_duty_u16(int channel, uint16_t* duty_u16);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `channel` | PWM 通道号，范围 `[0, 5]` | 输入 |
+| `duty_u16` | 用于存储占空比值的指针 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
+
+### drv_pwm_set_duty_ns
+
+**描述**
+
+以纳秒为单位设置指定 PWM 通道的占空比。
+
+**语法**
+
+```c
+int drv_pwm_set_duty_ns(int channel, uint32_t pulse_ns);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `channel` | PWM 通道号，范围 `[0, 5]` | 输入 |
+| `pulse_ns` | 高电平持续时间（纳秒），不得超过当前周期 | 输入 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
+
+### drv_pwm_get_duty_ns
+
+**描述**
+
+以纳秒为单位获取指定 PWM 通道的占空比。
+
+**语法**
+
+```c
+int drv_pwm_get_duty_ns(int channel, uint32_t* pulse_ns);
+```
+
+**参数**
+
+| 参数名称 | 描述 | 输入/输出 |
+| --- | --- | --- |
+| `channel` | PWM 通道号，范围 `[0, 5]` | 输入 |
+| `pulse_ns` | 用于存储纳秒占空比的指针 | 输出 |
+
+**返回值**
+
+| 返回值 | 描述 |
+| --- | --- |
+| `0` | 成功 |
+| `-1` | 失败 |
+
 ### drv_pwm_enable
 
 **描述**
@@ -207,7 +311,7 @@ int drv_pwm_disable(int channel);
 
 ## 使用示例
 
-请参考`src/rtsmart/libs/testcases/rtsmart_hal/test_pwm.c`
+请参考`src/rtsmart/examples/peripheral/pwm/test_pwm.c`
 
 **注意事项**
 

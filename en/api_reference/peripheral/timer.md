@@ -32,7 +32,7 @@ int drv_hard_timer_inst_create(int id, drv_hard_timer_inst_t** inst);
 | Return Value | Description |
 | --- | --- |
 | `0` | Success |
-| `负值` | Failure |
+| Negative value | Failure |
 
 #### drv_hard_timer_inst_destroy
 
@@ -598,4 +598,4 @@ typedef void (*timer_irq_callback)(void* args);
 
 ## Usage Example
 
-Please refer to `src/rtsmart/libs/testcases/rtsmart_hal/test_timer.c`
+Please refer to `src/rtsmart/examples/peripheral/timer/test_timer.c`

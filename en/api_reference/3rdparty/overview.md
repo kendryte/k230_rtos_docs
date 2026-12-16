@@ -31,7 +31,7 @@ This document provides a brief explanation from an integration perspective, help
 | VG-Lite HAL | `libs/rtsmart_hal/components/vg_lite` | `RTSMART_HAL_ENABLE_VG_LITE` | `examples/peripheral/vglite_tiger` | SDK built-in `vg_lite.h` |
 | Mbed TLS | `libs/3rd-party/mbedtls` | `RTSMART_3RD_PARTY_ENABLE_MBEDTLS` | `RTSMART_3RD_PARTY_ENABLE_MBEDTLS_TESTS` | [Mbed TLS Docs](https://mbed-tls.readthedocs.io/) |
 | libpeer (WebRTC) | `libs/3rd-party/libpeer` | `RTSMART_3RD_PARTY_ENABLE_LIBPEER` | `examples/mpp/sample_webrtc` (LAN camera) | [WebRTC](https://webrtc.org/) |
-| libwebsockets | `libs/3rd-party/libwebsockets` | `RTSMART_3RD_PARTY_ENABLE_LIBWEBSOCKETS` | `examples/3rd-party/libwebsockets/ws_server`, `ws_client`, `ws_poll_test` | [libwebsockets Docs](https://libwebsockets.org/) |
+| libwebsockets | `libs/3rd-party/libwebsockets` | `RTSMART_3RD_PARTY_ENABLE_LIBWEBSOCKETS` | `examples/3rd-party/libwebsockets/ws_server`, `ws_client`, `ws_poll_test` | [libwebsockets GitHub](https://github.com/warmcat/libwebsockets) |
 | MQTTClient | `libs/3rd-party/mqttclient` | `RTSMART_3RD_PARTY_ENABLE_MQTTCLIENT` | `RTSMART_LIBS_MQTTCLIENT_ENABLE_TESTS` | [Paho Embedded C](https://github.com/eclipse-paho/paho.mqtt.embedded-c) |
 | miniHTTP | `libs/3rd-party/minihttp` | `RTSMART_3RD_PARTY_ENABLE_MINIHTTP` | `examples/3rd-party/minihttp/minihttp_basic`, `minihttp_advanced` | Please refer to the project source repository and header file documentation |
 | Tuya IoT Core SDK | `libs/3rd-party/tuya-iot-core-sdk` | `RTSMART_3RD_PARTY_ENABLE_TUYALINKSDK` | `examples/3rd-party/tuya/tuya_basic` | [Tuya Developer Docs](https://developer.tuya.com/en/docs/iot-device-dev/TuyaOS-iot_abi?id=Kcoglhn5r7ajr) |

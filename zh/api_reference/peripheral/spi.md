@@ -236,7 +236,7 @@ QSPI 扩展消息结构体，继承自 `rt_spi_message`。
 
 ## 使用示例
 
-请参考`src/rtsmart/libs/testcases/rtsmart_hal/test_spi_st7789.c`和`src/rtsmart/libs/testcases/rtsmart_hal/test_spi_wq128.c`
+请参考`src/rtsmart/examples/peripheral/spi_st7789/test_spi_st7789.c`和`src/rtsmart/examples/peripheral/spi_w25qxx/test_spi_wq128.c`
 
 **注意事项**
 
