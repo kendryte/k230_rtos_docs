@@ -230,6 +230,7 @@ k_s32 kd_mpi_sensor_init(k_s32 fd, k_sensor_mode mode);
 
 - 必须在上电后调用
 - mode 结构体需要正确配置分辨率、帧率等参数
+- 若传感器经由传感器桥接（如 GMSL2）接入，内核会先调用桥接驱动校验 lane 数、数据类型、HDR 兼容性与带宽并配置桥接端点（不满足时返回失败，例如 `-ENOTSUP`），再初始化传感器
 
 #### kd_mpi_sensor_stream_enable
 
@@ -261,6 +262,7 @@ k_s32 kd_mpi_sensor_stream_enable(k_s32 fd, k_s32 enable);
 
 - 使能后传感器开始输出图像数据
 - 禁用后停止输出，但保持配置
+- 若传感器经由传感器桥接接入，开启数据流前会先启动桥接视频通道，关闭数据流或断电后会自动停止桥接视频通道
 
 ### 设备信息与模式管理
 
@@ -316,6 +318,10 @@ k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode);
 | `0` | 成功 |
 | 非 `0` | 失败，返回错误码 |
 
+**注意事项**
+
+- 若传感器经由传感器桥接接入，返回的 `mode->mipi_info.phy_freq` 会填充桥接输出的 K230 MIPI PHY 频段（`k_vicap_mipi_phy_freq`）；直连传感器时为 `0`
+
 #### kd_mpi_sensor_mode_set
 
 **描述**
@@ -345,6 +351,7 @@ k_s32 kd_mpi_sensor_mode_set(k_s32 fd, k_sensor_mode mode);
 **注意事项**
 
 - 某些模式切换可能需要重启数据流
+- 若传感器经由传感器桥接接入，内核会在切换传感器模式前先由桥接驱动校验并同步模式配置
 
 #### kd_mpi_sensor_mode_enum
 
@@ -1542,6 +1549,7 @@ IMX335 2DOL / 3DOL 只根据下标 0 的长曝光计算其余帧：短曝光约�
 - HDR 模式下关闭 3DNR（`pipe_ctrl.bits.dnr3_enable = 0`）。`sample_vicap_sensor` 在 HDR 类型上会自动关掉 DNR3。
 - IMX415 HDR 的数字增益接口只记录 AE 下发的值，传感器侧不写数字增益寄存器。
 - 打开 AE 时由 AE 写各帧曝光和增益。应用若要固定曝光，保持 AE 关闭。
+- 通过 GMSL2 桥接接入时，MAX9296A（Pixel 模式）每链路仅转发单个 VC，会拒绝 HDR 模式并返回 `-ENOTSUP`；MAX96716A（Tunnel 模式）透传所有 VC，不受此限制。详见 [GMSL2 传感器桥接使用指南](../../advanced_development_guide/how_to_use_gmsl2_bridge.md)。
 
 ## 数据类型
 

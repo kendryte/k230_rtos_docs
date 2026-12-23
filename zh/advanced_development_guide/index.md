@@ -10,7 +10,7 @@
 1. **标定**：完成 BLC/LSC/CC 标定（`how_to_calibrate_isp.md`）
 1. **调优**：按业务目标做 ISP 参数调优（`how_to_tune_isp.md`）
 
-使能已有型号、menuconfig / 4LANE / ISP 切换见用户指南：[如何配置 Sensor](../userguide/how_to_configure_sensor.md)。
+使能已有型号、menuconfig / 4LANE / ISP 切换见用户指南：[如何配置 Sensor](../userguide/how_to_configure_sensor.md)；使用 GMSL2 MIPI 桥接接入远端摄像头见：[GMSL2 传感器桥接使用指南](./how_to_use_gmsl2_bridge.md)。
 
 ```{toctree}
 :maxdepth: 1
@@ -19,6 +19,7 @@ how_to_add_newconfig_file.md
 how_to_change_otp.md
 how_to_add_display.md
 how_to_add_sensor.md
+how_to_use_gmsl2_bridge.md
 how_to_calibrate_isp.md
 how_to_tune_isp.md
 memory.md

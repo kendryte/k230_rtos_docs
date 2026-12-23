@@ -2,9 +2,9 @@
 
 ## Overview
 
-The VICAP subsystem is the subsystem of the K230 SOC responsible for capturing and processing video image input. It performs real-time processing on signals output by the sensor to obtain restored and enhanced digital images that more closely resemble what the human eye sees in the real world. It mainly includes MIPI RxDphy, MIPI CSI, ISP, and DW. MIPI is used to receive high-speed differential signals from the sensor and convert them into the DVP interface for ISP processing; the ISP is used for image information processing; and DW is used for fisheye correction and multi-channel resize output.
+The VICAP subsystem is responsible for video image input capture and processing in the K230 SOC. It processes signals output by sensors in real time to produce restored and enhanced digital images that are closer to those perceived by the human eye in real life. It mainly consists of MIPI RxDphy, MIPI CSI, ISP, and DW. MIPI receives high-speed differential signals from sensors and converts them to the DVP interface for ISP processing; the ISP processes image information; and DW performs fisheye correction and multi-channel resize output.
 
-This document mainly describes the application programming interfaces of the VICAP module. It provides the operation interfaces and configuration parameters through which application developers can capture video image data through the VICAP module.
+This document primarily describes the VICAP module application programming interface. It provides operation interfaces and configuration parameters that enable application developers to capture video image data through the VICAP module.
 
 ### Functional Description
 
@@ -12,7 +12,7 @@ This document mainly describes the application programming interfaces of the VIC
 
 The VICAP module is an abstract description of the entire image capture and processing unit.
 
-VICAP hardware consists of four major modules: Sensor, VI, ISP, and Dewarp (as shown in Figure 1-1 below). It supports up to three sensors connected simultaneously. The MCM module inside the ISP implements time-division multiplexing management for multiple sensors. Data output from multiple sensors is written to DDR through the Memory Interface Write interface of MCM, and then read through the Read interface and loaded into the ISP Pipeline for processing.
+The VICAP hardware consists of four major modules: Sensor, VI, ISP, and Dewarp (as shown in Figure 1-1 below). It supports up to three sensors connected simultaneously. The MCM module inside the ISP implements time-division multiplexing management for multiple sensors. Data output by multiple sensors is written to DDR through the MCM Memory Interface Write interface, and then read through the Read interface and loaded into the ISP Pipeline for processing.
 
 ![Diagram description automatically generated](https://download.kendryte.com/developer/pictures/745a46d8e083d93521d0c5233bdaccdd.png)、
 
@@ -20,26 +20,26 @@ Figure 1-1 VICAP Hardware Architecture Diagram
 
 The VICAP software architecture is shown in Figure 1-2. From top to bottom, it consists of the application interface layer, media interface layer, system framework layer, driver layer, and hardware layer.
 
-- Application interface layer: Provides API interfaces in the form of kd_mapi_vicap_xxx and their usage instructions. It further encapsulates the functional interfaces provided by each submodule of the media interface layer, simplifying the application development process.
-- Media interface layer: This layer consists of the VICAP submodules, each of which provides a media interface API wrapper for its respective functions.
-- Framework layer: Responsible for controlling and managing the software functions and business logic of the entire VICAP system. By integrating and unifying the interfaces and functions provided by each submodule, it forms a complete set of VICAP system control logic and processes.
-- Driver layer: A collection of kernel driver functions for the various VICAP hardware modules.
+- Application Interface Layer: Provides API interfaces in the kd_mapi_vicap_xxx form and their usage instructions. It further encapsulates the functional interfaces provided by each submodule of the media interface layer, simplifying the application development process.
+- Media Interface Layer: This layer consists of the VICAP submodules, each of which provides its own encapsulated media interface API.
+- Framework Layer: Responsible for controlling and managing the system-wide software functions and business logic of VICAP. It integrates and unifies the interfaces and features provided by each submodule to form a complete set of VICAP system control logic and workflow.
+- Driver Layer: A collection of kernel driver functions for the various VICAP hardware modules.
 
-Hardware layer: A collection of the specific hardware modules of VICAP, including sensors.
+Hardware Layer: A collection of the specific hardware modules of VICAP, including sensors.
 
 ![Graphical user interface, text, application description automatically generated](https://download.kendryte.com/developer/pictures/250b6c36cbd4447bd8c734548fc3b890.png)
 
 #### Sensor
 
-The Sensor module is one of the data sources for VICAP image capture. It is responsible for configuring the operating parameters and working modes of the image photosensitive unit.
+The Sensor module is one of the data sources for image capture by VICAP. It is responsible for configuring the operating parameters and working modes of the image sensing unit.
 
-The K230 platform supports sensors of multiple interface types. The following description uses the currently most common MIPI CSI interface sensor as an example. The hardware connection between the sensor and the host platform is shown below:
+The K230 platform supports sensors with multiple interface types. The MIPI CSI interface sensor, which is currently the most commonly used, is used as an example below. The hardware connection between the sensor and the host platform is shown below:
 
 ![Diagram description automatically generated](https://download.kendryte.com/developer/pictures/e20100e34c268ad615e69966cb28e5a6.png)
 
 Figure 1-3
 
-The host controller configures the sensor operating mode by issuing configuration registers through the I2C interface, and the sensor sends image data to the host SOC through the MIPI CSI interface.
+The host controller configures the sensor's operating mode by issuing configuration register writes through the I2C interface, and the sensor sends image data to the host SOC through the MIPI CSI interface.
 
 The Sensor module system architecture is shown in Figure 1-4 below:
 
@@ -49,11 +49,11 @@ Figure 1-4 Sensor System Architecture Diagram
 
 From top to bottom, these are the media interface layer, hardware driver layer, and hardware layer.
 
-- Media interface layer: Provides the kd_mpi_sensor_xxx interface for external modules to operate and access sensor devices.
-- Driver layer: This layer mainly includes two parts: sensor_dev and sensor_drv.
-- sensor_dev: Responsible for registering device driver files and providing the implementation flow of file operation interfaces. It registers the device file node /dev/sensorxx for user-space programs to access the kernel driver.
-- sensor_drv: The hardware driver for a specific sensor, encapsulating operations targeting the sensor as unified interfaces.
-- Hardware layer: Sensor module hardware. The current system supports up to three hardware sensors connected simultaneously.
+- Media Interface Layer: Provides the kd_mpi_sensor_xxx interface for external modules to operate and access sensor devices.
+- Driver Layer: This layer mainly contains two parts: sensor_dev and sensor_drv.
+- sensor_dev: Responsible for registering device driver files and providing the implementation flow of file operation interfaces. By registering the device file node /dev/sensorxx, it allows programs in user space to access the kernel driver.
+- sensor_drv: The hardware driver for the specific sensor, encapsulating operations targeting the sensor as unified interfaces.
+- Hardware Layer: Sensor module hardware; the current system supports up to three hardware sensors simultaneously.
 
 ## API Reference
 
@@ -61,7 +61,7 @@ From top to bottom, these are the media interface layer, hardware driver layer, 
 
 This functional module provides the following APIs:
 
-The VICAP APIs are categorized by function as follows:
+VICAP APIs are categorized by function as follows:
 
 #### Device Configuration and Management
 
@@ -72,7 +72,7 @@ The VICAP APIs are categorized by function as follows:
 - [kd_mpi_vicap_get_chn_attr](#kd_mpi_vicap_get_chn_attr) - Get channel attributes
 - [kd_mpi_vicap_init](#kd_mpi_vicap_init) - Initialize the VICAP device
 - [kd_mpi_vicap_deinit](#kd_mpi_vicap_deinit) - Deinitialize the VICAP device
-- [kd_mpi_vicap_register_scene](#kd_mpi_vicap_register_scene) - Register scene configuration
+- [kd_mpi_vicap_register_scene](#kd_mpi_vicap_register_scene) - Register a scene configuration
 - [kd_mpi_vicap_load_scene](#kd_mpi_vicap_load_scene) - Load the specified scene configuration
 - [kd_mpi_vicap_get_scene](#kd_mpi_vicap_get_scene) - Get the current scene name
 
@@ -84,21 +84,21 @@ The VICAP APIs are categorized by function as follows:
 
 #### Image Capture and Dump
 
-- [kd_mpi_vicap_dump_frame](#kd_mpi_vicap_dump_frame) - Dump image frames
-- [kd_mpi_vicap_dump_release](#kd_mpi_vicap_dump_release) - Release dumped frames
+- [kd_mpi_vicap_dump_frame](#kd_mpi_vicap_dump_frame) - Dump an image frame
+- [kd_mpi_vicap_dump_release](#kd_mpi_vicap_dump_release) - Release a dumped frame
 - [kd_mpi_vicap_set_dump_reserved](#kd_mpi_vicap_set_dump_reserved) - Set dump reservation
 - [kd_mpi_vicap_load_image](#kd_mpi_vicap_load_image) - Load image data (offline mode)
 - [kd_mpi_vicap_dump_register](#kd_mpi_vicap_dump_register) - Dump register configuration
 
 #### Sensor Control
 
-The VICAP interfaces for analog gain and integration time use the device number `dev_num`; the interfaces that directly operate the Sensor use the file descriptor `fd`.
+The VICAP interfaces for analog gain and integration time use the device number `dev_num`; interfaces that directly operate the Sensor use the file descriptor `fd`.
 
 - [kd_mpi_vicap_get_sensor_fd](#kd_mpi_vicap_get_sensor_fd) - Get the sensor file descriptor
 - [kd_mpi_vicap_again_set](#kd_mpi_vicap_again_set) - Set the analog gain
 - [kd_mpi_vicap_again_get](#kd_mpi_vicap_again_get) - Get the analog gain
 - [kd_mpi_vicap_intg_time_set](#kd_mpi_vicap_intg_time_set) - Set the integration time (exposure)
-- [kd_mpi_vicap_set_af_enable](#kd_mpi_vicap_set_af_enable) - Set the auto focus enable
+- [kd_mpi_vicap_set_af_enable](#kd_mpi_vicap_set_af_enable) - Set the autofocus enable
 - [kd_mpi_vicap_tpg_enable](#kd_mpi_vicap_tpg_enable) - Enable the test pattern generator
 
 #### Clock and Synchronization
@@ -112,7 +112,7 @@ The VICAP interfaces for analog gain and integration time use the device number 
 
 **Description**
 
-Get the sensor configuration information according to the specified sensor configuration type
+Gets the sensor configuration information according to the specified sensor configuration type.
 
 **Syntax**
 
@@ -132,7 +132,7 @@ k_s32 kd_mpi_vicap_get_sensor_info(k_vicap_sensor_type sensor_type, k_vicap_sens
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -141,13 +141,13 @@ k_s32 kd_mpi_vicap_get_sensor_info(k_vicap_sensor_type sensor_type, k_vicap_sens
 
 **Notes**
 
-Application developers, according to the sensor configuration type they need to use, must first call this API to obtain the sensor configuration information, and then call the subsequent interfaces to initialize the other VICAP modules according to the configuration information.
+Application developers who need to use a certain sensor configuration type must first call this API to obtain the sensor configuration information, and then call subsequent interfaces to initialize other VICAP modules according to the configuration information.
 
 #### kd_mpi_vicap_set_dev_attr
 
 **Description**
 
-Set VICAP device attributes
+Sets the VICAP device attributes.
 
 **Syntax**
 
@@ -167,7 +167,7 @@ k_s32 kd_mpi_vicap_set_dev_attr(k_vicap_dev dev_num, k_vicap_dev_attr dev_attr);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -178,7 +178,7 @@ k_s32 kd_mpi_vicap_set_dev_attr(k_vicap_dev dev_num, k_vicap_dev_attr dev_attr);
 
 **Description**
 
-Get VICAP device attributes
+Gets the VICAP device attributes.
 
 **Syntax**
 
@@ -198,7 +198,7 @@ k_s32 kd_mpi_vicap_get_dev_attr(k_vicap_dev dev_num, k_vicap_dev_attr *dev_attr)
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -209,7 +209,7 @@ k_s32 kd_mpi_vicap_get_dev_attr(k_vicap_dev dev_num, k_vicap_dev_attr *dev_attr)
 
 **Description**
 
-Set VICAP device attributes
+Sets the VICAP device attributes.
 
 **Syntax**
 
@@ -230,7 +230,7 @@ k_s32 kd_mpi_vicap_set_chn_attr(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vica
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -241,7 +241,7 @@ k_s32 kd_mpi_vicap_set_chn_attr(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vica
 
 **Description**
 
-Get VICAP device attributes
+Gets the VICAP device attributes.
 
 **Syntax**
 
@@ -262,7 +262,7 @@ k_s32 kd_mpi_vicap_get_chn_attr(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vica
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -273,7 +273,7 @@ k_s32 kd_mpi_vicap_get_chn_attr(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vica
 
 **Description**
 
-VICAP device initialization
+Initializes the VICAP device.
 
 **Syntax**
 
@@ -292,7 +292,7 @@ k_s32 kd_mpi_vicap_init(k_vicap_dev dev_num);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -301,13 +301,14 @@ k_s32 kd_mpi_vicap_init(k_vicap_dev dev_num);
 
 **Notes**
 
-Before using this interface, kd_mpi_vicap_set_dev_attr must be called first to set the device attributes, and then kd_mpi_vicap_set_chn_attr must be called to set the output channel attributes.
+- Before using this interface, you must first call `kd_mpi_vicap_set_dev_attr` to set the device attributes, and then call `kd_mpi_vicap_set_chn_attr` to set the output channel attributes.
+- When the sensor is connected through a sensor bridge chip (such as a GMSL2 receiver), the `mode.mipi_info.phy_freq` returned by `kd_mpi_sensor_mode_get()` is non-0. VICAP uses the PHY frequency band output by the bridge rather than `sensor_info.phy_freq` to configure CSI RX. If the bridge frequency band is lower than the sensor's native frequency band, a frame-drop warning will be printed.
 
 #### kd_mpi_vicap_deinit
 
 **Description**
 
-VICAP device deinitialization
+Deinitializes the VICAP device.
 
 **Syntax**
 
@@ -326,7 +327,7 @@ k_s32 kd_mpi_vicap_deinit(k_vicap_dev dev_num);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -337,7 +338,7 @@ k_s32 kd_mpi_vicap_deinit(k_vicap_dev dev_num);
 
 **Description**
 
-Start the VICAP device output data stream
+Starts the VICAP device output data stream.
 
 **Syntax**
 
@@ -356,7 +357,7 @@ k_s32 kd_mpi_vicap_start_stream(k_vicap_dev dev_num);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -367,7 +368,7 @@ k_s32 kd_mpi_vicap_start_stream(k_vicap_dev dev_num);
 
 **Description**
 
-Stop the VICAP device data stream output
+Stops the VICAP device data stream output.
 
 **Syntax**
 
@@ -386,7 +387,7 @@ k_s32 kd_mpi_vicap_stop_stream(k_vicap_dev dev_num);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -397,7 +398,7 @@ k_s32 kd_mpi_vicap_stop_stream(k_vicap_dev dev_num);
 
 **Description**
 
-Dump vicap data according to the specified device and output channel
+Dumps VICAP data according to the specified device and output channel.
 
 **Syntax**
 
@@ -420,7 +421,7 @@ k_s32 kd_mpi_vicap_dump_frame(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vicap_
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -431,7 +432,7 @@ k_s32 kd_mpi_vicap_dump_frame(k_vicap_dev dev_num, k_vicap_chn chn_num, k_vicap_
 
 **Description**
 
-Release the dumped data frame
+Releases a dumped data frame.
 
 **Syntax**
 
@@ -452,7 +453,7 @@ k_s32 kd_mpi_vicap_dump_release(k_vicap_dev dev_num, k_vicap_chn chn_num, const 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -463,7 +464,7 @@ k_s32 kd_mpi_vicap_dump_release(k_vicap_dev dev_num, k_vicap_chn chn_num, const 
 
 **Description**
 
-Set hardware frame dropping
+Sets hardware frame dropping.
 
 **Syntax**
 
@@ -487,7 +488,7 @@ k_s32 kd_mpi_vicap_set_vi_drop_frame(k_vicap_csi_num csi, k_vicap_drop_frame *fr
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -498,7 +499,7 @@ k_s32 kd_mpi_vicap_set_vi_drop_frame(k_vicap_csi_num csi, k_vicap_drop_frame *fr
 
 **Description**
 
-Set the MCLK frequency
+Sets the MCLK frequency.
 
 **Syntax**
 
@@ -520,7 +521,7 @@ k_s32 kd_mpi_vicap_set_mclk(k_vicap_mclk_id id, k_vicap_mclk_sel sel, k_u8 mclk_
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -531,7 +532,7 @@ k_s32 kd_mpi_vicap_set_mclk(k_vicap_mclk_id id, k_vicap_mclk_sel sel, k_u8 mclk_
 
 **Description**
 
-Set whether to enable the fast dump mode
+Sets whether to enable fast dump mode.
 
 **Syntax**
 
@@ -545,20 +546,20 @@ void kd_mpi_vicap_set_dump_reserved(k_vicap_dev dev_num, k_vicap_chn chn_num, k_
 | --- | --- | --- |
 | dev_num | VICAP device number | Input |
 | chn_num | VICAP output channel number | Input |
-| reserved | Whether to enable the fast dump mode | Input |
+| reserved | Whether to enable fast dump mode | Input |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 #### kd_mpi_vicap_set_slave_enable
 
 **Description**
 
-Enable slave mode
+Enables slave mode.
 
 **Syntax**
 
@@ -570,7 +571,7 @@ k_s32 kd_mpi_vicap_set_slave_enable(k_vicap_slave_id id, k_vicap_slave_enable *e
 
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
-| id | The id of slave mode | Input |
+| id | ID of slave mode | Input |
 | enable | Whether to enable slave mode | Input |
 
 **Return Value**
@@ -578,13 +579,13 @@ k_s32 kd_mpi_vicap_set_slave_enable(k_vicap_slave_id id, k_vicap_slave_enable *e
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 #### kd_mpi_vicap_set_slave_attr
 
 **Description**
 
-Set slave mode parameters
+Sets the slave mode parameters.
 
 **Syntax**
 
@@ -596,21 +597,21 @@ k_s32 kd_mpi_vicap_set_slave_attr(k_vicap_slave_id id, k_vicap_slave_info *info)
 
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
-| id | The id of slave mode | Input |
-| info | The parameters of slave mode | Input |
+| id | ID of slave mode | Input |
+| info | Parameters of slave mode | Input |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 #### kd_mpi_vicap_3d_mode_crtl
 
 **Description**
 
-Set the 3D mode enable
+Sets the 3D mode enable.
 
 **Syntax**
 
@@ -629,7 +630,7 @@ k_s32 kd_mpi_vicap_3d_mode_crtl(k_bool enable);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-0 | Failure, refer to the error code definitions. |
+| Non-0 | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -666,7 +667,7 @@ This functional module provides the following APIs:
 
 **Description**
 
-Opens a sensor device based on the sensor device name
+Opens a sensor device by sensor device name
 
 **Syntax**
 
@@ -715,7 +716,7 @@ k_s32 kd_mpi_sensor_close(k_s32 fd);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -746,7 +747,7 @@ k_s32 kd_mpi_sensor_power_set(k_s32 fd, k_bool on);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -770,14 +771,14 @@ k_s32 kd_mpi_sensor_id_get(k_s32 fd, k_u32 *sensor_id);
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | fd | Sensor device file descriptor | Input |
-| sensor_id | Retrieved sensor ID | Output |
+| sensor_id | Obtained sensor ID | Output |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -808,7 +809,7 @@ k_s32 kd_mpi_sensor_init(k_s32 fd, k_sensor_mode mode);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -819,7 +820,7 @@ k_s32 kd_mpi_sensor_init(k_s32 fd, k_sensor_mode mode);
 
 **Description**
 
-Reads the contents of a sensor register
+Reads the sensor register contents
 
 **Syntax**
 
@@ -833,14 +834,14 @@ k_s32 kd_mpi_sensor_reg_read(k_s32 fd, k_u32 reg_addr, k_u32 *reg_val);
 | --- | --- | --- |
 | fd | Sensor device file descriptor | Input |
 | reg_addr | Sensor register address | Input |
-| reg_val | Contents read from the register | Output |
+| reg_val | Register contents read | Output |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -851,7 +852,7 @@ k_s32 kd_mpi_sensor_reg_read(k_s32 fd, k_u32 reg_addr, k_u32 *reg_val);
 
 **Description**
 
-Writes contents to a sensor register
+Writes the sensor register contents
 
 **Syntax**
 
@@ -865,14 +866,14 @@ k_s32 kd_mpi_sensor_reg_write(k_s32 fd, k_u32 reg_addr, k_u32 reg_val);
 | --- | --- | --- |
 | fd | Sensor device file descriptor | Input |
 | reg_addr | Sensor register address | Input |
-| reg_val | Contents written to the sensor register | Input |
+| reg_val | Sensor register contents to write | Input |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -896,14 +897,14 @@ k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode);
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | fd | Sensor device file descriptor | Input |
-| mode | Returns the retrieved sensor mode configuration parameters | Output |
+| mode | Returns the obtained sensor mode configuration parameters | Output |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -934,7 +935,7 @@ k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -958,14 +959,14 @@ k_s32 kd_mpi_sensor_stream_enable(k_s32 fd, k_s32 enable);
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | fd | Sensor device file descriptor | Input |
-| enable | Sets the sensor stream output state, 0: disable output, non-zero: enable output | Input |
+| enable | Sets the sensor stream output state, 0: disable output, nonzero: enable output | Input |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -996,7 +997,7 @@ k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1027,7 +1028,7 @@ k_s32 kd_mpi_sensor_again_set(k_s32 fd, k_sensor_gain gain);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1058,7 +1059,7 @@ k_s32 kd_mpi_sensor_dgain_set(k_s32 fd, k_sensor_gain gain);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1089,7 +1090,7 @@ k_s32 kd_mpi_sensor_dgain_get(k_s32 fd, k_sensor_gain *gain);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1120,7 +1121,7 @@ k_s32 kd_mpi_sensor_intg_time_set(k_s32 fd, k_sensor_intg_time time);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1151,7 +1152,7 @@ k_s32 kd_mpi_sensor_intg_time_get(k_s32 fd, k_sensor_intg_time *time);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1182,7 +1183,7 @@ k_s32 kd_mpi_sensor_otpdata_get(k_s32 fd, void *ota_data);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1213,7 +1214,7 @@ k_s32 kd_mpi_sensor_otpdata_set(k_s32 fd, void *ota_data);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1244,7 +1245,7 @@ k_s32 kd_mpi_sensor_get_exposure_time_range(k_s32 fd, k_sensor_exposure_time_ran
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1253,7 +1254,7 @@ k_s32 kd_mpi_sensor_get_exposure_time_range(k_s32 fd, k_sensor_exposure_time_ran
 
 **Notes**
 
-The returned exposure time unit is microseconds (us)
+The returned exposure time is measured in microseconds (us)
 
 **Example**
 
@@ -1290,7 +1291,7 @@ k_s32 kd_mpi_sensor_get_gain_range(k_s32 fd, k_sensor_gain_info *range);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1299,7 +1300,7 @@ k_s32 kd_mpi_sensor_get_gain_range(k_s32 fd, k_sensor_gain_info *range);
 
 **Notes**
 
-The returned gain range includes min_gain, max_gain, and step_gain
+The returned gain range contains min_gain, max_gain, and step_gain
 
 **Example**
 
@@ -1316,7 +1317,7 @@ if (ret == 0) {
 
 **Description**
 
-Gets sensor autofocus capability information (only supports sensor modules with autofocus functionality)
+Gets sensor autofocus capability information (only supported for sensor modules with autofocus capability)
 
 **Syntax**
 
@@ -1336,7 +1337,7 @@ k_s32 kd_mpi_sensor_get_focus_caps(k_s32 fd, k_sensor_autofocus_caps *caps);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success. |
-| Non-zero | Failure. Refer to the error code definitions. |
+| Nonzero | Failure. Refer to the error code definitions. |
 
 **Requirements**
 
@@ -1345,7 +1346,7 @@ k_s32 kd_mpi_sensor_get_focus_caps(k_s32 fd, k_sensor_autofocus_caps *caps);
 
 **Notes**
 
-Only supports sensor modules with autofocus functionality
+Only sensor modules with autofocus capability are supported
 
 **Example**
 
@@ -1361,7 +1362,7 @@ if (ret == 0) {
 
 **Description**
 
-Gets the sensor file descriptor associated with a VICAP device
+Gets the sensor file descriptor associated with the VICAP device
 
 **Syntax**
 
@@ -1380,7 +1381,7 @@ k_s32 kd_mpi_vicap_get_sensor_fd(k_vicap_sensor_attr *sensor_attr);
 | Return Value | Description |
 | --- | --- |
 | K_SUCCESS (0) | Success |
-| K_FAILED (non-zero) | Failure, invalid device number, or sensor not opened |
+| K_FAILED (nonzero) | Failure, invalid device number or sensor not opened |
 
 **Requirements**
 
@@ -1433,7 +1434,7 @@ k_s32 kd_mpi_vicap_tpg_enable(k_bool enable);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. Refer to the error code definitions |
+| Nonzero | Failure. Refer to the error code definitions |
 
 **Requirements**
 
@@ -1443,7 +1444,7 @@ k_s32 kd_mpi_vicap_tpg_enable(k_bool enable);
 **Notes**
 
 - TPG is used for debugging and does not depend on real sensor input
-- After being enabled, VICAP outputs a test pattern instead of real image data
+- After being enabled, VICAP outputs the test pattern instead of real image data
 
 **Example**
 
@@ -1459,7 +1460,7 @@ kd_mpi_vicap_tpg_enable(K_FALSE);
 
 **Description**
 
-Registers a scene configuration and associates the scene name with a configuration file path
+Registers a scene configuration and associates a scene name with a configuration file path
 
 **Syntax**
 
@@ -1472,14 +1473,14 @@ k_s32 kd_mpi_vicap_register_scene(const char *scene_name, const char *path);
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
 | scene_name | Scene name (such as "day", "night", "indoor", etc.) | Input |
-| path | Directory path where the configuration files are located (must end with /, such as "/etc/vicap/") | Input |
+| path | Directory path where the configuration file is located (must end with /, such as "/etc/vicap/") | Input |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| -1 | Failure (invalid parameters, duplicate scene name, maximum number of scenes exceeded, etc.) |
+| -1 | Failure (invalid parameter, duplicate scene name, maximum number of scenes exceeded, etc.) |
 
 **Requirements**
 
@@ -1489,9 +1490,9 @@ k_s32 kd_mpi_vicap_register_scene(const char *scene_name, const char *path);
 **Notes**
 
 - Call after system initialization and before using scenes
-- Scene names cannot be duplicated (including duplication of "default_scene")
-- The path is automatically ensured to end with `/`
-- Supports a maximum of 8 scenes (including the default scene)
+- Scene names cannot be duplicated (including duplication with "default_scene")
+- The path automatically ends with `/`
+- A maximum of 8 scenes is supported (including the default scene)
 - The default scene "default_scene" is automatically registered on the first call (path: /bin/)
 
 **Example**
@@ -1528,14 +1529,14 @@ k_s32 kd_mpi_vicap_load_scene(const char *scene_name);
 
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
-| scene_name | Scene name (must first be registered via register_scene) | Input |
+| scene_name | Scene name (must first be registered through register_scene) | Input |
 
 **Return Value**
 
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| -1 | Failure (scene_name is NULL, the scene does not exist, or the configuration file fails to load) |
+| -1 | Failure (scene_name is NULL, scene does not exist, or configuration file loading failed) |
 
 **Requirements**
 
@@ -1544,8 +1545,8 @@ k_s32 kd_mpi_vicap_load_scene(const char *scene_name);
 
 **Notes**
 
-- **Must be called after closing the camera and before starting the camera**
-- The scene must first be registered via `kd_mpi_vicap_register_scene` (including `default_scene`)
+- **Must be called after closing the camera and before starting it**
+- The scene must first be registered through `kd_mpi_vicap_register_scene` (including `default_scene`)
 - Calls the underlying `kd_mpi_isp_set_config_path` to set the path
 - The loaded configuration files include: `_manual.json`, `_auto.json`, and `.xml`
 
@@ -1564,7 +1565,7 @@ kd_mpi_vicap_load_scene("night");
 kd_mpi_vicap_set_dev_attr(dev, night_attr);
 kd_mpi_vicap_init(dev);
 
-// Switch to the default scene (using the configuration files under /bin/)
+// Switch to the default scene (uses the configuration files under /bin/)
 kd_mpi_vicap_deinit(dev);
 kd_mpi_vicap_load_scene("default_scene");
 kd_mpi_vicap_init(dev);
@@ -1609,7 +1610,7 @@ None.
 
 - The returned string is maintained internally and does not need to be freed
 - The first call returns NULL until `load_scene` succeeds
-- Returns `"default_scene"` after the default scene is loaded
+- After the default scene is loaded, it returns `"default_scene"`
 
 **Example**
 
@@ -1656,7 +1657,7 @@ k_s32 kd_mpi_vicap_load_image(k_vicap_dev dev_num, const void *image_data, k_u32
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure, invalid device number, or invalid parameters |
+| Nonzero | Failure, invalid device number or parameter error |
 
 **Requirements**
 
@@ -1710,7 +1711,7 @@ k_s32 kd_mpi_vicap_dump_register(k_vicap_dev dev_num, const char *path);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure, failed to open the file, or dump failed |
+| Nonzero | Failure, file open failed or dump failed |
 
 **Requirements**
 
@@ -1719,7 +1720,7 @@ k_s32 kd_mpi_vicap_dump_register(k_vicap_dev dev_num, const char *path);
 
 **Notes**
 
-- The output file contains the register configurations for ISP and Dewarp (if enabled)
+- The output file contains the register configurations of ISP and Dewarp (if enabled)
 - Used for debugging and problem analysis
 - The file is overwritten if it already exists
 
@@ -1757,7 +1758,7 @@ k_s32 kd_mpi_vicap_again_set(k_vicap_dev dev_num, k_sensor_gain gain);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. Refer to the error code definitions |
+| Nonzero | Failure. Refer to the error code definitions |
 
 **Requirements**
 
@@ -1790,7 +1791,7 @@ if (ret == 0) {
 
 #### kd_mpi_vicap_again_get
 
-This function is implemented in `mpi_vicap.c` but is not declared in the public header `mpi_vicap_api.h`. To read analog gain, use [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get) from `mpi_sensor_api.h`. It takes an open sensor file descriptor, not a VICAP device number.
+This function is implemented in `mpi_vicap.c`, but it is not declared in the public header file `mpi_vicap_api.h`. Applications should use [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get), which is declared in `mpi_sensor_api.h`, to read the analog gain. This interface requires an opened sensor file descriptor and does not accept a VICAP device number.
 
 #### kd_mpi_vicap_intg_time_set
 
@@ -1816,7 +1817,7 @@ k_s32 kd_mpi_vicap_intg_time_set(k_vicap_dev dev_num, k_sensor_intg_time time);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. Refer to the error code definitions |
+| Nonzero | Failure. Refer to the error code definitions |
 
 **Requirements**
 
@@ -1869,7 +1870,7 @@ k_s32 kd_mpi_vicap_set_af_enable(k_vicap_dev dev_num, k_bool enable);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. Refer to the error code definitions |
+| Nonzero | Failure. Refer to the error code definitions |
 
 **Requirements**
 
@@ -1878,8 +1879,8 @@ k_s32 kd_mpi_vicap_set_af_enable(k_vicap_dev dev_num, k_bool enable);
 
 **Notes**
 
-- Only supports sensor modules with autofocus functionality
-- After being disabled, the focus interface must be called manually
+- Only sensor modules with autofocus capability are supported
+- After autofocus is disabled, the focus interface must be called manually
 
 **Example**
 
@@ -1919,7 +1920,7 @@ k_s32 kd_mpi_vicap_get_af_enable(k_vicap_dev dev_num, k_bool *enable);
 | Return Value | Description |
 | --- | --- |
 | 0 | Success |
-| Non-zero | Failure. Refer to the error code definitions |
+| Nonzero | Failure. Refer to the error code definitions |
 
 **Requirements**
 
@@ -1974,9 +1975,9 @@ k_s32 kd_mpi_vicap_tuning_helper(k_vicap_dev dev_num, void *data);
 
 | Parameter Name | Description | Input/Output |
 | --- | --- | --- |
-| sensor_type | Output type when converting a name; input type when querying by name. | Input/Output |
+| sensor_type | Output type during name conversion; input type during name query. | Input/Output |
 | sensor_string | Sensor name. | Input |
-| sensor_mclk | Clock ID, source, and divider configuration. | Input |
+| sensor_mclk | Clock ID, source, and frequency division configuration. | Input |
 | dev_num | VICAP device number. | Input |
 | mode | `K_IRCUT_MODE_COLOR` or `K_IRCUT_MODE_IR`; the module must support it. | Input |
 | parse_mode | ISP database parsing mode. | Input |
@@ -1984,7 +1985,7 @@ k_s32 kd_mpi_vicap_tuning_helper(k_vicap_dev dev_num, void *data);
 
 **Return Value**
 
-`get_sensor_string()` returns the name string; check the return value before use. The other interfaces return `0` for success and a non-`0` value for failure.
+`get_sensor_string()` returns the name string; check the return value before use. The other interfaces return `0` on success and a non-`0` value on failure.
 
 **Requirements**
 
@@ -1993,13 +1994,13 @@ k_s32 kd_mpi_vicap_tuning_helper(k_vicap_dev dev_num, void *data);
 
 **Notes**
 
-The clock helper interface wraps `kd_mpi_vicap_set_mclk()`. There is no need to call `tuning_helper()` for normal capture. To read analog gain with a sensor file descriptor, use [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get). This page describes the current MPI interface; the legacy MAPI is not included in this header file.
+The clock helper interface encapsulates `kd_mpi_vicap_set_mclk()`. `tuning_helper()` does not need to be called for normal capture. Use the sensor file descriptor to call [kd_mpi_sensor_again_get](#kd_mpi_sensor_again_get) to read the analog gain. This page describes the current MPI interface; the legacy MAPI is not included in this header file.
 
 ## Data Types
 
 ### VICAP
 
-The data type definitions related to this functional module are as follows:
+The data types related to this functional module are defined as follows:
 
 - [k_vicap_sensor_type](#k_vicap_sensor_type)
 - [k_vicap_dev](#k_vicap_dev)
@@ -2095,7 +2096,7 @@ typedef enum {
     SENSOR_TYPE_MAX,
 } k_vicap_sensor_type;
 
-/* Compatibility names reserved for legacy applications. */
+/* Compatibility name retained for legacy applications. */
 #define OV5647_MIPI_CSI0_2592x1944_10FPS_10BIT_LINEAR OV5647_MIPI_CSI0_2592x1944_15FPS_10BIT_LINEAR
 #define OV5647_MIPI_CSI1_2592x1944_10FPS_10BIT_LINEAR OV5647_MIPI_CSI1_2592x1944_15FPS_10BIT_LINEAR
 #define OV5647_MIPI_CSI2_2592x1944_10FPS_10BIT_LINEAR OV5647_MIPI_CSI2_2592x1944_15FPS_10BIT_LINEAR
@@ -2112,9 +2113,9 @@ typedef enum {
 
 **Members**
 
-`<n>` in `CSI<n>` represents 0, 1, or 2. Each enabled CSI interface has corresponding members.
+`<n>` in `CSI<n>` indicates 0, 1, or 2. Each enabled CSI interface has corresponding members.
 
-| Model | Standard Sensor Type Modes |
+| Model | Canonical Sensor Type modes |
 | --- | --- |
 | IMX335 | `IMX335_MIPI_CSI<n>_2LANE_1920X1080_30FPS_12BIT_LINEAR`, `IMX335_MIPI_CSI<n>_2LANE_2592X1944_30FPS_12BIT_LINEAR`; optional 4-lane full-resolution mode |
 | OV5647 | `OV5647_MIPI_CSI<n>_2592x1944_15FPS_10BIT_LINEAR`, 1920x1080@30, 1280x960@45, 1280x720@60, 640x480@90 |
@@ -2127,8 +2128,8 @@ typedef enum {
 
 **Notes**
 
-1. Compatibility names are only used to compile legacy applications. New code should use the standard Sensor Types above.
-2. This list is maintained by Sensor driver developers. Application developers open Sensor devices of a specified type by using the Sensor Types defined here.
+1. Compatibility names are only used to compile legacy applications. New code should use the canonical Sensor Types above.
+2. This list is maintained by Sensor driver developers. Application developers open Sensor devices of specified types using the Sensor Types defined here.
 
 #### k_vicap_dev
 
@@ -2149,7 +2150,7 @@ VICAP_DEV_ID_MAX,
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | VICAP_DEV_ID_0 | VICAP device 0 |
 | VICAP_DEV_ID_1 | VICAP device 1 |
@@ -2174,7 +2175,7 @@ VICAP_CHN_ID_MAX,
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | VICAP_CHN_ID_0 | VICAP output channel 0 |
 | VICAP_CHN_ID_1 | VICAP output channel 1 |
@@ -2198,7 +2199,7 @@ VICAP_CSI2 = 3,
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | VICAP_CSI0 | CSI0 |
 | VICAP_CSI1 | CSI1 |
@@ -2226,7 +2227,7 @@ VICAP_MIPI_4LANE = 3,
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | VICAP_MIPI_1LANE | 1 lane |
 | VICAP_MIPI_2LANE | 2 lane |
@@ -2255,7 +2256,7 @@ VICAP_CSI_DATA_TYPE_RAW14 = 0x2D,
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | VICAP_CSI_DATA_TYPE_RAW8 | RAW8 |
 | VICAP_CSI_DATA_TYPE_RAW10 | RAW10 |
@@ -2282,7 +2283,7 @@ VICAP_SOURCE_CSI2 = 4, /**< vicap acquire data from the csi2*/
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | VICAP_SOURCE_CSI0 | VICAP data source is CSI0 |
 | VICAP_SOURCE_CSI1 | VICAP data source is CSI1 |
@@ -2309,7 +2310,7 @@ VICAP_VI_DVP_PORT_MAX,
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | VICAP_VI_DVP_PORT0 | DVP port 0 |
 | VICAP_VI_DVP_PORT1 | DVP port 1 |
@@ -2319,7 +2320,7 @@ VICAP_VI_DVP_PORT_MAX,
 
 1. By default, port 0 corresponds to CSI0, port 1 corresponds to CSI1, and port 2 corresponds to CSI2.
 1. Only port 0 supports HDR Sensors. When a user needs to use HDR mode, it must be bound to DVP port 0.
-1. When a user needs to change the port mapping, the binding operation must be performed.
+1. When a user needs to change the port mapping, a binding operation must be performed.
 
 #### k_vicap_vi_flash_mode
 
@@ -2340,7 +2341,7 @@ VICAP_FLASH_DISABLE = 3, /**< disable flash light*/
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | VICAP_FLASH_FOLLOW_STROBE | Controlled by the strobe signal |
 | VICAP_FLASH_FOLLOW_STROBE_BASE_PWM | Controlled by the strobe signal in PWM-based mode |
@@ -2351,7 +2352,7 @@ VICAP_FLASH_DISABLE = 3, /**< disable flash light*/
 
 **Description**
 
-Defines a VICAP image window.
+Defines the VICAP image window.
 
 **Syntax**
 
@@ -2366,7 +2367,7 @@ k_u16 height;
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | h_start | Horizontal starting position |
 | v_start | Vertical starting position |
@@ -2391,7 +2392,7 @@ VICAP_WORK_ONLY_MCM_MODE,
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | VICAP_WORK_ONLINE_MODE | Online mode |
 | VICAP_WORK_OFFLINE_MODE | Offline mode |
@@ -2400,7 +2401,7 @@ VICAP_WORK_ONLY_MCM_MODE,
 **Notes**
 
 When multiple camera inputs are supported, offline mode must be specified.
-When `VICAP_WORK_ONLY_MCM_MODE` is configured, dumped images can only use the yuv444 format.
+When VICAP_WORK_ONLY_MCM_MODE is configured, dumped images can only use the yuv444 format.
 
 #### k_vicap_sensor_info
 
@@ -2427,11 +2428,11 @@ k_vicap_sensor_type sensor_type;
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | sensor_name | Sensor name |
-| csi_num | CSI number to which the current Sensor is physically connected |
-| mipi_lanes | Number of MIPI lanes used by the current Sensor's physical connection |
+| csi_num | CSI number to which the current Sensor is connected in hardware |
+| mipi_lanes | Number of MIPI lanes used by the current Sensor hardware connection |
 | source_id | VICAP data source number used by the current Sensor |
 | is_3d_sensor | Whether it is a 3D Sensor |
 | phy_freq | PHY frequency |
@@ -2459,7 +2460,7 @@ VICAP_DUMP_YUV444 = 3,
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | VICAP_DUMP_YUV | Dump YUV data |
 | VICAP_DUMP_RGB | Dump RGB data |
@@ -2490,21 +2491,21 @@ typedef struct {
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | acq_win | Image capture window |
-| mode | Vicap working mode. When multiple camera inputs are supported, offline mode must be specified. |
+| mode | VICAP working mode. When multiple camera inputs are supported, offline mode must be specified. |
 | pipe_ctrl | ISP pipeline control switch. |
-| cpature_frame | Specifies the number of frames to capture. The input range is \[0,1023\], where 0 means continuous capture |
+| cpature_frame | Specifies the number of frames of captured data. The input range is \[0,1023\], where 0 means continuous capture |
 | sensor_info | Sensor configuration information |
 | dw_enable | Dewarp enable |
-| buffer_num | Number of buffers configured for the Sensor to receive data in offline mode |
-| buffer_size | Buffer size configured for the Sensor to receive data in offline mode |
-| mirror | Sensor's mirror function |
+| buffer_num | Number of buffers for receiving Sensor data in offline mode |
+| buffer_size | Buffer size for receiving Sensor data in offline mode |
+| mirror | Sensor mirror function |
 
 **Notes**
 
-For applications with limited memory, it is recommended to disable the 3DNR module to reduce memory usage. To disable it, set `pipe_ctrl.bits.dnr3_enable` to 0 when the application sets the device attributes.
+For small-memory application scenarios, it is recommended to disable the 3DNR module to reduce memory usage. To disable it, set pipe_ctrl.bits.dnr3_enable to 0 when the application sets the device attributes.
 
 #### k_vicap_chn_attr
 
@@ -2531,7 +2532,7 @@ typedef struct {
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
 | out_win | Output window size |
 | crop_win | Crop window size |
@@ -2563,12 +2564,12 @@ VICAP_MIRROR_BOTH = 3,
 
 **Members**
 
-| Member Name | Description |
+| Member name | Description |
 | --- | --- |
-| VICAP_MIRROR_NONE | Sensor does not need mirroring |
-| VICAP_MIRROR_HOR | Sensor horizontal mirroring |
-| VICAP_MIRROR_VER | Sensor vertical mirroring |
-| VICAP_MIRROR_BOTH | Sensor horizontal and vertical mirroring |
+| VICAP_MIRROR_NONE | The Sensor does not need mirroring |
+| VICAP_MIRROR_HOR | Horizontal Sensor mirroring |
+| VICAP_MIRROR_VER | Vertical Sensor mirroring |
+| VICAP_MIRROR_BOTH | Horizontal and vertical Sensor mirroring |
 
 ### Sensor
 
@@ -2581,6 +2582,7 @@ The relevant data type definitions for this functional module are as follows:
 - [k_sensor_gain](#k_sensor_gain)
 - [k_sensor_size](#k_sensor_size)
 - [k_sensor_ae_info](#k_sensor_ae_info)
+- [k_sensor_mipi_info](#k_sensor_mipi_info)
 - [k_sensor_mode](#k_sensor_mode)
 - [k_sensor_otp_date](#k_sensor_otp_date)
 
@@ -2588,7 +2590,7 @@ The relevant data type definitions for this functional module are as follows:
 
 **Description**
 
-Definition of the Bayer pattern output by the Sensor.
+Definition of the Bayer pattern output by the sensor.
 
 **Syntax**
 
@@ -2696,13 +2698,13 @@ typedef struct {
 
 | Member Name | Description |
 | --- | --- |
-| gain | Gain array, supporting up to 4 exposure frames. Linear mode uses `gain[SENSOR_LINEAR_PARAS]`, while HDR mode accesses it by the corresponding exposure frame index |
+| gain | Gain array, with a maximum of 4 exposure frames. Linear mode uses `gain[SENSOR_LINEAR_PARAS]`, while HDR mode accesses it by the corresponding exposure frame index |
 
 #### k_sensor_size
 
 **Description**
 
-Definitions of the image sizes supported by the sensor
+Definition of the image sizes supported by the sensor
 
 **Syntax**
 
@@ -2794,7 +2796,7 @@ k_u32 hdr_ratio;
 | frame_length | Frame length |
 | cur_frame_length | Current frame length |
 | one_line_exp_time | Line exposure time (unit: s) |
-| gain_accuracy | Gain accuracy |
+| gain_accuracy | Gain precision |
 | min_gain | Minimum gain |
 | max_gain | Maximum gain |
 | integration_time_increment | Increment of integration time |
@@ -2824,7 +2826,7 @@ k_u32 hdr_ratio;
 | cur_vs_again | Current short-frame analog gain |
 | cur_vs_dgain | Current short-frame digital gain |
 | long_gain | Long-frame gain |
-| gain | Medium-frame gain |
+| gain | Medium gain |
 | vs_gain | Short-frame gain |
 | a_long_gain | Long-frame analog gain |
 | a_gain | Medium-frame analog gain |
@@ -2836,6 +2838,32 @@ k_u32 hdr_ratio;
 | min_fps | Minimum frame rate |
 | cur_fps | Current frame rate |
 | hdr_ratio | HDR ratio |
+
+#### k_sensor_mipi_info
+
+**Description**
+
+Sensor MIPI CSI-2 parameter information.
+
+**Syntax**
+
+```c
+typedef struct {
+    k_u8 csi_id;
+    k_u8 mipi_lanes;
+    k_u8 data_type;
+    k_u8 phy_freq;
+} k_sensor_mipi_info;
+```
+
+**Members**
+
+| Member Name | Description |
+| --- | --- |
+| csi_id | CSI interface number |
+| mipi_lanes | Number of MIPI data lanes (1, 2, or 4) |
+| data_type | MIPI CSI-2 data type (such as RAW10 `0x2b`, YUV422 8-bit `0x1e`) |
+| phy_freq | When the sensor drives the CSI-2 link through a sensor bridge (such as GMSL2), this specifies the `k_vicap_mipi_phy_freq` band corresponding to the K230 receiver; the sensor's own band is used when the value is `0` |
 
 #### k_sensor_mode
 
@@ -2907,23 +2935,23 @@ Table 41 VICAP API Error Codes
 
 | Error Code | Macro Definition | Description |
 | --- | --- | --- |
-| 0xA0158001 | K_ERR_VICAP_INVALID_DEVID | The device ID is outside the valid range |
-| 0xA0158002 | K_ERR_VICAP_INVALID_CHNID | The channel ID is outside the valid range |
-| 0xA0158003 | K_ERR_VICAP_ILLEGAL_PARAM | The parameter is outside the valid range |
+| 0xA0158001 | K_ERR_VICAP_INVALID_DEVID | The device ID exceeds the valid range |
+| 0xA0158002 | K_ERR_VICAP_INVALID_CHNID | The channel ID exceeds the valid range |
+| 0xA0158003 | K_ERR_VICAP_ILLEGAL_PARAM | The parameter exceeds the valid range |
 | 0xA0158004 | K_ERR_VICAP_EXIST | An attempt was made to request or create a device, channel, or resource that already exists |
 | 0xA0158005 | K_ERR_VICAP_UNEXIST | An attempt was made to use or destroy a device, channel, or resource that does not exist |
-| 0xA0158006 | K_ERR_VICAP_NULL_PTR | A null pointer is present in the function parameters |
-| 0xA0158007 | K_ERR_VICAP_NOT_CONFIG | The system has not been configured before use |
-| 0xA0158008 | K_ERR_VICAP_NOT_SUPPORT | The parameter or function is not supported |
-| 0xA0158009 | K_ERR_VICAP_NOT_PERM | The operation is not permitted, such as an attempt to modify static configuration parameters |
-| 0xA015800C | K_ERR_VICAP_NOMEM | Memory allocation failed, such as insufficient system memory |
-| 0xA015800D | K_ERR_VICAP_NOBUF | Buffer allocation failed, such as the requested data buffer being too large |
-| 0xA015800E | K_ERR_VICAP_BUF_EMPTY | The buffer contains no data |
+| 0xA0158006 | K_ERR_VICAP_NULL_PTR | A null pointer exists among the function parameters |
+| 0xA0158007 | K_ERR_VICAP_NOT_CONFIG | The feature was not configured before use |
+| 0xA0158008 | K_ERR_VICAP_NOT_SUPPORT | Unsupported parameter or function |
+| 0xA0158009 | K_ERR_VICAP_NOT_PERM | The operation is not permitted, such as attempting to modify a static configuration parameter |
+| 0xA015800C | K_ERR_VICAP_NOMEM | Memory allocation failed, such as when system memory is insufficient |
+| 0xA015800D | K_ERR_VICAP_NOBUF | Buffer allocation failed, such as when the requested data buffer is too large |
+| 0xA015800E | K_ERR_VICAP_BUF_EMPTY | There is no data in the buffer |
 | 0xA015800F | K_ERR_VICAP_BUF_FULL | The buffer is full of data |
 | 0xA0158010 | K_ERR_VICAP_NOTREADY | The system has not been initialized or the corresponding module has not been loaded |
-| 0xA0158011 | K_ERR_VICAP_BADADDR | The address is outside the valid range |
+| 0xA0158011 | K_ERR_VICAP_BADADDR | The address exceeds the valid range |
 | 0xA0158012 | K_ERR_VICAP_BUSY | The VICAP system is busy |
 
-## Debugging Information
+## Debug Information
 
-For VICAP memory management and system binding debugging information, see the *K230 System Control API Reference*.
+For debugging information on VICAP memory management and system binding, refer to the *K230 System Control API Reference*.

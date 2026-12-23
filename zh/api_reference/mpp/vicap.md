@@ -301,7 +301,8 @@ k_s32 kd_mpi_vicap_init(k_vicap_dev dev_num);
 
 **注意事项**
 
-使用该接口之前需要先调用kd_mpi_vicap_set_dev_attr设置设备属性，再调用kd_mpi_vicap_set_chn_attr 设置输出通道属性。
+- 使用该接口之前需要先调用 `kd_mpi_vicap_set_dev_attr` 设置设备属性，再调用 `kd_mpi_vicap_set_chn_attr` 设置输出通道属性。
+- 当传感器通过传感器桥接芯片（如 GMSL2 接收端）接入时，`kd_mpi_sensor_mode_get()` 返回的 `mode.mipi_info.phy_freq` 非 0，VICAP 会使用桥接输出的 PHY 频段而非 `sensor_info.phy_freq` 配置 CSI RX；若桥接频段低于传感器原生频段，会打印丢帧告警。
 
 #### kd_mpi_vicap_deinit
 
@@ -2581,6 +2582,7 @@ VICAP_MIRROR_BOTH = 3,
 - [k_sensor_gain](#k_sensor_gain)
 - [k_sensor_size](#k_sensor_size)
 - [k_sensor_ae_info](#k_sensor_ae_info)
+- [k_sensor_mipi_info](#k_sensor_mipi_info)
 - [k_sensor_mode](#k_sensor_mode)
 - [k_sensor_otp_date](#k_sensor_otp_date)
 
@@ -2836,6 +2838,32 @@ k_u32 hdr_ratio;
 | min_fps | 最小帧率 |
 | cur_fps | 当前帧率 |
 | hdr_ratio | HDR 比率 |
+
+#### k_sensor_mipi_info
+
+**描述**
+
+传感器 MIPI CSI-2 参数信息。
+
+**语法**
+
+```c
+typedef struct {
+    k_u8 csi_id;
+    k_u8 mipi_lanes;
+    k_u8 data_type;
+    k_u8 phy_freq;
+} k_sensor_mipi_info;
+```
+
+**成员**
+
+| 成员名称 | 描述 |
+| --- | --- |
+| csi_id | CSI 接口编号 |
+| mipi_lanes | MIPI 数据 lane 数（1、2 或 4） |
+| data_type | MIPI CSI-2 数据类型（如 RAW10 `0x2b`、YUV422 8-bit `0x1e`） |
+| phy_freq | 当传感器经由传感器桥接（如 GMSL2）驱动 CSI-2 链路时，表示 K230 接收端对应的 `k_vicap_mipi_phy_freq` 频段；为 `0` 时使用传感器自身频段 |
 
 #### k_sensor_mode
 

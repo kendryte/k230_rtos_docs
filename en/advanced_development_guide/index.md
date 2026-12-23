@@ -10,7 +10,7 @@ If your goal is to "add a usable Sensor", it is recommended to follow three step
 1. **Calibration**: Complete BLC/LSC/CC calibration (`how_to_calibrate_isp.md`)
 1. **Tuning**: Perform ISP parameter tuning according to business objectives (`how_to_tune_isp.md`)
 
-For enabling existing models and switching menuconfig / 4LANE / ISP, see the User's Guide: [How to Configure Sensor](../userguide/how_to_configure_sensor.md).
+For enabling existing models and switching menuconfig / 4LANE / ISP, see the User's Guide: [How to Configure Sensor](../userguide/how_to_configure_sensor.md). To connect remote cameras through a GMSL2 MIPI bridge, see the [GMSL2 Sensor Bridge (MIPI Bridge) Guide](./how_to_use_gmsl2_bridge.md).
 
 ```{toctree}
 :maxdepth: 1
@@ -19,6 +19,7 @@ how_to_add_newconfig_file.md
 how_to_change_otp.md
 how_to_add_display.md
 how_to_add_sensor.md
+how_to_use_gmsl2_bridge.md
 how_to_calibrate_isp.md
 how_to_tune_isp.md
 memory.md

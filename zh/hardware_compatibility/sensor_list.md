@@ -25,9 +25,22 @@
 - 4K Sensor 限制：采集超过约 3072×2160 的 **YUV/RGB 预览**需 `VICAP_WORK_SW_TILE_MODE`，且通常仅一路 Sensor；`sample_vicap_sensor -ofmt 3`（RAW Dump）默认走 **ONLINE**（可用 `-tile 1` 强制 SW_TILE）。详见 [VICAP Sensor Demo](../app_develop_guide/media/vicap.md)。
 ```
 
+## 传感器桥接芯片（GMSL2 MIPI Bridge）
+
+SDK 内置 Sensor Bridge 框架，支持通过 GMSL2 SerDes 桥接接入单路或双路远端 MIPI CSI-2 摄像头（1 / 2 / 4-lane，CSI-2 输出速率支持 800 / 1200 / 1500 Mbit/s）：
+
+| 桥接芯片 | 角色 | 工作模式与主要规格 | 配置宏 |
+| :-- | :-- | :-- | :-- |
+| MAX96716A | 双路 GMSL2 解串器（接收端） | CSI-2 Tunnel 模式；每链路独立协商 3 / 6 Gbit/s；透传多 VC（支持 HDR）；主机 `CAM_IO0` 隧道复位 | `MPP_SENSOR_BRIDGE_GMSL2` |
+| MAX9296A | 双路 GMSL2 解串器（接收端） | Pixel 模式；双链路共享 3 / 6 Gbit/s；支持 RAW8/10/12/14/16 与 YUV422 8-bit；单 VC（不支持 HDR）；串行器脉冲复位与两槽位 I2C 翻译 | `MPP_SENSOR_BRIDGE_GMSL2` |
+| MAX96717 / MAX96717F | GMSL2 串行器（相机端） | 3 / 6 Gbit/s（MAX96717F 仅支持 3 Gbit/s）；支持 MFP4 远端参考时钟输出与自定义载板 UART / SPI 外设透传 | `MPP_SENSOR_BRIDGE_GMSL2` |
+
+详细接线、地址规划与调试见 [GMSL2 传感器桥接使用指南](../advanced_development_guide/how_to_use_gmsl2_bridge.md)。
+
 ## 相关文档
 
 - [如何配置 Sensor](../userguide/how_to_configure_sensor.md)：menuconfig（含 **CSI0 LANE NUM**）、CSI/4LANE、应用层 `-lane` 匹配、ISP bin/XML 切换、`list_sensor` 验证
+- [GMSL2 传感器桥接使用指南](../advanced_development_guide/how_to_use_gmsl2_bridge.md)：MAX96716A / MAX9296A + MAX96717/F 桥接配置、速率/带宽限制、`gmsl2_status` 诊断与扩展开发
 - [VICAP Sensor Demo](../app_develop_guide/media/vicap.md)：`sample_vicap_sensor` 参数、工作模式（含 `-ofmt 3` ONLINE）、Dump 用法
 - [如何增加 Sensor](../advanced_development_guide/how_to_add_sensor.md)：从零接入新型号驱动、模式表、应用层对接
 - [如何进行 ISP 标定](../advanced_development_guide/how_to_calibrate_isp.md)
@@ -35,4 +48,4 @@
 
 ## 板端验证
 
-确认镜像中已启用目标 Sensor 驱动后，可在板端执行 `list_sensor` 查看已支持的摄像头和模式，再运行对应的 VICAP/Sensor 示例进行验证。配置步骤详见 [如何配置 Sensor](../userguide/how_to_configure_sensor.md)。
+确认镜像中已启用目标 Sensor 驱动后，可在板端执行 `list_sensor` 查看已支持的摄像头和模式（使用 GMSL2 桥接时可执行 `gmsl2_status` 检查链路与视频锁定状态），再运行对应的 VICAP/Sensor 示例进行验证。配置步骤详见 [如何配置 Sensor](../userguide/how_to_configure_sensor.md)。

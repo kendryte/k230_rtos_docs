@@ -180,6 +180,7 @@ list_sensor
 - 勾选对应 `Enable <Sensor>`
 - 需要 CSI0 4-lane 时，将 **`CSI0 LANE NUM` 设为 `4LANE`**，并打开该 Sensor 的 `Enable 4LANE Configure`
 - CSI1 可编译启用，但运行时不能与 CSI0 4LANE 同时初始化；原厂接线请勿同时使用两者
+- 若通过 GMSL2 MIPI 桥接接入摄像头，需勾选 `Sensor bridges`、`MAX96716A / MAX9296A dual GMSL2 receiver` 及对应 CSI 的 `Use sensor bridge`，板端可用 `gmsl2_status` 检查链路与串行器状态
 - 重新编译烧录后再查 `list_sensor`
 
 同分辨率 2L/4L 运行时用 `sample_vicap_sensor -lane 2|4` 或 `-stype` 区分。完整 demo 参数（含 `-ofmt` / `-dump` / `-tile`）见 [VICAP Sensor Demo](./app_develop_guide/media/vicap.md)。
@@ -187,6 +188,7 @@ list_sensor
 参考：
 
 - [`如何配置 Sensor`](./userguide/how_to_configure_sensor.md)
+- [`GMSL2 传感器桥接使用指南`](./advanced_development_guide/how_to_use_gmsl2_bridge.md)
 - [`VICAP Sensor Demo`](./app_develop_guide/media/vicap.md)
 - [`图像传感器支持列表`](./hardware_compatibility/sensor_list.md)
 

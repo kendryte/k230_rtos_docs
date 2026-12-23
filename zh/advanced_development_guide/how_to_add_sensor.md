@@ -21,7 +21,7 @@ K230 Sensor 框架分为驱动层和应用层，底层为硬件层（如 ov9732�
 
 #### 增加 Sensor 开关配置
 
-在`~/src/rtsmart/mpp/Kconfig`中添加 IMX219 的配置项，支持通过`make menuconfig`控制该摄像头驱动的启用 / 禁用，并针对不同 CSI 接口（CSI0/CSI1/CSI2）配置 MCLK 使用选项。
+在 `~/src/rtsmart/mpp/kernel/sensor/drivers/Kconfig`（由 `~/src/rtsmart/mpp/Kconfig` 引入）中添加 IMX219 的配置项，支持通过 `make menuconfig` 控制该摄像头驱动的启用 / 禁用，并针对不同 CSI 接口（CSI0/CSI1/CSI2）配置 MCLK 使用选项。
 
 ```cpp
 menuconfig MPP_ENABLE_SENSOR_IMX219
@@ -61,10 +61,10 @@ menuconfig MPP_ENABLE_SENSOR_IMX219
 
 #### Makefile 编译配置
 
-在`~/src/rtsmart/mpp/kernel/sensor/Makefile`中添加 IMX219 的编译规则，确保启用配置后自动编译对应驱动文件。
+在 `~/src/rtsmart/mpp/kernel/sensor/drivers/Makefile`（由 `~/src/rtsmart/mpp/kernel/sensor/Makefile` 引入）中添加 IMX219 的编译规则，确保启用配置后自动编译对应驱动文件。
 
 ```shell
-src-$(CONFIG_MPP_ENABLE_SENSOR_IMX219) += src/imx219/imx219.c
+src-$(CONFIG_MPP_ENABLE_SENSOR_IMX219) += drivers/imx219/imx219.c
 ```
 
 #### Sensor 模式定义
@@ -109,7 +109,7 @@ typedef enum {
 
 ##### 探针函数注册
 
-修改`~/src/rtsmart/mpp/kernel/sensor/src/sensor_dev.c`，在`sensor_probes`数组中添加 IMX219 的探针函数，在`sth_table`中添加模式名称映射。
+修改 `~/src/rtsmart/mpp/kernel/sensor/sensor_dev.c`，在 `sensor_probes` 数组中添加 IMX219 的探针函数，在 `sth_table` 中添加模式名称映射。
 
 ```cpp
 static sensor_probe_impl sensor_probes[] = {
@@ -163,7 +163,7 @@ static const struct sensor_type_name sth_table[] = {
 
 ##### 探针函数声明
 
-在`~/src/rtsmart/mpp/kernel/sensor/src/sensor_dev.h`中声明 IMX219 的探针函数。
+在 `~/src/rtsmart/mpp/kernel/sensor/sensor_dev.h` 中声明 IMX219 的探针函数。
 
 ```c
 extern k_s32 sensor_imx219_probe(struct k_sensor_probe_cfg *cfg, struct sensor_driver_dev *dev);
@@ -182,7 +182,7 @@ mv gc2093.c imx219.c
 
 # 新增目录结构如下
 
-aaa@DESKTOP-OSN5BJK:~/canmv_k230_mmp/src/rtsmart/mpp/kernel/sensor/src/imx219$ ls
+aaa@DESKTOP-OSN5BJK:~/canmv_k230_mmp/src/rtsmart/mpp/kernel/sensor/drivers/imx219$ ls
 
 imx219.c  sensor_csi0_mode_list.c  sensor_csi1_mode_list.c  sensor_csi2_mode_list.c  sensor_reg_table.c
 ```
@@ -1358,3 +1358,5 @@ typedef enum {
 ```
 
 频率不匹配时链路锁不住，需要把 `k_vicap_sensor_info.phy_freq` 改到和 lane 速率对应的档位再试。IMX415 1080p HDR 使用 `VICAP_MIPI_PHY_1800M`。
+
+> **传感器桥接（GMSL2 等）说明**：当传感器经由传感器桥接芯片（如 GMSL2）接入时，驱动会在 `kd_mpi_sensor_mode_get()` 中通过 `k_sensor_mode.mipi_info.phy_freq` 上报桥接输出对应的 K230 PHY 频段，`kd_mpi_vicap_init()` 会优先使用该频段而非 `k_vicap_sensor_info.phy_freq`。桥接配置与新增桥接驱动见 [GMSL2 传感器桥接使用指南](./how_to_use_gmsl2_bridge.md)。

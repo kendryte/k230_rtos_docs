@@ -21,7 +21,7 @@ This article focuses on the "driver integration" steps and does not elaborate on
 
 #### Add Sensor Switch Configuration
 
-Add the IMX219 configuration item in `~/src/rtsmart/mpp/Kconfig` to support enabling/disabling the camera driver through `make menuconfig`, and configure MCLK usage options for different CSI interfaces (CSI0/CSI1/CSI2).
+Add the IMX219 configuration item in `~/src/rtsmart/mpp/kernel/sensor/drivers/Kconfig` (sourced from `~/src/rtsmart/mpp/Kconfig`) to support enabling/disabling the camera driver through `make menuconfig`, and configure MCLK usage options for different CSI interfaces (CSI0/CSI1/CSI2).
 
 ```cpp
 menuconfig MPP_ENABLE_SENSOR_IMX219
@@ -61,10 +61,10 @@ menuconfig MPP_ENABLE_SENSOR_IMX219
 
 #### Makefile Compilation Configuration
 
-Add IMX219 compilation rules in `~/src/rtsmart/mpp/kernel/sensor/Makefile` to ensure the corresponding driver file is automatically compiled when the configuration is enabled.
+Add IMX219 compilation rules in `~/src/rtsmart/mpp/kernel/sensor/drivers/Makefile` (included by `~/src/rtsmart/mpp/kernel/sensor/Makefile`) to ensure the corresponding driver file is automatically compiled when the configuration is enabled.
 
 ```shell
-src-$(CONFIG_MPP_ENABLE_SENSOR_IMX219) += src/imx219/imx219.c
+src-$(CONFIG_MPP_ENABLE_SENSOR_IMX219) += drivers/imx219/imx219.c
 ```
 
 #### Sensor Mode Definitions
@@ -109,7 +109,7 @@ Add IMX219 detection support in the driver initialization scan logic, including 
 
 ##### Probe Function Registration
 
-Modify `~/src/rtsmart/mpp/kernel/sensor/src/sensor_dev.c`, add the IMX219 probe function in the `sensor_probes` array, and add mode name mappings in `sth_table`.
+Modify `~/src/rtsmart/mpp/kernel/sensor/sensor_dev.c`, add the IMX219 probe function to the `sensor_probes` array, and add mode name mappings to the `sth_table`.
 
 ```cpp
 static sensor_probe_impl sensor_probes[] = {
@@ -163,7 +163,7 @@ static const struct sensor_type_name sth_table[] = {
 
 ##### Probe Function Declaration
 
-Declare the IMX219 probe function in `~/src/rtsmart/mpp/kernel/sensor/src/sensor_dev.h`.
+Declare the IMX219 probe function in `~/src/rtsmart/mpp/kernel/sensor/sensor_dev.h`.
 
 ```c
 extern k_s32 sensor_imx219_probe(struct k_sensor_probe_cfg *cfg, struct sensor_driver_dev *dev);
@@ -182,7 +182,7 @@ mv gc2093.c imx219.c
 
 # The new directory structure is as follows
 
-aaa@DESKTOP-OSN5BJK:~/canmv_k230_mmp/src/rtsmart/mpp/kernel/sensor/src/imx219$ ls
+aaa@DESKTOP-OSN5BJK:~/canmv_k230_mmp/src/rtsmart/mpp/kernel/sensor/drivers/imx219$ ls
 
 imx219.c  sensor_csi0_mode_list.c  sensor_csi1_mode_list.c  sensor_csi2_mode_list.c  sensor_reg_table.c
 ```
@@ -1358,3 +1358,5 @@ typedef enum {
 ```
 
 When the frequencies do not match, the link cannot lock. Change `k_vicap_sensor_info.phy_freq` to the tier corresponding to the lane rate and try again. IMX415 1080p HDR uses `VICAP_MIPI_PHY_1800M`.
+
+> **Sensor Bridge (GMSL2, etc.) Description**: When a sensor is connected through a sensor bridge chip (such as GMSL2), the driver reports the K230 PHY band corresponding to the bridge output via `k_sensor_mode.mipi_info.phy_freq` in `kd_mpi_sensor_mode_get()`, and `kd_mpi_vicap_init()` prioritizes this band over `k_vicap_sensor_info.phy_freq`. For bridge configuration and newly added bridge drivers, see the [GMSL2 Sensor Bridge Usage Guide](./how_to_use_gmsl2_bridge.md).

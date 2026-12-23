@@ -180,6 +180,7 @@ The output lists the detected drivers, modes, and lane counts by CSI, and marks 
 - Select the corresponding `Enable <Sensor>`
 - When CSI0 4-lane is required, **set `CSI0 LANE NUM` to `4LANE`** and enable the Sensor's `Enable 4LANE Configure`
 - CSI1 can be enabled at compile time, but cannot be initialized simultaneously with CSI0 4LANE at runtime; do not use both at the same time with the factory wiring
+- When connecting cameras via a GMSL2 MIPI bridge, enable `Sensor bridges`, `MAX96716A / MAX9296A dual GMSL2 receiver`, and `Use sensor bridge` on the target CSI port(s), and run `gmsl2_status` on the board to check link and serializer status
 - Rebuild and flash before checking `list_sensor` again
 
 For distinguishing between 2L/4L at the same resolution at runtime, use `sample_vicap_sensor -lane 2|4` or `-stype`. For the complete demo parameters (including `-ofmt` / `-dump` / `-tile`), see [VICAP Sensor Demo](./app_develop_guide/media/vicap.md).
@@ -187,6 +188,7 @@ For distinguishing between 2L/4L at the same resolution at runtime, use `sample_
 Reference:
 
 - [How to Configure a Sensor](./userguide/how_to_configure_sensor.md)
+- [GMSL2 Sensor Bridge (MIPI Bridge) Guide](./advanced_development_guide/how_to_use_gmsl2_bridge.md)
 - [VICAP Sensor Demo](./app_develop_guide/media/vicap.md)
 - [Image Sensor Support List](./hardware_compatibility/sensor_list.md)
 

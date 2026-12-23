@@ -15,9 +15,10 @@ make menuconfig
 
 | 内容 | 路径 |
 | :-- | :-- |
-| Sensor / CSI / ISP 安装开关 | `src/rtsmart/mpp/Kconfig` → `MPP Configuration` → `Sensor Configuration` |
-| Sensor 驱动与模式表 | `src/rtsmart/mpp/kernel/sensor/` |
-| 板端 `list_sensor` 命令 | `src/rtsmart/mpp/kernel/sensor/src/sensor_dev.c` |
+| Sensor / CSI / ISP 安装开关 | `src/rtsmart/mpp/Kconfig` → `MPP Configuration` → `Sensor Configuration`（驱动子菜单位于 `kernel/sensor/drivers/Kconfig`，桥接位于 `kernel/sensor/bridge/Kconfig`） |
+| Sensor 驱动与模式表 | `src/rtsmart/mpp/kernel/sensor/drivers/` |
+| Sensor 桥接驱动（GMSL2） | `src/rtsmart/mpp/kernel/sensor/bridge/` |
+| 板端 `list_sensor` 命令 | `src/rtsmart/mpp/kernel/sensor/sensor_dev.c` |
 | Sensor type 枚举 | `src/rtsmart/mpp/include/comm/k_sensor_comm.h` |
 | 应用层 Sensor 信息表 / 探测匹配 | `src/rtsmart/mpp/userapps/src/sensor/mpi_sensor.c`（`kd_mpi_sensor_adapt_get_ex`） |
 | ISP 标定 / 调优源文件 | `src/rtsmart/mpp/userapps/src/sensor/config/` |
@@ -71,7 +72,7 @@ make menuconfig
 - **勾选**：驱动编入内核，对应模式会出现在板端 `list_sensor` 中，且匹配的 ISP 配置会按规则安装进镜像。
 - **未勾选**：该型号不会出现在当前固件中。
 
-列表以 `src/rtsmart/mpp/Kconfig` 为准，会随版本增加。
+列表以 `src/rtsmart/mpp/kernel/sensor/drivers/Kconfig`（由 `src/rtsmart/mpp/Kconfig` 引入）为准，会随版本增加。
 
 ### 方法二：查看板级 defconfig
 
@@ -266,6 +267,7 @@ IMX335 子菜单示意：
 
 | 选项 | 含义 |
 | :-- | :-- |
+| Use sensor bridge on CSI0/1/2 | 该 CSI 端口是否经由传感器桥接芯片（如 GMSL2）接入；需先开启 `Sensor bridges` |
 | PowerDown GPIO | 电源脚；无则设 `-1` |
 | Reset GPIO | 复位脚；无则设 `-1` |
 | I2c Bus | 如 `i2c0` |
@@ -281,6 +283,15 @@ IMX335 子菜单示意：
 ### AutoFocus（可选）
 
 `Enable AutoFocus` → 可再勾选音圈马达驱动（如 DW9714P），仅硬件有 AF 时需要。
+
+### 传感器桥接（Sensor Bridge / GMSL2，可选）
+
+在 `Sensor Configuration` 下勾选 **`Sensor bridges`**（`CONFIG_MPP_ENABLE_SENSOR_BRIDGE`）并启用 **`MAX96716A / MAX9296A dual GMSL2 receiver (Rev C)`**（`CONFIG_MPP_SENSOR_BRIDGE_GMSL2`），然后在对应 CSI 子菜单中勾选 **`Use sensor bridge on CSIx`**（`CONFIG_MPP_CSI_DEVx_USE_BRIDGE`）即可接入 GMSL2 相机桥接：
+
+- 未勾选 `Use sensor bridge` 的 CSI 端口跳过桥接检测，直接探测直连 Sensor。
+- 勾选后若未检测到桥接芯片，该端口自动回退为直连 Sensor 探测；一旦识别到桥接芯片，即使链路未锁定也不会对该端口做直连 I2C 探测。
+- 可通过板端 `gmsl2_status` 命令查看 GMSL2 链路锁定、视频锁定、CSI-2 输出速率与串行器状态。
+- 链路映射、CSI-2 输出速率（800/1200/1500 Mbit/s）、MAX9296A 连续时钟、I2C 地址与板级接线等完整说明见 [GMSL2 传感器桥接使用指南](../advanced_development_guide/how_to_use_gmsl2_bridge.md)。
 
 ## ISP 配置：bin 与 XML/JSON 切换
 
@@ -405,15 +416,16 @@ ret = kd_mpi_vicap_init(vicap_dev);
 ## 配置检查清单
 
 - **`CSI0 LANE NUM`**：默认 2LANE；需要 CSI0 4-lane 时改为 4LANE（CSI1 可编译，但不能与 CSI0 4LANE 同时初始化）。
-- `Enable CSIx` 与板级接线一致（GPIO / I2C / MCLK）。
+- `Enable CSIx` 与板级接线一致（GPIO / I2C / MCLK）；若使用 GMSL2 桥接，开启 `Sensor bridges`、对应驱动及端口的 `Use sensor bridge`。
 - 勾选目标 `Enable <Sensor>`；4LANE 下再确认 `Enable 4LANE Configure`。
 - 同分辨率 2L/4L：默认 `lane_pref=ANY`（同分排序偏向 2LANE）；需强制时用 `-lane 2|4` 或 `-stype`。
 - ISP：量产用 bin；调优用代码切到 XML/JSON，并保证 json/xml 已安装到 `/bin/`。
-- `make` → 烧录 → **`list_sensor`** 确认检测到的 CSI / type / lane → 再跑 VICAP / Sensor 示例。
+- `make` → 烧录 → **`list_sensor`**（GMSL2 场景配合 **`gmsl2_status`**）确认检测到的 CSI / type / lane → 再跑 VICAP / Sensor 示例。
 
 ## 相关文档
 
 - [图像传感器支持列表](../hardware_compatibility/sensor_list.md)
+- [GMSL2 传感器桥接使用指南](../advanced_development_guide/how_to_use_gmsl2_bridge.md)
 - [如何增加 Sensor](../advanced_development_guide/how_to_add_sensor.md)
 - [如何编译固件](./how_to_build.md)
 - [如何运行示例程序](./how_to_run_samples.md)

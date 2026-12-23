@@ -230,6 +230,7 @@ k_s32 kd_mpi_sensor_init(k_s32 fd, k_sensor_mode mode);
 
 - Must be called after power is turned on
 - The mode structure must be correctly configured with parameters such as resolution and frame rate
+- When a sensor is connected through a sensor bridge (such as GMSL2), the kernel first asks the bridge driver to validate lane count, data type, HDR compatibility, and bandwidth and configure the bridge endpoint (failing with an error such as `-ENOTSUP` if unsupported) before initializing the sensor
 
 #### kd_mpi_sensor_stream_enable
 
@@ -261,6 +262,7 @@ k_s32 kd_mpi_sensor_stream_enable(k_s32 fd, k_s32 enable);
 
 - After being enabled, the sensor begins outputting image data
 - After being disabled, output stops, but the configuration is retained
+- If a sensor is connected via the sensor bridge, the bridge video channel is started before the data stream is enabled, and is automatically stopped after the data stream is disabled or power is turned off
 
 ### Device Information and Mode Management
 
@@ -316,6 +318,10 @@ k_s32 kd_mpi_sensor_mode_get(k_s32 fd, k_sensor_mode *mode);
 | `0` | Success |
 | Non-`0` | Failure; returns an error code |
 
+**Notes**
+
+- For bridged sensors, `mode->mipi_info.phy_freq` is populated with the bridge's K230 MIPI PHY band (`k_vicap_mipi_phy_freq`); for direct sensors it is `0`
+
 #### kd_mpi_sensor_mode_set
 
 **Description**
@@ -345,6 +351,7 @@ k_s32 kd_mpi_sensor_mode_set(k_s32 fd, k_sensor_mode mode);
 **Notes**
 
 - Switching between certain modes may require restarting the data stream
+- If the sensor is connected through a sensor bridge, before switching sensor modes, the kernel first has the bridge driver validate and synchronize the mode configuration
 
 #### kd_mpi_sensor_mode_enum
 
@@ -1542,6 +1549,7 @@ The return values of the interfaces listed above are consistent with their respe
 - Disable 3DNR in HDR mode (`pipe_ctrl.bits.dnr3_enable = 0`). `sample_vicap_sensor` automatically disables DNR3 for HDR types.
 - The digital gain interface for IMX415 HDR only records the value issued by AE; it does not write the digital gain register on the sensor side.
 - When AE is enabled, AE writes the exposure and gain for each frame. If the application requires a fixed exposure, keep AE disabled.
+- When connecting through a GMSL2 bridge, MAX9296A (pixel mode) forwards only a single VC per link and rejects HDR mode, returning `-ENOTSUP`; MAX96716A (tunnel mode) forwards all VCs and is not subject to this restriction. See the [GMSL2 Sensor Bridge Usage Guide](../../advanced_development_guide/how_to_use_gmsl2_bridge.md).
 
 ## Data Types
 
