@@ -1,6 +1,6 @@
 # PDM 麦克风阵列采集
 
-使用通过 QSPI 连接的 Tang Nano 9K 麦克风阵列。内核需启用 `BSP_USING_PDM_ARRAY`。板级接线与时序配置见 `src/rtsmart/examples/peripheral/pdm_array/README.md`。
+使用通过 QSPI 连接的 Tang Nano 9K 麦克风阵列（需搭配 `MAP_VERSION 4` 的 FPGA 镜像与匹配的内核/HAL）。内核需启用 `BSP_USING_PDM_ARRAY`；CanMV K230 01Studio 也可直接使用预设内核配置 `k230_canmv_01studio_pdm_array_defconfig`（已启用驱动、GPIO47 IRQ、GPIO46 Reset、33.33 MHz SCK 与 `RT_SPI1_RXSD=1`）。板级接线与链路时序配置见 `src/rtsmart/examples/peripheral/pdm_array/README.md`。
 
 在 `make menuconfig` 的 `RT-Smart UserSpace Examples Configuration` 下启用 `Enable build peripheral examples`，选择 `Enable Build PDM microphone array capture test`。重新编译并烧录固件后，在板端运行：
 
@@ -15,7 +15,7 @@ cd /sdcard/app/examples/peripheral
 ./pdm_array.elf -m 0xff -n 80000 -w /sdcard/take1_mic
 ```
 
-`-n` 指定接收的帧数，`-w` 指定文件名前缀。使用 `-o /sdcard/snapshot.pdmcap` 替代 `-w` 及其参数可保存阵列快照。
+`-n` 指定接收的帧数，`-w` 指定文件名前缀，`-D 0|1|2|3` 可选择直流抑制高通档位（旁路 / 10 / 20 / 80 Hz）。使用 `-o /sdcard/snapshot.pdmcap` 替代 `-w` 及其参数可保存阵列快照；在 V4 诊断镜像下还可运行 `./pdm_array.elf -G -r 48000 -f s24` 验证在线增益阶跃与 64/256/1024 帧斜坡。示例目录同时提供独立的 User Flash 管理与链路探测工具（`pdm_flash.elf`、`pdm_probe.elf`），详见示例 `README.md`。
 
 ## USB CDC
 

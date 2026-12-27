@@ -706,17 +706,14 @@ cat /proc/umap/vb
 cat /proc/umap/vo
 ```
 
-For system memory usage, you can use the `list_page` command:
+For system memory usage, you can run `free -h`, `list_page`, or `list_heap`:
 
 ```shell
+free -h
 list_page
 ```
 
-The command execution result is shown in the figure below:
-
-![list_page](https://www.kendryte.com/api/post/attachment?id=514)
-
-The data displays the remaining pages, used pages, and maximum used pages in hexadecimal format, with each page being 4KB in size. The maximum available memory can be obtained by adding the memory of `free pages` and `used pages`.
+`list_page` displays the 4 KiB buddy page pool in decimal (`total`, `used`, `free`, `peak` pages, free block count, largest contiguous block, and per-order distribution; pass `-a` to also print up to 64 free block addresses). `free -h` compares the heap and buddy page pools side by side, including peak usage and largest free blocks. See the [Memory Layout and Configuration Guide](../../advanced_development_guide/memory.md) for heap fragmentation and leak analysis details.
 
 #### Model Performance Does Not Meet the Requirements
 

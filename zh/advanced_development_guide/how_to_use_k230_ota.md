@@ -385,11 +385,13 @@ python3 tools/gen_ota_pkg.py --inspect release_v2.kota --pubkey ota_ec.pub.bin
 
 ### 内置 MSH 调试命令
 
-RT-Smart 串口终端直接内置了以下 MSH 命令，便于调试和现场诊断：
+在 SDK 启用 `CONFIG_ENABLE_OTA=y` 后，RT-Smart 串口终端提供以下 MSH 命令（均不接受额外参数），由 `make rtsmart-menuconfig → K230 MSH commands → OTA and developer tests` 控制：
 
-- `ota_info`：查看当前启动槽位、ATAG/WDT0 状态、元数据序列号及 A/B 两槽状态。
-- `ota_confirm`：手动确认当前 `TRIAL` 槽位为 `GOOD` 并停止试启动守护。
-- `ota_rollback`：手动将当前槽位标记为 `BAD` 并切回对端 `GOOD` 槽位（随后执行 `reboot` 生效）。
+- `ota_info`（`MSH_CMD_OTA_INFO`，默认开启）：查看当前启动槽位、ATAG/WDT0 状态、元数据序列号及 A/B 两槽状态。
+- `ota_confirm`（`MSH_CMD_OTA_CONFIRM`，默认关闭）：手动确认当前 `TRIAL` 槽位为 `GOOD` 并停止试启动守护。
+- `ota_rollback`（`MSH_CMD_OTA_ROLLBACK`，默认关闭）：手动将当前槽位标记为 `BAD` 并切回对端 `GOOD` 槽位（随后执行 `reboot` 生效）。
+
+> 未启用 `MSH_CMD_OTA_CONFIRM` / `MSH_CMD_OTA_ROLLBACK` 时，可直接使用用户态工具 `ota.elf confirm` / `ota.elf rollback` 或调用 `k230_ota_confirm_boot()` / `k230_ota_rollback()`。更多命令开关说明见 [MSH 内置命令配置指南](how_to_use_msh.md)。
 
 ---
 

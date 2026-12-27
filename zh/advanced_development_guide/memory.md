@@ -189,6 +189,67 @@ time make log
 
 这是一种典型“系统区 + MMZ 区”连续切分方案。
 
+## 运行时内存诊断与分配器调优
+
+RT-Smart 内核内置了一组面向堆与伙伴页池的内存诊断命令（`free`、`list_heap`、`list_page` 均在 `Kconfig.msh` 中默认启用），可用于排查内存占用、碎片化与泄漏问题。
+
+### 对比堆与伙伴页池：`free` / `list_page`
+
+在板端串口执行 `free`（字节）或 `free -h`（自动换算为 KiB/MiB/GiB），可同表对比各个 memheap 与伙伴页池（`pages`）：
+
+- `Total` / `Used` / `Free` / `Peak`：总量、当前已用、当前可用与历史峰值（`Used` 和 `Peak` 包含分配器头部开销）。
+- `Largest`：当前**最大连续空闲块**大小（而非所有空闲块总和）。
+- `Blocks`：空闲块数量；`Use%`：当前使用率。
+
+执行 `list_page` 可查看按十进制汇总的 4 KiB 页池统计（`total`、`used`、`free`、`peak`、`Free blocks`、`Largest`）以及按阶（`Order`）分布的空闲块表；执行 `list_page -a` 还会额外打印最多 64 个空闲块地址。
+
+### 碎片化与钉住块分析：`list_heap`
+
+`list_heap` 按**块有效负载容量**（而非请求大小）统计各 memheap 的分桶分布（`<= 64` 至 `> 131072` B），并计算碎片率 `100 * (free - largest) / free`（堆满时为 `0%`）及被夹在空闲区之间的存活块区域数（`Pinned regions`）：
+
+```shell
+list_heap            # 查看分桶分布与碎片率
+list_heap -p [offset] # 查看夹在两个空闲区之间的存活块（钉住块）
+list_heap -a [offset] # 按地址顺序查看全部已分配与空闲块
+```
+
+- 每次明细查询最多显示每个堆的 16 行记录并打印总计；可用 `list_heap -p 16` 等偏移参数翻页查看后续条目。
+- 每次调用独立采样；若某个堆正在被占用，会打印 `busy`，重试即可。
+- 钉住块可能是正常的长期对象，需要结合业务生命周期判断。
+
+### 实时分配追踪（`RT_USING_MEMHEAP_TRACE`）
+
+在 `make rtsmart-menuconfig → RT-Thread Kernel → Memory Management` 中启用 `RT_USING_MEMHEAP_TRACE`（默认关闭，仅建议用于调试镜像），内核会在每个堆块头部记录调用方 PC、线程名与分配 tick（会增加块头开销）：
+
+1. 预热业务负载后，执行 `list_heap -s` 保存基线快照。
+1. 运行待排查负载，等待工作线程与延迟清理完成。
+1. 执行 `list_heap -d [offset]` 查看自基线以来新分配且仍存活的块（重复执行不会移动基线；原地 `realloc` 保持原分配标记）。
+1. 在相同空闲点多轮对比同一调用方是否持续增长，并使用未裁剪的 `rtthread.elf` 解析调用地址：
+
+```shell
+riscv64-unknown-linux-musl-addr2line -f -e src/rtsmart/rtsmart/kernel/bsp/maix3/rtthread.elf 0xADDRESS
+```
+
+> 说明：追踪记录的是**直接调用底层分配器的函数地址**；通过 `rt_malloc_align`、`rt_strdup`、`rt_object_allocate` 或 C 库 `malloc`/`calloc`/`realloc` 分配的块会显示该包装函数，可结合块大小、线程名和 `tick` 区分来源。
+
+### 小块专用隔离池（`RT_USING_MEMHEAP_SMALL_POOLS`）
+
+若小块长期对象导致主系统堆产生碎片，可在 `make rtsmart-menuconfig → RT-Thread Kernel → Memory Management` 中独立启用 `RT_USING_MEMHEAP_SMALL_POOLS`（默认关闭）：
+
+- `RT_MEMHEAP_POOL64_KB`：从系统堆预留给 `<= 64` 字节请求的专用池大小，默认 `128` KiB。
+- `RT_MEMHEAP_POOL256_KB`：从系统堆预留给 `65..256` 字节请求的专用池大小，默认 `256` KiB。
+
+专用池满时会溢出回主系统堆，而大于 256 字节的常规分配不会占用专用池；若系统堆剩余容量不足以容纳两个预留区，则自动回退到原始单堆。可根据 `free` 中的 `Peak` 列调整池大小。
+
+### 大线程栈、LWP 线程数与堆生命周期约束
+
+- **大内核栈改由伙伴页池分配**：在启用 `RT_USING_USERSPACE` 时，大小为 2 的幂且 `>= 64 KiB` 的内核线程栈（包含 128 KiB LWP 内核栈）优先通过 `rt_pages_alloc()` 从伙伴页池分配（页池耗尽时才回退到 `RT_KERNEL_MALLOC()`），避免小块堆分配切碎大栈空间。这部分栈内存会统计在 `free` / `list_page` 的 `pages` 行而非 `heap` 行中。
+- **LWP 线程槽位上限提升**：`LWP_TID_MAX_NR` 默认值已由 `64` 提升至 `128`（`RT-Thread Components → Light-Weight Process (LWP)`），且无等待者的空 futex 对象会在唤醒/超时/退出等待时自动清理，避免长时间多线程运行出现泄漏或线程创建受限。
+- **内核/模块堆回退与卸载语义**：
+  - 当系统堆不足时，`rt_malloc` 以非阻塞方式尝试其他全局注册的 memheap；若唯一合适的回退堆正忙，可能返回 `RT_NULL`。
+  - 存在未释放的回退分配块时，`rt_memheap_detach()` 会返回 `-RT_EBUSY`；调用方或可卸载模块须在 detach 成功前保持该堆及其底层内存有效。
+  - `rt_memheap_init()` 会拒绝过小或超过 `UINT32_MAX` 的池大小；`rt_malloc_align()` 会拒绝 `0` 或非 2 的幂对齐值。
+
 ## 常见问题
 
 ### 自动 DDR 检测下为何实际行为和预期不一致？

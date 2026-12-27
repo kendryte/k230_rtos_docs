@@ -55,10 +55,19 @@ RT-Thread Components
 
 Drivers Configuration
   InterDriver
-    [*] Enable K230 PM msh commands
     [*] Release runtime-manageable boot pins late in boot
     [*] Enable K230 DVFS policy layer and /dev/pm
     [*] Enable K230 PM thermal protection
+
+K230 MSH commands
+  Power and clocks
+    [*] k230_clk_dump
+    [*] k230_media_clk_dump
+    [*] k230_pd_dump
+    [*] k230_pm_dump
+    [*] k230_pm_release_boot
+    [*] k230_pm_dvfs_dump
+    [*] k230_pm_thermal_dump
 ```
 
 这些选项的作用如下。找不到选项时，在界面中按 `/` 搜索对应配置名，查看菜单位置和依赖条件。
@@ -67,7 +76,7 @@ Drivers Configuration
 | --- | --- |
 | `RT_USING_MSH` | 提供板上命令行，用于执行诊断命令 |
 | `RT_USING_PM` | DVFS 的前置依赖；先开启它，才能看到 K230 DVFS 选项 |
-| `K230_PM_CMD` | 提供 `k230_clk_dump` 等诊断命令，依赖 MSH |
+| `MSH_CMD_K230_*` | 在 `K230 MSH commands → Power and clocks` 下按需开启 `k230_clk_dump`、`k230_media_clk_dump`、`k230_pd_dump`、`k230_pm_dump`、`k230_pm_dvfs_dump`、`k230_pm_thermal_dump`、`k230_pm_release_boot` 等诊断命令（默认均关闭，详见[MSH 内置命令配置指南](how_to_use_msh.md)） |
 | `K230_PM_AGGRESSIVE_DEFAULT` | 启动后期释放可运行时管理的启动引用，使无使用者的资源能够关闭 |
 | `K230_PM_DVFS` | 提供调频策略和 `/dev/pm` 设备 |
 | `K230_PM_THERMAL_PROTECT` | 提供温控限频和保护策略，初次配置时保留默认参数 |
@@ -295,7 +304,7 @@ int configure_low_power(void)
 | 找不到 `Enable Build pm` | 使用 SDK 顶层 `make menuconfig`；检查示例总开关、peripheral 子开关和 `SDK_ENABLE_CANMV` 依赖 |
 | 开发板没有 `pm.elf` | 确认已开启工具并重新编译、烧录；主机打包文件位于 `output/<defconfig>/images/sdcard/app/examples/peripheral/pm.elf` |
 | 工具无法打开 `/dev/pm` | 确认烧录的是开启了 `RT_USING_PM` 和 `K230_PM_DVFS` 的内核，并检查启动日志 |
-| 找不到 `k230_*_dump` 命令 | 检查内核的 `RT_USING_MSH` 和 `K230_PM_CMD`，重新编译、烧录 |
+| 找不到 `k230_*_dump` 命令 | 检查内核的 `RT_USING_MSH`、`MSH_USING_BUILT_IN_COMMANDS` 以及 `K230 MSH commands → Power and clocks` 下对应的 `MSH_CMD_K230_*` 选项（默认关闭），重新编译、烧录 |
 | 空闲资源仍为 `ref > 0` | 检查已启用的驱动、开机自启动业务及未完成的 stop/close/deinit；共享资源还需检查其他使用者 |
 | 未使用资源仍为 `pin=yes` | 检查 `K230_PM_AGGRESSIVE_DEFAULT`；部分启动关键资源会保留启动引用，不能仅凭 `pin=yes` 判断异常 |
 | 设置低频后功耗下降不明显 | 先用 `freq` 确认实际频率，再检查媒体任务和外设引用；CPU/KPU 调频不能替代外设释放 |

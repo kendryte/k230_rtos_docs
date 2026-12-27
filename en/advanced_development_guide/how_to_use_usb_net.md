@@ -143,10 +143,10 @@ USB network adapters depend on lwIP and netdev. Confirm that the following optio
 CONFIG_RT_USING_LWIP=y
 CONFIG_RT_LWIP_DHCP=y
 CONFIG_RT_USING_NETDEV=y
-CONFIG_NETDEV_USING_IFCONFIG=y
+CONFIG_MSH_CMD_IFCONFIG=y
 ```
 
-`RT_USING_NETDEV` is usually selected automatically by SAL, while DHCP and `ifconfig` are enabled by default. When manually
+`RT_USING_NETDEV` is usually selected automatically by SAL, while DHCP and `ifconfig` (`MSH_CMD_IFCONFIG` derives the internal `NETDEV_USING_IFCONFIG` flag) are enabled by default. To use `rtl8152_stats` or the EC200M `rd`/`wr` debug commands on the console, enable `MSH_CMD_RTL8152_STATS` as needed under `make rtsmart-menuconfig → K230 MSH commands` (located under `Network`, which automatically selects `CHERRY_USB_RTL8152_STATS`) or `MSH_CMD_RD` and `MSH_CMD_WR` (located under `USB`). When manually
 checking, you can search for the above configuration options in menuconfig.
 
 After saving the configuration, rebuild and flash the firmware. To make the changes persistent in the target board defconfig, follow the SDK’s

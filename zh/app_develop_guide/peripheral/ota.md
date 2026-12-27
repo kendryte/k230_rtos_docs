@@ -75,7 +75,7 @@ ota.elf [flash] <pkg.kota|img.kdimg> [--no-wdt] [--allow-spl] [--require-sig] [-
      /sdcard/app/examples/peripheral/ota.elf reboot
      ```
 
-   - 串口控制台同样支持内置 MSH 快捷命令：`ota_info`、`ota_confirm`、`ota_rollback`（注：MSH `ota_confirm` 仅更新元数据，FS 覆盖备份留待下次 `fs-recover`/开机恢复钩子清理；`ota.elf confirm` 则会立即清理备份）。
+   - 串口控制台也提供内置 MSH 快捷命令：`ota_info`（默认开启），以及默认关闭、可在 `make rtsmart-menuconfig → K230 MSH commands → OTA and developer tests` 中按需开启的 `ota_confirm`（`MSH_CMD_OTA_CONFIRM`）与 `ota_rollback`（`MSH_CMD_OTA_ROLLBACK`）（注：MSH `ota_confirm` 仅更新元数据，FS 覆盖备份留待下次 `fs-recover`/开机恢复钩子清理；`ota.elf confirm` 则会立即清理备份）。
 
 ---
 

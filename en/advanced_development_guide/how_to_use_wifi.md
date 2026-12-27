@@ -47,9 +47,10 @@ REALTEK_SDIO_RTL8189FTV=y           # SDIO ID 024c:f179
 ```
 
 These options determine the vendor module compiled into the image and cannot be enabled simultaneously. If the wrong module
-is selected, the SDIO host may recognize the card but will not register WLAN. To use vendor interactive commands or obtain
-detailed logs, enable `REALTEK_INTERACTIVE_CMD` and `REALTEK_ENABLE_DEBUG` respectively; they are recommended to be disabled
-for production firmware.
+is selected, the SDIO host may recognize the card but will not register WLAN. When the vendor interactive command `rtl` is needed, enable
+`MSH_CMD_RTL` under `K230 MSH commands → Network` (which automatically selects
+`REALTEK_ENABLE_DEBUG`); enable `REALTEK_ENABLE_DEBUG` separately when only detailed logs are needed.
+It is recommended to disable it for production firmware.
 
 ## Broadcom brcmfmac
 

@@ -99,10 +99,10 @@ K230 OTA v2 支持 eMMC、SD 卡、SPI NOR 和 SPI NAND 四种介质，内置掉
 /sdcard/app/examples/peripheral/ota.elf reboot
 ```
 
-1. 重启进入新槽位试启动（`TRIAL`）后，在 `CONFIG_OTA_CONFIRM_TIMEOUT_SEC`（默认 120 秒）内确认启动，否则 3 次未确认将自动回滚：
+1. 重启进入新槽位试启动（`TRIAL`）后，在 `CONFIG_OTA_CONFIRM_TIMEOUT_SEC`（默认 120 秒）内确认启动，否则 3 次未确认将自动回滚（若已在内核配置开启 `MSH_CMD_OTA_CONFIRM`，也可在串口直接执行 `ota_confirm`）：
 
 ```bash
-ota_confirm
+/sdcard/app/examples/peripheral/ota.elf confirm
 ```
 
 **注意**：
@@ -169,7 +169,7 @@ Fast Boot 还需要把 `CONFIG_RTT_AUTO_EXEC_CMD` 设置为 `@preload`，或设�
 
 ### Q11：如何确认当前固件支持哪些 Sensor？
 
-在板端执行：
+在板端执行（需先在 `make rtsmart-menuconfig → K230 MSH commands → Media` 中启用默认关闭的 `MSH_CMD_LIST_SENSOR`；使用 GMSL2 时同时启用 `MSH_CMD_GMSL2_STATUS`）：
 
 ```bash
 list_sensor

@@ -227,6 +227,8 @@ Notes:
 
 ### Using `gmsl2_status` and `list_sensor`
 
+> Note: Under `make rtsmart-menuconfig → K230 MSH commands → Media`, both `MSH_CMD_LIST_SENSOR` and `MSH_CMD_GMSL2_STATUS` are disabled by default. If either command is not found on the serial console, enable the corresponding option in kernel menuconfig and rebuild the firmware (see the [MSH Built-In Command Guide](how_to_use_msh.md)).
+
 After the firmware boots and enters the RT-Smart `msh`, you can first use `list_sensor` to view the sensors and modes mounted on each CSI, and then use `gmsl2_status` to check the GMSL2 link status:
 
 ```bash

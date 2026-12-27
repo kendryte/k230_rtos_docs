@@ -55,10 +55,19 @@ RT-Thread Components
 
 Drivers Configuration
   InterDriver
-    [*] Enable K230 PM msh commands
     [*] Release runtime-manageable boot pins late in boot
     [*] Enable K230 DVFS policy layer and /dev/pm
     [*] Enable K230 PM thermal protection
+
+K230 MSH commands
+  Power and clocks
+    [*] k230_clk_dump
+    [*] k230_media_clk_dump
+    [*] k230_pd_dump
+    [*] k230_pm_dump
+    [*] k230_pm_release_boot
+    [*] k230_pm_dvfs_dump
+    [*] k230_pm_thermal_dump
 ```
 
 These options serve the following purposes. If an option cannot be found, press `/` in the interface and search for its configuration name to view its menu location and dependencies.
@@ -67,7 +76,7 @@ These options serve the following purposes. If an option cannot be found, press 
 | --- | --- |
 | `RT_USING_MSH` | Provides an on-board command line for running diagnostic commands |
 | `RT_USING_PM` | Prerequisite for DVFS; enable it first to make the K230 DVFS option visible |
-| `K230_PM_CMD` | Provides diagnostic commands such as `k230_clk_dump`; depends on MSH |
+| `MSH_CMD_K230_*` | Under `K230 MSH commands → Power and clocks`, select diagnostic commands such as `k230_clk_dump`, `k230_media_clk_dump`, `k230_pd_dump`, `k230_pm_dump`, `k230_pm_dvfs_dump`, `k230_pm_thermal_dump`, and `k230_pm_release_boot` (all disabled by default; see the [MSH Built-In Command Guide](how_to_use_msh.md)) |
 | `K230_PM_AGGRESSIVE_DEFAULT` | Releases runtime-manageable boot references late in the startup process so that resources with no users can be powered down |
 | `K230_PM_DVFS` | Provides frequency scaling policies and the `/dev/pm` device |
 | `K230_PM_THERMAL_PROTECT` | Provides thermal frequency limits and protection policies; retain the default parameters during initial configuration |
@@ -295,7 +304,7 @@ Thermal protection may limit the actual frequency below the selected profile. Re
 | `Enable Build pm` cannot be found | Use the top-level `make menuconfig` in the SDK; check the main example switch, the peripheral sub-switch, and the `SDK_ENABLE_CANMV` dependency |
 | The development board does not contain `pm.elf` | Confirm that the tool has been enabled and rebuild and flash the image; the host package is located at `output/<defconfig>/images/sdcard/app/examples/peripheral/pm.elf` |
 | The tool cannot open `/dev/pm` | Confirm that the flashed kernel has `RT_USING_PM` and `K230_PM_DVFS` enabled, and check the boot logs |
-| The `k230_*_dump` command cannot be found | Check the kernel's `RT_USING_MSH` and `K230_PM_CMD`, and rebuild and flash the image |
+| The `k230_*_dump` command cannot be found | Check the kernel's `RT_USING_MSH`, `MSH_USING_BUILT_IN_COMMANDS`, and the corresponding `MSH_CMD_K230_*` options under `K230 MSH commands → Power and clocks` (disabled by default), then rebuild and flash the image |
 | An idle resource still has `ref > 0` | Check enabled drivers, services that start automatically at boot, and unfinished stop/close/deinit operations; for shared resources, also check other users |
 | An unused resource still has `pin=yes` | Check `K230_PM_AGGRESSIVE_DEFAULT`; some boot-critical resources retain their boot references, so `pin=yes` alone does not indicate a problem |
 | Power consumption does not decrease noticeably after setting a low frequency | First use `freq` to confirm the actual frequency, and then check media tasks and peripheral references; CPU/KPU frequency scaling cannot replace peripheral release |

@@ -146,10 +146,10 @@ USB 网卡依赖 lwIP 和 netdev。确认配置中已经启用：
 CONFIG_RT_USING_LWIP=y
 CONFIG_RT_LWIP_DHCP=y
 CONFIG_RT_USING_NETDEV=y
-CONFIG_NETDEV_USING_IFCONFIG=y
+CONFIG_MSH_CMD_IFCONFIG=y
 ```
 
-`RT_USING_NETDEV` 通常由 SAL 自动选择，DHCP 和 `ifconfig` 默认开启。需要手动
+`RT_USING_NETDEV` 通常由 SAL 自动选择，DHCP 和 `ifconfig`（`MSH_CMD_IFCONFIG` 会自动推导内部选项 `NETDEV_USING_IFCONFIG`）默认开启。如需在串口使用 `rtl8152_stats` 或 EC200M 的 `rd`/`wr` 调试命令，需在 `make rtsmart-menuconfig → K230 MSH commands` 下按需启用 `MSH_CMD_RTL8152_STATS`（位于 `Network`，自动选中 `CHERRY_USB_RTL8152_STATS`）或 `MSH_CMD_RD`、`MSH_CMD_WR`（位于 `USB`）。需要手动
 检查时，可在 menuconfig 中搜索上述配置项。
 
 保存配置后重新编译并烧录固件。若要把修改固化到目标板 defconfig，再按 SDK

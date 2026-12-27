@@ -706,17 +706,14 @@ cat /proc/umap/vb
 cat /proc/umap/vo
 ```
 
-对于系统内存的占用情况，可以使用`list_page`命令查看：
+对于系统内存的占用情况，可以使用 `free -h`、`list_page` 或 `list_heap` 命令查看：
 
 ```shell
+free -h
 list_page
 ```
 
-命令执行结果如下图所示：
-
-![list_page](https://www.kendryte.com/api/post/attachment?id=514)
-
-数据中显示的是剩余页数、使用页数和最大使用页数，数据是以16进制的形式显示，每页的大小为4KB。通过将`free pages`和`used pages`的内存相加可以获得最大可用内存。
+`list_page` 以十进制显示 4 KiB 伙伴页池的 `total`、`used`、`free`、`peak` 页数、空闲块数、最大连续空闲块及各阶（`Order`）分布（使用 `list_page -a` 可额外打印前 64 个空闲块地址）；`free -h` 可同时对比堆与页池的使用量、峰值和最大空闲块。更多堆碎片和泄漏分析用法见 [内存布局与配置指南](../../advanced_development_guide/memory.md)。
 
 #### 模型的效果不满足要求
 

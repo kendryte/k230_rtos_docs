@@ -47,8 +47,10 @@ REALTEK_SDIO_RTL8189FTV=y           # SDIO ID 024c:f179
 ```
 
 这两个选项决定编译进镜像的厂商模块，不能同时启用。选错模块时，SDIO host 可能
-识别到卡，但不会注册 WLAN。需要厂商交互命令或详细日志时，分别启用
-`REALTEK_INTERACTIVE_CMD`、`REALTEK_ENABLE_DEBUG`；正常发布固件建议关闭。
+识别到卡，但不会注册 WLAN。需要厂商交互命令 `rtl` 时，在
+`K230 MSH commands → Network` 中启用 `MSH_CMD_RTL`（会自动选中
+`REALTEK_ENABLE_DEBUG`）；仅需详细日志时单独启用 `REALTEK_ENABLE_DEBUG`。
+正常发布固件建议关闭。
 
 ## Broadcom brcmfmac
 

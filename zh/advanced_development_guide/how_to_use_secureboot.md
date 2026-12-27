@@ -205,10 +205,10 @@ Secure Boot 相关配置项包括一组 `spl` 和一组 `firmware`：
 - 这里的 `@preload` 只用于内部 auto-exec 入口，不是提供给 `msh` 的通用命令接口。
 - Fast Boot 的完整配置和验证方法见[如何使用 Fast Boot 与配置 RT-Smart 自动运行](../userguide/how_to_use_fast_boot.md)。
 
-如果要在运行期直接查询或演练 OTP 安全配置，还需要关注下面三个 Kconfig：
+如果要在运行期直接查询或演练 OTP 安全配置，还需要在 `make rtsmart-menuconfig` 中关注以下 Kconfig：
 
-- `RT_PUFS_ENABLE_BUILTIN_CMD`：打开内核侧 `pufs_otp` / `pufs_otp_sec` 命令。
-- `RT_USING_PUFS_FILE_HASH`：打开 `sha256` 和兼容入口 `pufs_file_hash`。
+- `MSH_CMD_PUFS_OTP` / `MSH_CMD_PUFS_OTP_SEC`（位于 `K230 MSH commands → Hardware and drivers`，默认关闭）：打开内核侧 `pufs_otp` / `pufs_otp_sec` 命令。
+- `MSH_CMD_SHA256`（默认开启）与 `MSH_CMD_PUFS_FILE_HASH`（默认关闭，位于 `K230 MSH commands → Files and storage`）：分别打开 `sha256` 和兼容入口 `pufs_file_hash`（均依赖 `RT_USING_PUFS`）。
 - `RT_PUFS_OTP_WRITE_ENABLE`：控制 OTP 写入、锁定、key-to-OTP、zeroize 是否真的提交到硬件；关闭时只做 dry-run。
 
 仓库中提供了一个可直接参考的示例 defconfig：

@@ -205,10 +205,10 @@ Among them, `CONFIG_RTT_AUTO_EXEC_CMD` requires special attention:
 - The `@preload` here is only used for the internal auto-exec entry and is not a general-purpose command interface provided to `msh`.
 - For complete Fast Boot configuration and verification methods, see [How to Use Fast Boot and Configure RT-Smart Auto-Run](../userguide/how_to_use_fast_boot.md).
 
-If you need to directly query or rehearse OTP security configuration at runtime, you also need to pay attention to the following three Kconfigs:
+If you need to directly query or rehearse OTP security configuration at runtime, also check the following Kconfig options in `make rtsmart-menuconfig`:
 
-- `RT_PUFS_ENABLE_BUILTIN_CMD`: Enables kernel-side `pufs_otp` / `pufs_otp_sec` commands.
-- `RT_USING_PUFS_FILE_HASH`: Enables `sha256` and the compatible entry `pufs_file_hash`.
+- `MSH_CMD_PUFS_OTP` / `MSH_CMD_PUFS_OTP_SEC` (under `K230 MSH commands → Hardware and drivers`, disabled by default): Enables the kernel-side `pufs_otp` and `pufs_otp_sec` commands.
+- `MSH_CMD_SHA256` (enabled by default) and `MSH_CMD_PUFS_FILE_HASH` (disabled by default, under `K230 MSH commands → Files and storage`): Enable `sha256` and the compatible entry `pufs_file_hash`, respectively (both depend on `RT_USING_PUFS`).
 - `RT_PUFS_OTP_WRITE_ENABLE`: Controls whether OTP write, lock, key-to-OTP, and zeroize operations are actually committed to hardware; when disabled, only dry-run is performed.
 
 The repository provides a directly referenceable example defconfig:

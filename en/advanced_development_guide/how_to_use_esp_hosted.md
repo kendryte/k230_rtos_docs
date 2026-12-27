@@ -108,7 +108,7 @@ Common runtime configurations:
 | `ESP_HOSTED_MAX_SCAN_RESULTS` | Maximum number of scan results, 20 by default |
 | `ESP_HOSTED_WIFI_MAX_TX_POWER` | Requested value in units of 0.25 dBm, 84 (20 dBm) by default |
 | `ESP_HOSTED_BLE` | Registers a dynamic `/dev/hciN` Bluetooth H:4 device |
-| `ESP_HOSTED_SPI_HD_STATS` | Registers `esp_spi_hd_stats` for diagnostics only |
+| `ESP_HOSTED_SPI_HD_STATS` | Collects SPI-HD transfer statistics for diagnostics only; to export the `esp_spi_hd_stats` shell command, enable `MSH_CMD_ESP_SPI_HD_STATS` under `K230 MSH commands → Network` (selects this option automatically, disabled by default) |
 
 The master and slave should use compatible ESP-Hosted-MCU schemas. At startup, the master must receive a new
 `Event_ESPInit` before enabling RPC, thereby avoiding treating leftover SPI-HD register state from a previous session as a

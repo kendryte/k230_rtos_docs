@@ -227,6 +227,8 @@ Rev C GMSL2 接收板支持连接任意 1 路或 2 路 CSI 端口（同时选择
 
 ### 使用 `gmsl2_status` 与 `list_sensor`
 
+> 提示：在 `make rtsmart-menuconfig → K230 MSH commands → Media` 中，`MSH_CMD_LIST_SENSOR` 与 `MSH_CMD_GMSL2_STATUS` 默认关闭；若在串口执行这两条命令提示未找到，请先在内核配置中启用对应选项并重新编译固件（详见 [MSH 内置命令配置指南](how_to_use_msh.md)）。
+
 固件启动进入 RT-Smart `msh` 后，可先用 `list_sensor` 查看挂载在各 CSI 上的传感器与模式，再用 `gmsl2_status` 检查 GMSL2 链路状态：
 
 ```bash

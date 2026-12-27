@@ -126,7 +126,7 @@ Common configuration options are as follows:
 | `AIC8800_WIFI_POWER_SAVE` | Firmware STA power saving; disabled by default. Enable only when idle power consumption is more important and after stress testing |
 | `AIC8800_WIFI_USB_LIMIT_40MHZ` | Must be enabled for AIC8800D40L USB modules |
 | `AIC8800_WIFI_BLE` | USB composite devices register `/dev/hciN`; enabled by default |
-| `AIC8800_WIFI_DEBUG_STATS` | Registers the `aic8800_stat` debug command; recommended to enable only for diagnostics |
+| `AIC8800_WIFI_DEBUG_STATS` | Collects USB/SDIO/WLAN debug statistics; enable only for diagnostics. To export `aic8800_stat` or `aic8800_recover`, enable `MSH_CMD_AIC8800_STAT` or `MSH_CMD_AIC8800_RECOVER` under `K230 MSH commands → Network` (both select this option automatically and default to off) |
 
 After updating DC/DW/DL transports, the performance-related defaults are as follows:
 
@@ -238,7 +238,7 @@ bandwidth, distinguish between the following two log messages:
 - `ME capabilities ... max-bw=80 MHz`: The maximum capability reported to the host by the chip/firmware;
 - `association channel ... width=80 MHz`: The actual RF bandwidth used for this STA association.
 
-`wifi status` shows current link information. When `AIC8800_WIFI_DEBUG_STATS` is enabled, you can also run
+`wifi status` shows current link information. When `MSH_CMD_AIC8800_STAT` (which automatically selects `AIC8800_WIFI_DEBUG_STATS`) is enabled, you can also run
 `aic8800_stat` to view USB, SDIO, WLAN, RX reorder, and firmware rate-control statistics.
 This option adds per-frame statistics and ICMP checksum diagnostics, and should usually remain disabled in performance benchmark images.
 
@@ -271,7 +271,7 @@ host/controller configuration and limitations.
    DPD calibration failure, also check the power supply, reset timing, and silicon revision in the log.
 1. D40 can connect but has an abnormal rate: Confirm that `AIC8800_WIFI_USB_LIMIT_40MHZ=y`.
 1. CRC errors occur on SDIO: First restore the 50 MHz, four-wire high-speed configuration and check the routing.
-1. USB stress tests are abnormal: Enable `AIC8800_WIFI_DEBUG_STATS` and view
+1. USB stress tests are abnormal: Enable `MSH_CMD_AIC8800_STAT` under `K230 MSH commands → Network` and view
    `aic8800_stat`; do not blindly increase the URB and queue depths first.
 1. Throughput is low only in the first round immediately after association: Extend the test and record the results in segments. If it returns to normal after 20 seconds,
    investigate firmware rate control and the AP negotiation process before modifying DPD or the SDIO host clock.

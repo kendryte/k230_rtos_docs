@@ -127,7 +127,7 @@ make rtsmart-menuconfig
 | `AIC8800_WIFI_POWER_SAVE` | 固件 STA 省电，默认关闭；仅在更重视空闲功耗并完成压力测试后开启 |
 | `AIC8800_WIFI_USB_LIMIT_40MHZ` | AIC8800D40L USB 模组必须开启 |
 | `AIC8800_WIFI_BLE` | USB 组合设备注册 `/dev/hciN`，默认开启 |
-| `AIC8800_WIFI_DEBUG_STATS` | 注册 `aic8800_stat` 调试命令，仅建议诊断时开启 |
+| `AIC8800_WIFI_DEBUG_STATS` | 采集 USB/SDIO/WLAN 调试统计，仅建议诊断时开启；导出 `aic8800_stat` / `aic8800_recover` 命令需在 `K230 MSH commands → Network` 中启用 `MSH_CMD_AIC8800_STAT` / `MSH_CMD_AIC8800_RECOVER`（两者会自动选中本选项，默认均关闭） |
 
 DC/DW/DL transport 更新后，性能相关默认值如下：
 
@@ -236,7 +236,8 @@ SDIO host 日志中的 `clock=50000 kHz` 表示 K230 与模组之间的 SDIO 总
 - `ME capabilities ... max-bw=80 MHz`：芯片/固件向主机报告的最大能力；
 - `association channel ... width=80 MHz`：本次 STA 关联实际采用的射频带宽。
 
-`wifi status` 可查看当前链路信息。已启用 `AIC8800_WIFI_DEBUG_STATS` 时，还可执行
+`wifi status` 可查看当前链路信息。已启用 `MSH_CMD_AIC8800_STAT`（会自动选中
+`AIC8800_WIFI_DEBUG_STATS`）时，还可执行
 `aic8800_stat` 查看 USB、SDIO、WLAN、RX reorder 和 firmware rate-control 统计。
 该选项会增加逐帧统计和 ICMP checksum 诊断，性能基准镜像通常应保持关闭。
 
@@ -269,7 +270,7 @@ CanMV 固件可启用其 MicroPython NimBLE 模块。SCO 音频未实现。
    DPD calibration 失败，还应检查供电、复位时序和日志中的 silicon revision。
 1. D40 可以连接但速率异常：确认 `AIC8800_WIFI_USB_LIMIT_40MHZ=y`。
 1. SDIO 出现 CRC 错误：先恢复 50 MHz、四线 high-speed 配置并检查走线。
-1. USB 压力测试异常：开启 `AIC8800_WIFI_DEBUG_STATS` 后查看
+1. USB 压力测试异常：在 `K230 MSH commands → Network` 中开启 `MSH_CMD_AIC8800_STAT` 后查看
    `aic8800_stat`；不要先盲目增大 URB 和队列深度。
 1. 只有刚关联后的首轮吞吐偏低：延长测试并分段记录结果；若 20 秒后恢复正常，
    应先排查固件速率控制和 AP 协商过程，而不是修改 DPD 或 SDIO host clock。

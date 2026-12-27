@@ -23,6 +23,7 @@ how_to_use_gmsl2_bridge.md
 how_to_calibrate_isp.md
 how_to_tune_isp.md
 memory.md
+how_to_use_msh.md
 how_to_use_adb.md
 how_to_use_cklink_gdb.md
 how_to_use_low_power.md

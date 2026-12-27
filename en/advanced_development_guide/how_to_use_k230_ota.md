@@ -385,11 +385,13 @@ python3 tools/gen_ota_pkg.py --inspect release_v2.kota --pubkey ota_ec.pub.bin
 
 ### Built-in MSH Debug Commands
 
-The RT-Smart serial console directly includes the following MSH commands for debugging and field diagnostics:
+When `CONFIG_ENABLE_OTA=y` is enabled in the SDK, the RT-Smart serial console provides the following MSH commands (taking no extra arguments), controlled under `make rtsmart-menuconfig → K230 MSH commands → OTA and developer tests`:
 
-- `ota_info`: Displays the current boot slot, ATAG/WDT0 status, metadata sequence number, and A/B slot status.
-- `ota_confirm`: Manually confirms the current `TRIAL` slot as `GOOD` and stops the trial-boot watchdog.
-- `ota_rollback`: Manually marks the current slot as `BAD` and switches back to the peer `GOOD` slot (`reboot` takes effect afterward).
+- `ota_info` (`MSH_CMD_OTA_INFO`, enabled by default): Displays the current boot slot, ATAG/WDT0 status, metadata sequence number, and A/B slot status.
+- `ota_confirm` (`MSH_CMD_OTA_CONFIRM`, disabled by default): Manually confirms the current `TRIAL` slot as `GOOD` and stops the trial-boot watchdog.
+- `ota_rollback` (`MSH_CMD_OTA_ROLLBACK`, disabled by default): Manually marks the current slot as `BAD` and switches back to the peer `GOOD` slot (`reboot` takes effect afterward).
+
+> When `MSH_CMD_OTA_CONFIRM` / `MSH_CMD_OTA_ROLLBACK` are not enabled, use the userspace CLI (`ota.elf confirm` / `ota.elf rollback`) or call `k230_ota_confirm_boot()` / `k230_ota_rollback()`. See the [MSH Built-In Command Guide](how_to_use_msh.md) for command selection details.
 
 ---
 

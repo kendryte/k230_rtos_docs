@@ -24,7 +24,7 @@ Load the target board configuration in the SDK root directory and run:
 
 ```shell
 make <board>_defconfig
-make menuconfig
+make rtsmart-menuconfig
 ```
 
 Confirm the following configurations under `light weight TCP/IP stack`:
@@ -87,15 +87,16 @@ When multiple Wi-Fi devices are present, use `wifi devices` to find the target m
 `Wifi-i < Managed Device or Netdev>...` Select the interface. The top line and SoftAP can be supported by the same piece of support
 concurrent STA/AP operation, or from different network devices.
 
-The `nat` command only displays status and does not modify the configuration. Typical output is similar to:
+The `nat` command only displays status and does not modify the configuration; the command is disabled by default. To execute it on the serial console, enable `MSH_CMD_NAT` under
+`make rtsmart-menuconfig → RT-Thread Components → MSH: command shell → Built-in MSH commands → Network` (disabling this command does not affect the NAT forwarding functionality itself). Typical output is similar to:
 
 ```text
 internal interface: wlan0ap
 NAT: enabled, sessions: 3/256 (TCP 2, UDP 1, ICMP 0)
 ```
 
-NT Sessions are retransmitt status, not host socket, so they will not appear in the local TCP, `netstat`
-List of UDP PCBs.
+NT Sessions are retransmitt status, not host socket, so they will not appear in the local TCP,
+`netstat` List of UDP PCBs.
 
 ## Enabling NAT for Other Internal Interfaces
 

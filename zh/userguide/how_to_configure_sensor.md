@@ -91,7 +91,7 @@ CONFIG_MPP_ENABLE_SENSOR_GC2093=y
 
 ### 方法三：板端 `list_sensor`（确认驱动是否打开）
 
-`list_sensor` 是 RT-Smart `msh` 命令，由 `sensor_dev.c` 导出。它先按 CSI 打印当前检测到的驱动、支持的模式和 lane 数，再列出所有配置的 Sensor type，并标记为 `SUPPORTED` 或 `NOT DETECTED`。
+`list_sensor` 是 RT-Smart `msh` 命令，由 `sensor_dev.c` 导出（仅在未开启 `CONFIG_SDK_ENABLE_CANMV` 时编译，且内核 `make rtsmart-menuconfig → K230 MSH commands → Media` 中的 `MSH_CMD_LIST_SENSOR` 默认关闭；如需使用，请先启用该选项并重新编译）。它先按 CSI 打印当前检测到的驱动、支持的模式和 lane 数，再列出所有配置的 Sensor type，并标记为 `SUPPORTED` 或 `NOT DETECTED`。
 
 在串口进入 `msh` 后执行：
 

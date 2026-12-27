@@ -91,7 +91,7 @@ CONFIG_MPP_ENABLE_SENSOR_GC2093=y
 
 ### Method 3: Board-side `list_sensor` (confirm whether the driver is enabled)
 
-`list_sensor` is an RT-Smart `msh` command exported by `sensor_dev.c`. It first prints the currently detected drivers, supported modes, and lane counts by CSI, then lists all configured Sensor types and marks them as `SUPPORTED` or `NOT DETECTED`.
+`list_sensor` is an RT-Smart `msh` command exported by `sensor_dev.c` (compiled only when `CONFIG_SDK_ENABLE_CANMV` is unset, and controlled by `MSH_CMD_LIST_SENSOR` under `make rtsmart-menuconfig → K230 MSH commands → Media`, which defaults to off; enable it and rebuild when needed). It first prints the currently detected drivers, supported modes, and lane counts by CSI, then lists all configured Sensor types and marks them as `SUPPORTED` or `NOT DETECTED`.
 
 After entering `msh` through the serial port, run:
 

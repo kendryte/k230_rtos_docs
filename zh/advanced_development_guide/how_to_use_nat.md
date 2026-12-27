@@ -24,7 +24,7 @@ NAT 使用实际路由结果选择外部接口，并将源地址改写为该外�
 
 ```shell
 make <board>_defconfig
-make menuconfig
+make rtsmart-menuconfig
 ```
 
 在 `light weight TCP/IP stack` 中确认以下配置：
@@ -86,7 +86,9 @@ nat
 `wifi -i <管理设备或 netdev> ...` 选择接口。上行和 SoftAP 可以来自同一块支持
 STA/AP 并发的射频，也可以来自不同网络设备。
 
-`nat` 命令只显示状态，不修改配置。正常输出类似：
+`nat` 命令只显示状态，不修改配置；该命令默认关闭，如需在串口执行，请在
+`make rtsmart-menuconfig → RT-Thread Components → MSH: command shell → Built-in MSH commands → Network`
+中启用 `MSH_CMD_NAT`（关闭该命令不影响 NAT 转发功能本身）。正常输出类似：
 
 ```text
 internal interface: wlan0ap

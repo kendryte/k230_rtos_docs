@@ -101,8 +101,8 @@ adb shell <command>
 ##### Usage examples
 
 ```text
-# View memory usage
-adb shell free
+# View memory usage (also supports free -h, list_heap, list_page)
+adb shell free -h
 ```
 
 ### ADB File Transfer
@@ -153,3 +153,4 @@ adb pull /home/user/config.json ./
 
 1. The file transfer function only supports a single file and does not support transferring directories.
 1. If you suddenly find that adb is disconnected during use, it may be that the USB cable has been moved. You need to shake and firmly plug in the USB cable.
+1. `adb shell` depends on the kernel enabling `RT_USING_MSH` (the `exit` command for exiting the session is controlled by `MSH_CMD_EXIT` and is enabled by default). If the firmware disables `RT_USING_MSH=n` for streamlined or security requirements, `adb push` / `adb pull` file synchronization will still work normally, and `adb shell` requests will be actively rejected by the device without causing the ADB channel to hang. See the [MSH Built-In Command Configuration Guide](how_to_use_msh.md).

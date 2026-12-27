@@ -48,4 +48,4 @@ For detailed wiring, address planning, and debugging, see [GMSL2 Sensor Bridge U
 
 ## Board-Side Verification
 
-After confirming that the target Sensor driver is enabled in the image, run `list_sensor` on the board to view the supported cameras and modes (when using a GMSL2 bridge, run `gmsl2_status` to check link and video lock status), and then run the corresponding VICAP/Sensor example for verification. For configuration steps, see [How to Configure a Sensor](../userguide/how_to_configure_sensor.md).
+After confirming that the target Sensor driver is enabled in the image, run `list_sensor` on the board to view the supported cameras and modes (when using a GMSL2 bridge, run `gmsl2_status` to check link and video lock status; both commands default to off under `make rtsmart-menuconfig → K230 MSH commands → Media` and require `MSH_CMD_LIST_SENSOR` / `MSH_CMD_GMSL2_STATUS`), and then run the corresponding VICAP/Sensor example for verification. For configuration steps, see [How to Configure a Sensor](../userguide/how_to_configure_sensor.md).

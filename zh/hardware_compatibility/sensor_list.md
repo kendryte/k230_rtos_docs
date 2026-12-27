@@ -48,4 +48,4 @@ SDK 内置 Sensor Bridge 框架，支持通过 GMSL2 SerDes 桥接接入单路�
 
 ## 板端验证
 
-确认镜像中已启用目标 Sensor 驱动后，可在板端执行 `list_sensor` 查看已支持的摄像头和模式（使用 GMSL2 桥接时可执行 `gmsl2_status` 检查链路与视频锁定状态），再运行对应的 VICAP/Sensor 示例进行验证。配置步骤详见 [如何配置 Sensor](../userguide/how_to_configure_sensor.md)。
+确认镜像中已启用目标 Sensor 驱动后，可在板端执行 `list_sensor` 查看已支持的摄像头和模式（使用 GMSL2 桥接时可执行 `gmsl2_status` 检查链路与视频锁定状态；这两条命令在 `make rtsmart-menuconfig → K230 MSH commands → Media` 中默认关闭，需启用 `MSH_CMD_LIST_SENSOR` / `MSH_CMD_GMSL2_STATUS`），再运行对应的 VICAP/Sensor 示例进行验证。配置步骤详见 [如何配置 Sensor](../userguide/how_to_configure_sensor.md)。

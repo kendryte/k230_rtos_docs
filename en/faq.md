@@ -99,10 +99,10 @@ K230 OTA v2 supports four media types: eMMC, SD card, SPI NOR, and SPI NAND. It 
 /sdcard/app/examples/peripheral/ota.elf reboot
 ```
 
-1. After rebooting into the new slot for trial boot (`TRIAL`), confirm the boot within `CONFIG_OTA_CONFIRM_TIMEOUT_SEC` (default 120 seconds); otherwise, it will automatically roll back after 3 unconfirmed attempts:
+1. After rebooting into the new slot for trial boot (`TRIAL`), confirm the boot within `CONFIG_OTA_CONFIRM_TIMEOUT_SEC` (default 120 seconds); otherwise, it will automatically roll back after 3 unconfirmed attempts (if `MSH_CMD_OTA_CONFIRM` has been enabled in the kernel configuration, you can also directly run `ota_confirm` on the serial port):
 
 ```bash
-ota_confirm
+/sdcard/app/examples/peripheral/ota.elf confirm
 ```
 
 **Note**:
@@ -169,7 +169,7 @@ Fast Boot also requires `CONFIG_RTT_AUTO_EXEC_CMD` to be set to `@preload`, or s
 
 ### Q11: How to check which Sensors are supported by the current firmware?
 
-Execute on the device side:
+Execute on the device side (first enable the default-disabled `MSH_CMD_LIST_SENSOR` under `make rtsmart-menuconfig → K230 MSH commands → Media`; when using GMSL2, also enable `MSH_CMD_GMSL2_STATUS`):
 
 ```bash
 list_sensor

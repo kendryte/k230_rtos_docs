@@ -116,7 +116,7 @@ D2 18 和 D3 19。SPI-HD 四线主机会先按两线启动，收到协处理器�
 | `ESP_HOSTED_MAX_SCAN_RESULTS` | 扫描结果上限，默认 20 |
 | `ESP_HOSTED_WIFI_MAX_TX_POWER` | 0.25 dBm 单位的请求值，默认 84（20 dBm） |
 | `ESP_HOSTED_BLE` | 注册动态 `/dev/hciN` Bluetooth H:4 设备 |
-| `ESP_HOSTED_SPI_HD_STATS` | 注册 `esp_spi_hd_stats`，仅用于诊断 |
+| `ESP_HOSTED_SPI_HD_STATS` | 采集 SPI-HD 传输统计，仅用于诊断；导出 `esp_spi_hd_stats` 命令需在 `K230 MSH commands → Network` 中启用 `MSH_CMD_ESP_SPI_HD_STATS`（会自动选中本选项，默认关闭） |
 
 主从应使用兼容的 ESP-Hosted-MCU schema。启动时主机必须收到新的
 `Event_ESPInit` 才启用 RPC，从而避免把上次会话遗留的 SPI-HD 寄存器状态当成

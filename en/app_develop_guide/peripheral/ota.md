@@ -75,7 +75,7 @@ ota.elf [flash] <pkg.kota|img.kdimg> [--no-wdt] [--allow-spl] [--require-sig] [-
      /sdcard/app/examples/peripheral/ota.elf reboot
      ```
 
-   - The serial console also supports the built-in MSH shortcut commands: `ota_info`, `ota_confirm`, `ota_rollback` (note: MSH `ota_confirm` only updates metadata; the FS overlay backup is left for cleanup by the next `fs-recover`/boot recovery hook, whereas `ota.elf confirm` immediately cleans up the backup).
+   - The serial console also provides built-in MSH shortcut commands: `ota_info` (enabled by default), plus `ota_confirm` (`MSH_CMD_OTA_CONFIRM`) and `ota_rollback` (`MSH_CMD_OTA_ROLLBACK`), which default to disabled and can be enabled under `make rtsmart-menuconfig → K230 MSH commands → OTA and developer tests` (note: MSH `ota_confirm` only updates metadata; the FS overlay backup is left for cleanup by the next `fs-recover`/boot recovery hook, whereas `ota.elf confirm` immediately cleans up the backup).
 
 ---
 
