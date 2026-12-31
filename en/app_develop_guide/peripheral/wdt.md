@@ -10,13 +10,15 @@ Source location: `src/rtsmart/examples/peripheral/wdt/test_wdt.c`
 
 - Set a timeout of 1 to 60 seconds and start the watchdog. The actual timeout may be rounded due to hardware limitations.
 - In the default mode, the application calls `wdt_feed()` periodically. After specifying `--no-feed`, the application stops feeding the watchdog from the moment the watchdog is started.
-- In either mode, pressing Ctrl+C before timeout calls `wdt_close()` to release the userspace handle and return feeding to the kernel. This does not stop the watchdog.
+- In either of the above modes, pressing Ctrl+C before timeout calls `wdt_close()` to return feeding to the kernel. This does not stop the watchdog.
+- `--exit-no-handoff` disables automatic handoff and exits immediately. Process cleanup closes the handle without restarting the countdown or resuming kernel feeding.
 
 ## Key Interfaces
 
 - `wdt_set_timeout()` / `wdt_get_timeout()`
 - `wdt_start()`
 - `wdt_feed()`
+- `wdt_set_auto_handoff()`
 - `wdt_close()`
 
 ## Build and Run
@@ -32,6 +34,12 @@ cd /sdcard/app/examples/peripheral
 
 ```shell
 ./wdt.elf 5 --no-feed
+```
+
+> **Process exit test:** The following command returns to the shell, then the board resets when the watchdog expires. Ctrl+C after exit cannot cancel the reset.
+
+```shell
+./wdt.elf 5 --exit-no-handoff
 ```
 
 ```{admonition} Tip
